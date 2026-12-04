@@ -18,7 +18,9 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const U = .004; /* one font unit in staff spaces */
 const gw = c => BRAVURA[c].w * U;
 /* chant is written with Bravura's black mensural brevis */
-const CHANT_W = BRAVURA.E952.w * U;
+/* chant notes are a little smaller than the staff space, so the red lines above and below stay visible */
+const CK = .84;
+const CHANT_W = BRAVURA.E952.w * U * CK;
 /* glyph with its font origin at (x, y) */
 const go = (c, x, y, sx = 1, cls = 'fill') => `<path d="${BRAVURA[c].d}" transform="translate(${f(x)} ${f(y)}) scale(${f(U * sx * 1e3) / 1e3} ${-f(U * sx * 1e3) / 1e3})" class="${cls}"/>`;
 /* glyph with its bounding box centred on (cx, cy) */
@@ -61,16 +63,16 @@ const WHITE = { Mx: 'E95C', L: 'E95D', B: 'E95E', S: 'E962', M: 'E95F', Sm: 'E96
 const BLACK = { Mx: 'E950', L: 'E951', B: 'E952', S: 'E953', M: 'E954', Sm: 'E955', F: 'E955' };
 const STEM_DOWN = { Mx: 1, L: 1 }, STEM_UP = { M: 1, Sm: 1, F: 1 };
 /* a whole glyph with its head centred on (x, y); flip mirrors it top to bottom about the head */
-const gn = (c, x, y, flip) => {
-  const u = f(U * 1e3) / 1e3;
-  return `<path d="${BRAVURA[c].d}" transform="translate(${f(x - (BRAVURA[c].x + (c === 'E95C' || c === 'E950' ? BRAVURA[c].w : headW(c)) / 2) * U)} ${f(y)}) scale(${u} ${flip ? u : -u})" class="fill"/>`;
+const gn = (c, x, y, flip, k = 1) => {
+  const u = f(U * k * 1e3) / 1e3;
+  return `<path d="${BRAVURA[c].d}" transform="translate(${f(x - (BRAVURA[c].x + (c === 'E95C' || c === 'E950' ? BRAVURA[c].w : headW(c)) / 2) * U * k)} ${f(y)}) scale(${u} ${flip ? u : -u})" class="fill"/>`;
 };
 /* the head's width: the glyph's width, except where a stem stands outside the head */
 const headW = c => BRAVURA[c].w;
 
 /* a note; style: 'chant' | 'white' | 'black' */
 function noteGlyph(n, x, y, up, style) {
-  if (style === 'chant') return gn(n.v === 'L' ? 'E951' : 'E952', x, y, false);
+  if (style === 'chant') return gn(n.v === 'L' ? 'E951' : 'E952', x, y, false, CK);
   const black = style === 'black' || n.col;
   if (ms(style)) return msNote(n, x, y, up, black);
   const code = (black ? BLACK : WHITE)[n.v] || 'E95E';
@@ -410,7 +412,7 @@ function drawStaff(piece, vi, cols, xs, opts) {
     for (let p = -1; p >= Math.floor(y) ; p--) if (y <= p) g += `<path d="M${f(x - ext / 2 - .3)} ${p}h${f(ext + .6)}" class="staffline"/>`;
     for (let p = lines; p <= Math.ceil(y); p++) if (y >= p) g += `<path d="M${f(x - ext / 2 - .3)} ${p}h${f(ext + .6)}" class="staffline"/>`;
     const alt = n.acc;
-    if (alt) g += n.ficta ? accidental(alt, x, y - 1.7, true, style) : accidental(alt, x - (style === 'chant' ? .6 : .75), y, false, style);
+    if (alt) g += n.ficta ? accidental(alt, x, y - 1.7, true, style) : accidental(alt, x - (style === 'chant' ? CHANT_W / 2 + .3 : .9), y, false, style);
     const nx = x + (alt && !n.ficta ? 0 : 0);
     g += noteGlyph(n, nx, y, stemUp, style);
     if (n.dot && !impliedDot(piece, voice, n)) g += `<circle cx="${f(nx + .95)}" cy="${f(Number.isInteger(y) ? y - .5 : y)}" r=".16" class="fill"/>`;
@@ -497,6 +499,8 @@ export function breakLines(cols, width, headW, firstIndent = 0) {
       /* never break inside a ligature: the whole syllable moves to the next line */
       const at = cols[k].ligature ? head : k;
       if (at > start) { out.push([start, at]); start = at; used = 0; for (let j = at; j < k; j++) used += cols[j].need; }
+      /* a ligature or syllable longer than the whole line: it must break inside, or its notes would run on past the custos */
+      else { out.push([start, k]); start = k; used = 0; }
     }
     used += w;
   }

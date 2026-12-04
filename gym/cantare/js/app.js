@@ -157,7 +157,7 @@ async function loadLibrary() {
   (planus.subs ||= []).push({ group: 'Gregorian chant from GregoBase', note: 'Introits, graduals, alleluias, offertories, communions, tracts, sequences, hymns, the Mass Ordinary, antiphons and responsories, mostly in the Solesmes editions. Scores from GregoBase (gregobase.selapa.net), the open database of chant, CC0.', lazy: 'chant/index.json', count: 1103 });
   S.library = lib;
   (function walk(list, trail) { list.forEach(g => { const t = [...trail, g.group]; (g.items || []).forEach(it => { it.id ??= ++uid; S.flat.push({ item: it, trail: t }); }); if (g.subs) walk(g.subs, t); }); })(lib.filter(g => !g.lazy), []);
-  $('#tagline').textContent = tags[Math.floor(Math.random() * tags.length)];
+  S.tagline = tags[Math.floor(Math.random() * tags.length)]; $('#tagline').textContent = tr(S.tagline);
 }
 
 /* a lazy group fills itself in when it is first opened */
@@ -214,10 +214,10 @@ function renderTree(filter = '') {
     const items = (g.items || []).filter(it => !q || (it.title + ' ' + (it.desc || '')).toLowerCase().includes(q));
     const subs = (g.subs || []).map(s => make(s, [...trail, g.group])).filter(Boolean);
     if (!items.length && !subs.length && !(g.lazy && !q)) return null;
-    const d = el('details', { class: trail.length ? 'sub' : '' }, el('summary', {}, g.group, el('small', {}, String(g.count || countIn(g) || ''))));
+    const d = el('details', { class: trail.length ? 'sub' : '' }, el('summary', {}, tr(g.group), el('small', {}, String(g.count || countIn(g) || ''))));
     if (first || q || openGroups.has(key)) d.open = true;
     d.addEventListener('toggle', () => { if (d.open) { openGroups.add(key); if (g.lazy && !g.loaded) fillLazy(g, trail); } else openGroups.delete(key); });
-    if (g.note && !q) d.append(el('p', { class: 'gnote' }, g.note));
+    if (g.note && !q) d.append(el('p', { class: 'gnote' }, tr(g.note)));
     items.forEach(it => d.append(el('button', { class: 'item', 'data-id': it.id, 'aria-current': S.base && S.base.id === it.id ? 'true' : 'false', onclick: async () => { let x = it; if (it.jrp && !it.poly) { try { x = Object.assign(await jrpGet('p/' + it.jrp + '.json'), { id: it.id }); } catch (e) { toast(tr('Could not load that piece (offline?).')); return; } } openItem(x, [...trail, g.group]); if (innerWidth < 1100) closeDrawer('library'); } }, el('b', {}, it.title))));
     subs.forEach(x => d.append(x));
     if (g.lazy && !g.loaded) d.append(el('p', { class: 'more' }, g.failed ? tr('Could not load this part of the collection (offline?).') : g.loading || d.open ? tr('Loading…') : tr('Open to load.')));
@@ -325,7 +325,7 @@ const spaceW = () => Math.max(20, (paper.clientWidth || $('#stage').clientWidth 
 
 function render(resetLeaf) {
   const p = S.piece;
-  $('#trail').textContent = (p.trail || []).join('  ›  ');
+  $('#trail').textContent = (p.trail || []).map(x => tr(x)).join('  ›  ');
   $('#title').textContent = p.title;
   $('#note').textContent = p.note + (p.talea ? ' Talea: ' + TALEAE[S.talea][0] + '.' : '');
   /* the description waits behind the háček next to the title */
@@ -2281,7 +2281,7 @@ function exportPDF() {
   const opts = { clefs: S.clefs, state: S.voice, shift: S.shift, names: prefs.names, t: T };
   const systems = engraveSystems(p, p.voices.map((_, i) => i), pageW / zoom, opts);
   const sheet = el('div', { id: 'printSheet' },
-    el('p', { class: 'ps-trail' }, (p.trail || []).join('  ›  ')),
+    el('p', { class: 'ps-trail' }, (p.trail || []).map(x => tr(x)).join('  ›  ')),
     el('h1', {}, p.title),
     p.note ? el('p', { class: 'ps-note' }, p.note) : '',
     ...systems.map(s => el('div', { class: 'ps-sys', style: s.staves.length > 1 ? `margin-bottom:${Math.max(14, Math.round(4.8 * zoom))}px` : '' }, parse(systemSVG(s, zoom)))),
@@ -2525,6 +2525,7 @@ $('#footShare').addEventListener('click', async () => {
 /* interface language */
 function applyLang() {
   translatePage(); buildUnits(); applyTheme();
+  if (S.tagline) $('#tagline').textContent = tr(S.tagline);
   if (S.base) { renderTree($('#search').value); buildStudio(); buildTransform(); buildEditTools(); buildVoiceChips(); render(); }
   $('#play').setAttribute('aria-label', tr(S.playing ? 'Pause' : 'Play'));
 }
