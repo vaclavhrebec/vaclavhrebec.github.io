@@ -4,8 +4,11 @@ H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 from works import W
 from tree import TREE
 import vernacular as V
+import sources2 as S
 keys=list(json.load(open(os.path.join(H,'..','data','index.json'))).keys())
 W=dict(W); W.update(V.WORKS)
+for _k in S.WORKS: assert _k not in W,('duplicate work id',_k)
+W.update(S.WORKS)
 works={}
 for k,v in W.items():
     a,t,y,d,p,ctx,spec=v[:7]; q=v[7] if len(v)>7 else f"{a} {t}"
@@ -22,10 +25,10 @@ def find(ns,i):
 def lists(ns):
     for n in ns: n['s']=[list(x) for x in n['s']]; lists(n['c'])
 lists(TREE)
-for par,i,l,a,d in V.NEW_NODES:
+for par,i,l,a,d in V.NEW_NODES+S.NEW_NODES:
     P=find(TREE,par); assert P,par; assert not find(TREE,i),i
     P['c'].append({"id":i,"l":l,"a":a,"d":d,"s":[],"q":None,"c":[]})
-for nid,wid,note,qs in V.ADD:
+for nid,wid,note,qs in V.ADD+[(n,w,t,[]) for n,w,t in S.ADD]:
     n=find(TREE,nid); assert n,nid; assert wid in works,wid
     qs=[list(x) for x in qs]
     for s in n['s']:
