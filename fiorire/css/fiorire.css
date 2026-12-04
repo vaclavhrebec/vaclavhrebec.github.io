@@ -35,7 +35,7 @@ h2 { margin: 2px 0 6px; font-size: 24px; } .lead { color: var(--soft); margin: 0
 .row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 8px; }
 .fld { display: flex; flex-direction: column; font-size: 12px; color: var(--soft); gap: 2px; min-width: 0; flex: 1 1 140px; }
 .fld.grow { flex: 2 1 200px; } .fld select, .fld input { width: 100%; }
-select, input[type=search] { font: 15px var(--sans); padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); max-width: 100%; min-height: 38px; }
+select, input[type=search], .fld input[type=number] { font: 15px var(--sans); padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); max-width: 100%; min-height: 38px; }
 .btn, .chip { font: 14px var(--sans); padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; min-height: 36px; }
 .chip { padding: 5px 11px; min-height: 30px; font-size: 13px; }
 .btn:hover, .chip:hover { border-color: var(--soft); } .btn:disabled, .chip:disabled { opacity: .4; cursor: default; }
@@ -152,3 +152,13 @@ body[data-tab="tre"] .dock, body[data-tab="about"] .dock { display: none; }
 a.scan { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; color: var(--accent); vertical-align: -4px; margin-left: 2px; }
 a.scan:hover, a.scan:focus-visible { background: var(--accent); color: var(--accent-ink); }
 .scanico { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+
+/* catalogue of printed figures */
+.cards.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); }
+.fig.shot { margin: 0; }
+.fig.shot figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--soft); margin-bottom: 4px; }
+.fig.shot figcaption strong { font: 17px var(--serif); color: var(--ink); }
+.fig.shot img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; mix-blend-mode: multiply; }
+:root[data-theme="dark"] .fig.shot img { filter: invert(1); mix-blend-mode: screen; background: #000; }
+.coclico summary { cursor: pointer; }
+.coclico ul { margin: 6px 0 6px 18px; padding: 0; } .coclico li { margin: 3px 0; }

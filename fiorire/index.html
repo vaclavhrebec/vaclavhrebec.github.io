@@ -84,18 +84,24 @@
 <section id="cat" class="pane">
   <div class="card">
     <h2>Catalogue of figures</h2>
-    <p class="lead">Each figure is drawn on a plain note that moves to the next note by the interval you choose. The manners are models of the figures found in the treatises, grown by the same engine that works on the pieces; they are not facsimiles. <a href="#" data-goto="about">How this works</a>.</p>
+    <p class="lead">The figures as the sources print them, under the sources’ own headings. Nothing here is generated, and no figure has been given a name of ours. For now the catalogue holds one source, Adriano Banchieri’s <em>Cento variati passaggi</em> in the <em>Cartella musicale</em> (Venice, 1614, pp. 216–229): a hundred pairs in which a plain <em>Memoria</em> (before the bar line) is followed by its <em>Pasaggio</em> (after it). Other treatises will follow, one at a time.</p>
     <div class="row filt">
-      <label class="fld">Manner<select id="cSchool"></select></label>
-      <label class="fld">Figure<select id="cFam"><option value="">all</option></select></label>
-      <label class="fld">Plain note moves<select id="cInt"></select></label>
-      <label class="fld">Length<select id="cDur"><option value="2">semibreve</option><option value="4" selected>breve</option><option value="8">longa</option><option value="3">dotted semibreve</option><option value="6">dotted breve</option></select></label>
-      <label class="fld">Rhythm<select id="cRh"><option value="">all</option></select></label>
-      <button id="cMore" class="btn">Another set</button>
+      <label class="fld">Voice<select id="cVoice"><option value="">all (1–100)</option><option value="soprano">Soprano (1–25)</option><option value="alto">Alto (26–50)</option><option value="tenor">Tenor (51–75)</option><option value="bass">Bass (76–100)</option></select></label>
+      <label class="fld">Number<input id="cNum" type="number" min="1" max="100" inputmode="numeric" placeholder="1–100"></label>
     </div>
-    <div class="coclico" id="coclicoNote"></div>
+    <details class="coclico">
+      <summary>Banchieri’s own notes on the hundred passaggi (p. 229), in short</summary>
+      <ul>
+        <li>He gathered the passaggi from modern composers, with care, and does not name them, so as not to enlarge the book and because many authors have printed the same ones.</li>
+        <li>The Memoria is his own: he wrote it over each passaggio so that beginners learn how to make parts sing with passaggi and accents in the manner of his day.</li>
+        <li>Soprano, alto and tenor passaggi can be swapped between the voices, by octave: a soprano one an octave lower serves a tenor, and so on. They can also be transposed to other pitches.</li>
+        <li>A singer who finds plain notes like a Memoria in the part in front of him can sing the Pasaggio there. For practice, two voices sing together: the teacher the Memoria, the pupil the Pasaggio.</li>
+        <li>The words can be changed from Latin to Italian and back.</li>
+      </ul>
+      <p>Facsimile: <a href="https://www.loc.gov/item/09011282/" target="_blank" rel="noopener">Library of Congress</a>. The strips below are cut from that scan; the faint ghost notes are show-through from the other side of the leaf. The printing numbers one of the last pairs “95” twice; the second is no. 96. Playable transcriptions are not yet part of Fiorire: check any figure against the scan before you cite it.</p>
+    </details>
   </div>
-  <div id="cards" class="cards"></div>
+  <div id="cards" class="cards wide"></div>
 </section>
 
 <section id="tre" class="pane">

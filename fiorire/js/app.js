@@ -2,7 +2,7 @@ import { pieceFrom, stepName, midiOf } from '../../gym/cantare/js/music.js';
 import { engraveSystems, systemSVG } from '../../gym/cantare/js/engrave.js';
 import * as snd from '../../gym/cantare/js/audio.js';
 import { bookPlan, bookOrder } from './book.js';
-import { SCHOOLS, FAMILIES, RHYTHMS, DEFAULTS, makeRng, fromPiece, expand, engravable, context, rankVoices, candidates, applyFigure, diminuteVoice, stripAll, reduceVoice, snapshot, restore, countDims, smallest, violations } from './engine.js';
+import { SCHOOLS, RHYTHMS, DEFAULTS, makeRng, fromPiece, expand, engravable, context, rankVoices, candidates, applyFigure, diminuteVoice, stripAll, reduceVoice, snapshot, restore, countDims, smallest, violations } from './engine.js';
 import { TREATISES } from './treatises.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -193,9 +193,9 @@ function openSheet() {
   S.cands = list;
   const cur = v.dims.get(k);
   let h = '';
-  if (cur) h += `<button class="cand on" data-plain="1"><span class="nm">Plain again</span><span class="pt">now: ${esc(FAMILIES[cur.fam] || '')}, ${cur.notes.map(pitchName).join(' ')}</span></button>`;
+  if (cur) h += `<button class="cand on" data-plain="1"><span class="nm">Plain again</span><span class="pt">now: ${cur.notes.map(pitchName).join(' ')}</span></button>`;
   if (n.len < 2) h += '<p>A short note: there is little room for a figure.</p>';
-  h += list.map((f, i) => `<button class="cand" data-i="${i}"><span class="nm">${esc(FAMILIES[f.fam])}</span><span class="pt">${esc(RHYTHMS[f.rh])} · ${f.notes.map(pitchName).join(' ')}${f.next ? ' → ' + pitchName(f.next) : ''}</span>${f.broken.length ? `<span class="bad">${esc(f.broken.join(', '))}</span>` : ''}</button>`).join('');
+  h += list.map((f, i) => `<button class="cand" data-i="${i}"><span class="nm">Option ${i + 1}</span><span class="pt">${esc(RHYTHMS[f.rh])} · ${f.notes.map(pitchName).join(' ')}${f.next ? ' → ' + pitchName(f.next) : ''}</span>${f.broken.length ? `<span class="bad">${esc(f.broken.join(', '))}</span>` : ''}</button>`).join('');
   if (!list.length) h += '<p>No figure fits this note under the rules now switched on.</p>';
   h += `<p><button class="btn small" id="shMore">Other figures</button> <button class="btn small" id="shAll">${showAll ? 'Only those that obey the rules' : 'Show those that break the rules too'}</button></p>`;
   $('#shBody').innerHTML = h;
@@ -364,29 +364,17 @@ $('#rules').addEventListener('change', () => { if (S.st) render(); });
 $('#density').oninput = e => $('#densityOut').textContent = e.target.value;
 $('#together').oninput = e => $('#togetherOut').textContent = e.target.value;
 
-/* ---------- catalogue ---------- */
-const INTS = [[0, 'the same note'], [1, 'a step up'], [-1, 'a step down'], [2, 'a third up'], [-2, 'a third down'], [3, 'a fourth up'], [-3, 'a fourth down'], [4, 'a fifth up'], [-4, 'a fifth down'], [5, 'a sixth up'], [-5, 'a sixth down']];
-let cSeed = 7;
-function catalogue() {
-  const rel = +$('#cInt').value, D = +$('#cDur').value, sch = $('#cSchool').value, fam = $('#cFam').value, rh = $('#cRh').value;
-  const base = [{ step: 32, acc: '', len: D, rest: false }, { step: 32 + rel, acc: '', len: 4, rest: false }, { step: 32 + rel, acc: '', len: 8, rest: false }];
-  const mini = { kind: 'mensural', lines: 5, tempus: 'C', abs: true, cut: false, ternary: false, bflat: false, voices: [{ clef: 'treble', name: '', notes: [] }] };
-  const mk = () => ({ bflat: false, piece: mini, voices: [{ name: '', clef: 'treble', base: base.map(x => ({ ...x })), dims: new Map() }] });
-  const st = mk(), ctx = context(st); ctx.rank = [0];
-  const o = { ...DEFAULTS, schools: sch ? [sch] : Object.keys(SCHOOLS), minValue: .25, maxLeap: 3, targetLeap: 4, keepRange: false, noParallels: false, consBeat: false, passDiss: false, noCross: false, noSeventh: false, noTritone: false };
-  const rng = makeRng(cSeed); let list = candidates(ctx, 0, 0, o, rng, 80, false);
-  if (fam) list = list.filter(f => f.fam === fam); if (rh) list = list.filter(f => f.rh === rh);
-  list = list.slice(0, 18);
-  $('#cards').innerHTML = list.length ? '' : '<div class="card">No figure of that kind fits here. Try another length or interval.</div>';
-  list.forEach((f, i) => {
-    const s2 = mk(); applyFigure(s2, 0, 0, f); const exps = s2.voices.map(expand);
-    const pc = engravable(s2, exps), sy = engraveSystems(pc, [0], 26, { names: false, count: false });
-    const d = document.createElement('div'); d.className = 'fig';
-    d.innerHTML = `<button class="chip pl" data-play="${i}">▶</button><h3>${esc(FAMILIES[f.fam])}</h3><div class="meta">${esc(RHYTHMS[f.rh])} · ${f.notes.length} notes · in the manner of ${esc(SCHOOLS[f.school].name)}</div>` + sy.map(s => `<div class="sys">${systemSVG(s, 11)}</div>`).join('');
-    d.querySelectorAll('.note').forEach(e => { const x = exps[0][+e.dataset.i]; if (x && x.dim) e.classList.add('dim'); });
-    d.querySelector('button').onclick = () => startPlayback(0, Infinity, { exps, bflat: false });
-    $('#cards').appendChild(d);
-  });
+/* ---------- catalogue: the figures as the sources print them ---------- */
+const CAT = { data: null };
+const VOICE_NAMES = { soprano: 'Soprano', alto: 'Alto', tenor: 'Tenor', bass: 'Bass' };
+async function catalogue() {
+  if (!CAT.data) {
+    try { CAT.data = await (await fetch('data/banchieri.json')).json(); }
+    catch (e) { $('#cards').innerHTML = '<div class="card">The catalogue could not be loaded. Please try again.</div>'; return; }
+  }
+  const v = $('#cVoice').value, q = $('#cNum').value.trim();
+  const list = CAT.data.items.filter(x => (!v || x.voice === v) && (!q || String(x.n) === q));
+  $('#cards').innerHTML = list.length ? list.map(x => `<figure class="fig shot"><figcaption><strong>No. ${x.n}</strong><span>${VOICE_NAMES[x.voice]} · p. ${x.page}${x.printed ? ' · printed “' + x.printed + '”' : ''} <a class="scan" href="${CAT.data.scanUrl}?sp=${x.scan}" target="_blank" rel="noopener" title="Open this page in the Library of Congress scan" aria-label="Open this page in the scan">${SCAN}</a></span></figcaption><img src="data/banchieri/${x.img}" loading="lazy" alt="Banchieri, Cartella musicale, no. ${x.n}: the plain Memoria before the bar, the Pasaggio after it"></figure>`).join('') : '<div class="card">No such number. The figures run from 1 to 100.</div>';
 }
 
 /* ---------- treatises ---------- */
@@ -401,9 +389,11 @@ $('#aboutBody').innerHTML = `
 <h2>What this is</h2>
 <p>Fiorire (“to flower”) puts the art of diminution into a workshop, from the florid organum of the Middle Ages to the passaggi of 1600. Take a polyphonic model, choose which voices to ornament, and either let the engine place figures at random under rules you choose, or tap a single note and choose its figure yourself. Everything can be taken back: undo, <em>Plain</em> for the bare model, <em>Reduce</em> to strip the quick notes from a voice that already has them, or <em>Plain again</em> on one note.</p>
 <h2>How the engine works</h2>
-<p>A figure always begins on the original pitch, fills exactly the length of the note it replaces and runs toward the next note of the voice. It is grown from a <em>contour</em> (tirata, a scale run; gruppo, a turn; tremolo, an alternation; arco, an arch; passaggio, a mixed run) and a <em>rhythm</em> (even notes, a long note and then quick ones, dotted, snapped), and each “manner” prefers different mixes: how many notes, how quick, how much leaping, how much dotting. A figure is kept only if it passes every rule you switched on: leaps, the quickest note, consonance on the beat, dissonance off the beat only by step, no sevenths, no parallel fifths or octaves, no crossing of voices, and a stay within the voice’s range.</p>
+<p>When you ask Fiorire to diminute, the engine works with a modern model, not with a printed table. A figure always begins on the original pitch, fills exactly the length of the note it replaces and runs toward the next note of the voice. It is built from a pattern of pitches and a pattern of rhythms (even notes, a long note and then quick ones, dotted, snapped), and each “manner” prefers different mixes: how many notes, how quick, how much leaping, how much dotting. A figure is kept only if it passes every rule you switched on: leaps, the quickest note, consonance on the beat, dissonance off the beat only by step, no sevenths, no parallel fifths or octaves, no crossing of voices, and a stay within the voice’s range. These generated figures are not named, because the treatises do not agree on names: what one author calls a <em>passaggio</em> or a <em>tirata</em> another describes differently.</p>
+<h2>The catalogue</h2>
+<p>The catalogue is the other way round: it shows only what a source prints, under the source’s own headings. At present it holds the hundred <em>Cento variati passaggi</em> of Banchieri’s <em>Cartella musicale</em> (1614), each a plain Memoria followed by its Pasaggio, for soprano, alto, tenor and bass, as strips cut from the Library of Congress scan. They are pictures, not yet playable notes; Banchieri himself says they may be moved between voices by octave and sung by pupil and teacher together. Coclico’s <em>De modo ornate canendi</em>, Ortiz’s glosas on cadences, Dalla Casa’s passaggi by interval and the other tutors can be added in the same way, once each facsimile has been read carefully.</p>
 <h2>What it is not (yet)</h2>
-<p>The manners are modern descriptions of what the tutors teach, as the scholarship on them describes it. They are <strong>not</strong> transcriptions of the printed tables of any one book, and the catalogue shows generated figures, not quotations. Real tables, in particular Coclico’s examples in the chapter <em>De modo ornate canendi</em>, Ortiz’s glosas on cadences and Dalla Casa’s passaggi by interval, could be encoded one by one so that you could choose “this figure from this page”. That is the natural next step, and it needs the facsimiles read carefully.</p>
+<p>The manners that drive the engine are modern descriptions of what the tutors teach, as the scholarship on them describes it. They are <strong>not</strong> transcriptions of the printed tables of any one book, and the generated figures are not quotations. Choosing “this figure from this page” in the workshop needs the printed figures encoded note by note, which has not been done.</p>
 <p>The rules are a practical model of Renaissance counterpoint, not a complete one: they do not yet know about suspensions in the model, musica ficta in the figures, or the text underlay a singer would have to fit.</p>
 <h2>Credits</h2>
 <p>The polyphonic models come from the Josquin Research Project (josquin.stanford.edu; CC BY-NC 4.0) and from the collection of <a href="../gym/cantare/">Cantare super librum</a>, which converted them to its own notation. The notation, the font and the sounds are those of Cantare: music in <a href="https://github.com/steinbergmedia/bravura" target="_blank" rel="noopener">Bravura</a> by Steinberg Media Technologies (SIL Open Font License 1.1); the voice sung by <a href="https://github.com/jamesondh/chimera-vocal-synth" target="_blank" rel="noopener">CHIMERA</a>, a physical voice synthesiser by Jameson Hodge (MIT License); organ, sackbut, recorders and harpsichord recorded by <a href="https://versilian-studios.com/vcsl/" target="_blank" rel="noopener">Versilian Studios</a> (VCSL and VSCO 2 CE, public domain); regal, cornett, crumhorn and chalumeau modelled after the Synthesis ToolKit (Cook and Scavone).</p>
@@ -415,13 +405,7 @@ const SRC = { adorg: 'Ad organum faciendum', notredame: 'De mensuris et discantu
 const treOf = k => TREATISES.find(t => SRC[k] && t.t.startsWith(SRC[k]));
 $('#schools').innerHTML = Object.entries(SCHOOLS).map(([k, s]) => { const t = treOf(k); return `<label><input type="checkbox" value="${k}" ${DEFAULTS.schools.includes(k) ? 'checked' : ''}> ${esc(s.name)}${t ? `&nbsp;<a class="scan" href="${t.u}" target="_blank" rel="noopener" title="${esc(t.a + ', ' + t.t + ': ' + (t.ul || 'Search on IMSLP'))}" aria-label="Open the treatise">${SCAN}</a>` : ''}</label>`; }).join('');
 styleList(); $('#style').value = P.style || '@ren'; setStyle($('#style').value); $('#style').onchange = e => setStyle(e.target.value);
-$('#cSchool').innerHTML = '<option value="">all</option>' + Object.entries(SCHOOLS).map(([k, s]) => `<option value="${k}">${esc(s.name)}</option>`).join('');
-$('#cFam').innerHTML += Object.entries(FAMILIES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
-$('#cRh').innerHTML += Object.entries(RHYTHMS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
-$('#cInt').innerHTML = INTS.map(([v, t]) => `<option value="${v}" ${v === 1 ? 'selected' : ''}>${t}</option>`).join('');
-$$('#cat select').forEach(s => s.onchange = () => { cSeed = 7; catalogue(); });
-$('#cMore').onclick = () => { cSeed = nextSeed(); catalogue(); };
-$('#coclicoNote').innerHTML = 'Coclico (<em>Compendium musices</em>, Nuremberg 1552) treats ornamenting in its chapter <em>De modo ornate canendi</em>; the <a href="https://nbn-resolving.org/urn:nbn:de:bvb:12-bsb00103405-2" target="_blank" rel="noopener">facsimile from the Bayerische Staatsbibliothek</a> is online. The “Coclico” manner here only models its plain, short, stepwise figures.';
+$('#cVoice').onchange = catalogue; $('#cNum').oninput = catalogue;
 
 /* ---------- tabs ---------- */
 function tab(name) { document.body.dataset.tab = name; $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === name)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === name)); if (name === 'cat' && !$('#cards').children.length) catalogue(); if (name === 'work') render(); scrollTo(0, 0); }
