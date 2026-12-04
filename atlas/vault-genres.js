@@ -175,8 +175,72 @@
     {id: 'spiritual', title: 'Spiritual', folder: 'genre', first: 1867, common: 1871, fade: null, forces: 'vi',
       scope: 'Slave Songs of the United States (1867); the Fisk Jubilee Singers (from 1871); Harry Burleigh’s concert arrangements',
       uncertain: 'the date is that of the first printed collection and the first touring choir; the songs are much older and were passed on orally.',
-      text: 'The sacred song of African Americans, with [[blue-notes]], call and response and syncopation. From 1871 the Fisk Jubilee Singers bring it to the concert hall; it is the root of gospel, [[twelve-bar-blues]] and later popular song.'}
+      text: 'The sacred song of African Americans, with [[blue-notes]], call and response and syncopation. From 1871 the Fisk Jubilee Singers bring it to the concert hall; it is the root of gospel, [[twelve-bar-blues]] and later popular song.'},
+
+    /* --- third batch: the Mass, the tombeau, the capriccio, the piano and the violin --- */
+    {id: 'chant-mass', title: 'Mass (plainchant)', folder: 'genre', first: 600, common: 900, fade: null, forces: 'v',
+      scope: 'the chants of the Roman Mass: the Proper (Introit, Gradual, Alleluia or Tract, Offertory, Communion) and the Ordinary (Kyrie, Gloria, Credo, Sanctus, Agnus Dei); the Kyriale; Missa de Angelis',
+      uncertain: 'the dates. The Mass chants were gathered and fixed in stages (the Agnus Dei is added about 700, the Credo enters the Roman Mass only in 1014) and the earliest notated books are from the 10th century.',
+      text: 'The Mass sung in unison, as it is still in the Gregorian rite. The Proper changes with the day; the Ordinary is the same every Sunday and is collected in the Kyriale. It is the monophonic Mass, to be told apart from the [[polyphonic-mass]], which sets the same Ordinary texts for several voices and often on a chant as [[cantus-firmus]].'},
+    {id: 'polyphonic-mass', title: 'Polyphonic Mass (Ordinary)', folder: 'genre', first: 1330, common: 1450, fade: null, forces: 'v',
+      scope: 'single Ordinary movements in the Ivrea and Apt codices; the Tournai Mass (14th c.), the first Mass copied as one setting of the whole Ordinary, put together from movements; Machaut, Messe de Nostre Dame (before 1365), the earliest complete Ordinary that can be assigned to one composer; Dufay, Ockeghem, Josquin, Palestrina',
+      uncertain: 'the beginning. Polyphonic movements of the Ordinary appear in the early 14th century, but the Tournai Mass cannot be dated closely, and it is a compilation of movements, not one composer’s work.',
+      text: 'The Ordinary of the Mass sung in several voices, against the [[chant-mass]] in unison. At first single movements – Gloria and Credo in pairs, Kyrie, Sanctus, Agnus Dei – then whole Masses; from about 1420 one tenor and one head-motif bind all movements together ([[cyclic-mass]]), and with the [[parody-mass]] the Mass becomes the main genre of the Renaissance composer.'},
+    {id: 'tombeau', title: 'Tombeau', folder: 'genre', first: 1638, common: 1652, fade: 1760, forces: 'i',
+      scope: 'Ennemond Gaultier, Tombeau de Mezangeau (1638), the earliest example; the tombeaux for the lutenist Blancrocher (d. 1652) by Froberger, Louis Couperin, Dufaut and Denis Gaultier; Gallot; Ravel, Le Tombeau de Couperin (1914–17)',
+      uncertain: 'the first tombeau. Gaultier’s Tombeau de Mezangeau (1638) is said to be the earliest; memorial pavans like Holborne’s (1599) lead up to it.',
+      text: 'A “tombstone”: a piece in memory of a dead friend or patron, for the lute and then the harpsichord, in the style of an allemande or a slow pavan. French taste does not want open mourning, so it is restrained, in contrast to the Italian lament ([[lament-bass]]). It falls out of use in the 18th century and is taken up again by Ravel.'},
+    {id: 'capriccio', title: 'Capriccio', folder: 'genre', first: 1599, common: 1624, fade: null, forces: 'i',
+      scope: 'Stivori, Ricercari, Capricci et Canzoni (1599), the earliest printed pieces with the name; Trabaci (1603); Frescobaldi, Il primo libro di capricci (1624); Farina, Capriccio stravagante (1627); Bach’s Capriccio on the departure of his beloved brother; Locatelli and Paganini’s violin caprices',
+      text: 'A lively, loosely built piece, often humorous, in which the composer follows his “caprice”. At first the name is given to [[canzona|canzonas]], [[fantasia|fantasias]] and [[ricercar|ricercars]] built on one theme; Frescobaldi’s twelve capricci of 1624 are variations on a theme with changing time; Farina’s Capriccio stravagante imitates animals on four string instruments; the violin caprice becomes a study in virtuosity ([[etude]]).'},
+    {id: 'semi-opera', title: 'Semi-opera (English dramatic opera)', folder: 'genre', first: 1674, common: 1690, fade: 1710, forces: 'm',
+      scope: 'Betterton’s adaptation of The Tempest (1674); Locke and Shadwell, Psyche (1675); Purcell, Dioclesian (1690), King Arthur (1691), The Fairy-Queen (1692), The Indian Queen (1695)',
+      uncertain: 'the first semi-opera. The Tempest (1674) and Psyche (1673 or 1675 in different sources) are both named; the term itself is a modern one.',
+      text: 'A spoken play with large musical episodes – songs, dances, masque scenes – sung by minor characters, supernatural or pastoral figures, while the heroes only speak. A Restoration spectacle with stage machines; it grows from the [[masque]] and is pushed out by Italian [[opera]] early in the 18th century.'},
+    {id: 'piano-sonata', title: 'Piano sonata', folder: 'genre', first: 1732, common: 1775, fade: null, forces: 'i',
+      scope: 'Giustini, Sonate da cimbalo di piano e forte (Florence, 1732), the earliest music in any genre written specifically for the piano; C. P. E. Bach; Haydn; Mozart; Beethoven’s 32 sonatas; Schubert; Chopin; Liszt',
+      text: 'The [[keyboard-sonata]] written for the piano, which Cristofori built in Florence around 1700. Giustini’s twelve sonatas are church sonatas of four or five alternating fast and slow sections; from the 1770s it is the home of [[sonata-form]] and the great solo genre of the piano.'},
+    {id: 'unaccompanied-violin', title: 'Unaccompanied solo violin', folder: 'genre', first: 1683, common: 1700, fade: null, forces: 'i',
+      scope: 'Westhoff, a suite in the Dresden Mercure galant (1683), the earliest known multi-movement piece for solo violin, and six partitas (published 1696); Biber’s Passacaglia; Bach, Sonatas and Partitas for solo violin (1720); Ysaÿe',
+      uncertain: 'the beginning. Westhoff’s collection of 1682 is lost, and the surviving 1696 print may be a reprint of an earlier one.',
+      text: 'The violin alone, with no continuo: the player carries melody, bass and harmony by double stops, chords and [[figurenlehre|figures]] that imply several voices. It follows the [[solo-sonata]] with continuo and reaches its summit in Bach’s sonatas and partitas.'},
+    {id: 'stabat-mater', title: 'Stabat Mater', folder: 'genre', first: 1400, common: 1550, fade: null, forces: 'vi',
+      scope: 'the 13th-century sequence text; Josquin; Palestrina; Pergolesi (1736); Rossini (1841); Dvořák (1877)',
+      uncertain: 'the beginning of the polyphonic settings; the text is from the 13th century and was only admitted to the liturgy in 1727, so the early settings were not for the Mass.',
+      text: 'A setting of the medieval sequence on the sorrow of Mary at the Cross ([[sequence-trope]]). First a motet-like piece for voices, then, from the 18th century, a work for solo voices, chorus and orchestra: a concert piece with [[word-painting]] of every stanza.'},
+    {id: 'organ-mass', title: 'Organ Mass (alternatim)', folder: 'genre', first: 1531, common: 1600, fade: 1780, forces: 'i',
+      scope: 'Attaingnant’s Tabulature pour le jeu d’orgues (1531); Cabezón; Frescobaldi, Fiori musicali (1635); Couperin’s organ masses; Nivers',
+      uncertain: 'the beginning. Organ pieces for the Mass are older than the first prints, but there is no manuscript source that is easy to date.',
+      text: 'The organ plays the verses of the Kyrie, Gloria, Sanctus, Agnus and Magnificat in turn with the choir singing the chant ([[alternatim]]) – a Mass in which half of the music is for instrument. Frescobaldi’s Fiori musicali are the Italian model, Couperin’s Messe pour les paroisses the French.'},
+    {id: 'madrigal-comedy', title: 'Madrigal comedy', folder: 'genre', first: 1597, common: 1597, fade: 1610, forces: 'v',
+      scope: 'Vecchi, L’Amfiparnaso (Venice, 1597); Banchieri',
+      uncertain: 'the date. L’Amfiparnaso was printed in 1597 but the music was sung earlier; the genre is short-lived and has only a few works.',
+      text: 'A comedy in madrigals: the stock characters of the *commedia dell’arte* are sung by five voices, in a sequence of short, light pieces. It is not staged, so it is not [[opera]], and its closest relative is the [[canzonetta]].'},
+    {id: 'nocturne', title: 'Nocturne', folder: 'genre', first: 1812, common: 1830, fade: 1930, forces: 'i',
+      scope: 'Field’s nocturnes; Chopin, Nocturnes op. 9 (1832); Liszt; Fauré; Debussy’s Nocturnes (for orchestra)',
+      uncertain: 'the first date. Field’s early nocturnes were published in several steps from about 1812.',
+      text: 'A [[character-piece]] for piano with a singing melody for the right hand over a broken-chord accompaniment in the left, as in the [[bel-canto-opera]] aria. Field begins it, Chopin gives it a rich ornamental melody and a wide, singing line.'},
+    {id: 'piano-ballade', title: 'Piano ballade', folder: 'genre', first: 1835, common: 1840, fade: null, forces: 'i',
+      scope: 'Chopin, Ballade No. 1 in G minor (composed 1831–35); Liszt’s ballades; Brahms, Ballades op. 10 (1854); Fauré',
+      uncertain: 'the first date. Chopin’s first Ballade was composed between 1831 and 1835 and printed in 1836.',
+      text: 'A narrative piece for piano alone, named after the verse ballad: a lyrical theme returns and is transformed through a series of episodes to a dramatic climax. It is a big form between [[character-piece]] and [[program-music]], in which the story is felt but not told.'},
+    {id: 'rhapsody', title: 'Rhapsody', folder: 'genre', first: 1810, common: 1846, fade: null, forces: 'i',
+      scope: 'Tomášek, Rhapsodies op. 40 (from 1810); Liszt, Hungarian Rhapsodies (from 1846); Brahms, Rhapsodies op. 79; Dvořák’s Slavonic Rhapsodies; Gershwin, Rhapsody in Blue',
+      uncertain: 'the first date. The Czech composer Václav Tomášek is usually named as the creator of the piano rhapsody (about 1810), but the term was used loosely.',
+      text: 'A free, improvisatory piece of changing moods, often with a folk or “Gypsy” flavour and a slow-fast ([[stile-concitato|fast and passionate]]) alternation. From the piano it passes to the orchestra with Liszt, Enescu and Dvořák, and into jazz with Gershwin.'},
+    {id: 'sinfonia-concertante', title: 'Sinfonia concertante', folder: 'genre', first: 1770, common: 1780, fade: 1830, forces: 'i',
+      scope: 'Paris and Mannheim in the 1770s (Cambini, the Stamitzes); Mozart, Sinfonia concertante K. 364; Haydn’s Sinfonia concertante (1792)',
+      uncertain: 'the beginning. Paris is the centre of the genre in the 1770s but the first one is hard to name.',
+      text: 'A symphony in which two or more soloists stand out against the orchestra: a double [[solo-concerto]] and a [[symphony]] in one. A favourite genre of the Paris concert and of the [[mannheim|Mannheim]] school.'}
+
   );
+
+  /* the first violin sonatas: which is first is open */
+  const ss = el('solo-sonata');
+  ss.first = 1610;
+  ss.scope = 'Cima, Concerti ecclesiastici (1610); Marini, Affetti musicali (1617); Fontana (1641); Biber, Rosary Sonatas (c.1676); Corelli op. 5 (1700)';
+  ss.uncertain = 'which violin sonata is the first. Cima’s sonata for violin and violone (1610) and Marini’s Affetti musicali (1617) are the usual candidates; Farina’s Capriccio stravagante (1627) is for four string instruments, and the first unaccompanied violin pieces are later ([[unaccompanied-violin]]).';
+  const ks = el('keyboard-sonata'); if (!/piano-sonata/.test(ks.text)) ks.text += ' The sonata written for the piano is the [[piano-sonata]].';
 
   /* ---------- dates that are open: shown smaller and dashed on the page ---------- */
   [['etude', 'the first date. Collections of exercises exist before Cramer; 1804 is a convenient marker.'],
@@ -208,7 +272,17 @@
   add('tudor', ['metrical-psalm']);
   add('french-baroque', ['air-de-cour', 'opera-ballet']);
   add('early-baroque', ['sacred-concerto']);
-  add('galant', ['divertimento']);
+  add('galant', ['divertimento', 'piano-sonata']);
+  add('ars-nova', ['polyphonic-mass']);
+  add('chant-style', ['chant-mass']);
+  add('french-baroque', ['tombeau']);
+  add('early-baroque', ['capriccio', 'organ-mass']);
+  add('high-baroque', ['semi-opera', 'unaccompanied-violin']);
+  add('josquin', ['stabat-mater']);
+  add('madrigal', ['madrigal-comedy']);
+  add('early-romantic', ['nocturne', 'piano-ballade', 'rhapsody', 'piano-sonata']);
+  add('late-romantic', ['rhapsody']);
+  add('viennese-classical', ['piano-sonata', 'sinfonia-concertante']);
   add('viennese-classical', ['divertimento', 'melodrama']);
 
   /* the Italian madrigal style: say that the Trecento madrigal is another genre */
@@ -293,6 +367,19 @@
     ['Haffner Serenade', 'imslp', 'Serenade in D major, K.250/248b (Mozart, Wolfgang Amadeus)'],
     ['Eine kleine Nachtmusik', 'imslp', 'Serenade in G major, K.525 (Mozart, Wolfgang Amadeus)'],
     ['Les nuits d’été', 'imslp', 'Les nuits d\'été, Op.7 (Berlioz, Hector)'],
-    ['Slave Songs of the United States', 'imslp', 'Slave Songs of the United States (Various)']
+    ['Slave Songs of the United States', 'imslp', 'Slave Songs of the United States (Various)'],
+    ['Tombeau de Mezangeau', 'imslp', 'Tombeau de Mezangeau (Gaultier, Ennemond)'],
+    ['Le Tombeau de Couperin', 'imslp', 'Le Tombeau de Couperin (Ravel, Maurice)'],
+    ['Il primo libro di capricci', 'imslp', 'Capricci, F 1862 (Frescobaldi, Girolamo)'],
+    ['Capriccio stravagante', 'imslp', 'Capriccio stravagante (Farina, Carlo)'],
+    ['King Arthur', 'imslp', 'King Arthur, Z.628 (Purcell, Henry)'],
+    ['The Fairy-Queen', 'imslp', 'The Fairy-Queen, Z.629 (Purcell, Henry)'],
+    ['Dioclesian', 'imslp', 'Dioclesian, Z.627 (Purcell, Henry)'],
+    ['Sonate da cimbalo di piano e forte', 'imslp', '12 Sonate da cimbalo di piano e forte, Op.1 (Giustini, Lodovico)'],
+    ['Sonatas and Partitas for solo violin', 'imslp', 'Sei Solo à Violino senza Basso accompagnato, BWV 1001-1006 (Bach, Johann Sebastian)'],
+    ['Fiori musicali', 'imslp', 'Fiori musicali, Op.12 (Frescobaldi, Girolamo)'],
+    ['Ballade No. 1', 'imslp', 'Ballade No.1, Op.23 (Chopin, Frédéric)'],
+    ['Hungarian Rhapsodies', 'imslp', 'Hungarian Rhapsodies, S.244 (Liszt, Franz)'],
+    ['Concerti ecclesiastici', 'imslp', 'Concerti ecclesiastici (Cima, Giovanni Paolo)']
   ].forEach(([text, where, q]) => { if (!S.some(w => w.text === text)) S.push({text, where, href: url(where, q)}); });
 })(window.VAULT);
