@@ -62,7 +62,8 @@ const S = {
   playing: false, startAt: 0, sel: null, index: [], systems: null, edit: false,
 };
 /* organum purum: the chant is not measured; each note is held until the cantor gives the sign (a tap) to move on */
-const OP = { on: false, i: -1, list: [], h: null };
+/* paused: the singers are taking breath after the current note; breaths: the notes (by time) after which a pausa was made */
+const OP = { on: false, i: -1, list: [], h: null, paused: false, breaths: new Set() };
 /* the Du Fay easter egg (js/dufay-egg.js) counts only the time in which music is really sounding */
 window.cantareSounding = () => !!S.playing;
 
@@ -284,7 +285,7 @@ function openItem(item, trail, opts = {}) {
 /* the shown piece derives from the base piece plus the Studio's choices */
 function rebuildPiece() {
   take.clear();
-  if (OP.on) opRelease(); OP.i = -1; OP.list = [];
+  if (OP.on) opRelease(); OP.i = -1; OP.list = []; OP.paused = false; OP.breaths.clear();
   const b = S.base;
   const p = { ...b, voices: b.voices.map(v => ({ ...v, notes: v.notes.map(n => ({ ...n })) })) };
   if (S.tempus) p.tempus = S.tempus;
@@ -346,6 +347,7 @@ function render(resetLeaf) {
   else if (roll) renderRoll(p, opts);
   else renderScore(p, opts);
   collectNotes();
+  if (OP.on) opDrawBreaths();
   markSel();
   syncZoom();
   syncSubmit();
@@ -1376,12 +1378,41 @@ function opLabel() {
   const sub = i < 0 ? tr('Tap to sound the first note') : i >= n ? tr('The end: tap to begin again')
     : (next ? tr('Next') + ': ' + ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B'][midiOf(next.n, S.piece.bflat, S.shift) % 12] + (next.n.text && !next.tied ? ' · ' + next.n.text : '') : tr('Last note: tap to end'));
   $('#opBig').textContent = i < 0 || i >= n ? tr('Begin') : tr('Go on');
-  $('#opSub').textContent = sub;
+  $('#opSub').textContent = (OP.paused && i >= 0 && i < n ? tr('Pausa') + ' · ' : '') + sub;
+  $('#opPause').disabled = i < 0 || i >= n;
+  $('#opPause').classList.toggle('on', OP.paused);
   $('#opCount').textContent = i >= 0 && i < n ? (i + 1) + ' / ' + n : n + '';
   $('#opBack').disabled = i <= 0;
 }
+/* Pausa: the singers take breath. The sound of the held note ends, the place is kept, and the next sign sounds the next
+   note afresh (not glided on). A small stroke, the divisio of the chant books, is drawn after the note where the breath was. */
+function opPause() {
+  if (!OP.on || !S.piece || OP.i < 0 || OP.i >= OP.list.length) return;
+  opRelease();
+  OP.paused = true;
+  OP.breaths.add(Math.round(OP.list[OP.i].n.t * 1e6));
+  opDrawBreaths(); opLabel();
+}
+function opDrawBreaths() {
+  paper.querySelectorAll('.op-breath').forEach(x => x.remove());
+  if (!OP.on || !OP.breaths.size) return;
+  const notes = S.index.filter(x => x.v === 0);
+  const cx = x => { const r = x.e.querySelector('rect.hit'); return r ? +r.getAttribute('x') + +r.getAttribute('width') / 2 : null; };
+  notes.forEach((x, k) => {
+    if (!OP.breaths.has(Math.round(x.t * 1e6))) return;
+    const svg = x.e.ownerSVGElement; if (!svg) return;
+    const lines = [...svg.querySelectorAll('path.staffline')].filter(p => (p.getAttribute('d') || '').startsWith('M0 ')).length || 4;
+    const a = cx(x); if (a == null) return;
+    const nx = notes[k + 1], b = nx && nx.e.ownerSVGElement === svg ? cx(nx) : null;
+    const at = b != null && b > a ? (a + b) / 2 : a + 1.3;
+    const m = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    m.setAttribute('d', 'M' + at.toFixed(2) + ' .45V' + (lines - 1.45)); m.setAttribute('class', 'op-breath');
+    x.e.parentNode.insertBefore(m, x.e.nextSibling);
+  });
+}
 function opStep(dir) {
   if (!OP.on || !S.piece) return;
+  OP.paused = false;
   if (S.playing) stopPlayback(true);
   snd.ensure(); snd.setVolume(prefs.volume);
   if (!OP.list.length) OP.list = opList();
@@ -1391,10 +1422,10 @@ function opStep(dir) {
   if (j >= OP.list.length) { opRelease(); OP.i = OP.list.length; S.index.forEach(x => { if (x.on) { x.e.classList.remove('on'); x.on = false; } }); opLabel(); return; }
   OP.i = j; opSound(OP.list[j], dir > 0); opMark(); opLabel();
 }
-function opStop() { opRelease(); OP.i = -1; S.index.forEach(x => { if (x.on) { x.e.classList.remove('on'); x.on = false; } }); opLabel(); }
+function opStop() { opRelease(); OP.paused = false; OP.i = -1; S.index.forEach(x => { if (x.on) { x.e.classList.remove('on'); x.on = false; } }); opLabel(); }
 function opToggle(on = !OP.on) {
   if (!on) opStop();
-  OP.on = on; OP.i = -1; OP.list = [];
+  OP.on = on; OP.i = -1; OP.list = []; OP.paused = false; OP.breaths.clear();
   if (on) { stopPlayback(); voiceReady(); OP.list = opList(); opLabel(); }
   opPanel.hidden = !on;
   document.documentElement.classList.toggle('organum', on);
@@ -1403,6 +1434,8 @@ function opToggle(on = !OP.on) {
 /* the sign is given on pointerdown, the moment the finger touches, not when it lifts */
 $('#opNext').addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); opStep(1); });
 $('#opNext').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); if (!e.repeat) opStep(1); } });
+$('#opPause').addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); opPause(); });
+$('#opPause').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); if (!e.repeat) opPause(); } });
 $('#opBack').addEventListener('click', () => opStep(-1));
 $('#opEnd').addEventListener('click', () => opToggle(false));
 
@@ -1580,6 +1613,7 @@ document.addEventListener('keydown', e => {
   if (OP.on && !S.edit && !e.ctrlKey && !e.metaKey && !e.altKey) {
     if (e.code === 'Space' || e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); if (!e.repeat) opStep(1); return; }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); if (!e.repeat) opStep(-1); return; }
+    if (e.key === 'p' || e.key === 'P') { e.preventDefault(); if (!e.repeat) opPause(); return; }
     if (e.key === 'Escape') { opStop(); return; }
   }
   if (e.code === 'Space') { e.preventDefault(); $('#play').click(); return; }

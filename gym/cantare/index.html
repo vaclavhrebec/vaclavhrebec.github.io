@@ -72,7 +72,10 @@
 
 <div class="op-panel" id="opPanel" hidden>
   <button type="button" class="op-side" id="opBack" aria-label="Previous note" title="Previous note (←)" data-i18n-title="Previous note (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button type="button" class="op-next" id="opNext"><span class="op-tag" data-i18n="Organum purum">Organum purum</span><span class="op-big" id="opBig">Begin</span><span class="op-sub" id="opSub"></span><span class="op-count" id="opCount"></span></button>
+  <div class="op-split">
+    <button type="button" class="op-next" id="opNext"><span class="op-tag" data-i18n="Organum purum">Organum purum</span><span class="op-big" id="opBig">Begin</span><span class="op-sub" id="opSub"></span><span class="op-count" id="opCount"></span></button>
+    <button type="button" class="op-pause" id="opPause" disabled aria-label="Pausa: take breath" title="Pausa: the singers take breath, then go on (P)" data-i18n-title="Pausa: the singers take breath, then go on (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/></svg><span class="op-big" data-i18n="Pausa">Pausa</span><span class="op-sub" data-i18n="Breath">Breath</span></button>
+  </div>
   <button type="button" class="op-side" id="opEnd" aria-label="Leave organum purum" title="Leave organum purum" data-i18n-title="Leave organum purum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <footer class="dock" id="dock">
