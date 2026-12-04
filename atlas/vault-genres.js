@@ -36,9 +36,10 @@
     {id: 'ballata', title: 'Ballata (Italian dance song)', folder: 'genre', first: 1330, common: 1380, fade: 1430, forces: 'vi',
       scope: 'monophonic ballate in the Rossi Codex; Landini and the later Trecento composers; the Squarcialupi Codex',
       text: 'The Italian counterpart of the French *virelai* ([[formes-fixes]]): a refrain (*ripresa*), two stanzas of its own music, then the refrain again. At first monophonic, from the middle of the century in two or three voices; it replaces the [[trecento-madrigal]] as the leading form and carries the [[under-third-cadence|Landini cadence]].'},
-    {id: 'requiem', title: 'Requiem (Missa pro defunctis)', folder: 'genre', first: 1465, common: 1550, fade: null, forces: 'vi',
-      scope: 'Ockeghem, the earliest surviving polyphonic Requiem (a setting by Dufay is lost; date uncertain, 1460s–80s); La Rue; Brumel; Victoria, Officium defunctorum (1605); Mozart (1791); Berlioz; Verdi (1874); Fauré',
-      text: 'The Mass for the dead, without Gloria and Credo, with the sequence *Dies irae* kept by the Missal of 1570 ([[sequence-trope]]). Polyphonic settings are late – a Mass for mourning is chanted for centuries – and from Mozart on the Requiem becomes a concert work for chorus and orchestra.'},
+    {id: 'requiem', title: 'Requiem (Missa pro defunctis)', folder: 'genre', first: 1460, common: 1550, fade: null, forces: 'vi',
+      scope: 'the first polyphonic Requiem was probably Guillaume Dufay’s, which is lost (in his will of 1474 he asks for it to be sung); the earliest that survives is Ockeghem’s; then La Rue, Brumel; Victoria, Officium defunctorum (1605); Mozart (1791); Berlioz; Verdi (1874); Fauré',
+      uncertain: 'the order of the first two Requiems and their dates. Dufay’s setting is lost and is known only from his will (1474); Ockeghem’s survives but its date is open – one proposal is 1461, which would make it as early as Dufay’s.',
+      text: 'The Mass for the dead, without Gloria and Credo, with the sequence *Dies irae* kept by the Missal of 1570 ([[sequence-trope]]). Polyphony comes late to it: the first polyphonic Requiem was probably Dufay’s, but only Ockeghem’s survives, so his is the earliest we can sing. From Mozart on the Requiem is a concert work for chorus and orchestra.'},
 
     /* --- Renaissance --- */
     {id: 'cinquecento-madrigal', title: 'Madrigal (16th-century Italian)', folder: 'genre', first: 1530, common: 1540, fade: 1640, forces: 'vi',
@@ -123,7 +124,66 @@
     {id: 'musical-theatre', title: 'Musical theatre', folder: 'genre', first: 1866, common: 1927, fade: null, forces: 'm',
       scope: 'The Black Crook (1866); vaudeville and revue; Kern and Hammerstein, Show Boat (1927); Gershwin, Porgy and Bess (1935); Rodgers and Hammerstein, Oklahoma! (1943)',
       text: 'American stage works of songs, spoken dialogue and dance, fed by [[ragtime-syncopation]], [[jazz-changes|jazz harmony]] and the popular song. Show Boat (1927) welds songs and plot; the “integrated musical” of the 1940s makes the songs part of the drama.'}
+,
+
+    /* --- second batch: the uncertain ones, and more --- */
+    {id: 'passion', title: 'Passion (setting of the Passion narrative)', folder: 'genre', first: 1450, common: 1500, fade: null, forces: 'vi',
+      scope: 'chanted Passion (at least from the 8th c.); responsorial Passions with polyphonic crowd (turba) choruses (15th c.); through-composed “motet” Passions – the earliest is sometimes attributed to Obrecht; Longueval, Passio Domini nostri (presumed 1504); Johann Walter (c.1550); Bach’s St Matthew Passion; Penderecki, St Luke Passion (1963–66)',
+      uncertain: 'the beginning. The Gospel was intoned long before polyphony; when the first polyphonic parts were added (in the 15th century) and who wrote the first motet Passion (Obrecht is doubtful) are open questions.',
+      text: 'The Gospel of the Passion, sung in Holy Week. By the 13th century different singers take the narrator, Christ and the crowd; in the later 15th century the crowd (and sometimes Christ) is set in polyphony (responsorial Passion), or the whole text is (motet Passion, with a [[cantus-firmus]] of the chant tones). The Lutheran and Baroque Passion adds chorales and arias and leads to the Passion oratorio ([[oratorio]]).'},
+    {id: 'zarzuela', title: 'Zarzuela', folder: 'genre', first: 1648, common: 1657, fade: null, forces: 'm',
+      scope: 'Calderón: El jardín de Falerina (1648), El laurel de Apolo (1657, the first work called zarzuela; music by Juan Hidalgo, lost); Hidalgo, Celos aun del aire matan (1660, called an opera); 19th-century Spanish zarzuela',
+      uncertain: 'the date of the first zarzuela. Calderón’s El jardín de Falerina (1648) is often called its first forerunner but was not yet called zarzuela, and the music of the early works is lost.',
+      text: 'Spanish musical theatre in which spoken scenes alternate with song, first at the Madrid court, and named after the royal hunting lodge, the Zarzuela, where the early works were given. It comes back in the 19th century as a Spanish national genre, beside the [[opera-comique|opéra comique]] and the [[operetta]].'},
+    {id: 'magnificat', title: 'Magnificat (polyphonic)', folder: 'genre', first: 1420, common: 1480, fade: null, forces: 'vi',
+      scope: 'English and Burgundian settings (Dufay, Dunstaple); Josquin; Lassus (over a hundred); Palestrina; Monteverdi (Vespers, 1610); Bach’s Magnificat (1723)',
+      uncertain: 'the beginning of the polyphonic Magnificat; the early settings are hard to date.',
+      text: 'The canticle of Mary at Vespers, in the eight tones, set in polyphony verse by verse in [[alternatim]] with the chant. It is the one Office piece that composers set in every century; the Magnificat on each of the eight modes is a favourite exercise in the [[church-modes]].'},
+    {id: 'lamentations', title: 'Lamentations of Jeremiah', folder: 'genre', first: 1506, common: 1550, fade: 1800, forces: 'vi',
+      scope: 'Petrucci’s Lamentationum Jeremiae prophetae liber primus (1506); Tallis; Palestrina; Cavalieri’s Lamentations; Couperin, Leçons de ténèbres',
+      text: 'The Latin text of Jeremiah for the last three days of Holy Week (Tenebrae), with the Hebrew letters (Aleph, Beth …) set as little melismas. The mourning genre of the Renaissance, and in France a solo vocal work with continuo.'},
+    {id: 'metrical-psalm', title: 'Metrical psalm (Genevan Psalter)', folder: 'genre', first: 1539, common: 1562, fade: null, forces: 'vi',
+      scope: 'the Strasbourg psalter (1539); the Genevan Psalter (complete 1562); Goudimel (1565); Sternhold and Hopkins (1562); Sweelinck’s Genevan psalms (1604–21); the Bay Psalm Book (1640)',
+      text: 'The Psalms in rhymed verse, sung to one tune per psalm by the whole congregation – the Calvinist alternative to the chant. Composers set the tunes in four voices, mostly note against note ([[homophony]]), for the home; Sweelinck makes whole motets of them.'},
+    {id: 'tenorlied', title: 'Tenorlied (German polyphonic song)', folder: 'genre', first: 1450, common: 1500, fade: 1600, forces: 'vi',
+      scope: 'Lochamer Liederbuch (c.1452); Isaac (Innsbruck, ich muss dich lassen); Senfl; Hofhaimer; Forster, Frische teutsche Liedlein (1539)',
+      text: 'The German song for three to five voices with the melody in the tenor, which the other voices accompany or play around – a [[cantus-firmus]] in secular dress. Its descendant is the [[chorale]] setting.'},
+    {id: 'air-de-cour', title: 'Air de cour', folder: 'genre', first: 1571, common: 1600, fade: 1670, forces: 'm',
+      scope: 'Adrian Le Roy, Livre d’airs de cour miz sur le luth (1571); Guédron; Boësset; Lambert',
+      text: 'The French strophic song for one voice and lute, or for four or five voices, on a courtly love poem; the lute versions are decorated in the second verse (*double*). The French counterpart of the English [[lute-song]], and the source of the songs of the [[ballet-de-cour]].'},
+    {id: 'sacred-concerto', title: 'Sacred concerto (geistliches Konzert)', folder: 'genre', first: 1602, common: 1620, fade: 1700, forces: 'm',
+      scope: 'Viadana, Cento concerti ecclesiastici (1602); Monteverdi; Schein; Schütz, Kleine geistliche Konzerte (1636); Buxtehude',
+      text: 'A sacred piece for one to a few voices with [[basso-continuo]], sometimes with instruments – the church counterpart of [[monody]]. It is the school of the [[church-cantata]].'},
+    {id: 'opera-ballet', title: 'Opéra-ballet', folder: 'genre', first: 1697, common: 1710, fade: 1760, forces: 'm',
+      scope: 'Campra, L’Europe galante (1697); Rameau, Les Indes galantes (1735)',
+      text: 'French stage work of a series of self-contained acts (*entrées*) with different stories under one theme, with song and dance of equal weight; a lighter alternative to the five-act [[tragedie-lyrique]].'},
+    {id: 'italian-overture', title: 'Italian overture (sinfonia avanti l’opera)', folder: 'genre', first: 1680, common: 1700, fade: 1780, forces: 'i',
+      scope: 'the opera sinfonias of Venice and Naples; Alessandro Scarlatti; Handel; the Neapolitan opera of Hasse, Jommelli',
+      uncertain: 'the exact beginning – the three-part type grows gradually in the 1680s and 90s.',
+      text: 'The overture of Italian opera in three parts, fast–slow–fast, against the two-part [[french-overture]]. Played at concerts, it gives the first movements of the [[symphony]].'},
+    {id: 'divertimento', title: 'Serenade & divertimento', folder: 'genre', first: 1750, common: 1770, fade: null, forces: 'i',
+      scope: 'Haydn’s early divertimenti (c.1757–60); Mozart, Haffner Serenade (1776), Gran Partita, Eine kleine Nachtmusik (1787); Beethoven, Serenade op. 8; Dvořák’s and Tchaikovsky’s Serenades for strings (1875, 1880)',
+      uncertain: 'the beginning – the names serenade, divertimento and cassation were used loosely, and many early works are undated.',
+      text: 'Light music for the evening, outdoors or at table, in five to eight short movements with minuets, for strings or winds ([[wind-harmonie|Harmonie]]) – a social music rather than a concert one. Part of its form passes to the [[string-quartet]] and [[symphony]].'},
+    {id: 'melodrama', title: 'Melodrama (spoken word over music)', folder: 'genre', first: 1770, common: 1775, fade: 1900, forces: 'm',
+      scope: 'Rousseau, Pygmalion (Lyon, 1770); Georg Benda, Ariadne auf Naxos and Medea (1775); Weber, the Wolf’s Glen in Der Freischütz; Schumann’s Manfred',
+      text: 'The actor speaks, the orchestra plays between and under the words. A scene of heightened feeling, in a play or an opera, in which singing would be too much; a distant ancestor of [[sprechstimme]].'},
+    {id: 'orchestral-song', title: 'Orchestral song', folder: 'genre', first: 1856, common: 1890, fade: null, forces: 'm',
+      scope: 'Berlioz, Les nuits d’été (orchestrated 1856); Mahler, Lieder eines fahrenden Gesellen and Des Knaben Wunderhorn; Richard Strauss, Four Last Songs (1948)',
+      uncertain: 'the first date – other early orchestral accompaniments to songs exist.',
+      text: 'The [[lied]] with an orchestra instead of a piano: the song gets colour and a wider dynamic range, and the cycle ([[song-cycle]]) becomes a concert piece.'},
+    {id: 'spiritual', title: 'Spiritual', folder: 'genre', first: 1867, common: 1871, fade: null, forces: 'vi',
+      scope: 'Slave Songs of the United States (1867); the Fisk Jubilee Singers (from 1871); Harry Burleigh’s concert arrangements',
+      uncertain: 'the date is that of the first printed collection and the first touring choir; the songs are much older and were passed on orally.',
+      text: 'The sacred song of African Americans, with [[blue-notes]], call and response and syncopation. From 1871 the Fisk Jubilee Singers bring it to the concert hall; it is the root of gospel, [[twelve-bar-blues]] and later popular song.'}
   );
+
+  /* ---------- dates that are open: shown smaller and dashed on the page ---------- */
+  [['etude', 'the first date. Collections of exercises exist before Cramer; 1804 is a convenient marker.'],
+    ['ballet', 'the beginning. 1761 (Gluck and Angiolini’s Don Juan) is the usual marker of the story ballet, while the court ballet is older ([[ballet-de-cour]]).'],
+    ['tiento', 'the beginning. Early Iberian tientos for vihuela and keyboard are hard to date.'],
+    ['singspiel', 'the first date. 1752 (Der Teufel ist los) is the usual marker; earlier German comic stage works with songs exist.']
+  ].forEach(([id, n]) => { const e = el(id); if (e && !e.uncertain) e.uncertain = n; });
 
   /* ---------- the new genres in their styles ---------- */
   const add = (sid, ids) => { const s = st(sid); if (s) ids.forEach(i => { if (el(i) && !s.elements.includes(i)) s.elements.push(i); }); };
@@ -140,7 +200,16 @@
   add('galant', ['keyboard-sonata', 'opera-comique', 'ballad-opera']);
   add('viennese-classical', ['keyboard-sonata', 'singspiel', 'requiem']);
   add('early-romantic', ['song-cycle', 'etude', 'concert-overture', 'grand-opera']);
-  add('late-romantic', ['operetta', 'verismo', 'ballet']);
+  add('late-romantic', ['operetta', 'verismo', 'ballet', 'orchestral-song']);
+  add('high-baroque', ['passion', 'magnificat', 'italian-overture']);
+  add('opera-seria', ['italian-overture']);
+  add('burgundian', ['magnificat']);
+  add('franco-flemish', ['lamentations', 'tenorlied', 'passion']);
+  add('tudor', ['metrical-psalm']);
+  add('french-baroque', ['air-de-cour', 'opera-ballet']);
+  add('early-baroque', ['sacred-concerto']);
+  add('galant', ['divertimento']);
+  add('viennese-classical', ['divertimento', 'melodrama']);
 
   /* the Italian madrigal style: say that the Trecento madrigal is another genre */
   const mad = st('madrigal'); if (mad && !/Trecento/.test(mad.text)) mad.text += ' (The Trecento madrigal of the 14th century is a different genre; see [[trecento-madrigal]].)';
@@ -212,6 +281,18 @@
     ['Swan Lake', 'imslp', 'Swan Lake, Op.20 (Tchaikovsky, Pyotr)'],
     ['The Sleeping Beauty', 'imslp', 'The Sleeping Beauty, Op.66 (Tchaikovsky, Pyotr)'],
     ['The Nutcracker', 'imslp', 'The Nutcracker, Op.71 (Tchaikovsky, Pyotr)'],
-    ['The Firebird', 'imslp', 'The Firebird (Stravinsky, Igor)']
+    ['The Firebird', 'imslp', 'The Firebird (Stravinsky, Igor)'],
+    ['Passio Domini nostri', 'imslp', 'Passio Domini nostri Iesu Christi secundum Matthaeum (Longueval, Antoine de)'],
+    ['Lamentationum Jeremiae prophetae liber primus', 'imslp', 'Lamentationum Jeremiae prophetae liber primus (Various)'],
+    ['Leçons de ténèbres', 'imslp', 'Leçons de ténèbres (Couperin, François)'],
+    ['Frische teutsche Liedlein', 'imslp', 'Frische teutsche Liedlein (Forster, Georg)'],
+    ['Livre d’airs de cour', 'imslp', 'Livre d\'airs de cour miz sur le luth (Le Roy, Adrian)'],
+    ['Kleine geistliche Konzerte', 'imslp', 'Kleine geistliche Konzerte (Schütz, Heinrich)'],
+    ['L’Europe galante', 'imslp', 'L\'Europe galante (Campra, André)'],
+    ['Les Indes galantes', 'imslp', 'Les Indes galantes (Rameau, Jean-Philippe)'],
+    ['Haffner Serenade', 'imslp', 'Serenade in D major, K.250/248b (Mozart, Wolfgang Amadeus)'],
+    ['Eine kleine Nachtmusik', 'imslp', 'Serenade in G major, K.525 (Mozart, Wolfgang Amadeus)'],
+    ['Les nuits d’été', 'imslp', 'Les nuits d\'été, Op.7 (Berlioz, Hector)'],
+    ['Slave Songs of the United States', 'imslp', 'Slave Songs of the United States (Various)']
   ].forEach(([text, where, q]) => { if (!S.some(w => w.text === text)) S.push({text, where, href: url(where, q)}); });
 })(window.VAULT);
