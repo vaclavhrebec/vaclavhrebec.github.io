@@ -13,7 +13,7 @@
 :root {
   --bg: #1e1e1e; --bg2: #262626; --bg3: #2f2f2f; --line: #363636; --fg: #dcddde; --muted: #999; --faint: #6b6b6b;
   --accent: #a88bfa; --accent2: #8a5cf5; --sel: rgba(138,92,245,.18); --hover: rgba(255,255,255,.06);
-  --c-texture: #6ab0f3; --c-cadence: #f0b35a; --c-counterpoint: #7fd1a8; --c-rhythm: #e88aa8; --c-form: #c7a1f5; --c-pitch: #5fd0d6; --c-practice: #e6d36a; --c-harmony: #f08a6c; --c-timbre: #a6d96a; --c-popular: #f2a4d8; --c-forces: #9fb4ff;
+  --c-texture: #6ab0f3; --c-cadence: #f0b35a; --c-counterpoint: #7fd1a8; --c-rhythm: #e88aa8; --c-form: #c7a1f5; --c-pitch: #5fd0d6; --c-practice: #e6d36a; --c-harmony: #f08a6c; --c-timbre: #a6d96a; --c-popular: #f2a4d8; --c-forces: #9fb4ff; --c-genre: #f07178;
   --c-style: #a88bfa;
   --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -22,14 +22,14 @@
 :root[data-theme="light"] {
   --bg: #c2a07a; --bg2: #e9dcc4; --bg3: #e2d3b7; --line: #a88760; --fg: #1f170f; --muted: #4a3a28; --faint: #6a5439;
   --accent: #7b55e6; --accent2: #6a3fe0; --sel: rgba(123,85,230,.12); --hover: rgba(0,0,0,.05);
-  --c-texture: #2b7fd1; --c-cadence: #c47d10; --c-counterpoint: #229063; --c-rhythm: #c94471; --c-form: #8a52d6; --c-pitch: #138d93; --c-practice: #9a8510; --c-harmony: #c9502c; --c-timbre: #5b9a1f; --c-popular: #b8478f; --c-forces: #4a5fc1;
+  --c-texture: #2b7fd1; --c-cadence: #c47d10; --c-counterpoint: #229063; --c-rhythm: #c94471; --c-form: #8a52d6; --c-pitch: #138d93; --c-practice: #9a8510; --c-harmony: #c9502c; --c-timbre: #5b9a1f; --c-popular: #b8478f; --c-forces: #4a5fc1; --c-genre: #b8323c;
   --c-style: #7b55e6; color-scheme: light;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     --bg: #c2a07a; --bg2: #e9dcc4; --bg3: #e2d3b7; --line: #a88760; --fg: #1f170f; --muted: #4a3a28; --faint: #6a5439;
     --accent: #7b55e6; --accent2: #6a3fe0; --sel: rgba(123,85,230,.12); --hover: rgba(0,0,0,.05);
-    --c-texture: #2b7fd1; --c-cadence: #c47d10; --c-counterpoint: #229063; --c-rhythm: #c94471; --c-form: #8a52d6; --c-pitch: #138d93; --c-practice: #9a8510; --c-harmony: #c9502c; --c-timbre: #5b9a1f; --c-popular: #b8478f; --c-forces: #4a5fc1;
+    --c-texture: #2b7fd1; --c-cadence: #c47d10; --c-counterpoint: #229063; --c-rhythm: #c94471; --c-form: #8a52d6; --c-pitch: #138d93; --c-practice: #9a8510; --c-harmony: #c9502c; --c-timbre: #5b9a1f; --c-popular: #b8478f; --c-forces: #4a5fc1; --c-genre: #b8323c;
     --c-style: #7b55e6; color-scheme: light;
   }
 }
@@ -366,6 +366,7 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
 <script src="vault-treatises.js"></script>
 <script src="vault-sources.js"></script>
 <script src="vault-forces.js"></script>
+<script src="vault-genres.js"></script>
 <script src="vault-bridges.js"></script>
 <script>
 (function () {
@@ -533,7 +534,7 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
       <p>Open the <b>graph view</b> and move the year slider – or press Play – to watch elements appear and the styles form around them; switch on <b>Time axis</b> to line everything up chronologically, and click a colour in the legend to follow one family of elements (harmony, rhythm, timbre…) through the centuries. The <b>timeline</b> shows every element as a bar, era by era. The <b>style finder</b> works backwards: pick the elements you hear in a piece and it tells you when they could have coexisted and which styles share them.</p>
       <p>Some elements return after centuries in a new guise – <a class="il" href="#note/parallel-chords" data-id="parallel-chords">Debussy’s parallel chords</a> after <a class="il" href="#note/parallel-organum" data-id="parallel-organum">parallel organum</a>, <a class="il" href="#note/swing" data-id="swing">swing</a> after <a class="il" href="#note/notes-inegales" data-id="notes-inegales">notes inégales</a>, <a class="il" href="#note/total-serialism" data-id="total-serialism">total serialism</a> after <a class="il" href="#note/isorhythm" data-id="isorhythm">isorhythm</a>. The links between such notes are the morphology: forms that grow, die back and sprout again.</p>
       <div class="callout"><b>Dates</b> are approximate, drawn from the standard literature and primary theory, and refer to surviving written sources: improvised practice (<a class="il" href="#note/super-librum" data-id="super-librum">cantare super librum</a>, ficta) often reaches further back. The vault is a working tool and grows over time – corrections and suggestions are welcome through the <b>Feedback</b> button below.</div>
-      <p class="small" style="color:var(--faint)">${V.elements.length} elements · ${V.styles.length} styles · ${edges.length} links · last updated November 2026 · © 2026 Václav Hřebec</p>`;
+      <p class="small" style="color:var(--faint)">${V.elements.length} elements · ${V.styles.length} styles · ${edges.length} links · last updated December 2026 · © 2026 Václav Hřebec</p>`;
   }
   /* ---------- bridges: pieces to hear, the treatises, Fiorire ---------- */
   const curTheme = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
@@ -781,7 +782,7 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
     const all = allYrs(), dt = all ? 0 : tOf(G.b) - tOf(G.a); let t = all || tOf(G.b) >= .99 ? 0 : tOf(G.a); playKeep = [G.a, G.b]; $('#yrPlay').textContent = '❚❚ Pause';
     playT = setInterval(() => { t += 0.004; if (t + dt >= .995) { stopPlay(); gR.set(...playKeep); setRange(...playKeep); return; }
       const a = yOf(t), b = dt ? yOf(t + dt) : a; gR.set(a, b); setRange(a, b); }, 110); };
-  const short = f => ({texture: 'Texture', harmony: 'Harmony', cadence: 'Cadence', counterpoint: 'Counterpoint', rhythm: 'Rhythm', form: 'Form', pitch: 'Pitch & tuning', timbre: 'Timbre & tech', practice: 'Practice', popular: 'Jazz & popular'})[f] || f;
+  const short = f => ({texture: 'Texture', harmony: 'Harmony', cadence: 'Cadence', counterpoint: 'Counterpoint', rhythm: 'Rhythm', form: 'Form', genre: 'Genres', pitch: 'Pitch & tuning', timbre: 'Timbre & tech', practice: 'Practice', popular: 'Jazz & popular'})[f] || f;
   $('#legend').innerHTML = Object.keys(V.folders).map(f => `<button type="button" data-only="${f}"><i style="background:var(--c-${f})"></i>${esc(short(f))}</button>`).join('') + '<span><i style="background:var(--c-style)"></i>Styles</span>';
   $('#legend').querySelectorAll('[data-only]').forEach(b => b.onclick = () => { G.only = G.only === b.dataset.only ? null : b.dataset.only; $('#legend').querySelectorAll('[data-only]').forEach(x => x.setAttribute('aria-pressed', x.dataset.only === G.only)); setRange(G.a, G.b); setTimeout(fit, 700); });
   /* settle the layout once before showing it */
