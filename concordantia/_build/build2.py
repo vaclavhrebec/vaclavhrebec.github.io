@@ -7,6 +7,7 @@ import vernacular as V
 import sources2 as S
 import sources3 as S3
 import sources4 as S4
+import sources4q as S4Q
 keys=list(json.load(open(os.path.join(H,'..','data','index.json'))).keys())
 W=dict(W); W.update(V.WORKS)
 for _k in S.WORKS: assert _k not in W,('duplicate work id',_k)
@@ -34,7 +35,7 @@ lists(TREE)
 for par,i,l,a,d in V.NEW_NODES+S.NEW_NODES+S3.NEW_NODES+S4.NEW_NODES:
     P=find(TREE,par); assert P,par; assert not find(TREE,i),i
     P['c'].append({"id":i,"l":l,"a":a,"d":d,"s":[],"q":None,"c":[]})
-for nid,wid,note,qs in V.ADD+[(n,w,t,[]) for n,w,t in S.ADD+S3.ADD+S4.ADD]:
+for nid,wid,note,qs in V.ADD+[(n,w,t,[]) for n,w,t in S.ADD+S3.ADD+S4.ADD]+[(n,w,t or '',q) for n,w,t,q in S4Q.ADD]:
     n=find(TREE,nid); assert n,nid; assert wid in works,wid
     qs=[list(x) for x in qs]
     for s in n['s']:
