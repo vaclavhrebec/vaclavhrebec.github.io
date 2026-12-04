@@ -6,7 +6,7 @@
 <meta name="copyright" content="© 2026 Václav Hřebec. Online since 2026-11-15.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Concordantia — a topical concordance of music treatises</title>
-<meta name="description" content="Music treatises organised in a tree of topics, from Augustine to Riemann: what each treatise says on improvisation, diminution, ornaments, basso continuo, modes, counterpoint and more, with Latin passages, folio and chapter, and links to the sources.">
+<meta name="description" content="Music treatises organised in a tree of topics, from antiquity to the 21st century: what each treatise says on improvisation, diminution, ornaments, basso continuo, modes, counterpoint and more, with Latin passages, folio and chapter, and links to the sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -304,7 +304,7 @@ function workView(id){
 function treatisesView(){
   const q=norm(STATE.wq);
   const list=Object.entries(WORKS).filter(([id,w])=>!q||norm(w.a+" "+w.t+" "+w.p+" "+w.d).includes(q)).sort((a,b)=>a[1].y-b[1].y);
-  return `<p class="lede">${Object.keys(WORKS).length} treatises placed in the topic tree, from Augustine to Riemann. Every other TML text is under All TML sources.</p>
+  return `<p class="lede">${Object.keys(WORKS).length} works placed in the topic tree, from antiquity to the 21st century: treatises, and the modern studies about them. Every other TML text is under All TML sources.</p>
    <input type="search" id="wq" placeholder="Search author, title, place…" value="${esc(STATE.wq)}">
    <div class="card">${list.map(([id,w])=>`<a class="res" href="#w-${id}"><div class="p">${esc(w.d)} · ${esc(w.p)}</div><b>${esc(w.a)}</b>, <i>${esc(w.t)}</i>
      <div>${(WORKREFS[id]||[]).slice(0,6).map(([n])=>`<span class="pill">${esc(NODES[n].l)}</span>`).join("")}</div></a>`).join("")}</div>`;
@@ -348,7 +348,7 @@ function aboutView(){
   <p>Concordantia organises music treatises by topic, as a tree you can climb down as far as you need: from Improvisation to Cantare super librum to Sortisatio, or from Basso continuo to National styles to Hamburg and Dresden, 1700–1740.</p>
   <ul>
    <li><b>${nNodes} topics</b>, each with names in several languages, so that the search finds Oktavregel, règle de l'octave and rule of the octave alike.</li>
-   <li><b>${Object.keys(WORKS).length} treatises</b> from the 4th to the 19th century, each with where in the work it treats the topic, its context and links to TML, IMSLP, Gallica, MDZ, e-rara and DIAMM.</li>
+   <li><b>${Object.keys(WORKS).length} works</b> from the 2nd to the 21st century, each with where in the work it treats the topic, its context and links to TML, IMSLP, Gallica, MDZ, e-rara and DIAMM.</li>
    <li><b>Latin passages</b> from all ${TML.length} texts of the Thesaurus Musicarum Latinarum, found by each topic's vocabulary and shown with folio or page and chapter. The search is automatic, so a passage can be off the mark; the link to the text in context is the check.</li>
    <li><b>Timeline</b> and <b>connections</b>: dedications, translations, polemics, and what else happened at the time.</li>
   </ul>
