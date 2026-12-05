@@ -19,7 +19,7 @@ const U = .004; /* one font unit in staff spaces */
 const gw = c => BRAVURA[c].w * U;
 /* chant is written with Bravura's black mensural brevis */
 /* chant notes are a little smaller than the staff space, so the red lines above and below stay visible */
-const CK = .84;
+const CK = .77;
 const CHANT_W = BRAVURA.E952.w * U * CK;
 /* glyph with its font origin at (x, y) */
 const go = (c, x, y, sx = 1, cls = 'fill') => `<path d="${BRAVURA[c].d}" transform="translate(${f(x)} ${f(y)}) scale(${f(U * sx * 1e3) / 1e3} ${-f(U * sx * 1e3) / 1e3})" class="${cls}"/>`;
