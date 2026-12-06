@@ -11,7 +11,7 @@
 (function () {
   const TO = 'vaclavhrebec2000@gmail.com';
   const ENDPOINT = 'https://formsubmit.co/ajax/' + TO;
-  const TOPICS = ['General', 'Cantare super librum', 'Improvising canons', 'Guidonian hand', 'The Ultimate Ear Trainer', 'Atlas of Musical Style', 'Concordantia', 'Idea for a new room'];
+  const TOPICS = ['General', 'Cantare super librum', 'Improvising canons', 'Guidonian hand', 'The Ultimate Ear Trainer', 'Atlas of Musical Style', 'Concordantia', 'Saecula', 'Idea for a new room'];
   /* translations: the page's <html lang> decides (en, de, fr, cs); topics are always sent in English */
   const L = {
     de: { 'Feedback & wishes': 'Feedback & Wünsche', 'Found a mistake, missing a chant, wishing for a new exercise? Tell me — every message helps the gym grow.': 'Einen Fehler gefunden, fehlt ein Choral, wünschen Sie sich eine neue Übung? Schreiben Sie mir – jede Nachricht hilft dem Projekt zu wachsen.',
@@ -36,7 +36,7 @@
   const tr = s => { const l = (document.documentElement.lang || 'en').slice(0, 2); return (L[l] && L[l][s]) || s; };
   const me = document.currentScript;
   const pageTopic = (me && me.dataset.topic) || 'General';
-  const INTRO = /\/atlas\//.test(location.pathname) ? 'Found a mistake, a wrong date, a missing element or style? Tell me — every message helps the atlas grow.' : 'Found a mistake, missing a chant, wishing for a new exercise? Tell me — every message helps the gym grow.';
+  const INTRO = /\/saecula\//.test(location.pathname) ? 'Found a mistake, a wrong date, a card you would like to see? Tell me — every message helps the game grow.' : /\/atlas\//.test(location.pathname) ? 'Found a mistake, a wrong date, a missing element or style? Tell me — every message helps the atlas grow.' : 'Found a mistake, missing a chant, wishing for a new exercise? Tell me — every message helps the gym grow.';
 
   const css = `
   .fb-open{font:inherit;font-size:.9rem;cursor:pointer;background:none;border:1px solid var(--line,#e4ddd1);
@@ -162,8 +162,8 @@
     el.addEventListener('click', e => { e.preventDefault(); open(el.dataset.topic || pageTopic); }));
 
   /* ---------- closing row: feedback · share · support ---------- */
-  const EAR = /\/ear\//.test(location.pathname), MORPH = /\/atlas\//.test(location.pathname);
-  const SITE = MORPH ? 'Atlas of Musical Style' : EAR ? 'The Ultimate Ear Trainer' : 'The Ultimate Counterpoint Gym';
+  const EAR = /\/ear\//.test(location.pathname), MORPH = /\/atlas\//.test(location.pathname), SAEC = /\/saecula\//.test(location.pathname);
+  const SITE = SAEC ? 'Saecula' : MORPH ? 'Atlas of Musical Style' : EAR ? 'The Ultimate Ear Trainer' : 'The Ultimate Counterpoint Gym';
   const F = {
     de: { 'Do you find {s} useful?': 'Ist {s} für Sie nützlich?',
       'Tell me what to improve, share it with friends and colleagues, or support its development.': 'Sagen Sie mir, was ich verbessern kann, teilen Sie es mit Freunden und Kollegen oder unterstützen Sie die Weiterentwicklung.',
@@ -213,7 +213,7 @@
   const st2 = document.createElement('style'); st2.textContent = fcss; document.head.appendChild(st2);
 
   const shareUrl = () => location.origin + location.pathname;
-  const shareText = () => SITE + ' – ' + tf(MORPH ? 'musical elements and styles from plainchant to today, as linked notes, a graph and a timeline' : EAR ? 'ear training in the browser: intervals, intonation, key signatures, rhythm, chords and scales' : 'counterpoint and improvisation exercises in the browser');
+  const shareText = () => SITE + ' – ' + tf(SAEC ? 'a chronology game: place music, treatises, events and artworks in time, 800–1900' : MORPH ? 'musical elements and styles from plainchant to today, as linked notes, a graph and a timeline' : EAR ? 'ear training in the browser: intervals, intonation, key signatures, rhythm, chords and scales' : 'counterpoint and improvisation exercises in the browser');
   const sh = document.createElement('dialog'); sh.className = 'fb sh';
   document.body.appendChild(sh);
   function openShare() {
