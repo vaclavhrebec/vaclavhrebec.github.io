@@ -31,7 +31,7 @@ CARDS = {
   <p class="sub" style="font-size:31px;line-height:1.3;margin-top:26px">Music theory · improvisation ·<br>contrapunto alla mente · organ · lute</p>
 </div>
 <div class="staff" style="left:628px;right:56px;top:470px"></div>
-<div class="url" style="left:628px;bottom:58px"><span class="dia"></span>vaclavhrebec.github.io</div>
+<div class="url" style="left:628px;bottom:58px"><span class="dia"></span>vaclavhrebec.ch</div>
 """,
  'gym': """
 <div style="position:absolute;left:64px;top:58px;right:64px">
@@ -41,7 +41,7 @@ CARDS = {
 <div style="position:absolute;left:64px;right:64px;top:240px;height:250px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px">
   <div class="panel"><img src="gym0.png"></div><div class="panel"><img src="gym1.png"></div><div class="panel"><img src="gym2.png"></div>
 </div>
-<div class="url" style="left:64px;bottom:50px"><span class="dia"></span>vaclavhrebec.github.io/gym · Václav Hřebec</div>
+<div class="url" style="left:64px;bottom:50px"><span class="dia"></span>vaclavhrebec.ch/gym · Václav Hřebec</div>
 """,
  'cantare': """
 <div style="position:absolute;left:64px;top:96px;width:560px">
@@ -75,7 +75,7 @@ CARDS = {
 <div style="position:absolute;left:64px;right:64px;top:236px;height:250px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px">
   <div class="panel" style="background:#f0ebe3"><img src="ear0.png"></div><div class="panel" style="background:#f0ebe3"><img src="ear1.png"></div><div class="panel" style="background:#f0ebe3"><img src="ear5.png"></div>
 </div>
-<div class="url" style="left:64px;bottom:50px"><span class="dia"></span>vaclavhrebec.github.io/ear · Václav Hřebec</div>
+<div class="url" style="left:64px;bottom:50px"><span class="dia"></span>vaclavhrebec.ch/ear · Václav Hřebec</div>
 """,
  'tuning': """
 <div style="position:absolute;left:64px;top:96px;width:600px">
@@ -93,7 +93,7 @@ CARDS = {
   <p style="font:500 19px/1.3 I;margin-top:30px;color:#1c1a17">Registration until 25 January 2027</p>
 </div>
 <img src="rheinfelden-2027-1240.webp" style="position:absolute;right:64px;top:40px;height:550px;border-radius:6px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)">
-<div class="url" style="left:64px;bottom:50px"><span class="dia"></span>vaclavhrebec.github.io/rheinfelden2027</div>
+<div class="url" style="left:64px;bottom:50px"><span class="dia"></span>vaclavhrebec.ch/rheinfelden2027</div>
 """,
 }
 

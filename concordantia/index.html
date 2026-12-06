@@ -94,7 +94,7 @@ input[type=search]{width:100%;font:16px var(--sans);padding:11px 13px;border:1px
 <body>
 <header>
   <h1>Concordantia<small>A topical concordance of music treatises, with their sources and their world</small></h1>
-  <div class="sketch"><a href="../">← vaclavhrebec.github.io</a> · summaries are editorial paraphrase; Latin passages are quoted from the Thesaurus Musicarum Latinarum, passages in Spanish, Italian and German from the original prints, checked against the scans</div>
+  <div class="sketch"><a href="../">← vaclavhrebec.ch</a> · summaries are editorial paraphrase; Latin passages are quoted from the Thesaurus Musicarum Latinarum, passages in Spanish, Italian and German from the original prints, checked against the scans</div>
 </header>
 <nav><div class="in" id="nav"></div></nav>
 <main id="app"></main>
@@ -361,7 +361,7 @@ function render(){
   document.getElementById("nav").innerHTML=VIEWS.map(([v,l,h])=>`<a href="#${h}" class="${(r.v===v||(r.v==="work"&&v==="treatises"))?'on':''}">${l}</a>`).join("");
   const app=document.getElementById("app");
   const html=r.v==="topics"?topicsView(r):r.v==="work"?workView(r.work):r.v==="treatises"?treatisesView():r.v==="sources"?sourcesView():r.v==="timeline"?timelineView():aboutView();
-  app.innerHTML=html+`<div class="foot">© 2026 Václav Hřebec · Online since 15 November 2026 · <a href="../">vaclavhrebec.github.io</a> · <a href="../atlas/">Atlas of Musical Style</a> · <a href="../fiorire/">Fiorire</a> · Texts and images remain with their repositories.</div>`;
+  app.innerHTML=html+`<div class="foot">© 2026 Václav Hřebec · Online since 15 November 2026 · <a href="../">vaclavhrebec.ch</a> · <a href="../atlas/">Atlas of Musical Style</a> · <a href="../fiorire/">Fiorire</a> · Texts and images remain with their repositories.</div>`;
   app.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const k=b.dataset.open;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render()});
   app.querySelectorAll("[data-more]").forEach(b=>b.onclick=()=>{const k="lim-"+b.dataset.more;STATE[k]=(STATE[k]||60)+100;render()});
   app.querySelectorAll("[data-cent]").forEach(b=>b.onclick=()=>{STATE.cent=b.dataset.cent;render()});
