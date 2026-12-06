@@ -115,7 +115,8 @@ h1{font:600 44px/1 var(--serif);letter-spacing:.04em;margin:8px 0 4px}
 .cat.on .ci{color:var(--gold)}
 .kind{display:inline-block;margin-top:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:13px}
-.links a{text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+.links a{color:var(--gold);font-weight:600;text-decoration:none;padding:3px 11px;border:1px solid var(--gold);border-radius:999px;line-height:1.5}
+.links a:hover,.links a:focus-visible{background:var(--gold);color:var(--on-gold);outline:0}
 .banner .links{margin-top:10px}
 @media (max-width:420px){.cats{grid-template-columns:1fr}}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:8px 0 0}
@@ -318,7 +319,7 @@ function render(){
   const show=reveal?2:t.show;
   for(let i=0;i<=S.line.length;i++){
     h+='<button class="slot'+(placing?'':' off')+(S.sel===i?' sel':'')+'" data-slot="'+i+'" '+(placing?'':'tabindex="-1" aria-hidden="true"')+'>'+(S.sel===i?'▸ place here':'＋')+'</button>';
-    if(i<S.line.length){const p=S.line[i];const isNew=reveal&&p===S.last;h+=cardHtml(p,i,isNew?2:show,isNew?' fresh '+(S.result.ok?'ok':'bad'):'',isNew);}
+    if(i<S.line.length){const p=S.line[i];const isNew=reveal&&p===S.last;h+=cardHtml(p,i,isNew?2:show,isNew?' fresh '+(S.result.ok?'ok':'bad'):'',true);}
   }
   h+='</div><div class="legend">'+ERAS.map(e=>'<span><i style="background:var('+e[2]+')"></i>'+e[1]+'</span>').join('')+'</div></div>';
   if(placing) h+='<div class="dock"><button class="btn" id="confirm" '+(S.sel===null?'disabled':'')+'>'+(S.sel===null?'Choose a place on the timeline':'Lock in this place')+'</button></div>';
