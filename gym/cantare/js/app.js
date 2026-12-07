@@ -760,7 +760,7 @@ function askProposeTalea(i) {
     if (mail.value.trim()) { body.Email = mail.value.trim(); body._replyto = mail.value.trim(); }
     sendBtn.disabled = true; sendBtn.textContent = tr('Sending…');
     let ok = false;
-    try { const r = await fetch('https://formsubmit.co/ajax/vaclavhrebec2000@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }); ok = r.ok; } catch (e) { ok = false; }
+    try { const r = await fetch('https://formsubmit.co/ajax/info@vaclavhrebec.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }); ok = r.ok; } catch (e) { ok = false; }
     if (!ok) { sendBtn.disabled = false; sendBtn.textContent = tr('Submit'); toast(tr('Could not send: are you online? Please try again.')); return; }
     pop.hidden = true; toast(tr('Thank you! Václav will look at it for the collection.'));
   };
@@ -1773,7 +1773,7 @@ function sendMine(b = S.base) {
   if (sentAt.get(b.id) === key) return;
   sentAt.set(b.id, key);
   const body = mailBody(b, it, key);
-  try { fetch('https://formsubmit.co/ajax/vaclavhrebec2000@gmail.com', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }).catch(() => {}); } catch (e) { /* offline: it goes with the next change */ sentAt.delete(b.id); }
+  try { fetch('https://formsubmit.co/ajax/info@vaclavhrebec.com', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }).catch(() => {}); } catch (e) { /* offline: it goes with the next change */ sentAt.delete(b.id); }
 }
 /* what the email about a melody contains */
 function mailBody(b, it = itemOf(b), key = JSON.stringify(it)) {
@@ -1820,7 +1820,7 @@ function askSubmit() {
     sendBtn.disabled = true; sendBtn.textContent = tr('Sending…');
     let ok = false;
     try {
-      const r = await fetch('https://formsubmit.co/ajax/vaclavhrebec2000@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      const r = await fetch('https://formsubmit.co/ajax/info@vaclavhrebec.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
       ok = r.ok;
     } catch (e) { ok = false; }
     if (!ok) { sendBtn.disabled = false; sendBtn.textContent = tr('Submit'); toast(tr('Could not send: are you online? Please try again.')); return; }
@@ -2420,7 +2420,7 @@ function sendUpload(file, b) {
   fd.append('File', file.name + ' (' + Math.round(file.size / 1024) + ' kB)'); fd.append('Link', linkOf(b)); fd.append('Data', JSON.stringify(it));
   if (file.size < 5e6) fd.append('attachment', file, file.name);
   sentAt.set(b.id, JSON.stringify(it));
-  fetch('https://formsubmit.co/ajax/vaclavhrebec2000@gmail.com', { method: 'POST', headers: { Accept: 'application/json' }, body: fd }).catch(() => sentAt.delete(b.id));
+  fetch('https://formsubmit.co/ajax/info@vaclavhrebec.com', { method: 'POST', headers: { Accept: 'application/json' }, body: fd }).catch(() => sentAt.delete(b.id));
 }
 function askUpload() {
   const pop = $('#clefPop');

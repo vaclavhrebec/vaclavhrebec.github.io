@@ -9,7 +9,7 @@
    Messages are delivered by FormSubmit (formsubmit.co) to the address below. The very first
    message triggers a one-time activation email from FormSubmit: click "Activate Form" in it. */
 (function () {
-  const TO = 'vaclavhrebec2000@gmail.com';
+  const TO = 'info@vaclavhrebec.com';
   const ENDPOINT = 'https://formsubmit.co/ajax/' + TO;
   const TOPICS = ['General', 'Cantare super librum', 'Improvising canons', 'Guidonian hand', 'The Ultimate Ear Trainer', 'Atlas of Musical Style', 'Concordantia', 'Saecula', 'Idea for a new room'];
   /* translations: the page's <html lang> decides (en, de, fr, cs); topics are always sent in English */
