@@ -25,7 +25,7 @@ function pitches(voices, win) {
   /* win[0] is the oldest motion, win[win.length-1] the newest */
   return voices.map(([d, t]) => { let s = 0; for (let i = 0; i < d; i++) s += win[win.length - 1 - i]; return t - s; });
 }
-function consonant(p) {
+export function consonant(p) {
   const low = Math.min(...p);
   for (let j = 0; j < p.length; j++) if (!OVER_BASS.has(mod7(p[j] - low))) return false;
   for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) {

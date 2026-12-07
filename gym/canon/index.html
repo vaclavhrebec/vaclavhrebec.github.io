@@ -217,6 +217,23 @@
   .tools .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
   .tools .top .sp { flex: 1; }
   .nv button { min-width: 44px; font-weight: 600; }
+  .builder-box { margin-top: 12px; }
+  .bld { display: grid; gap: 8px; margin: 8px 0; }
+  .bl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--bg); }
+  .bl .sw { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+  .bl label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: .88rem; }
+  .bl select, .cfsec select, .cfsec input[type=text], .cfsec input[type=search] { font: inherit; padding: 5px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); }
+  .cfsec input[type=text], .cfsec input[type=search] { flex: 1 1 220px; min-width: 0; }
+  .cfsec { margin-top: 14px; }
+  .cfsec h2 { margin: 0 0 6px; font-size: 1.1rem; }
+  .cfres { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 10px; }
+  .cfres small { color: var(--muted); margin-left: 6px; }
+  .filebtn { cursor: pointer; display: inline-block; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  .cfsec [hidden], .cfline[hidden] { display: none !important; }
+  .cfline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 6px 2px 2px; font-size: .88rem; color: var(--muted); }
+  .cfdots { display: inline-flex; gap: 3px; }
+  .cfdots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; }
+  .cfdots i.ok { background: #5aa86a; } .cfdots i.no { background: var(--accent); }
   .canons { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-top: 12px; }
   .cn-b { text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px 8px; cursor: pointer; color: var(--fg); font: inherit; display: flex; flex-direction: column; gap: 4px; }
   .cn-b:hover { border-color: var(--fg); }
@@ -266,6 +283,7 @@
       <div class="sys" id="staves" aria-label="What you sing and what the following voices sing, on staves"></div>
       <div class="hint" id="hint"><span>Put on headphones, press Start and sing:<br>one note for every <b id="hintUnit">semibrevis</b>.</span></div>
     </div>
+    <div class="cfline" id="cfLine" hidden><span id="cfNow"></span><span class="cfdots" id="cfDots" aria-hidden="true"></span></div>
     <div class="timebar">
       <button id="start" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1 13 7 2 13Z"/></svg><span>Start</span></button>
       <div class="grp"><span class="lbl">Comes after a</span><span class="seg units" id="units" role="group" aria-label="The comes enters after"></span></div>
@@ -288,7 +306,29 @@
     </div>
     <div class="canons" id="canons" role="group" aria-label="Canons"></div>
     <p class="chosen" id="chosen"></p>
+    <details class="help builder-box" id="builderBox" open>
+      <summary>Build your own canon: any interval, any speed, any entry</summary>
+      <p class="note">The list shows the freest canons. Here you can make any other, with two to five voices: a fifth up, and then an octave down from that voice; or a comes that sings the same melody twice as fast, or twice as slow (a mensural canon, as in Ockeghem’s <em>Missa prolationum</em>).</p>
+      <div id="builder"></div>
+    </details>
     <div class="rules" id="rules" hidden></div>
+  </section>
+
+  <section class="tools cfsec" id="cfsec" aria-labelledby="h-cf">
+    <h2 id="h-cf">Cantus firmus</h2>
+    <p class="note">Let a chant sound under, over or between the canon, and sing your canon around it: put the chant low to sing above it, high to sing below it, in the middle to sing around it. The page checks every note of yours and of the comes against the chant. Use headphones.</p>
+    <div class="row"><label class="check"><input type="checkbox" id="cfOn"> Play a cantus firmus with the canon</label></div>
+    <div class="row"><label for="cfSearch" class="lbl">Choose a chant</label><input type="search" id="cfSearch" placeholder="Name of a chant: Salve regina, Veni creator, Kyrie…" aria-label="Search the chants"></div>
+    <div class="cfres" id="cfResults"></div>
+    <div class="row"><span class="lbl">Or import</span><label class="b filebtn">A file<input type="file" id="cfFile" hidden></label><span class="note">GABC, MusicXML, MIDI, MuseScore, or a text file of note names</span></div>
+    <div class="row" id="cfVoiceRow" hidden><label for="cfVoice" class="lbl">Voice</label><select id="cfVoice"></select><button class="b" type="button" id="cfUseVoice">Use this voice</button></div>
+    <div class="row"><label for="cfText" class="lbl">Or type the notes</label><input type="text" id="cfText" placeholder="D F E D C D  (or G4 A4 B4 C5)" aria-label="Notes of the chant"><button class="b" type="button" id="cfUseText">Use these notes</button></div>
+    <div class="row"><label for="cfLen" class="lbl">Each note of the chant lasts</label><select id="cfLen"><option value="1">1 unit</option><option value="2">2 units</option><option value="3">3 units</option><option value="4">4 units</option><option value="6">6 units</option><option value="8">8 units</option></select>
+      <span class="note">(the unit is the note value chosen above: the dux sings one note for each unit)</span></div>
+    <div class="row"><span class="lbl">Register</span><button class="b" type="button" id="cfDown" aria-label="An octave lower">− octave</button><output id="cfOct"></output><button class="b" type="button" id="cfUp" aria-label="An octave higher">+ octave</button></div>
+    <div class="row"><label for="cfVol" class="lbl">Volume of the chant</label><span><input type="range" id="cfVol" min="0" max="400" step="5"> <output id="cfVolN" style="display:inline-block;min-width:3.6em;text-align:right"></output></span></div>
+    <div class="row"><button class="b" type="button" id="cfHear">Hear the chant</button><button class="b" type="button" id="cfClear">Remove it</button><span class="note" id="cfMsg" role="status"></span></div>
+    <p class="note" id="cfInfo"></p>
   </section>
 
   <details class="help settings">
@@ -304,6 +344,7 @@
         <label class="check"><input type="checkbox" id="hear"> Hear my own voice too</label>
         <label class="check"><input type="checkbox" id="speakers"> I am using speakers, not headphones</label>
         <div class="row"><label for="vol">Volume</label><input type="range" id="vol" min="0" max="100"></div>
+        <div class="row"><label for="comesVol">Volume of the comes</label><span><input type="range" id="comesVol" min="0" max="400" step="5"> <output id="comesVolN" style="display:inline-block;min-width:3.6em;text-align:right"></output></span></div>
         <div class="row"><label for="metroVol">Metronome</label><input type="range" id="metroVol" min="0" max="100"></div>
         <ul class="voices" id="voices"></ul>
       </section>
@@ -384,7 +425,7 @@ class CanonProcessor extends AudioWorkletProcessor {
     this.rel = 1 - Math.exp(-1 / (0.06 * sr));
     // clap test
     this.onsets = false; this.nf = 0.01; this.lastOn = -1e12;
-    this.fOff = 0;
+    this.fOff = 0; this.t0f = 0; this.t0w = 0; this.minD = Math.round(0.06 * sr) + 3 * 512; this.fade = Math.round(0.05 * sr);
     this.port.onmessage = e => this.msg(e.data);
   }
   msg(d) {
@@ -393,10 +434,12 @@ class CanonProcessor extends AudioWorkletProcessor {
       this.voices = d.voices.map((v, i) => {
         const o = old[i] || {};
         return { delay: v.delay, ratio: v.ratio, dia: v.dia, D: null, gain: v.gain, pl: v.pl, pr: v.pr,
-          off: o.ratio === v.ratio && o.off !== undefined ? o.off : W / 2,
+          rate: v.rate || 1, entryS: v.entryS || 0, latS: v.latS || 0,
+          off: o.ratio === v.ratio && o.rate === (v.rate || 1) && o.off !== undefined ? o.off : W / 2,
           ph: o.ph || 0, f: o.f || 0, a: o.a || 0 };
       });
       if (d.start !== this.start || d.bb !== this.bb) this.tr = null;
+      if (d.t0 !== undefined) this.t0f = d.t0;
       this.mode = d.mode; this.snap = d.snap; this.ref = d.ref; this.hear = d.hear; this.start = d.start; this.bb = d.bb;
     } else if (d.type === 'reset') {
       this.buf.fill(0); this.raw.fill(0); this.hf.fill(0); this.ds.fill(0);
@@ -408,10 +451,34 @@ class CanonProcessor extends AudioWorkletProcessor {
     const i = Math.floor(p), f = p - i, M = this.M;
     return this.buf[i & M] * (1 - f) + this.buf[(i + 1) & M] * f;
   }
+  /* where in the memory a comes reads: at the same speed as you sing (delay), or, in a mensural canon, at its own speed:
+     after its entry it advances `rate` seconds of your singing for every second that passes (2: twice as fast, 1/2: half as fast) */
+  pos(v, now) {
+    if (v.rate === 1) return now - v.delay;
+    return this.t0w + v.latS + v.rate * (now - this.t0w - v.entryS);
+  }
+  /* a faster comes catches up with you and then falls silent; a slower one falls behind until the memory is used up */
+  gate(now, p) {
+    const lag = now - p, hi = this.N - 2 * this.W - this.fade, f = this.fade;
+    const a = (lag - this.minD) / f, b = (hi - lag) / f;
+    return a <= 0 || b <= 0 ? 0 : Math.min(1, a, b);
+  }
   shift(v, now) {
     const W = this.W;
-    if (v.ratio === 1) return this.read(now - v.delay);
-    v.off += 1 - v.ratio;
+    if (v.rate === 1) {
+      if (v.ratio === 1) return this.read(now - v.delay);
+      v.off += 1 - v.ratio;
+    } else {
+      const p = this.pos(v, now), g = this.gate(now, p);
+      v.off += v.rate - v.ratio;
+      if (g <= 0) { if (v.off >= W) v.off -= W; else if (v.off < 0) v.off += W; return 0; }
+      if (v.ratio === v.rate) return this.read(p) * g;
+      if (v.off >= W) v.off -= W; else if (v.off < 0) v.off += W;
+      const o1 = v.off, o2 = o1 >= W / 2 ? o1 - W / 2 : o1 + W / 2;
+      const base = p + W / 2;
+      const g1 = Math.sin(Math.PI * o1 / W), g2 = Math.sin(Math.PI * o2 / W);
+      return (this.read(base - o1) * g1 * g1 + this.read(base - o2) * g2 * g2) * g;
+    }
     if (v.off >= W) v.off -= W; else if (v.off < 0) v.off += W;
     const o1 = v.off, o2 = o1 >= W / 2 ? o1 - W / 2 : o1 + W / 2;
     const base = now - v.delay + W / 2;
@@ -438,9 +505,10 @@ class CanonProcessor extends AudioWorkletProcessor {
     return this.ref * Math.pow(2, (mid(v.D + v.dia) - this.tr - 69) / 12);
   }
   organ(v, now) {
-    const pos = (now - v.delay) / this.hop, k = Math.floor(pos), fr = pos - k, HM = this.HM;
+    const pp = v.rate === 1 ? now - v.delay : this.pos(v, now), gt = v.rate === 1 ? 1 : this.gate(now, pp);
+    const pos = pp / this.hop, k = Math.floor(pos), fr = pos - k, HM = this.HM;
     let f = 0;
-    if (k >= 0) {
+    if (k >= 0 && gt > 0) {
       const f1 = this.hf[k & HM], f2 = this.hf[(k + 1) & HM];
       if (f1 > 0 && f2 > 0) f = f1 * Math.pow(f2 / f1, fr); else f = fr < 0.5 ? f1 : f2;
     }
@@ -455,9 +523,10 @@ class CanonProcessor extends AudioWorkletProcessor {
     if (target === 0 && v.a < 0.02) v.D = null;
     v.a += (target - v.a) * (target > v.a ? this.atk : this.rel);
     if (v.a < 1e-4) return 0;
+    const gA = gt;
     v.ph += v.f / this.sr; if (v.ph >= 1) v.ph -= 1;
     const p = 2 * Math.PI * v.ph;
-    return v.a * 0.16 * (Math.sin(p) + 0.05 * Math.sin(2 * p) + 0.2 * Math.sin(3 * p) + 0.06 * Math.sin(5 * p));
+    return gA * v.a * 0.16 * (Math.sin(p) + 0.05 * Math.sin(2 * p) + 0.2 * Math.sin(3 * p) + 0.06 * Math.sin(5 * p));
   }
   analyse() {
     const n = this.yW + this.tMax, dsM = this.dsN - 1, x = this.win, end = this.dsw;
@@ -500,7 +569,7 @@ class CanonProcessor extends AudioWorkletProcessor {
     const inp = inputs[0] && inputs[0][0];
     const out = outputs[0], L = out[0], R = out[1] || null;
     const n = L.length, M = this.M, buf = this.buf, hop = this.hop;
-    this.fOff = currentFrame - this.w;
+    this.fOff = currentFrame - this.w; this.t0w = this.t0f - this.fOff;
     for (let i = 0; i < n; i++) {
       const x = inp ? inp[i] : 0;
       buf[this.w & M] = x;

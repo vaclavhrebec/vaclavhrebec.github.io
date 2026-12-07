@@ -1,7 +1,8 @@
 /* Improvising canons: sing the dux, the comites follow; everything is written on staves as you sing. */
-import { pieceFrom, fitClef, clefFor, CLEF_ORDER } from '../cantare/js/music.js';
+import { pieceFrom, fitClef, clefFor, CLEF_ORDER, readTokens } from '../cantare/js/music.js';
+import { readScoreFile, ACCEPT } from '../cantare/js/scorefile.js';
 import { engraveSystems, systemSVG, glyphIcon } from '../cantare/js/engrave.js';
-import { analyse, rules, nextSteps, MOTION_NAME, INTERVAL_NAME } from './rules.js';
+import { analyse, rules, nextSteps, MOTION_NAME, INTERVAL_NAME, consonant } from './rules.js';
 import { findPatterns } from './patterns.js';
 
 const $ = id => document.getElementById(id);
@@ -24,9 +25,10 @@ const isReal = ts => ts.every(t => t in REAL);
 const key = ts => ts.join(',');
 const voicesOf = ts => [[0, 0], ...ts.map((t, i) => [i + 1, t])];
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-function canonName(ts) {
-  if (ts.length === 1) return ts[0] === 0 ? 'At the unison' : 'At the ' + INTERVAL_NAME(ts[0]);
-  return cap(ts.map(INTERVAL_NAME).join(', then '));
+function canonName(ts, withSpeed) {
+  const sp = i => (withSpeed && rateOf(i) !== 1 ? ' in ' + SPEEDS.find(x => x[0] === S.speed[i])[2] + ' ' + SPEEDS.find(x => x[0] === S.speed[i])[1] : '');
+  if (ts.length === 1) return (ts[0] === 0 ? 'At the unison' : 'At the ' + INTERVAL_NAME(ts[0])) + sp(0);
+  return cap(ts.map((t, i) => INTERVAL_NAME(t) + sp(i)).join(', then '));
 }
 const ANALYSES = new Map();
 const analysisOf = ts => { const k = key(ts); if (!ANALYSES.has(k)) ANALYSES.set(k, analyse(voicesOf(ts))); return ANALYSES.get(k); };
@@ -36,8 +38,10 @@ const UNIT_MIN = { L: 8, B: 4, S: 2, M: 1 };
 const UNIT_NAME = { L: 'longa', B: 'brevis', S: 'semibrevis', M: 'minima' };
 const UNIT_PL = { L: 'longae', B: 'breves', S: 'semibreves', M: 'minimae' };
 const DEF = { n: 2, canon: { 2: '4', 3: '-4,3', 4: '7,-4,3', 5: '7,-7,-3,4' }, unit: 'S', minim: 120, metro: true, metroVol: 60, beat: 'palm',
-  mode: 'voice', tune: 'pure', snap: false, ref: 440, hear: false, speakers: false, vol: 70, lat: null, gains: [80, 80, 80, 80], start: 'auto', bb: false, rules: false };
-let S = { ...DEF, canon: { ...DEF.canon } };
+  mode: 'voice', tune: 'pure', snap: false, ref: 440, hear: false, speakers: false, vol: 70, comesVol: 100, lat: null, gains: [80, 80, 80, 80], start: 'auto', bb: false, rules: false,
+  speed: ['1', '1', '1', '1'], entry: [0, 0, 0, 0], from: 'prev',
+  cf: { on: false, title: '', steps: [], bb: false, oct: 0, len: 2, vol: 100 } };
+let S = { ...DEF, canon: { ...DEF.canon }, cf: { ...DEF.cf } };
 try {
   const old = JSON.parse(localStorage.getItem('canon-settings') || '{}');
   Object.assign(S, old);
@@ -45,10 +49,24 @@ try {
   /* the earlier page: a preset and an entry in beats */
   const P = { u: 0, '5u': 4, '5d': -4, '4u': 3, '4d': -3, '8u': 7, '8d': -7, d2u: 1, d2d: -1, d3u: 2, d3d: -2, d6u: 5, d6d: -5, d7u: 6, d7d: -6 };
   if (old.preset && !old.canon) { if (old.preset in P) { S.n = 2; S.canon[2] = String(P[old.preset]); } }
+  S.cf = { ...DEF.cf, ...(old.cf || {}) };
+  if (!Array.isArray(S.speed) || S.speed.length < 4) S.speed = ['1', '1', '1', '1'];
+  if (!Array.isArray(S.entry) || S.entry.length < 4) S.entry = [0, 0, 0, 0];
   if (!Array.isArray(S.gains) || S.gains.length < 4) S.gains = [...(S.gains || []), 80, 80, 80, 80].slice(0, 4);
 } catch (e) { /* storage may be blocked */ }
 const save = () => { try { localStorage.setItem('canon-settings', JSON.stringify(S)); } catch (e) { /* ignore */ } };
-const curTs = () => { const k = S.canon[S.n]; const ts = (CANONS[S.n] || []).find(t => key(t) === k); return ts || CANONS[S.n][0]; };
+const curTs = () => {
+  /* any canon: the list gives the freest ones, the builder every other (a key is the comes' intervals to the dux, e.g. "4,-3") */
+  const ts = String(S.canon[S.n]).split(',').map(Number);
+  return ts.length === S.n - 1 && ts.every(t => Number.isInteger(t) && Math.abs(t) <= 11) ? ts : CANONS[S.n][0];
+};
+/* mensural canons: each comes may sing at its own speed (a proportion to the dux) and enter after any number of units */
+const SPEEDS = [['3', '3:1', 'proportio tripla'], ['2', '2:1', 'proportio dupla'], ['3/2', '3:2', 'sesquialtera'], ['4/3', '4:3', 'sesquitertia'], ['1', '1:1', 'equal'],
+  ['3/4', '3:4', 'subsesquitertia'], ['2/3', '2:3', 'subsesquialtera'], ['1/2', '1:2', 'subdupla'], ['1/3', '1:3', 'subtripla']];
+const RATE = { '3': 3, '2': 2, '3/2': 1.5, '4/3': 4 / 3, '1': 1, '3/4': 0.75, '2/3': 2 / 3, '1/2': 0.5, '1/3': 1 / 3 };
+const rateOf = i => RATE[S.speed[i]] || 1;
+const entryOf = i => (S.entry[i] > 0 ? S.entry[i] : i + 1);
+const isPlain = ts => ts.every((_, i) => rateOf(i) === 1 && entryOf(i) === i + 1);
 const spm = () => 60 / S.minim;                       /* seconds per minim */
 const unitSec = () => UNIT_MIN[S.unit] * spm();
 const slotMin = () => (S.unit === 'M' ? 1 : 2);       /* the grid the singing is read in: semibreves, or minims */
@@ -79,7 +97,58 @@ function buildTools() {
     box.append(b);
   });
   const ts = curTs();
-  $('chosen').innerHTML = `<b>${escH(canonName(ts))}.</b> ` + ts.map((t, i) => `Comes ${i + 1} enters ${i + 1} ${i ? UNIT_PL[S.unit] : UNIT_NAME[S.unit]} after you, at the ${escH(INTERVAL_NAME(t))}.`).join(' ');
+  $('chosen').innerHTML = `<b>${escH(canonName(ts, true))}.</b> ` + ts.map((t, i) => `Comes ${i + 1} enters ${entryOf(i)} ${entryOf(i) > 1 ? UNIT_PL[S.unit] : UNIT_NAME[S.unit]} after you, at the ${escH(INTERVAL_NAME(t))}${rateOf(i) !== 1 ? ', ' + escH(speedText(i)) : ''}.`).join(' ');
+  renderBuilder();
+}
+const timesWords = x => (Math.abs(x - 2) < 1e-9 ? 'twice' : Math.abs(x - 3) < 1e-9 ? 'three times' : Math.abs(x - 1.5) < 1e-9 ? 'one and a half times' : Math.abs(x - 4 / 3) < 1e-9 ? 'one and a third times' : Math.abs(x - 4) < 1e-9 ? 'four times' : x.toFixed(2) + ' times');
+function speedText(i) {
+  const r = rateOf(i), sp = SPEEDS.find(x => x[0] === S.speed[i]);
+  return r > 1 ? `at ${sp[1]} (${sp[2]}): its notes are ${timesWords(r)} as short as yours` : `at ${sp[1]} (${sp[2]}): its notes are ${timesWords(1 / r)} as long as yours`;
+}
+/* ---------- the builder: every canon, not only the freest ones ---------- */
+const UP = ['unison', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'octave'];
+const relName = r => (r === 0 ? 'unison' : UP[Math.abs(r)] + (r > 0 ? ' up' : ' down'));
+function renderBuilder() {
+  const box = $('builder'); if (!box) return;
+  const ts = curTs(), prev = S.from === 'prev', A = analysisOf(ts);
+  let h = `<div class="row"><span class="lbl">Count each interval from</span><span class="seg" role="group" aria-label="Count each interval from">
+      <button class="b" type="button" data-from="dux" aria-pressed="${!prev}">the dux</button><button class="b" type="button" data-from="prev" aria-pressed="${prev}">the voice before</button></span></div>`;
+  h += '<div class="bld">';
+  ts.forEach((t, i) => {
+    const base = prev && i ? ts[i - 1] : 0, rel = t - base;
+    h += `<div class="bl" style="--c:${COLORS[i + 1]}"><span class="sw"></span><b>Comes ${i + 1}</b>
+      <label>sings<select data-bi="${i}" data-k="int" aria-label="Interval of comes ${i + 1}">${[...Array(23).keys()].map(k => k - 11).map(r => `<option value="${r}"${r === rel ? ' selected' : ''}>${r === 0 ? 'the same note' : (Math.abs(r) > 7 ? (Math.abs(r) === 8 ? 'a ninth' : Math.abs(r) === 9 ? 'a tenth' : Math.abs(r) === 10 ? 'an eleventh' : 'a twelfth') + (r > 0 ? ' up' : ' down') : 'a ' + relName(r))}</option>`).join('')}</select></label>
+      <label>at speed<select data-bi="${i}" data-k="speed" aria-label="Speed of comes ${i + 1}">${SPEEDS.map(([v, n, nm]) => `<option value="${v}"${S.speed[i] === v ? ' selected' : ''}>${n}${v === '1' ? ' (as you)' : ' ' + nm}</option>`).join('')}</select></label>
+      <label>enters after<select data-bi="${i}" data-k="entry" aria-label="Entry of comes ${i + 1}">${[...Array(16).keys()].map(k => k + 1).map(u => `<option value="${u}"${entryOf(i) === u ? ' selected' : ''}>${u} ${u > 1 ? UNIT_PL[S.unit] : UNIT_NAME[S.unit]}${u === i + 1 ? ' (usual)' : ''}</option>`).join('')}</select></label>
+      <span class="ds">${prev && i ? `= ${escH(INTERVAL_NAME(t))} of the dux` : ''}</span></div>`;
+  });
+  h += '</div>';
+  let msg;
+  if (!isPlain(ts)) {
+    const ctc = ts.map((_, i) => rateOf(i) > 1 ? `Comes ${i + 1} catches up with you after ${(rateOf(i) * entryOf(i) / (rateOf(i) - 1)).toFixed(1).replace(/\.0$/, '')} ${UNIT_PL[S.unit]} of singing, and is silent from then on.` : '').filter(Boolean);
+    msg = `A mensural canon: the voices do not move together, so the rules and patterns of the page cannot guide you; the staves show where they meet. ${ctc.join(' ')}`;
+  } else if (A.lambda > 0) msg = `This canon can be sung on for ever; freedom of the dux ${A.lambda.toFixed(1)} good continuations per note.`;
+  else msg = 'No melody can be sung on for ever in this canon: every melody will sooner or later meet a dissonance or a parallel fifth. Try another interval.';
+  box.innerHTML = h + `<p class="note" id="bmsg">${escH(msg)}</p>`;
+  box.querySelectorAll('[data-from]').forEach(b => { b.onclick = () => { S.from = b.dataset.from; save(); renderBuilder(); }; });
+  box.querySelectorAll('select[data-bi]').forEach(sel => { sel.onchange = () => {
+    const i = +sel.dataset.bi, ts2 = [...curTs()], k = sel.dataset.k;
+    if (running) stop();
+    if (k === 'int') {
+      const old = ts2[i], base = S.from === 'prev' && i ? ts2[i - 1] : 0, nv = Math.max(-11, Math.min(11, base + +sel.value));
+      ts2[i] = nv;
+      /* the voices after it keep their interval to the voice before them */
+      if (S.from === 'prev') for (let j = i + 1; j < ts2.length; j++) ts2[j] = Math.max(-11, Math.min(11, ts2[j] + (nv - old)));
+      S.canon[S.n] = key(ts2);
+    } else if (k === 'speed') {
+      S.speed[i] = sel.value;
+      /* a faster comes needs a long entry, or it catches up with you at once */
+      const r = rateOf(i); if (r > 1 && !S.entry[i]) S.entry[i] = Math.max(i + 1, Math.ceil(8 * (r - 1) / r));
+      if (r <= 1 && S.entry[i] && S.entry[i] === Math.max(i + 1, 0)) S.entry[i] = 0;
+    }
+    else S.entry[i] = +sel.value === i + 1 ? 0 : +sel.value;
+    save(); afterCanon();
+  }; });
 }
 function afterCanon() {
   buildTools(); renderVoices(); sendConfig(); duxClef = null; render(true); renderRules();
@@ -101,6 +170,7 @@ function renderRules() {
   $('rulesBtn').setAttribute('aria-expanded', String(!!S.rules));
   $('rulesBtn').textContent = S.rules ? 'Hide the rules and patterns' : 'Show me the rules and patterns';
   if (!S.rules) return;
+  if (!isPlain(curTs())) { box.innerHTML = '<p class="note">The rules and the patterns are worked out for canons in which every voice moves at the same speed and enters one note after the one before. In a canon at other speeds or other entries the voices meet at other moments; here the staves show the meetings, and the cantus firmus check (below) tells you which of them are consonant.</p>'; return; }
   const ts = curTs(), A = analysisOf(ts), R = RULES = rules(A);
   const clef = duxClef || 'c4';
   const allowed = [...R.allowed].sort((a, b) => a - b);
@@ -120,7 +190,7 @@ function renderRules() {
 }
 let lastLive = '';
 function liveRules() {
-  if (!S.rules || !$('moves')) return;
+  if (!S.rules || !$('moves') || !isPlain(curTs())) return;
   const ts = curTs(), A = analysisOf(ts);
   /* the dux's last steps, one per unit */
   const per = UNIT_MIN[S.unit] / slotMin(), notes = [];
@@ -140,7 +210,7 @@ function renderVoices() {
   const ul = $('voices'); ul.innerHTML = '';
   curTs().forEach((t, i) => {
     const li = document.createElement('li'); li.style.setProperty('--c', COLORS[i + 1]);
-    li.innerHTML = `<span class="sw"></span><span><span class="nm">Comes ${i + 1}</span><span class="ds">${escH(INTERVAL_NAME(t))}</span></span><span><input type="range" min="0" max="100" value="${S.gains[i]}" aria-label="Volume of comes ${i + 1}"></span>`;
+    li.innerHTML = `<span class="sw"></span><span><span class="nm">Comes ${i + 1}</span><span class="ds">${escH(INTERVAL_NAME(t))}</span></span><span><input type="range" min="0" max="300" value="${S.gains[i]}" aria-label="Volume of comes ${i + 1}"></span>`;
     li.querySelector('input').addEventListener('input', e => { S.gains[i] = +e.target.value; save(); sendConfig(); });
     ul.append(li);
   });
@@ -178,7 +248,7 @@ $('handBtn').addEventListener('click', () => { S.beat = { palm: 'baton', baton: 
 $('rulesBtn').addEventListener('click', () => { S.rules = !S.rules; save(); renderRules(); });
 
 /* ---------- audio ---------- */
-let ctx = null, node = null, master = null, metroBus = null, src = null, stream = null, running = false;
+let ctx = null, node = null, master = null, metroBus = null, cfBus = null, src = null, stream = null, running = false;
 const status = (t, err) => { const s = $('status'); s.textContent = t || ''; s.className = err ? 'err' : ''; };
 async function ensureAudio() {
   if (!ctx) {
@@ -191,8 +261,9 @@ async function ensureAudio() {
     node.port.onmessage = onMsg;
     master = ctx.createGain();
     const lim = ctx.createDynamicsCompressor();
-    lim.threshold.value = -3; lim.knee.value = 4; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12;
+    lim.threshold.value = -1; lim.knee.value = 3; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12;
     node.connect(master).connect(lim).connect(ctx.destination);
+    cfBus = ctx.createGain(); cfBus.connect(lim);
     metroBus = ctx.createGain(); metroBus.connect(ctx.destination);
     if (S.lat == null) { S.lat = Math.round(((ctx.baseLatency || 0.01) + (ctx.outputLatency || 0.02)) * 1000 + 15); syncSettings(); save(); }
   }
@@ -228,16 +299,17 @@ function sendConfig() {
   const voices = ts.map((t, i) => {
     const real = REAL[t];
     const ratio = real ? (t === 0 ? 1 : S.tune === 'pure' ? real[1] : Math.pow(2, real[0] / 12)) : 1;
-    const delay = Math.max(minDelay, ((i + 1) * unitSec() - (S.lat || 0) / 1000) * sr);
+    const delay = Math.max(minDelay, (entryOf(i) * unitSec() - (S.lat || 0) / 1000) * sr);
     const pan = n === 1 ? .35 : -.55 + 1.1 * i / (n - 1), a = (pan + 1) * Math.PI / 4;
-    return { delay, ratio, dia: real ? null : t, gain: Math.pow(S.gains[i] / 100, 1.6) * 1.4, pl: Math.cos(a) * 1.41, pr: Math.sin(a) * 1.41 };
+    return { delay, ratio, rate: rateOf(i), entryS: entryOf(i) * unitSec() * sr, latS: (S.lat || 0) / 1000 * sr, dia: real ? null : t, gain: Math.pow(S.gains[i] / 100, 1.6) * Math.pow((S.comesVol == null ? 100 : S.comesVol) / 100, 1.6) * 1.4, pl: Math.cos(a) * 1.41, pr: Math.sin(a) * 1.41 };
   });
-  node.port.postMessage({ type: 'config', voices, mode: S.mode, snap: S.snap, ref: S.ref, hear: S.hear ? 0.8 : 0, start: S.start === 'auto' ? -1 : +S.start, bb: !!S.bb });
+  node.port.postMessage({ type: 'config', voices, t0: T0 * sr, mode: S.mode, snap: S.snap, ref: S.ref, hear: S.hear ? 0.8 : 0, start: S.start === 'auto' ? -1 : +S.start, bb: !!S.bb });
 }
 function applyVolumes() {
   if (!master) return;
   master.gain.setTargetAtTime(Math.pow(S.vol / 100, 1.5) * 6.6, ctx.currentTime, 0.02);
   metroBus.gain.setTargetAtTime(S.metro ? Math.pow(S.metroVol / 100, 1.5) * 0.9 : 0, ctx.currentTime, 0.02);
+  if (cfBus) cfBus.gain.setTargetAtTime(Math.pow(S.cf.vol / 100, 1.5) * 0.5, ctx.currentTime, 0.02);
 }
 
 /* ---------- metronome: a click on every semibrevis (every minim when the comes follows after a minim); a stronger one where a new note of the dux begins ---------- */
@@ -250,6 +322,7 @@ function click(t, acc, bus) {
 }
 function sched() {
   const per = UNIT_MIN[S.unit] / slotMin();
+  cfSched();
   while (nextClick < ctx.currentTime + 0.12) { click(nextClick, per > 1 && clickNo % per === 0, metroBus); clickNo++; nextClick = T0 + clickNo * slotSec(); }
 }
 function startMetro() { T0 = ctx.currentTime + 0.25; nextClick = T0; clickNo = 0; sched(); schedTimer = setInterval(sched, 25); }
@@ -264,7 +337,7 @@ async function start() {
     node.port.postMessage({ type: 'reset' }); node.port.postMessage({ type: 'mute', on: false });
     await openMic();
     SLOTS = []; DUX = []; trV = 0; lastLive = '';
-    startMetro(); running = true;
+    startMetro(); running = true; sendConfig(); cfStart();
     $('start').classList.add('on'); $('start').querySelector('span').textContent = 'Stop';
     $('start').querySelector('svg').innerHTML = '<path d="M2 2h10v10H2Z"/>';
     $('hint').hidden = true; $('tactusHand').classList.add('beating');
@@ -276,7 +349,7 @@ async function start() {
   }
 }
 function stop() {
-  stopMetro(); closeMic(); running = false;
+  cfStopAll(); stopMetro(); closeMic(); running = false;
   if (node) node.port.postMessage({ type: 'reset' });
   $('start').classList.remove('on'); $('start').querySelector('span').textContent = 'Start';
   $('start').querySelector('svg').innerHTML = '<path d="M2 1 13 7 2 13Z"/>';
@@ -363,9 +436,9 @@ function fitStaffClef(steps, cur, guess) {
   return fitClef(steps, 5, cur || guess, CLEFS_POOL).id;
 }
 const nearestClef = bottom => CLEFS_POOL.map(clefFor).sort((a, b) => Math.abs(a.bottom - bottom) - Math.abs(b.bottom - bottom))[0].id;
-function tokens(notes) {
+function tokens(notes, sm = slotMin()) {
   /* notes per slot (step/acc or null), joined into longer values where the same note is held */
-  const sm = slotMin(), runs = [];
+  const runs = [];
   notes.forEach(n => {
     const last = runs.at(-1);
     if (last && ((n === null && last.n === null) || (n && last.n && !n.attack && n.step === last.n.step && n.acc === last.n.acc))) last.len += sm;
@@ -404,9 +477,43 @@ function render(force) {
   if (!duxClef) duxClef = S.duxClef || 'c4';
   duxClef = fitStaffClef(sung.slice(-24), duxClef, 'c4');
   if (duxClef !== S.duxClef) { S.duxClef = duxClef; save(); }
-  const voices = [{ t: 0, d: 0, nm: 'Dux' }, ...ts.map((t, i) => ({ t, d: i + 1, nm: `Comes ${i + 1}` }))];
-  const order = [...voices].sort((a, b) => b.t - a.t || a.d - b.d);
+  const voices = [{ t: 0, d: 0, r: 1, nm: 'Dux' }, ...ts.map((t, i) => ({ t, d: entryOf(i), r: rateOf(i), nm: `Comes ${i + 1}` }))];
+  /* the cantus firmus, if there is one, is one more voice: its note changes every `len` units */
+  const cf = cfOn() ? { cf: true, nm: 'Firmus' } : null;
+  const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const duxMean = sung.length ? avg(sung.slice(-24)) : clefFor(duxClef).bottom + 4;
+  if (cf) cf.t = avg(S.cf.steps.slice(0, 60).map(x => x + 7 * S.cf.oct)) - duxMean;
+  const order = [...voices, ...(cf ? [cf] : [])].sort((a, b) => b.t - a.t || (a.d || 0) - (b.d || 0));
   const poly = order.map(v => {
+    if (v.cf) {
+      const shown = [], n = S.cf.steps.length, span = S.cf.len * per;
+      for (let j = 0; j < nShow; j++) {
+        const k = startK + j, ci = Math.floor(k / span);
+        if (ci >= n) break;
+        const step = S.cf.steps[ci] + 7 * S.cf.oct;
+        shown.push({ step, acc: S.cf.bb && !S.bb && ((step % 7) + 7) % 7 === 6 ? 'b' : '', attack: k % span === 0 });
+      }
+      clefs.cf = fitStaffClef(shown.map(x => x.step), clefs.cf, nearestClef(clefFor(duxClef).bottom + Math.round(v.t)));
+      return { c: clefs.cf, nm: v.nm, n: tokens(shown) };
+    }
+    if (v.r !== 1) {
+      /* a comes at its own speed: every minim of the page looks up what it sings, `r` minims of your singing per minim */
+      const entries = [], entryM = v.d * UNIT_MIN[S.unit], m0 = startK * sm, m1 = (startK + nShow) * sm;
+      let prevK = null, prevN = null;
+      for (let m = m0; m < m1; m++) {
+        const u = v.r * (m - entryM);
+        if (u < 0) { if (m < total * sm) entries.push(null); continue; }
+        const k = Math.floor((u + v.r / 2) / sm), n = noteAt(k);
+        if (n === undefined) break;
+        let e = null;
+        if (n) { const c = v.t ? comesNote(n, v.t) : n; e = { ...c, attack: k !== prevK && (n.attack || !prevN || prevN.step !== n.step) }; }
+        if (k !== prevK) { prevK = k; prevN = n; }
+        entries.push(e);
+      }
+      const id = `${key(ts)}|${v.d}|${S.speed.join()}`;
+      clefs[id] = fitStaffClef(entries.filter(Boolean).map(n => n.step), clefs[id], nearestClef(clefFor(duxClef).bottom + v.t));
+      return { c: clefs[id], nm: v.nm, n: tokens(entries, 1) };
+    }
     const shown = [];
     for (let j = 0; j < nShow; j++) {
       const k = startK + j - v.d * per;
@@ -442,7 +549,7 @@ function frame() {
   if (running && ctx) {
     const t = ctx.currentTime - (ctx.outputLatency || 0) - T0, ph = ((t / (2 * spm())) % 1 + 1) % 1;
     poseHand(ph < .5 ? ease(.32, .5, ph) : 1 - ease(.82, 1, ph));
-    if (dirty || performance.now() - lastRender > 220) { dirty = false; render(); liveRules(); }
+    if (dirty || performance.now() - lastRender > 220) { dirty = false; render(); liveRules(); cfCheck(); }
   }
   $('meter').style.width = Math.min(100, Math.sqrt(level) * 140) + '%';
   if (!running) level *= 0.9;
@@ -452,7 +559,7 @@ addEventListener('resize', () => { buildUnits(); render(true); });
 
 /* ---------- the settings ---------- */
 function syncSettings() {
-  $('snap').checked = S.snap; $('ref').value = S.ref; $('hear').checked = S.hear; $('speakers').checked = S.speakers; $('vol').value = S.vol; $('metroVol').value = S.metroVol;
+  $('snap').checked = S.snap; $('ref').value = S.ref; $('hear').checked = S.hear; $('speakers').checked = S.speakers; $('vol').value = S.vol; $('comesVol').value = S.comesVol; $('comesVolN').textContent = S.comesVol + ' %'; $('metroVol').value = S.metroVol;
   $('lat').value = S.lat ?? 45; $('latR').value = S.lat ?? 45;
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
   document.querySelectorAll('[data-tune]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tune === S.tune));
@@ -469,6 +576,7 @@ on('snap', 'change', e => { S.snap = e.target.checked; save(); sendConfig(); });
 on('ref', 'change', e => { S.ref = Math.max(380, Math.min(480, +e.target.value || 440)); e.target.value = S.ref; save(); sendConfig(); });
 on('hear', 'change', e => { S.hear = e.target.checked; save(); sendConfig(); });
 on('speakers', 'change', async e => { S.speakers = e.target.checked; save(); if (running) { try { await openMic(); } catch (err) { /* ignore */ } } });
+on('comesVol', 'input', e => { S.comesVol = +e.target.value; $('comesVolN').textContent = S.comesVol + ' %'; save(); sendConfig(); });
 on('vol', 'input', e => { S.vol = +e.target.value; save(); applyVolumes(); });
 const setLat = v => { S.lat = Math.max(0, Math.min(500, Math.round(v) || 0)); $('lat').value = S.lat; $('latR').value = S.lat; save(); sendConfig(); };
 on('latR', 'input', e => setLat(+e.target.value));
@@ -568,5 +676,158 @@ $('libClose').onclick = () => $('lib').close();
 $('lib').addEventListener('click', e => { if (e.target === $('lib')) $('lib').close(); });
 $('libSearch').addEventListener('input', renderLib);
 
+/* ---------- the cantus firmus: a chant that plays under (or over, or between) the canon ---------- */
+const cfOn = () => !!(S.cf.on && S.cf.steps.length);
+const cfNoteSec = () => S.cf.len * unitSec();
+const cfMidi = step => stepMidi(step, S.bb || S.cf.bb ? SCB : SCN);
+let cfNext = 0, cfNodes = [], cfWave = null;
+function cfPeriodic(c) { return cfWave && cfWave.c === c ? cfWave.w : (cfWave = { c, w: c.createPeriodicWave(new Float32Array([0, 0, 0, 0, 0, 0, 0, 0]), new Float32Array([0, 1, 0.06, 0.22, 0.02, 0.07, 0.01, 0.03])) }).w; }
+function cfTone(c, dest, midi, at, len, level) {
+  const o = c.createOscillator(), g = c.createGain();
+  o.setPeriodicWave(cfPeriodic(c)); o.frequency.value = (S.ref || 440) * Math.pow(2, (midi - 69) / 12);
+  const l = Math.max(.05, len - .012);
+  g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(level, at + .03); g.gain.setValueAtTime(level, at + Math.max(.03, l - .08)); g.gain.linearRampToValueAtTime(0, at + l);
+  o.connect(g).connect(dest); o.start(at); o.stop(at + l + .02);
+  const rec = { o, g }; o.onended = () => { cfNodes = cfNodes.filter(x => x !== rec); }; cfNodes.push(rec);
+}
+function cfStart() { cfNext = 0; VERT = []; vNext = 0; cfLine(); }
+function cfSched() {
+  if (!running || !cfOn() || !cfBus) return;
+  const len = cfNoteSec();
+  while (cfNext < S.cf.steps.length && T0 + cfNext * len < ctx.currentTime + 0.15) {
+    cfTone(ctx, cfBus, cfMidi(S.cf.steps[cfNext] + 7 * S.cf.oct), T0 + cfNext * len, len, 0.5);
+    cfNext++;
+  }
+}
+function cfStopAll() {
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  cfNodes.forEach(({ o, g }) => { try { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, 0.012); o.stop(t + 0.08); } catch (e) { /* ended */ } });
+  cfNodes = []; cfNext = 0;
+}
+/* which of the sounding voices are consonant with the chant, note by note: the staves cannot show it, so a row of dots does */
+let VERT = [], vNext = 0;
+function cfCheck() {
+  if (!cfOn()) return;
+  const sm = slotMin(), per = UNIT_MIN[S.unit] / sm, ts = curTs(), span = S.cf.len * per;
+  for (; vNext < DUX.length; vNext++) {
+    const k = vNext, ci = Math.floor(k / span), dn = DUX[k];
+    if (ci >= S.cf.steps.length || !dn) { VERT[k] = null; continue; }
+    const st = [S.cf.steps[ci] + 7 * S.cf.oct, dn.step];
+    ts.forEach((t, i) => {
+      const u = rateOf(i) * (k * sm + sm / 2 - entryOf(i) * UNIT_MIN[S.unit]);
+      if (u < 0) return;
+      const kk = Math.floor(u / sm), n = DUX[kk];
+      if (n) st.push(n.step + t);
+    });
+    VERT[k] = consonant(st);
+  }
+  cfLine();
+}
+function cfLine() {
+  const box = $('cfLine'); if (!box) return;
+  box.hidden = !cfOn();
+  if (!cfOn()) return;
+  const done = VERT.filter(x => x === true || x === false), good = done.filter(Boolean).length, last = VERT.slice(-40);
+  $('cfDots').innerHTML = last.map(x => `<i class="${x === true ? 'ok' : x === false ? 'no' : ''}"></i>`).join('');
+  $('cfNow').textContent = !done.length ? 'Cantus firmus: every note of yours and of the comes is checked against it.' : `Against the cantus firmus: ${good} of ${done.length} notes consonant${VERT.at(-1) === false ? ' (the last one is not)' : ''}.`;
+}
+function cfSummary() {
+  const c = S.cf, box = $('cfInfo'); if (!box) return;
+  if (!c.steps.length) { box.textContent = 'No chant chosen yet.'; return; }
+  const nm = st => { const d = LET[((st % 7) + 7) % 7]; return (d === 'B' && c.bb ? 'B♭' : d) + Math.floor(st / 7); };
+  const hi = Math.max(...c.steps) + 7 * c.oct, lo = Math.min(...c.steps) + 7 * c.oct;
+  box.textContent = `${c.title || 'Chant'} · ${c.steps.length} notes, from ${nm(lo)} to ${nm(hi)}, ${c.len} ${c.len > 1 ? UNIT_PL[S.unit] : UNIT_NAME[S.unit]} for each note: about ${Math.round(c.steps.length * cfNoteSec())} seconds.`;
+}
+function syncCF() {
+  const c = S.cf;
+  $('cfOn').checked = !!c.on; $('cfLen').value = String(c.len); $('cfVol').value = c.vol; $('cfVolN').textContent = c.vol + ' %';
+  $('cfOct').textContent = c.oct === 0 ? 'as written' : (c.oct > 0 ? c.oct + ' octave' + (c.oct > 1 ? 's' : '') + ' higher' : -c.oct + ' octave' + (c.oct < -1 ? 's' : '') + ' lower');
+  cfSummary(); cfLine(); applyVolumes();
+}
+function setCF(steps, title, bb) {
+  steps = steps.filter(Number.isFinite).map(Math.round).slice(0, 600);
+  if (steps.length < 2) { $('cfMsg').textContent = 'No notes could be read from that.'; return; }
+  const mean = steps.reduce((a, b) => a + b, 0) / steps.length, shift = 7 * Math.round((26 - mean) / 7);
+  S.cf = { ...S.cf, on: true, title: title || 'Chant', steps: steps.map(x => x + shift), bb: !!bb, oct: 0 };
+  VERT = []; vNext = 0; save(); syncCF(); render(true); $('cfMsg').textContent = '';
+}
+const LETTER = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
+function stepsFromNames(text) {
+  /* "D E F G A G F E D", or with octaves "D4 E4 F4": without a number each note goes to the octave nearest to the one before */
+  const out = []; let last = 26;
+  for (const t of text.replace(/[,;|]/g, ' ').split(/\s+/).filter(Boolean)) {
+    const m = /^([A-Ga-g])([#b♯♭]?)(\d)?$/.exec(t); if (!m) continue;
+    const d = LETTER[m[1].toUpperCase()];
+    let st; if (m[3] !== undefined) st = 7 * +m[3] + d; else { st = 7 * Math.round((last - d) / 7) + d; }
+    out.push(st); last = st;
+  }
+  return out;
+}
+function stepsFromGabc(text) {
+  const body = text.includes('%%') ? text.slice(text.indexOf('%%') + 2) : text;
+  let clef = ['c', 4]; const out = [];
+  for (const g of body.matchAll(/\(([^)]*)\)/g)) {
+    const m = /^(c|f)b?([1-4])$/i.exec(g[1].trim());
+    if (m) { clef = [m[1].toLowerCase(), +m[2]]; continue; }
+    for (const ch of g[1].replace(/\[[^\]]*\]/g, '')) {
+      if (!/[a-mA-M]/.test(ch)) continue;
+      const L = ch.toLowerCase().charCodeAt(0) - 97;
+      out.push(clef[0] === 'c' ? L - 2 * clef[1] + 28 : L - 2 * clef[1] + 3 + 28);
+    }
+  }
+  return out;
+}
+let CHANTS = null;
+async function cfSearch() {
+  const q = $('cfSearch').value.trim().toLowerCase(), box = $('cfResults');
+  if (q.length < 2) { box.innerHTML = ''; return; }
+  if (!CHANTS) { try { CHANTS = await (await fetch('../cantare/chant/search.json')).json(); } catch (e) { box.textContent = 'Could not load the chants (offline?).'; return; } }
+  const kinds = { in: 'Introit', gr: 'Gradual', al: 'Alleluia', of: 'Offertory', co: 'Communion', tr: 'Tract', se: 'Sequence', hy: 'Hymn', an: 'Antiphon', re: 'Responsory', ky: 'Kyriale', ca: 'Canticle' };
+  const hits = CHANTS.filter(([, , t]) => t.toLowerCase().includes(q)).slice(0, 14);
+  box.innerHTML = hits.length ? hits.map(([u, i, t]) => `<button type="button" class="b" data-u="${u}" data-i="${i}">${escH(t)}<small>${escH(kinds[u] || u)}</small></button>`).join('') : '<span class="note">Nothing found.</span>';
+  box.querySelectorAll('button').forEach(b => { b.onclick = async () => {
+    $('cfMsg').textContent = 'Loading…';
+    try { const it = (await (await fetch(`../cantare/chant/${b.dataset.u}.json`)).json()).items[+b.dataset.i]; setCF(it.s, it.title + (it.desc ? ' (' + it.desc.split('.')[0] + ')' : ''), !!it.b); box.innerHTML = ''; $('cfSearch').value = ''; }
+    catch (e) { $('cfMsg').textContent = 'Could not load that chant.'; }
+  }; });
+}
+let CFIMPORT = null;
+async function cfImport(file) {
+  const ext = (file.name.match(/\.([^.]+)$/) || [])[1]?.toLowerCase() || '', title = file.name.replace(/\.[^.]+$/, '');
+  $('cfMsg').textContent = 'Reading…'; $('cfVoiceRow').hidden = true;
+  try {
+    if (ext === 'gabc') return setCF(stepsFromGabc(await file.text()), title, false);
+    if (ext === 'txt') return setCF(stepsFromNames(await file.text()), title, false);
+    const it = await readScoreFile(file), voices = (it.poly ? it.poly : [{ n: it.n, nm: '' }]).map((v, i) => ({ steps: readTokens(v.n).filter(n => !n.rest).map(n => n.step), name: v.nm || `Voice ${i + 1}` })).filter(v => v.steps.length > 1);
+    if (!voices.length) throw new Error('empty');
+    CFIMPORT = { title: it.title || title, voices };
+    $('cfVoice').innerHTML = voices.map((v, i) => `<option value="${i}">${escH(v.name)} (${v.steps.length} notes)</option>`).join('');
+    if (voices.length > 1) { $('cfVoiceRow').hidden = false; $('cfMsg').textContent = 'Choose the voice that is to be the cantus firmus.'; }
+    else setCF(voices[0].steps, CFIMPORT.title, false);
+  } catch (e) { $('cfMsg').textContent = 'That file could not be read. Try a .gabc, a MusicXML or MIDI file, or type the notes.'; }
+}
+$('cfOn').onchange = e => { S.cf.on = e.target.checked; VERT = []; vNext = 0; save(); syncCF(); render(true); };
+$('cfLen').onchange = e => { S.cf.len = +e.target.value; save(); syncCF(); render(true); };
+$('cfVol').oninput = e => { S.cf.vol = +e.target.value; $('cfVolN').textContent = S.cf.vol + ' %'; save(); applyVolumes(); };
+$('cfUp').onclick = () => { S.cf.oct = Math.min(2, S.cf.oct + 1); save(); syncCF(); render(true); };
+$('cfDown').onclick = () => { S.cf.oct = Math.max(-2, S.cf.oct - 1); save(); syncCF(); render(true); };
+$('cfSearch').oninput = cfSearch;
+$('cfFile').accept = ACCEPT + ',.gabc,.txt';
+$('cfFile').onchange = e => { if (e.target.files[0]) cfImport(e.target.files[0]); e.target.value = ''; };
+$('cfVoice').onchange = () => {};
+$('cfUseVoice').onclick = () => { if (CFIMPORT) { const v = CFIMPORT.voices[+$('cfVoice').value]; setCF(v.steps, CFIMPORT.title + ' (' + v.name + ')', false); $('cfVoiceRow').hidden = true; } };
+$('cfUseText').onclick = () => { const t = $('cfText').value.trim(); if (/[(]/.test(t) && /[a-m]/i.test(t)) setCF(stepsFromGabc(t), 'Typed chant', false); else setCF(stepsFromNames(t), 'Typed chant', false); };
+$('cfClear').onclick = () => { S.cf = { ...S.cf, steps: [], title: '', on: false }; VERT = []; vNext = 0; save(); syncCF(); render(true); };
+$('cfHear').onclick = () => {
+  if (!S.cf.steps.length) return;
+  patCtx = patCtx || new (window.AudioContext || window.webkitAudioContext)();
+  const c = patCtx; if (c.state === 'suspended') c.resume();
+  patStop.forEach(o => { try { o.stop(); } catch (e) { /* done */ } }); patStop = [];
+  const len = Math.min(cfNoteSec(), 2.4), t0 = c.currentTime + .08;
+  S.cf.steps.forEach((st, k) => cfTone(c, c.destination, cfMidi(st + 7 * S.cf.oct), t0 + k * len, len, 0.2 * Math.pow(S.cf.vol / 100, 1.5)));
+};
+
 syncSettings(); syncTime(); buildUnits(); buildTools(); renderVoices(); poseHand(.5); render(true); renderRules();
-window.canonPage = { S, render, get DUX() { return DUX; }, set DUX(v) { DUX = v; }, get SLOTS() { return SLOTS; }, liveRules, analysisOf, curTs };
+syncCF();
+window.canonPage = { S, render, cfCheck, get VERT() { return VERT; }, get DUX() { return DUX; }, set DUX(v) { DUX = v; }, get SLOTS() { return SLOTS; }, liveRules, analysisOf, curTs };
