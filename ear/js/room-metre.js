@@ -53,7 +53,7 @@
   function playRec(q) {
     E.audio.stop();
     const r = q.rec, a = new Audio();
-    au = a; a.preload = 'auto'; a.src = REC_BASE + r.u;
+    au = a; a.preload = 'auto'; a.src = /^(https?:|\.|\/)/.test(r.u) ? r.u : REC_BASE + r.u;   // a file of our own, or one on Commons
     // the excerpt is timed from the moment the sound really starts, and fades out
     a.addEventListener('playing', () => {
       if (au !== a) return;
