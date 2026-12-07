@@ -45,7 +45,7 @@ export const vowelOf = t => { const m = /[aeiouyáéíóúæœ]/i.exec((t || '')
    CV, its onset consonants and its vowel, held so that it can loop ("kw.i", "stɾ.a", ".a"), and
    VC, the held vowel closing into its final consonants or a diphthong's glide ("u.s", "a.ŋk", "aʊ.").
    The files are fetched as a piece needs them. */
-const BANK = { map: null, buf: {}, pending: {} };
+const BANK = { map: null, buf: {}, pending: {}, loops: {} };
 const BASE = new URL('../audio/voice/', import.meta.url).href;   /* next to this file, from any page that uses it */
 export function prepare() {
   ensure();
@@ -106,6 +106,33 @@ export function leadOf(u, midi) {
 }
 function nearest(ps, midi) { let k = 0; ps.forEach((p, i) => { if (Math.abs(p - midi) < Math.abs(ps[k] - midi)) k = i; }); return k; }
 
+/* LOOPSEAM-BEGIN
+   The held vowel is a rendered recording that loops. Its loop was cut at a whole number of periods of the NOMINAL pitch,
+   but Chimera's real fundamental is up to about 1 % away from it, so over 70 to 200 periods the waveform drifted
+   by a good part of a period and every seam was a small jump, a click or a hole in the sound, about 2.5 times a second.
+   So the seam is found in the recording itself: the loop starts on an upward zero crossing and ends on the upward
+   zero crossing, about 0.4 s later, where the following waveform best matches the start (least squared difference over two periods), searched between 0.22 and 0.4 s. */
+function seamLoop(d, sr, a, len, fp, hi) {
+  const P = sr / fp;
+  let s = Math.max(1, Math.round(a * sr));
+  while (s < d.length - 1 && !(d[s - 1] < 0 && d[s] >= 0)) s++;
+  const W = Math.round(2 * P), top = Math.min(Math.round(s + len * sr), Math.round(hi * sr) - W - 2), low = Math.round(s + .55 * len * sr);
+  const cand = []; let min = Infinity;
+  for (let e = Math.max(s + Math.round(4 * P), low); e <= top; e++) {
+    if (!(d[e - 1] < 0 && d[e] >= 0)) continue;
+    let c = 0;
+    for (let i = 0; i < W; i++) { const q = d[s + i] - d[e + i]; c += q * q; }
+    cand.push([e, c]); if (c < min) min = c;
+  }
+  /* among the seams that are nearly as good as the best, the longest loop (the least repetition) */
+  let best = -1;
+  for (const [e, c] of cand) if (c <= min * 1.5 + 1e-9) best = e;
+  if (best < 0) return null;
+  /* sub-sample: the crossing instants, so that the loop length is exact to a fraction of a sample */
+  const zc = i => i - 1 + (0 - d[i - 1]) / (d[i] - d[i - 1]);
+  return [zc(s) / sr, zc(best) / sr];
+}
+/* LOOPSEAM-END */
 /* One sung note from the bank. tied: it continues its syllable on the vowel (no onset, no accent);
    last: the syllable ends with this note, so its coda (or glide) closes it, finishing at `close`. Returns when the coda's sound ends, or 0 for an open syllable. */
 function bankNote({ midi, f0, at, end, env, sources, tied, u, last, close }) {
@@ -122,9 +149,12 @@ function bankNote({ midi, f0, at, end, env, sources, tied, u, last, close }) {
   /* the vowel: the attack (its onset consonants before the beat), then the held vowel looped a whole number of periods */
   const src = ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = rate;
   const n = Math.max(1, Math.round((m.cv.loop[1] - m.cv.loop[0]) * fp));
-  src.loop = true; src.loopStart = beat + m.cv.loop[0]; src.loopEnd = beat + m.cv.loop[0] + n / fp;
+  const LK = `${b}_cv${cvE[0]}:${k}`;
+  if (!(LK in BANK.loops)) BANK.loops[LK] = seamLoop(buf.getChannelData(0), buf.sampleRate, beat + m.cv.loop[0], m.cv.loop[1] - m.cv.loop[0], fp, slot + m.cv.slot);
+  const lp = BANK.loops[LK] || [beat + m.cv.loop[0], beat + m.cv.loop[0] + n / fp];
+  src.loop = true; src.loopStart = lp[0]; src.loopEnd = lp[1];
   const vg = ctx.createGain(); src.connect(vg); vg.connect(env); vib(src);
-  let t1 = at, off = beat + m.cv.loop[0];
+  let t1 = at, off = lp[0];
   if (!tied) { t1 = at - lead / rate; off = beat - lead; }
   if (t1 < ctx.currentTime) { off += (ctx.currentTime - t1) * rate; t1 = ctx.currentTime; }
   src.start(t1, off);
