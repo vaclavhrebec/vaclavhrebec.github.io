@@ -96,7 +96,7 @@ svg { display: block; }
 .system .msign-num { font-family: var(--serif); font-weight: 600; }
 .system .hidden-note { font: italic 1.2px var(--serif); fill: var(--soft); }
 .system .hit { fill: transparent; stroke: none; cursor: pointer; }
-.system .muted { opacity: .45; }
+.system .muted { opacity: .72; }
 .system .note { transition: color .05s; }
 body:not(.nohl) .system .note.on { color: var(--hl); }
 .system .note.sel { color: var(--sel); }
