@@ -2286,7 +2286,7 @@ function exportPDF() {
     p.note ? el('p', { class: 'ps-note' }, p.note) : '',
     ...systems.map(s => el('div', { class: 'ps-sys', style: s.staves.length > 1 ? `margin-bottom:${Math.max(14, Math.round(4.8 * zoom))}px` : '' }, parse(systemSVG(s, zoom)))),
     p.credit ? el('p', { class: 'ps-credit' }, p.credit) : '',
-    el('p', { class: 'ps-foot' }, 'Cantare super librum · vaclavhrebec.ch/gym/cantare'));
+    el('p', { class: 'ps-foot' }, 'Cantare super librum · václavhřebec.com/gym/cantare'));
   $('#printSheet')?.remove();
   document.body.append(sheet);
   const root = document.documentElement, theme = root.dataset.theme, title = document.title;
