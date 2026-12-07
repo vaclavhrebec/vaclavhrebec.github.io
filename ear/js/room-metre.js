@@ -24,9 +24,47 @@
     { id: 'Od', label: '⊙', sub: { en: 'perfectum, prolatio maior', de: 'perfectum, prolatio maior', fr: 'perfectum, prolatio maior', cs: 'perfectum, prolatio maior' }, groups: [3, 3, 3] },
     { id: 'Cd', label: 'C·', sub: { en: 'imperfectum, prolatio maior', de: 'imperfectum, prolatio maior', fr: 'imperfectum, prolatio maior', cs: 'imperfectum, prolatio maior' }, groups: [3, 3] }
   ];
-  const cfg = Object.assign({ on: ['34', '44', '68'], sign: 'modern', acc: 'clear', tempo: 1 }, E.load('cfg.metre', {}));
+  const cfg = Object.assign({ on: ['34', '44', '68'], sign: 'modern', acc: 'clear', tempo: 1, src: 'real' }, E.load('cfg.metre', {}));
   const save = () => E.save('cfg.metre', cfg);
   const list = () => cfg.sign === 'mens' ? MENS : METRES.filter(m => cfg.on.includes(m.id));
+
+  /* ---------- real recordings (E.metreRecs, streamed from Wikimedia Commons) ---------- */
+  const REC_BASE = 'https://upload.wikimedia.org/wikipedia/commons/';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  let RECS = null;
+  function recs() {                                          // only the files this browser can play (Ogg does not work everywhere)
+    if (RECS) return RECS;
+    const a = document.createElement('audio');
+    const can = r => {
+      const ext = r.u.split('.').pop().toLowerCase();
+      const type = ext === 'mp3' ? 'audio/mpeg' : ext === 'opus' ? 'audio/ogg; codecs="opus"' : 'audio/ogg; codecs="vorbis"';
+      return !!(a.canPlayType && a.canPlayType(type));
+    };
+    return RECS = (E.metreRecs || []).filter(can);
+  }
+  let au = null, tm = null, fade = null;
+  function stopRec() {
+    clearTimeout(tm); clearInterval(fade);
+    const a = au; au = null;
+    if (a) { try { a.pause(); a.removeAttribute('src'); a.load(); } catch (e) { /* nothing to stop */ } }
+  }
+  const stopSynth = E.audio.stop;                            // whatever stops the sound (a new question, another room) stops the recording too
+  E.audio.stop = function () { stopRec(); return stopSynth.apply(this, arguments); };
+  function playRec(q) {
+    E.audio.stop();
+    const r = q.rec, a = new Audio();
+    au = a; a.preload = 'auto'; a.src = REC_BASE + r.u;
+    // the excerpt is timed from the moment the sound really starts, and fades out
+    a.addEventListener('playing', () => {
+      if (au !== a) return;
+      tm = setTimeout(() => { let v = 1; fade = setInterval(() => { v -= .12; if (au !== a || v <= 0) stopRec(); else a.volume = v; }, 60); }, Math.max(1, r.d - .7) * 1000);
+    }, { once: true });
+    a.addEventListener('error', () => {                      // the file could not be loaded: a synthetic example instead
+      if (au !== a) return;
+      stopRec(); q.rec = null; q.ev = make(q.m); play(q);
+    });
+    const p = a.play(); if (p && p.catch) p.catch(() => {});
+  }
 
   /* a passage: each bar = its groups; each group filled with a little rhythm (in eighths) */
   const SIMPLE = [[2], [1, 1], [2], [1, 1], [1.5, .5]], COMP = [[3], [2, 1], [1, 1, 1], [3], [2, 1]];
@@ -55,6 +93,7 @@
     return out;
   }
   function play(q) {
+    if (q.rec) return playRec(q);
     const A = E.audio; A.stop();
     const eighth = (cfg.sign === 'mens' ? .26 : .21) / cfg.tempo;
     let t = A.now() + .1;
@@ -80,13 +119,28 @@
     options: () => list().map(m => ({ id: m.id, label: m.label, sub: m.sub ? (typeof m.sub === 'string' ? m.sub : E.tn(m.sub)) : null })),
     ask() {
       const m = E.pick(list());
-      return { m, ev: make(m), tonic: 55 + E.rand(8), answer: m.id };
+      let rec = null;
+      if (cfg.sign !== 'mens' && cfg.src !== 'synth') {      // a real recording in this metre, if there is one (and not the same twice in a row)
+        const all = recs().filter(r => r.m === m.id), fresh = all.filter(r => r.u !== spec._last);
+        if (all.length && (cfg.src === 'real' || Math.random() < .5)) rec = E.pick(fresh.length ? fresh : all);
+      }
+      spec._last = rec ? rec.u : null;
+      return { m, rec, ev: rec ? null : make(m), tonic: 55 + E.rand(8), answer: m.id };
     },
     play: q => play(q),
     prompt: () => cfg.sign === 'mens' ? T('Which mensuration is it?') : T('Which metre is it?'),
-    reveal: q => `${T('It was')}${E.colon()}<b>${q.m.label}</b>${q.m.sub ? ' (' + (typeof q.m.sub === 'string' ? q.m.sub : E.tn(q.m.sub)) + ')' : ''}`,
+    reveal: q => {
+      const head = `${T('It was')}${E.colon()}<b>${q.m.label}</b>${q.m.sub ? ' (' + (typeof q.m.sub === 'string' ? q.m.sub : E.tn(q.m.sub)) + ')' : ''}`;
+      const r = q.rec;
+      if (!r) return head;
+      return head + `<br><span class="muted">${esc(r.c)}${E.colon()}<i>${esc(r.t)}</i>${r.p ? ' · ' + esc(r.p) : ''} · ${esc(r.l)} · ` +
+        `<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(r.n)}" target="_blank" rel="noopener">${esc(T('Source: Wikimedia Commons'))}</a></span>`;
+    },
     settings(el, rerun) {
       el.append(E.selectField(T('Answer with'), cfg.sign, [{ v: 'modern', l: T('time signatures') }, { v: 'mens', l: T('mensuration signs (O, C, ⊙, C·)') }], v => { cfg.sign = v; save(); rerun(); }));
+      if (cfg.sign !== 'mens') el.append(
+        E.selectField(T('Examples'), cfg.src, [{ v: 'real', l: T('real recordings') }, { v: 'both', l: T('both') }, { v: 'synth', l: T('synthetic examples') }], v => { cfg.src = v; save(); rerun(); }),
+        h('p', { class: 'note' }, T('Real recordings come from Wikimedia Commons (public domain, CC0, CC BY or CC BY-SA); the answer names the piece and the performers. Metres without a recording, and the mensuration signs, are always played with the synthetic examples.')));
       if (cfg.sign !== 'mens') el.append(h('div', { class: 'sethead' }, T('Time signatures')),
         E.chips(METRES.map(m => ({ id: m.id, label: m.label + (m.sub ? ' (' + m.sub + ')' : ''), on: cfg.on.includes(m.id) })), (id, on) => {
           cfg.on = METRES.map(m => m.id).filter(x => x === id ? on : cfg.on.includes(x)); if (!cfg.on.length) cfg.on = ['34', '44']; save(); rerun();
@@ -101,9 +155,10 @@
     id: 'metre', num: 'IX', title: 'Metre',
     desc: 'Hear a few bars and name the metre: duple, triple, compound and irregular time, or the mensuration signs of Renaissance music.',
     meta: '9 time signatures · 4 mensuration signs',
-    lede: 'A few bars play, a melody over a bass that changes with each bar. Name the metre. In the settings you can add irregular metres, make the accents subtle, or answer with mensuration signs.',
+    lede: 'A few bars of real music play, from freely licensed recordings. Name the metre. In the settings you can add irregular metres, switch to synthetic examples with a melody over a bass, or answer with mensuration signs.',
     icon: () => '<svg viewBox="0 0 150 90" class="score"><text x="40" y="44" font-size="36" text-anchor="middle">6</text><text x="40" y="78" font-size="36" text-anchor="middle">8</text><text x="105" y="66" font-size="46" text-anchor="middle">⊙</text></svg>',
     spec,
-    mount(box) { box.classList.add('quiz'); E.quiz(spec, box); }
+    mount(box) { box.classList.add('quiz'); E.quiz(spec, box); },
+    leave() { stopRec(); }
   });
 })();
