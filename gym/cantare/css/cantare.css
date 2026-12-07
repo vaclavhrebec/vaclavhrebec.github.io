@@ -48,7 +48,7 @@ svg { display: block; }
 .drawer-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 .drawer-head input { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); }
 .x { border: 0; background: none; font-size: 24px; line-height: 1; color: var(--soft); display: none; }
-.stage { flex: 1; min-width: 0; overflow: auto; padding: 18px clamp(12px, 3vw, 40px) 28px; position: relative; scroll-behavior: smooth; }
+.stage { flex: 1; min-width: 0; overflow: auto; padding: 18px clamp(8px, 1.2vw, 24px) 28px; position: relative; scroll-behavior: smooth; }
 
 /* library */
 .tree { overflow: auto; padding: 6px 0 24px; flex: 1; }
@@ -68,7 +68,7 @@ svg { display: block; }
 .tree .more { margin: 8px 14px; font-size: 12px; color: var(--soft); }
 
 /* piece */
-.piece-head { max-width: 62rem; margin: 0 auto 10px; }
+.piece-head { max-width: none; margin: 0 0 10px; }
 .trail { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
 .piece-head h2 { margin: 2px 0 4px; font: 400 clamp(22px, 3vw, 32px)/1.2 var(--serif); }
 .titlerow { display: flex; align-items: center; gap: 6px; }
@@ -78,7 +78,7 @@ svg { display: block; }
 .hacek[aria-expanded="true"] svg { transform: rotate(180deg); }
 .piece-head .note[hidden] { display: none; }
 .piece-head .note { margin: 0; color: var(--soft); font: 15px/1.5 var(--serif); max-width: 46rem; }
-.paper { max-width: 62rem; margin: 0 auto; padding: 8px clamp(4px, 1vw, 12px) 22px; color: var(--note); }
+.paper { max-width: none; margin: 0; padding: 8px clamp(2px, .5vw, 8px) 22px; color: var(--note); }
 .sys { margin: 0 0 14px; }
 .system { max-width: none; overflow: visible; }
 .system .staffline { stroke: var(--staff); stroke-width: .085; fill: none; }
@@ -103,7 +103,7 @@ body:not(.nohl) .system .note.on { color: var(--hl); }
 body:not(.nohl) .system .note.on .hollow { stroke-width: .24; }
 
 /* choir book */
-.book { border-color: var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 0; max-width: 78rem; margin: 0 auto; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--raised); box-shadow: var(--shadow); color: var(--note); }
+.book { border-color: var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 0; max-width: none; margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--raised); box-shadow: var(--shadow); color: var(--note); }
 .book .pane { padding: 14px 16px 10px; min-height: 140px; position: relative; }
 .book .pane:nth-child(1), .book .pane:nth-child(3) { border-right: 1px solid var(--line); }
 .book .pane:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
