@@ -42,10 +42,13 @@ export function createMic(getCtx) {
     const ctx = getCtx();
     if (!ctx || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return 'unsupported';
     m.busy = true;
+    /* iPhone Safari: audio.js puts the page in the 'playback' category so the silent switch does not mute it, but that category
+       refuses the microphone ("audio session category is not compatible with audio capture"); switch for as long as the mic is open */
+    try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) { /* older Safari */ }
     try {
       /* the raw microphone: echo cancelling and noise suppression bend a sung tone; the organ is taken out here instead */
       m.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-    } catch (e) { m.busy = false; return e && e.name === 'NotAllowedError' ? 'blocked' : 'unsupported'; }
+    } catch (e) { m.busy = false; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e2) { /* ignore */ } return e && e.name === 'NotAllowedError' ? 'blocked' : 'unsupported'; }
     m.busy = false;
     const src = ctx.createMediaStreamSource(m.stream);
     const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 55; hp.Q.value = .7;
@@ -76,6 +79,7 @@ export function createMic(getCtx) {
     if (m.recording) m.endTake();
     m.nodes.forEach(n => { try { n.disconnect(); } catch (e) { /* ignore */ } });
     if (m.stream) m.stream.getTracks().forEach(t => t.stop());
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* ignore */ }
     m.stream = null; m.nodes = []; m.notch = []; m.shown = null; m.snap = null;
     if (m.onFrame) m.onFrame(null, 0);
   };
