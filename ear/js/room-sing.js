@@ -175,8 +175,11 @@
     const ctx = E.audio.get();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { st.msg = 'This browser cannot use the microphone here.'; return false; }
     let stream;
+    /* iPad/iPhone Safari: the 'playback' session refuses the microphone; switch for as long as it is open */
+    try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) { /* older browsers */ }
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
-    catch (e) { st.msg = e && e.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it for this site, then press Start again.' : 'No microphone could be opened.'; return false; }
+    catch (e) {
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e2) { /* ignore */ } st.msg = e && e.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it for this site, then press Start again.' : 'No microphone could be opened.'; return false; }
     const src = ctx.createMediaStreamSource(stream);
     const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 55; hp.Q.value = .7;
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400; lp.Q.value = .6;   /* tilts the voice towards its fundamental */
@@ -192,6 +195,7 @@
     mic.on = false;
     mic.nodes.forEach(n => { try { n.disconnect(); } catch (e) {} });
     if (mic.stream) mic.stream.getTracks().forEach(t => t.stop());
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* ignore */ }
     mic.stream = null; mic.nodes = []; mic.an = null;
   }
   /* one reading: {f, clarity} or null (silence, noise) */

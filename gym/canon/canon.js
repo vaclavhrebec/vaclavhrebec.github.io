@@ -182,6 +182,7 @@ let ctx = null, node = null, master = null, metroBus = null, src = null, stream 
 const status = (t, err) => { const s = $('status'); s.textContent = t || ''; s.className = err ? 'err' : ''; };
 async function ensureAudio() {
   if (!ctx) {
+    audioSessionType('play-and-record');
     const AC = window.AudioContext || window.webkitAudioContext;
     ctx = new AC({ latencyHint: 'interactive' });
     const url = URL.createObjectURL(new Blob([$('worklet').textContent], { type: 'application/javascript' }));
@@ -198,14 +199,28 @@ async function ensureAudio() {
   if (ctx.state !== 'running') await ctx.resume();
   applyVolumes(); sendConfig();
 }
+/* iPad/iPhone Safari: a page that only plays sound sits in the 'playback' audio session, which refuses the microphone
+   ("audio session category is not compatible with audio capture"), above all with Bluetooth headphones;
+   so the page asks for 'play-and-record' for as long as the microphone is open, and returns to 'playback' afterwards */
+function audioSessionType(t) { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) { /* older browsers */ } }
 async function openMic() {
   closeMic();
-  stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: S.speakers, noiseSuppression: false, autoGainControl: false, channelCount: 1 } });
+  const want = { audio: { echoCancellation: S.speakers, noiseSuppression: false, autoGainControl: false, channelCount: 1 } };
+  audioSessionType('play-and-record');
+  try { stream = await navigator.mediaDevices.getUserMedia(want); }
+  catch (e) {
+    if (e && e.name === 'NotAllowedError') { audioSessionType('playback'); throw e; }
+    /* the session may still be switching (Bluetooth headset changing profile): wait a moment and try once more, with plainer constraints */
+    audioSessionType('play-and-record');
+    await new Promise(r => setTimeout(r, 400));
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e2) { audioSessionType('playback'); throw e2; }
+  }
   src = ctx.createMediaStreamSource(stream); src.connect(node);
 }
 function closeMic() {
   if (src) { try { src.disconnect(); } catch (e) { /* ignore */ } src = null; }
-  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; audioSessionType('playback'); }
 }
 function sendConfig() {
   if (!node) return;
@@ -256,7 +271,7 @@ async function start() {
     status(S.speakers ? 'Listening. With speakers, keep the volume low.' : `Listening. Sing one note every ${UNIT_NAME[S.unit]}.`);
     render(true); liveRules();
   } catch (e) {
-    status(e && e.name === 'NotAllowedError' ? 'The microphone was not allowed. Allow it in the browser and try again.' : 'Could not start: ' + (e.message || e), true);
+    status(e && e.name === 'NotAllowedError' ? 'The microphone was not allowed. Allow it in the browser and try again.' : 'Could not start the microphone. Close other apps that use it, reconnect the headphones and try again. (' + (e.message || e) + ')', true);
     stop();
   }
 }
