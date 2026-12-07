@@ -154,7 +154,7 @@
   },
 
   html: {
-    lede: 'Jak se dvanáct tónů oktávy ladilo od středověku po dnešek. Poslechněte si stupnice a akordy v každém systému, porovnejte je, zpívejte k nim – a naučte se je sami ladit.',
+    lede: 'Jak se ladily stupnice a intervaly od středověku po dnešek. Poslechněte si stupnice a akordy v každém systému, porovnejte je, zpívejte k nim – a naučte se je sami ladit.',
     intro: 'Čisté kvinty (3:2) a čisté velké tercie (5:4) spolu na klaviatuře žít nemohou. Dvanáct čistých kvint přesáhne sedm oktáv o <em>pythagorejské koma</em>; čtyři čisté kvinty přesáhnou čistou velkou tercii (plus dvě oktávy) o <em>syntonické koma</em>. Každý ladicí systém na této stránce je rozhodnutím, kam tyto malé zbytky uložit – do jediné nepoužitelné „vlčí“ kvinty, rovnoměrně do všech kvint, nebo nerovnoměrně, takže některé tóniny znějí sladčeji než jiné.',
     eulerH: 'Eulerova mřížka (Tonnetz)',
     euler1: 'Ve svém spise <em>Tentamen novae theoriae musicae</em> (1739) nakreslil Leonhard Euler tóny čistého ladění jako síť: jeden směr násobí třemi (čisté kvinty), druhý pěti (čisté velké tercie). V 19. století z ní Arthur von Oettingen a Hugo Riemann vytvořili <em>Tonnetz</em> a dnešní neoriemannovská teorie jím popisuje pohyb akordů: překlopíme-li trojúhelník přes jednu z jeho stran, dva tóny zůstanou a třetí se posune o krok.',

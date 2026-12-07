@@ -40,7 +40,7 @@
       'always': 'immer', 'beats per minute': 'Schläge pro Minute', 'both': 'beides', 'clear: strong beats are louder': 'deutlich: schwere Zählzeiten sind lauter',
       'from level 6': 'ab Stufe 6', 'major only': 'nur Dur', 'mensuration signs (O, C, ⊙, C·)': 'Mensurzeichen (O, C, ⊙, C·)', 'minor only': 'nur Moll',
       'never: notes only': 'nie: nur Tonhöhen', 'no sharps or flats': 'ohne Vorzeichen', 'subtle: only the bass and the harmony show the bar': 'dezent: nur Bass und Harmonie zeigen den Takt',
-      'time signatures': 'Taktarten', 'up to 2 sharps or flats': 'bis 2 Vorzeichen', 'up to 4 sharps or flats': 'bis 4 Vorzeichen',
+      'time signatures': 'Taktarten', 'up to 2 sharps or flats': 'bis 2 Vorzeichen', 'up to 4 sharps or flats': 'bis 4 Vorzeichen', 'all key signatures, equally likely': 'alle Vorzeichen, gleich wahrscheinlich',
       '{n} cadences and models · four voices': '{n} Kadenzen und Modelle · vierstimmig', '{n} minutes from all rooms': '{n} Minuten aus allen Räumen', '{n} minutes': '{n} Minuten',
       '{n} of {m} notes right.': '{n} von {m} Noten richtig.', '{ok} of {n} right ({p} %).': '{ok} von {n} richtig ({p} %).',
       'Answer with': 'Antworten mit', 'Metre': 'Taktart', 'Clefs': 'Schlüssel', 'Rhythm': 'Rhythmus', 'Tempo': 'Tempo', 'Level': 'Stufe'
@@ -83,7 +83,7 @@
       'always': 'toujours', 'beats per minute': 'pulsations par minute', 'both': 'les deux', 'clear: strong beats are louder': 'nets : les temps forts sont plus forts',
       'from level 6': 'à partir du niveau 6', 'major only': 'majeur seulement', 'mensuration signs (O, C, ⊙, C·)': 'signes de mensuration (O, C, ⊙, C·)', 'minor only': 'mineur seulement',
       'never: notes only': 'jamais : hauteurs seulement', 'no sharps or flats': 'sans altérations', 'subtle: only the bass and the harmony show the bar': 'discrets : seules la basse et l’harmonie marquent la mesure',
-      'time signatures': 'chiffres de mesure', 'up to 2 sharps or flats': 'jusqu’à 2 altérations', 'up to 4 sharps or flats': 'jusqu’à 4 altérations',
+      'time signatures': 'chiffres de mesure', 'up to 2 sharps or flats': 'jusqu’à 2 altérations', 'up to 4 sharps or flats': 'jusqu’à 4 altérations', 'all key signatures, equally likely': 'toutes les armures, à probabilité égale',
       '{n} cadences and models · four voices': '{n} cadences et modèles · à quatre voix', '{n} minutes from all rooms': '{n} minutes de toutes les salles', '{n} minutes': '{n} minutes',
       '{n} of {m} notes right.': '{n} notes justes sur {m}.', '{ok} of {n} right ({p} %).': '{ok} justes sur {n} ({p} %).',
       'Answer with': 'Répondre par', 'Metre': 'Mesure', 'Clefs': 'Clés', 'Rhythm': 'Rythme', 'Tempo': 'Tempo', 'Level': 'Niveau'
@@ -126,7 +126,7 @@
       'always': 'vždy', 'beats per minute': 'dob za minutu', 'both': 'obojí', 'clear: strong beats are louder': 'zřetelné: těžké doby jsou hlasitější',
       'from level 6': 'od úrovně 6', 'major only': 'jen dur', 'mensuration signs (O, C, ⊙, C·)': 'menzurní znaky (O, C, ⊙, C·)', 'minor only': 'jen moll',
       'never: notes only': 'nikdy: jen výšky tónů', 'no sharps or flats': 'bez předznamenání', 'subtle: only the bass and the harmony show the bar': 'nenápadné: takt ukazuje jen bas a harmonie',
-      'time signatures': 'taktové označení', 'up to 2 sharps or flats': 'do 2 křížků nebo béček', 'up to 4 sharps or flats': 'do 4 křížků nebo béček',
+      'time signatures': 'taktové označení', 'up to 2 sharps or flats': 'do 2 křížků nebo béček', 'up to 4 sharps or flats': 'do 4 křížků nebo béček', 'all key signatures, equally likely': 'všechna předznamenání, stejně pravděpodobná',
       '{n} cadences and models · four voices': '{n} kadencí a modelů · čtyřhlas', '{n} minutes from all rooms': '{n} minut ze všech místností', '{n} minutes': '{n} minut',
       '{n} of {m} notes right.': 'Správně {n} z {m} not.', '{ok} of {n} right ({p} %).': 'Správně {ok} z {n} ({p} %).',
       'Answer with': 'Odpovídat', 'Metre': 'Takt', 'Clefs': 'Klíče', 'Rhythm': 'Rytmus', 'Tempo': 'Tempo', 'Level': 'Úroveň'

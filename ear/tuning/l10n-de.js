@@ -155,7 +155,7 @@
   },
 
   html: {
-    lede: 'Wie die zwölf Töne der Oktave vom Mittelalter bis heute gestimmt wurden. Hören Sie Tonleitern und Akkorde in jedem System, vergleichen Sie, singen Sie dazu – und lernen Sie, sie selbst zu stimmen.',
+    lede: 'Wie Tonleitern und Intervalle vom Mittelalter bis heute gestimmt wurden. Hören Sie Tonleitern und Akkorde in jedem System, vergleichen Sie, singen Sie dazu – und lernen Sie, sie selbst zu stimmen.',
     intro: 'Reine Quinten (3:2) und reine große Terzen (5:4) vertragen sich auf einer Klaviatur nicht. Zwölf reine Quinten übersteigen sieben Oktaven um das <em>pythagoreische Komma</em>; vier reine Quinten übersteigen eine reine große Terz (plus zwei Oktaven) um das <em>syntonische Komma</em>. Jedes Stimmungssystem auf dieser Seite ist eine Entscheidung darüber, wohin diese kleinen Reste kommen – in eine einzige unbrauchbare „Wolfsquinte“, gleichmäßig in alle Quinten oder ungleichmäßig, sodass manche Tonarten süßer klingen als andere.',
     eulerH: 'Das Euler-Gitter (Tonnetz)',
     euler1: 'In seinem <em>Tentamen novae theoriae musicae</em> (1739) zeichnete Leonhard Euler die Töne der reinen Stimmung als Netz: Die eine Richtung multipliziert mit 3 (reine Quinten), die andere mit 5 (reine große Terzen). Im 19. Jahrhundert machten Arthur von Oettingen und Hugo Riemann daraus das <em>Tonnetz</em>, und heute beschreibt die neo-Riemannsche Theorie damit, wie sich Akkorde bewegen: Klappt man ein Dreieck über eine seiner Kanten, bleiben zwei Töne liegen und der dritte bewegt sich um einen Schritt.',

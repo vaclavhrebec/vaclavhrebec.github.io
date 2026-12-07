@@ -154,7 +154,7 @@
   },
 
   html: {
-    lede: 'Comment les douze notes de l’octave ont été accordées du Moyen Âge à nos jours. Écoutez gammes et accords dans chaque système, comparez-les, chantez avec eux – et apprenez à les accorder vous-même.',
+    lede: 'Comment les gammes et les intervalles ont été accordés du Moyen Âge à nos jours. Écoutez gammes et accords dans chaque système, comparez-les, chantez avec eux – et apprenez à les accorder vous-même.',
     intro: 'Quintes pures (3:2) et tierces majeures pures (5:4) ne peuvent cohabiter sur un clavier. Douze quintes pures dépassent sept octaves du <em>comma pythagoricien</em> ; quatre quintes pures dépassent une tierce majeure pure (plus deux octaves) du <em>comma syntonique</em>. Chaque système d’accord de cette page est une décision sur l’endroit où loger ces petits restes – dans une seule quinte « du loup » inutilisable, également dans toutes les quintes, ou inégalement, de sorte que certaines tonalités soient plus douces que d’autres.',
     eulerH: 'Le réseau d’Euler (Tonnetz)',
     euler1: 'Dans son <em>Tentamen novae theoriae musicae</em> (1739), Leonhard Euler représenta les notes de l’intonation juste comme un réseau : une direction multiplie par 3 (quintes pures), l’autre par 5 (tierces majeures pures). Au XIXe siècle, Arthur von Oettingen et Hugo Riemann en firent le <em>Tonnetz</em>, et la théorie néo-riemannienne s’en sert aujourd’hui pour décrire le mouvement des accords : basculer un triangle sur l’un de ses côtés garde deux notes et déplace la troisième d’un degré.',

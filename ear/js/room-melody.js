@@ -17,12 +17,14 @@
     dorian: { en: 'Dorian', de: 'dorisch', fr: 'dorien', cs: 'dórský' }, phrygian: { en: 'Phrygian', de: 'phrygisch', fr: 'phrygien', cs: 'frygický' },
     lydian: { en: 'Lydian', de: 'lydisch', fr: 'lydien', cs: 'lydický' }, mixolydian: { en: 'Mixolydian', de: 'mixolydisch', fr: 'mixolydien', cs: 'mixolydický' }
   };
-  // [tonic letter, alteration, mode, fifths]
-  const KEYS = [
-    [0, 0, 'major', 0], [4, 0, 'major', 1], [3, 0, 'major', -1], [1, 0, 'major', 2], [6, -1, 'major', -2], [5, 0, 'major', 3], [2, -1, 'major', -3], [2, 0, 'major', 4], [5, -1, 'major', -4],
-    [5, 0, 'minor', 0], [2, 0, 'minor', 1], [1, 0, 'minor', -1], [6, 0, 'minor', 2], [4, 0, 'minor', -2], [3, 1, 'minor', 3], [0, 0, 'minor', -3], [0, 1, 'minor', 4], [3, 0, 'minor', -4],
-    [1, 0, 'dorian', 0], [4, 0, 'dorian', -1], [2, 0, 'phrygian', 0], [5, 0, 'phrygian', -1], [4, 0, 'mixolydian', 0], [0, 0, 'mixolydian', -1], [3, 0, 'lydian', 0]
-  ].map(k => ({ l: k[0], a: k[1], mode: k[2], fifths: k[3] }));
+  /* Any mode can stand on any key signature from seven flats to seven sharps. On the line of fifths
+     (F C G D A E B, then F♯ …) the tonic of a mode lies a fixed distance from the major tonic. */
+  const MODE_SHIFT = { major: 0, minor: 3, dorian: 2, phrygian: 4, lydian: -1, mixolydian: 1 };
+  const FIFTH_LETTERS = [3, 0, 4, 1, 5, 2, 6];             // F C G D A E B as letters (C = 0 … B = 6)
+  function keyOf(mode, fifths) {
+    const p = fifths + MODE_SHIFT[mode] + 1;
+    return { l: FIFTH_LETTERS[((p % 7) + 7) % 7], a: Math.floor(p / 7), mode, fifths };
+  }
   const LEVELS = [
     { n: 4, steps: 1, modes: ['major'], name: 'Steps' },
     { n: 5, steps: 2, modes: ['major'], name: 'Thirds' },
@@ -38,7 +40,8 @@
   const CLEF_NAME = { treble: { en: 'treble', de: 'Violinschlüssel', fr: 'clé de sol', cs: 'houslový' }, bass: { en: 'bass', de: 'Bassschlüssel', fr: 'clé de fa', cs: 'basový' },
     alto: { en: 'alto (C3)', de: 'Alt (C3)', fr: 'ut 3', cs: 'altový (C3)' }, tenor: { en: 'tenor (C4)', de: 'Tenor (C4)', fr: 'ut 4', cs: 'tenorový (C4)' }, soprano: { en: 'soprano (C1)', de: 'Sopran (C1)', fr: 'ut 1', cs: 'sopránový (C1)' } };
 
-  const cfg = Object.assign({ level: 0, clefs: ['treble'], keys: 2, rhythm: 'level', bpm: 80, ref: true }, E.load('cfg.melody', {}));
+  const cfg = Object.assign({ level: 0, clefs: ['treble'], keys: 7, rhythm: 'level', bpm: 80, ref: true }, E.load('cfg.melody', {}));
+  if (cfg.keyv !== 2) { cfg.keys = 7; cfg.keyv = 2; E.save('cfg.melody', cfg); }   // once: all key signatures equally likely by default
   const save = () => E.save('cfg.melody', cfg);
   const stats = E.load('stats.melody', { n: 0, ok: 0, notes: 0, notesOk: 0 });
 
@@ -78,10 +81,10 @@
   }
   function makeMelody() {
     const L = LEVELS[cfg.level];
-    const modes = L.modes;
-    let keys = KEYS.filter(k => modes.includes(k.mode) && Math.abs(k.fifths) <= cfg.keys);
-    if (!keys.length) keys = KEYS.filter(k => k.fifths === 0 && modes.includes(k.mode));
-    const key = E.pick(keys);
+    // the mode and the key signature are drawn independently, each with equal probability:
+    // F major and F♯ major (or any other pair) are exactly as likely
+    const range = Math.max(0, Math.min(7, +cfg.keys));
+    const key = keyOf(E.pick(L.modes), E.rand(2 * range + 1) - range);
     let rh = null;
     if (rhythmOn()) for (let k = 0; k < 60; k++) { rh = makeRhythm(L.n); if (rh.durs.length >= L.n - 2 && rh.durs.length <= L.n + 3) break; }
     const n = rh ? rh.durs.length : L.n;
@@ -113,15 +116,23 @@
       const fin = ks[n - 1];
       if (((fin % 7) + 7) % 7 !== 0 || Math.abs(ks[n - 1] - ks[n - 2]) !== 1) continue;
       let notes = ks.map(k => scalePitch(key, k, 4));
-      // the leading note in minor before the final
-      if (key.mode === 'minor') notes.forEach((p, i) => { if (i < n - 1 && ((ks[i] % 7) + 7) % 7 === 6 && ks[i + 1] === ks[i] + 1) notes[i] = Object.assign({}, p, { a: p.a + 1 }); });
+      // Only ♭ ♮ ♯ can be written, so an alteration that would make a double sharp or flat is not used.
+      let dbl = false;
+      const alter = (i, da, needed) => {
+        const a = notes[i].a + da;
+        if (Math.abs(a) > 1) { if (needed) dbl = true; return; }
+        notes[i] = Object.assign({}, notes[i], { a });
+      };
+      // the leading note in minor before the final (in a key where it would need a double sharp, this melody is dropped)
+      if (key.mode === 'minor') notes.forEach((p, i) => { if (i < n - 1 && ((ks[i] % 7) + 7) % 7 === 6 && ks[i + 1] === ks[i] + 1) alter(i, 1, true); });
       // chromatic neighbours: the raised fourth below the fifth, the lowered seventh above the sixth
       if (L.chrom) notes.forEach((p, i) => {
         if (i === 0 || i >= n - 1) return;
         const d0 = ((ks[i] % 7) + 7) % 7;
-        if (d0 === 3 && ks[i + 1] === ks[i] + 1 && Math.random() < .6) notes[i] = Object.assign({}, p, { a: p.a + 1 });
-        else if (d0 === 6 && ks[i + 1] === ks[i] - 1 && key.mode === 'major' && Math.random() < .6) notes[i] = Object.assign({}, p, { a: p.a - 1 });
+        if (d0 === 3 && ks[i + 1] === ks[i] + 1 && Math.random() < .6) alter(i, 1, false);
+        else if (d0 === 6 && ks[i + 1] === ks[i] - 1 && key.mode === 'major' && Math.random() < .6) alter(i, -1, false);
       });
+      if (dbl) continue;
       // no augmented or diminished leaps (tritones, augmented seconds) before the chromatic levels
       let bad = false;
       for (let i = 1; i < n && !bad; i++) {
@@ -370,7 +381,7 @@
       cfg.clefs = CLEFS.filter(c => c === id ? on : cfg.clefs.includes(c)); if (!cfg.clefs.length) cfg.clefs = ['treble']; save();
     }));
     sb.append(
-      E.selectField(T('Keys'), cfg.keys, [{ v: 0, l: T('no sharps or flats') }, { v: 2, l: T('up to 2 sharps or flats') }, { v: 4, l: T('up to 4 sharps or flats') }], v => { cfg.keys = +v; save(); }),
+      E.selectField(T('Keys'), cfg.keys, [{ v: 0, l: T('no sharps or flats') }, { v: 2, l: T('up to 2 sharps or flats') }, { v: 4, l: T('up to 4 sharps or flats') }, { v: 7, l: T('all key signatures, equally likely') }], v => { cfg.keys = +v; save(); }),
       E.selectField(T('Rhythm'), cfg.rhythm, [{ v: 'level', l: T('from level 6') }, { v: 'never', l: T('never: notes only') }, { v: 'always', l: T('always') }], v => { cfg.rhythm = v; save(); }),
       E.rangeField(T('Tempo'), cfg.bpm, 50, 140, 5, v => v + ' ' + T('beats per minute'), v => { cfg.bpm = v; save(); }),
       E.checkField(T('Play the key chord before the melody'), cfg.ref, v => { cfg.ref = v; save(); }),
