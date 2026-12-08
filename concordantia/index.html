@@ -161,6 +161,7 @@ function repoLinks(w){
   const roman=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
   const out=w.tml.map((k,i)=>`<a class="direct" href="${TML_LINK(k)}" target="_blank" rel="noopener">TML${w.tml.length>1?" "+(roman[i]||i+1):""} ↗</a>`);
   const q=w.q;
+  if(w.u) out.push(`<a class="direct" href="${esc(w.u)}" target="_blank" rel="noopener">${w.u.includes("imslp.org")?"IMSLP":"Internet Archive"}: this work ↗</a>`);
   out.push(`<a href="https://imslp.org/index.php?search=${enc(q)}" target="_blank" rel="noopener">IMSLP</a>`);
   out.push(`<a href="https://gallica.bnf.fr/services/engine/search/sru?operation=searchRetrieve&version=1.2&query=${enc('(gallica all "'+q+'")')}" target="_blank" rel="noopener">Gallica</a>`);
   out.push(`<a href="https://www.digitale-sammlungen.de/en/search?query=${enc(q)}" target="_blank" rel="noopener">MDZ</a>`);
