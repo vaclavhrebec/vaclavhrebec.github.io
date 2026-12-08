@@ -31,9 +31,9 @@ a{color:var(--gold)}
 <script src="/palette.js"></script>
 </head>
 <body>
-<nav class="sitenav" aria-label="Václav Hřebec's website"><a href="../">&#8592; Václav Hřebec</a></nav>
+<nav class="sitenav" aria-label="Václav Hřebec's website"><a href="../">&#8592; Václav Hřebec</a><span class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="de" aria-pressed="false">DE</button><button data-lang="fr" aria-pressed="false">FR</button><button data-lang="cs" aria-pressed="false">CS</button></span></nav>
 <div id="app"></div>
-<footer class="sitefoot"><span>© 2026 Václav Hřebec · Online since 6 December 2026 · <a href="../">vaclavhrebec.ch</a></span></footer>
+<footer class="sitefoot"><span id="foot">© 2026 Václav Hřebec · Online since 6 December 2026 · <a href="../">vaclavhrebec.ch</a></span></footer>
 
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:16px 16px 120px}
@@ -153,6 +153,9 @@ h1{font:600 44px/1 var(--serif);letter-spacing:.04em;margin:8px 0 4px}
 .ft-row .ft-btns svg{opacity:1}
 .ft-row{color:var(--ink)}.ft-row .q{color:var(--ink)}.ft-row .s{color:var(--soft)}
 .sitefoot,.sitefoot a{color:var(--ink)}
+.sitenav .lang{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;font-style:normal}
+.sitenav .lang button{font:500 .74rem/1 var(--sans);letter-spacing:.05em;color:var(--muted);background:none;border:0;border-radius:999px;padding:.4rem .6rem;cursor:pointer}
+.sitenav .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 </style>
 
 <script>
@@ -162,6 +165,37 @@ const PIECES=[{"id": 0, "k": "music", "c": "Anonymous (Gregorian chant)", "w": "
 (function(){
 "use strict";
 const $app=document.getElementById('app');
+/* ---------- language: shared with the rest of the site (localStorage 'lang', ?lang=); texts of the pieces come from i18n/<lang>.js ---------- */
+const LANGS=['en','de','fr','cs'], UI_DICT={"Saecula — a chronology game, from the Ice Age to today": ["Saecula — ein Chronologiespiel von der Eiszeit bis heute", "Saecula — un jeu de chronologie, de l’âge glaciaire à nos jours", "Saecula — chronologická hra od doby ledové po dnešek"], "Saecula: place music, treatises, events, paintings, sculptures and buildings in chronological order, from the Ice Age to today. A game by Václav Hřebec.": ["Saecula: Ordnen Sie Musik, Traktate, Ereignisse, Gemälde, Skulpturen und Bauwerke in zeitlicher Reihenfolge, von der Eiszeit bis heute. Ein Spiel von Václav Hřebec.", "Saecula : placez musiques, traités, événements, peintures, sculptures et édifices dans l’ordre chronologique, de l’âge glaciaire à nos jours. Un jeu de Václav Hřebec.", "Saecula: seřaďte hudbu, traktáty, události, obrazy, sochy a stavby chronologicky, od doby ledové po dnešek. Hra Václava Hřebce."], "6 December 2026": ["6. Dezember 2026", "6 décembre 2026", "6. prosince 2026"], "Antiquity & prehistory": ["Antike und Vorgeschichte", "Antiquité et préhistoire", "Starověk a pravěk"], "Medieval": ["Mittelalter", "Moyen Âge", "Středověk"], "Renaissance": ["Renaissance", "Renaissance", "Renesance"], "Baroque": ["Barock", "Baroque", "Baroko"], "Classical": ["Klassik", "Classicisme", "Klasicismus"], "Romantic": ["Romantik", "Romantisme", "Romantismus"], "Modern": ["Moderne", "Époque moderne", "Moderna"], "Apprentice": ["Lehrling", "Apprenti", "Učeň"], "Cantor": ["Kantor", "Cantor", "Kantor"], "Maestro": ["Maestro", "Maestro", "Maestro"], "Magister": ["Magister", "Magister", "Magistr"], "Doctor": ["Doktor", "Docteur", "Doktor"], "Music": ["Musik", "Musique", "Hudba"], "Music treatise": ["Musiktraktat", "Traité de musique", "Hudební traktát"], "Treatise": ["Traktat", "Traité", "Traktát"], "Event": ["Ereignis", "Événement", "Událost"], "Painting": ["Gemälde", "Peinture", "Malba"], "Sculpture": ["Skulptur", "Sculpture", "Socha"], "Architecture": ["Architektur", "Architecture", "Architektura"], "Works from chant to today; 30 s of audio for some": ["Werke vom Choral bis heute; bei manchen 30 s Audio", "Œuvres du chant grégorien à aujourd’hui ; 30 s d’audio pour certaines", "Skladby od chorálu po dnešek; u některých 30 s zvuku"], "Medieval to modern writings on music": ["Schriften über Musik vom Mittelalter bis zur Gegenwart", "Écrits sur la musique, du Moyen Âge à nos jours", "Spisy o hudbě od středověku po současnost"], "Famous books on science, law, philosophy": ["Berühmte Bücher über Wissenschaft, Recht, Philosophie", "Livres célèbres de science, de droit, de philosophie", "Slavné knihy o vědě, právu, filozofii"], "Battles, councils, discoveries": ["Schlachten, Konzile, Entdeckungen", "Batailles, conciles, découvertes", "Bitvy, koncily, objevy"], "Illuminations, panels, canvases": ["Buchmalereien, Tafelbilder, Leinwände", "Enluminures, panneaux, toiles", "Iluminace, desky, plátna"], "Statues, reliefs, monuments": ["Statuen, Reliefs, Denkmäler", "Statues, reliefs, monuments", "Sochy, reliéfy, pomníky"], "Cathedrals, palaces, bridges, towers": ["Kathedralen, Paläste, Brücken, Türme", "Cathédrales, palais, ponts, tours", "Katedrály, paláce, mosty, věže"], "tap ▶ to hear it again": ["▶ antippen, um es nochmals zu hören", "touchez ▶ pour l’écouter à nouveau", "klepnutím na ▶ si ji poslechnete znovu"], "Play excerpt": ["Ausschnitt abspielen", "Écouter l’extrait", "Přehrát ukázku"], "Play or stop the excerpt": ["Ausschnitt abspielen oder anhalten", "Lire ou arrêter l’extrait", "Přehrát nebo zastavit ukázku"], "Free play": ["Freies Spiel", "Jeu libre", "Volná hra"], "Lives": ["Leben", "Vies", "Životy"], "Finish": ["Beenden", "Terminer", "Ukončit"], "Correct": ["Richtig", "Correct", "Správně"], "Time’s up": ["Zeit abgelaufen", "Temps écoulé", "Čas vypršel"], "Not quite": ["Nicht ganz", "Pas tout à fait", "Ne tak docela"], ". It belongs here in the timeline.": [". Es gehört an diese Stelle der Zeitleiste.", ". Elle a sa place ici dans la frise.", ". Patří sem na časové ose."], "Unidentified": ["Unbekannt", "Non identifié", "Neznámé"], "Unlimited listens": ["Unbegrenzt anhören", "Écoutes illimitées", "Neomezený poslech"], "Listens left": ["Verbleibende Wiedergaben", "Écoutes restantes", "Zbývající poslechy"], "where does this piece belong?": ["wo gehört dieses Stück hin?", "où se place cette pièce ?", "kam tento kus patří?"], "when does it belong?": ["wann gehört sie hin?", "à quelle époque ?", "kam patří v čase?"], "Timeline · earlier ↑ later ↓": ["Zeitleiste · früher ↑ später ↓", "Frise · plus tôt ↑ plus tard ↓", "Časová osa · dříve ↑ později ↓"], "▸ place here": ["▸ hier einordnen", "▸ placer ici", "▸ umístit sem"], "Choose a place on the timeline": ["Wählen Sie eine Stelle auf der Zeitleiste", "Choisissez un emplacement sur la frise", "Vyberte místo na časové ose"], "Lock in this place": ["Diese Stelle bestätigen", "Valider cet emplacement", "Potvrdit toto místo"], "See result": ["Ergebnis ansehen", "Voir le résultat", "Zobrazit výsledek"], "Next card": ["Nächste Karte", "Carte suivante", "Další karta"], "Every piece placed": ["Alle Stücke eingeordnet", "Toutes les pièces placées", "Všechny kusy zařazeny"], "Game over": ["Spiel zu Ende", "Partie terminée", "Konec hry"], "Your timeline": ["Ihre Zeitleiste", "Votre frise", "Vaše časová osa"], "Play again": ["Nochmals spielen", "Rejouer", "Hrát znovu"], "Settings": ["Einstellungen", "Réglages", "Nastavení"], "Recordings & credits": ["Aufnahmen und Nachweise", "Enregistrements et crédits", "Nahrávky a poděkování"], "tap ▶ to listen": ["▶ antippen zum Hören", "touchez ▶ pour écouter", "klepnutím na ▶ poslech"], "Recordings": ["Aufnahmen", "Enregistrements", "Nahrávky"], "All audio comes from Wikimedia Commons, edited down to short excerpts. Thanks to the performers and uploaders.": ["Alle Aufnahmen stammen von Wikimedia Commons und wurden auf kurze Ausschnitte gekürzt. Dank an die Interpreten und die Hochladenden.", "Tous les enregistrements proviennent de Wikimedia Commons et ont été réduits à de courts extraits. Merci aux interprètes et aux contributeurs.", "Všechny nahrávky pocházejí z Wikimedia Commons a jsou zkráceny na krátké ukázky. Děkujeme interpretům i těm, kdo je nahráli."], "licence on the file page": ["Lizenz auf der Dateiseite", "licence sur la page du fichier", "licence na stránce souboru"], "Back": ["Zurück", "Retour", "Zpět"], "Place music, treatises, events and artworks in time, from the Ice Age to today.": ["Ordnen Sie Musik, Traktate, Ereignisse und Kunstwerke zeitlich ein, von der Eiszeit bis heute.", "Placez musiques, traités, événements et œuvres d’art dans le temps, de l’âge glaciaire à nos jours.", "Zařaďte hudbu, traktáty, události a umělecká díla v čase, od doby ledové po dnešek."], "Each card is a mystery: a treatise, event, painting, sculpture, building or piece of music (with 30 seconds of a real recording where we have one). You start with one dated card on the timeline.": ["Jede Karte ist ein Rätsel: ein Traktat, ein Ereignis, ein Gemälde, eine Skulptur, ein Bauwerk oder ein Musikstück (mit 30 Sekunden einer echten Aufnahme, wo wir eine haben). Sie beginnen mit einer datierten Karte auf der Zeitleiste.", "Chaque carte est une énigme : un traité, un événement, une peinture, une sculpture, un édifice ou une pièce de musique (avec 30 secondes d’un véritable enregistrement lorsque nous en avons un). Vous commencez avec une carte datée sur la frise.", "Každá karta je záhada: traktát, událost, obraz, socha, stavba nebo hudební skladba (s třiceti sekundami skutečné nahrávky, kde ji máme). Začínáte s jednou datovanou kartou na časové ose."], "Decide where the new card falls among the cards already placed, earlier or later. Tap a gap, then lock it in.": ["Entscheiden Sie, wo die neue Karte zwischen den bereits gelegten Karten liegt, früher oder später. Tippen Sie auf eine Lücke und bestätigen Sie dann.", "Décidez où tombe la nouvelle carte parmi celles déjà placées, plus tôt ou plus tard. Touchez un espace, puis validez.", "Rozhodněte, kam nová karta zapadá mezi již položené karty, dříve či později. Klepněte na mezeru a pak ji potvrďte."], "Scored game: right earns points and builds a streak, wrong costs a heart (three in all). Free play has no score and no hearts. Either way the card takes its true place, with links to read or listen more.": ["Wertungsspiel: Richtig bringt Punkte und baut eine Serie auf, falsch kostet ein Herz (insgesamt drei). Das freie Spiel hat weder Punkte noch Herzen. In beiden Fällen nimmt die Karte ihren richtigen Platz ein, mit Links zum Weiterlesen und Weiterhören.", "Partie avec score : une bonne réponse rapporte des points et construit une série, une erreur coûte un cœur (trois en tout). Le jeu libre n’a ni score ni cœurs. Dans les deux cas la carte prend sa vraie place, avec des liens pour en lire ou en écouter davantage.", "Hra se skóre: správná odpověď přináší body a buduje sérii, chyba stojí jedno srdce (celkem tři). Volná hra nemá skóre ani srdce. V obou případech karta zaujme své skutečné místo, s odkazy k dalšímu čtení a poslechu."], "Every card is harder. Names fade to clues, listens run out, the clock starts, and the dates crowd together until you are separating decades.": ["Jede Karte ist schwieriger. Namen verblassen zu Hinweisen, die Wiedergaben gehen aus, die Uhr läuft los, und die Daten rücken zusammen, bis Sie Jahrzehnte trennen.", "Chaque carte est plus difficile. Les noms s’effacent en indices, les écoutes s’épuisent, le chronomètre démarre et les dates se resserrent jusqu’à ce que vous deviez départager des décennies.", "Každá karta je těžší. Jména se mění v nápovědy, poslechy docházejí, začne běžet čas a data se tísní, až rozlišujete desetiletí."], "How do you want to play?": ["Wie möchten Sie spielen?", "Comment voulez-vous jouer ?", "Jak chcete hrát?"], "Scored": ["Mit Wertung", "Avec score", "Se skóre"], "Points, streaks, three hearts": ["Punkte, Serien, drei Herzen", "Points, séries, trois cœurs", "Body, série, tři srdce"], "No score, no hearts, no clock": ["Keine Punkte, keine Herzen, keine Uhr", "Ni score, ni cœurs, ni chronomètre", "Žádné skóre, srdce ani čas"], "How is the score calculated?": ["Wie werden die Punkte berechnet?", "Comment le score est-il calculé ?", "Jak se počítá skóre?"], "Every correct card gives <b>100</b> points, plus <b>25</b> for each correct card in a row before it (the streak bonus stops growing at 10 in a row), plus <b>10 × the card number</b>, so later cards are worth more. From the Maestro level on there is a clock, and each second left when you lock in adds one more point. A wrong placement scores nothing, breaks the streak and costs a heart. With no hearts left the game ends.": ["Jede richtige Karte bringt <b>100</b> Punkte, dazu <b>25</b> für jede richtige Karte in Folge davor (der Serienbonus wächst nur bis 10 in Folge), dazu <b>10 × die Kartennummer</b>, spätere Karten sind also mehr wert. Ab der Stufe Maestro läuft eine Uhr, und jede verbleibende Sekunde beim Bestätigen bringt einen weiteren Punkt. Eine falsche Platzierung bringt nichts, unterbricht die Serie und kostet ein Herz. Sind keine Herzen mehr übrig, ist das Spiel zu Ende.", "Chaque carte correcte rapporte <b>100</b> points, plus <b>25</b> par carte correcte consécutive avant elle (le bonus de série cesse de croître à 10 de suite), plus <b>10 × le numéro de la carte</b> : les cartes tardives valent donc plus. À partir du niveau Maestro, un chronomètre tourne, et chaque seconde restante au moment de valider ajoute un point. Un mauvais placement ne rapporte rien, brise la série et coûte un cœur. Sans cœur, la partie s’arrête.", "Každá správná karta dává <b>100</b> bodů, k tomu <b>25</b> za každou správnou kartu v řadě před ní (bonus za sérii přestane růst na 10 v řadě), k tomu <b>10 × číslo karty</b>, takže pozdější karty mají větší cenu. Od úrovně Maestro běží čas a každá zbývající vteřina při potvrzení přidá další bod. Špatné zařazení nedá nic, přeruší sérii a stojí srdce. Když srdce dojdou, hra končí."], "From when to when?": ["Von wann bis wann?", "De quand à quand ?", "Od kdy do kdy?"], "Earliest year": ["Frühestes Jahr", "Année la plus ancienne", "Nejstarší rok"], "Latest year": ["Spätestes Jahr", "Année la plus récente", "Nejpozdější rok"], "Ice Age": ["Eiszeit", "Âge glaciaire", "Doba ledová"], "3000 BC": ["3000 v. Chr.", "3000 av. J.-C.", "3000 př. n. l."], "AD 1": ["1 n. Chr.", "an 1", "rok 1"], "today": ["heute", "aujourd’hui", "dnes"], "Prehistory": ["Vorgeschichte", "Préhistoire", "Pravěk"], "Where in the world?": ["Wo auf der Welt?", "Où dans le monde ?", "Kde na světě?"], "Europe": ["Europa", "Europe", "Evropa"], "Only works and events from Europe": ["Nur Werke und Ereignisse aus Europa", "Seulement des œuvres et événements d’Europe", "Jen díla a události z Evropy"], "Whole world": ["Ganze Welt", "Le monde entier", "Celý svět"], "Europe, Asia, Africa and the Americas": ["Europa, Asien, Afrika und Amerika", "Europe, Asie, Afrique et Amériques", "Evropa, Asie, Afrika a Amerika"], "What goes on the timeline?": ["Was kommt auf die Zeitleiste?", "Qu’est-ce qui va sur la frise ?", "Co patří na časovou osu?"], "choose at least one": ["mindestens eines wählen", "choisissez-en au moins un", "vyberte alespoň jedno"], "Begin": ["Beginnen", "Commencer", "Začít"], "Use headphones if you can. Dates are for the composition (or the earliest firm evidence), and “c.” marks an approximate date. Dates are editorial and still being checked: if you find a mistake, please use the feedback button at the bottom of the page.": ["Verwenden Sie wenn möglich Kopfhörer. Die Daten gelten für die Komposition (oder den frühesten sicheren Beleg); „um“ kennzeichnet ein ungefähres Datum. Die Daten sind redaktionell und werden noch geprüft: Wenn Sie einen Fehler finden, nutzen Sie bitte die Feedback-Schaltfläche am Seitenende.", "Utilisez un casque si possible. Les dates sont celles de la composition (ou du plus ancien témoignage sûr), et « vers » marque une date approximative. Les dates sont éditoriales et encore en cours de vérification : si vous trouvez une erreur, utilisez le bouton de retour en bas de la page.", "Pokud můžete, použijte sluchátka. Data platí pro vznik skladby (nebo nejstarší jisté doložení); „asi“ označuje přibližné datum. Data jsou redakční a stále se ověřují: najdete-li chybu, použijte prosím tlačítko zpětné vazby dole na stránce."], "Score": ["Punkte", "Score", "Skóre"], "Correct — +{0}": ["Richtig — +{0}", "Correct — +{0}", "Správně — +{0}"], "Card {0}": ["Karte {0}", "Carte {0}", "Karta {0}"], "You reached the {0} level": ["Sie haben die Stufe {0} erreicht", "Vous avez atteint le niveau {0}", "Dosáhli jste úrovně {0}"], "placed correctly": ["richtig eingeordnet", "placées correctement", "správně zařazeno"], "{0} placed correctly out of {1}": ["{0} von {1} richtig eingeordnet", "{0} placées correctement sur {1}", "{0} z {1} správně zařazeno"], "longest streak {0}": ["längste Serie: {0}", "plus longue série : {0}", "nejdelší série: {0}"], "new best score": ["neue Bestpunktzahl", "nouveau meilleur score", "nový rekord"], "best {0}": ["Bestwert: {0}", "meilleur : {0}", "rekord: {0}"], "Only {0} cards in this selection. Widen the period or add categories (at least 10 are needed).": ["Zu wenige Karten in dieser Auswahl ({0}). Erweitern Sie den Zeitraum oder fügen Sie Kategorien hinzu (mindestens 10 sind nötig).", "Trop peu de cartes dans cette sélection ({0}). Élargissez la période ou ajoutez des catégories (il en faut au moins 10).", "Ve výběru je málo karet ({0}). Rozšiřte období nebo přidejte kategorie (je potřeba alespoň 10)."], "{0} cards available in this selection.": ["Karten in dieser Auswahl: {0}.", "Cartes disponibles dans cette sélection : {0}.", "Karet ve výběru: {0}."], "{0} pieces": ["Karten: {0}", "Cartes : {0}", "Karet: {0}"], "© 2026 Václav Hřebec · Online since {0} · ": ["© 2026 Václav Hřebec · Online seit {0} · ", "© 2026 Václav Hřebec · En ligne depuis {0} · ", "© 2026 Václav Hřebec · Online od {0} · "], "Best score: {0}": ["Bestpunktzahl: {0}", "Meilleur score : {0}", "Nejlepší skóre: {0}"], "Public domain": ["Gemeinfrei", "Domaine public", "Volné dílo"]}, LK={"Recording": ["Aufnahme", "Enregistrement", "Nahrávka"], "About": ["Info", "À propos", "O díle"], "Listen": ["Hören", "Écouter", "Poslech"], "Score": ["Noten", "Partition", "Noty"], "Read more": ["Mehr lesen", "En savoir plus", "Více"], "Find the text": ["Text finden", "Trouver le texte", "Najít text"]};
+let lang='en', TR={}, trTok=0;
+const ui=(s,a)=>{let r=s;if(lang!=='en'){const v=UI_DICT[s];const x=v&&v[LANGS.indexOf(lang)-1];if(x)r=x;}return a?r.replace(/\{(\d)\}/g,(m,i)=>a[i]):r;};
+const lk=s=>{if(lang==='en')return s;const v=LK[s];return (v&&v[LANGS.indexOf(lang)-1])||s;};
+const C=p=>(TR[p.id]&&TR[p.id].c)||p.c, W=p=>(TR[p.id]&&TR[p.id].w)||p.w, N=p=>(TR[p.id]&&TR[p.id].n)||p.n;
+const YF={en:{c:'c. ',bc:n=>n+' BC',ad:n=>'AD '+n},de:{c:'um ',bc:n=>n+' v. Chr.',ad:n=>n+' n. Chr.'},fr:{c:'vers ',bc:n=>n+' av. J.-C.',ad:n=>n+' apr. J.-C.'},cs:{c:'asi ',bc:n=>n+' př. n. l.',ad:n=>n+' n. l.'}};
+function loadTR(l,cb){
+  const tok=++trTok; const done=()=>{if(tok===trTok)cb();};
+  if(l==='en'){TR={};done();return;}
+  const reg=(window.SAECULA_I18N=window.SAECULA_I18N||{});
+  if(reg[l]){TR=reg[l];done();return;}
+  const sc=document.createElement('script'); sc.src='i18n/'+l+'.js?v=1';
+  sc.onload=()=>{if(tok===trTok)TR=reg[l]||{};done();}; sc.onerror=()=>{if(tok===trTok)TR={};done();};
+  document.head.appendChild(sc);
+}
+function rerender(){
+  if(S&&S.screen==='credits') renderCredits(); else render();
+}
+function setLang(l,first){
+  if(LANGS.indexOf(l)<0) l='en';
+  lang=l; document.documentElement.lang=l;
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  try{localStorage.setItem('lang',l);}catch(e){}
+  try{const u=new URL(location.href); if(l==='en')u.searchParams.delete('lang'); else u.searchParams.set('lang',l); history.replaceState(null,'',u);}catch(e){}
+  document.title=ui('Saecula — a chronology game, from the Ice Age to today');
+  const md=document.querySelector('meta[name="description"]'); if(md) md.content=ui('Saecula: place music, treatises, events, paintings, sculptures and buildings in chronological order, from the Ice Age to today. A game by Václav Hřebec.');
+  const ft=document.getElementById('foot'); if(ft) ft.innerHTML=ui('© 2026 Václav Hřebec · Online since {0} · ',[ui('6 December 2026')])+'<a href="../">vaclavhrebec.ch</a>';
+  loadTR(l,()=>{rerender(); if(!S||S.screen==='start') paintRange();});
+  if(first) rerender();
+}
 const CLIP=30, LIVES=3;
 const ERAS=[[500,'Antiquity & prehistory','--ant'],[1400,'Medieval','--med'],[1600,'Renaissance','--ren'],[1750,'Baroque','--bar'],[1820,'Classical','--cla'],[1900,'Romantic','--rom'],[99999,'Modern','--mod']];
 const era=y=>ERAS.find(e=>y<e[0]);
@@ -174,7 +208,7 @@ const TIERS=[
 ];
 const tierOf=r=>{let t=TIERS[0];for(const x of TIERS) if(r>=x.from) t=x;if(typeof S!=='undefined'&&S&&S.free)t=Object.assign({},t,{plays:99,time:0});return t;};
 const fmtN=n=>{n=Math.abs(n);return n>=10000?String(n).replace(/\B(?=(\d{3})+$)/g,'\u202f'):String(n);};
-const fmtYear=(y,ap,u)=>{const a=ap?'c. ':'';const pm=u>=2?' ±'+u:'';return y<0?a+fmtN(y)+' BC'+pm:(y<500?a+'AD '+Math.max(1,y)+pm:a+y+pm);};
+const fmtYear=(y,ap,u)=>{const f=YF[lang]||YF.en;const a=ap?f.c:'';const pm=u>=2?' ±'+u:'';return y<0?a+f.bc(fmtN(y))+pm:(y<500?a+f.ad(Math.max(1,y))+pm:a+y+pm);};
 const fmtY=p=>fmtYear(p.y,p.ap,p.u||0);
 const unc=p=>p.u||0;
 const KINDS={music:['Music','♪'],mtreat:['Music treatise','𝄞'],treat:['Treatise','§'],event:['Event','⚑'],paint:['Painting','▣'],sculpt:['Sculpture','◭'],arch:['Architecture','⌂']};
@@ -183,7 +217,7 @@ const KDESC={music:'Works from chant to today; 30 s of audio for some',mtreat:'M
 let chosen=KORDER.slice(); try{const c=JSON.parse(localStorage.getItem('saecula-cats')||'null'); if(Array.isArray(c)&&c.length) chosen=c.filter(k=>KINDS[k]);}catch(e){}
 if(!chosen.length) chosen=KORDER.slice();
 try{if(!localStorage.getItem('saecula-arch-on')){if(!chosen.includes('arch'))chosen.push('arch');localStorage.setItem('saecula-arch-on','1');}}catch(e){}
-const linksHtml=p=>'<div class="links">'+(p.L||[]).map(l=>'<a href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+' ↗</a>').join('')+'</div>';
+const linksHtml=p=>'<div class="links">'+(p.L||[]).map(l=>'<a href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(lk(l[0]))+' ↗</a>').join('')+'</div>';
 const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
 const ICON_STOP='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -287,7 +321,7 @@ function updatePlays(){
   const e=document.getElementById('plays'); const pb=document.getElementById('pb');
   const t=tierOf(S.round);
   if(e&&!S.cur.a){e.innerHTML='';return;}
-  if(e) e.innerHTML=t.plays>=99?'Unlimited listens':'Listens left <span class="dots">'+'●'.repeat(Math.max(0,S.plays))+'<span style="opacity:.3">'+'●'.repeat(Math.max(0,t.plays-Math.max(0,S.plays)))+'</span></span>';
+  if(e) e.innerHTML=t.plays>=99?ui('Unlimited listens'):ui('Listens left')+' <span class="dots">'+'●'.repeat(Math.max(0,S.plays))+'<span style="opacity:.3">'+'●'.repeat(Math.max(0,t.plays-Math.max(0,S.plays)))+'</span></span>';
   if(pb) pb.disabled=false;
 }
 function onPlayNew(){
@@ -328,60 +362,60 @@ function nameHtml(p,mode){
   // mode: 2 = creator+title, 1 = creator (audio) / title (other), 0 = hidden
   const kind='';
   if(p.a){
-    if(mode===2) return '<div class="nm">'+esc(p.c)+' — <i>'+esc(p.w)+'</i></div>'+kind;
-    if(mode===1) return '<div class="nm">'+esc(p.c)+'</div>'+kind;
-    return '<div class="nm hid">tap ▶ to hear it again</div>'+kind;
+    if(mode===2) return '<div class="nm">'+esc(C(p))+' — <i>'+esc(W(p))+'</i></div>'+kind;
+    if(mode===1) return '<div class="nm">'+esc(C(p))+'</div>'+kind;
+    return '<div class="nm hid">'+ui('tap ▶ to hear it again')+'</div>'+kind;
   }
   const tr=needAuthor(p); // the author is always named where a title could belong to several works
-  if(mode===2||(tr&&mode===1)||p.x) return '<div class="nm">'+esc(p.c)+' — <i>'+esc(p.w)+'</i></div>'+kind;
-  return '<div class="nm"><i>'+esc(p.w)+'</i></div>'+kind; // modes 1 and 0: the title (author added above where needed)
+  if(mode===2||(tr&&mode===1)||p.x) return '<div class="nm">'+esc(C(p))+' — <i>'+esc(W(p))+'</i></div>'+kind;
+  return '<div class="nm"><i>'+esc(W(p))+'</i></div>'+kind; // modes 1 and 0: the title (author added above where needed)
 }
 const TCOUNT={};PIECES.forEach(p=>{const t=p.w.toLowerCase().replace(/\s*\(.*?\)/g,'');TCOUNT[t]=(TCOUNT[t]||0)+1;});
 const needAuthor=p=>p.x||p.k==='music'||p.k==='mtreat'||p.k==='treat'||TCOUNT[p.w.toLowerCase().replace(/\s*\(.*?\)/g,'')]>1; // p.x: the title is shared by several works, so the author is always named
-const kindHtml=p=>'<span class="kind">'+KINDS[p.k][1]+' '+KINDS[p.k][0]+'</span>';
+const kindHtml=p=>'<span class="kind">'+KINDS[p.k][1]+' '+ui(KINDS[p.k][0])+'</span>';
 function cardHtml(p,i,show,extra,links){
   const e=era(p.y);
-  return '<div class="card'+(extra||'')+'" data-id="'+p.id+'" style="--era:var('+e[2]+')"><div><div class="hd"><div class="yr">'+fmtY(p)+'</div>'+kindHtml(p)+'</div>'+nameHtml(p,show)+(p.n?'<div class="note">'+esc(p.n)+'</div>':'')+(links?linksHtml(p):'')+(p.a?'<div class="mini"><i></i></div>':'')+'</div>'+(p.a?'<button class="pl" aria-label="Play excerpt">'+ICON_PLAY+'</button>':'')+'</div>';
+  return '<div class="card'+(extra||'')+'" data-id="'+p.id+'" style="--era:var('+e[2]+')"><div><div class="hd"><div class="yr">'+fmtY(p)+'</div>'+kindHtml(p)+'</div>'+nameHtml(p,show)+(p.n?'<div class="note">'+esc(N(p))+'</div>':'')+(links?linksHtml(p):'')+(p.a?'<div class="mini"><i></i></div>':'')+'</div>'+(p.a?'<button class="pl" aria-label="'+ui('Play excerpt')+'">'+ICON_PLAY+'</button>':'')+'</div>';
 }
 function render(){
   if(!S||S.screen==='start') return renderStart();
   if(S.screen==='end') return renderEnd();
   const t=tierOf(S.round||1), placing=S.phase==='placing', reveal=S.phase==='reveal';
-  let h='<div class="wrap"><div class="hud"><div class="hud-row">'+(S.free?'<div class="stat"><b>Free play</b></div>':'<div class="lives" aria-label="Lives">'+
+  let h='<div class="wrap"><div class="hud"><div class="hud-row">'+(S.free?'<div class="stat"><b>'+ui('Free play')+'</b></div>':'<div class="lives" aria-label="'+ui('Lives')+'">'+
     '♥'.repeat(S.lives)+'<span class="lost">'+'♥'.repeat(LIVES-S.lives)+'</span></div>')+
-    '<div class="lvl">'+t.n+'</div>'+(S.free?'<div class="stat"><b>'+S.right+'</b> / '+Math.max(0,S.round-(S.phase==='placing'?1:0))+' <button class="mini-btn" id="finish">Finish</button></div>':'<div class="stat">Score <b>'+S.score+'</b></div>')+'</div></div>';
+    '<div class="lvl">'+ui(t.n)+'</div>'+(S.free?'<div class="stat"><b>'+S.right+'</b> / '+Math.max(0,S.round-(S.phase==='placing'?1:0))+' <button class="mini-btn" id="finish">'+ui('Finish')+'</button></div>':'<div class="stat">'+ui('Score')+' <b>'+S.score+'</b></div>')+'</div></div>';
   if(reveal){
     const p=S.last,r=S.result;
-    h+='<div class="banner '+(r.ok?'ok':'bad')+'" role="status"><h3>'+(r.ok?(S.free?'Correct':'Correct — +'+r.pts):(r.timeout?'Time’s up':'Not quite'))+'</h3><p>'+esc(p.c)+', <i>'+esc(p.w)+'</i> — '+fmtY(p)+(r.ok?'':'. It belongs here in the timeline.')+'</p>'+linksHtml(p)+'</div>';
+    h+='<div class="banner '+(r.ok?'ok':'bad')+'" role="status"><h3>'+(r.ok?(S.free?ui('Correct'):ui('Correct — +{0}',[r.pts])):(r.timeout?ui('Time’s up'):ui('Not quite')))+'</h3><p>'+esc(C(p))+', <i>'+esc(W(p))+'</i> — '+fmtY(p)+(r.ok?'':ui('. It belongs here in the timeline.'))+'</p>'+linksHtml(p)+'</div>';
   }
   if(placing){
     const mode=t.show;
     const cp=S.cur, au=!!cp.a;
     let hint;
-    if(au) hint=(mode===2?esc(cp.c)+'<small>'+esc(cp.w)+'</small>':mode===1?esc(cp.c):'<span class="mystery">Unidentified</span>');
-    else hint=(mode===2?'<i>'+esc(cp.w)+'</i><small>'+esc(cp.c)+'</small>':'<i>'+esc(cp.w)+'</i>'+(needAuthor(cp)?'<small>'+esc(cp.c)+'</small>':''));
-    h+='<div class="panel now"><div class="eyebrow">Card '+S.round+' · '+(au?'where does this piece belong?':KINDS[cp.k][1]+' '+KINDS[cp.k][0]+' · when does it belong?')+'</div>'+
-      (au?'<button class="playbtn" id="pb" aria-label="Play or stop the excerpt">'+ICON_PLAY+'</button><div class="prog" id="prog"><i></i></div>':'')+
+    if(au) hint=(mode===2?esc(C(cp))+'<small>'+esc(W(cp))+'</small>':mode===1?esc(C(cp)):'<span class="mystery">'+ui('Unidentified')+'</span>');
+    else hint=(mode===2?'<i>'+esc(W(cp))+'</i><small>'+esc(C(cp))+'</small>':'<i>'+esc(W(cp))+'</i>'+(needAuthor(cp)?'<small>'+esc(C(cp))+'</small>':''));
+    h+='<div class="panel now"><div class="eyebrow">'+ui('Card {0}',[S.round])+' · '+(au?ui('where does this piece belong?'):KINDS[cp.k][1]+' '+ui(KINDS[cp.k][0])+' · '+ui('when does it belong?'))+'</div>'+
+      (au?'<button class="playbtn" id="pb" aria-label="'+ui('Play or stop the excerpt')+'">'+ICON_PLAY+'</button><div class="prog" id="prog"><i></i></div>':'')+
       '<div class="plays" id="plays"></div>'+
       (t.time?'<div class="prog timer" id="tm"><i style="width:100%"></i></div>':'')+
       '<div class="hint">'+hint+'</div></div>';
   }
-  h+='<div class="tl-title"><span>Timeline · earlier ↑ later ↓</span><span>'+S.line.length+' pieces</span></div><div id="tl">';
+  h+='<div class="tl-title"><span>'+ui('Timeline · earlier ↑ later ↓')+'</span><span>'+ui('{0} pieces',[S.line.length])+'</span></div><div id="tl">';
   const show=reveal?2:t.show;
   for(let i=0;i<=S.line.length;i++){
-    h+='<button class="slot'+(placing?'':' off')+(S.sel===i?' sel':'')+'" data-slot="'+i+'" '+(placing?'':'tabindex="-1" aria-hidden="true"')+'>'+(S.sel===i?'▸ place here':'＋')+'</button>';
+    h+='<button class="slot'+(placing?'':' off')+(S.sel===i?' sel':'')+'" data-slot="'+i+'" '+(placing?'':'tabindex="-1" aria-hidden="true"')+'>'+(S.sel===i?ui('▸ place here'):'＋')+'</button>';
     if(i<S.line.length){const p=S.line[i];const isNew=reveal&&p===S.last;h+=cardHtml(p,i,isNew?2:show,isNew?' fresh '+(S.result.ok?'ok':'bad'):'',true);}
   }
-  h+='</div><div class="legend">'+ERAS.map(e=>'<span><i style="background:var('+e[2]+')"></i>'+e[1]+'</span>').join('')+'</div></div>';
-  if(placing) h+='<div class="dock"><button class="btn" id="confirm" '+(S.sel===null?'disabled':'')+'>'+(S.sel===null?'Choose a place on the timeline':'Lock in this place')+'</button></div>';
-  if(reveal) h+='<div class="dock"><button class="btn" id="next">'+(!S.free&&S.lives<=0?'See result':'Next card')+'</button></div>';
+  h+='</div><div class="legend">'+ERAS.map(e=>'<span><i style="background:var('+e[2]+')"></i>'+ui(e[1])+'</span>').join('')+'</div></div>';
+  if(placing) h+='<div class="dock"><button class="btn" id="confirm" '+(S.sel===null?'disabled':'')+'>'+(S.sel===null?ui('Choose a place on the timeline'):ui('Lock in this place'))+'</button></div>';
+  if(reveal) h+='<div class="dock"><button class="btn" id="next">'+(!S.free&&S.lives<=0?ui('See result'):ui('Next card'))+'</button></div>';
   $app.innerHTML=h;
   if(placing){updatePlays();const tm=document.getElementById('tm');if(tm&&S.deadline){const left=Math.max(0,S.deadline-Date.now());tm.firstElementChild.style.width=(left/(t.time*1000)*100)+'%';}}
   if(reveal){const f=document.querySelector('.card.fresh');if(f)f.scrollIntoView({block:'center',behavior:'smooth'});}
   if(cur) paintPlaying(cur.p);
 }
-const rangeLabel=()=>(range[0]<=-40000?'Prehistory':fmtYear(range[0],false,0))+' – '+(range[1]>=2030?'today':fmtYear(range[1],false,0));
-const availText=n=>n<10?'Only '+n+' cards in this selection. Widen the period or add categories (at least 10 are needed).':n+' cards available in this selection.';
+const rangeLabel=()=>(range[0]<=-40000?ui('Prehistory'):fmtYear(range[0],false,0))+' – '+(range[1]>=2030?ui('today'):fmtYear(range[1],false,0));
+const availText=n=>n<10?ui('Only {0} cards in this selection. Widen the period or add categories (at least 10 are needed).',[n]):ui('{0} cards available in this selection.',[n]);
 function paintRange(){
   const l=document.getElementById('rlab'),f=document.getElementById('rfill'),a=document.getElementById('avail'),b=document.getElementById('start');
   if(l)l.textContent=rangeLabel();
@@ -391,45 +425,46 @@ function paintRange(){
 }
 function renderStart(){
   const cnt=inPool().length;
-  $app.innerHTML='<div class="wrap"><h1>Saecula</h1><p class="sub">Place music, treatises, events and artworks in time, from the Ice Age to today.</p>'+
+  $app.innerHTML='<div class="wrap"><h1>Saecula</h1><p class="sub">'+ui('Place music, treatises, events and artworks in time, from the Ice Age to today.')+'</p>'+
   '<div class="panel"><ul class="rules">'+
-  '<li><b>1</b><span>Each card is a mystery: a treatise, event, painting, sculpture, building or piece of music (with 30 seconds of a real recording where we have one). You start with one dated card on the timeline.</span></li>'+
-  '<li><b>2</b><span>Decide where the new card falls among the cards already placed, earlier or later. Tap a gap, then lock it in.</span></li>'+
-  '<li><b>3</b><span>Scored game: right earns points and builds a streak, wrong costs a heart (three in all). Free play has no score and no hearts. Either way the card takes its true place, with links to read or listen more.</span></li>'+
-  '<li><b>4</b><span>Every card is harder. Names fade to clues, listens run out, the clock starts, and the dates crowd together until you are separating decades.</span></li>'+
-  '</ul><div class="tl-title" style="margin-top:6px"><span>How do you want to play?</span></div><div class="cats"><button class="cat'+(mode==='scored'?' on':'')+'" data-mode="scored"><span class="ci">♥</span><span><b>Scored</b><small>Points, streaks, three hearts</small></span></button><button class="cat'+(mode==='free'?' on':'')+'" data-mode="free"><span class="ci">∞</span><span><b>Free play</b><small>No score, no hearts, no clock</small></span></button></div>'+
-  '<details class="how"><summary>How is the score calculated?</summary><p>Every correct card gives <b>100</b> points, plus <b>25</b> for each correct card in a row before it (the streak bonus stops growing at 10 in a row), plus <b>10 × the card number</b>, so later cards are worth more. From the Maestro level on there is a clock, and each second left when you lock in adds one more point. A wrong placement scores nothing, breaks the streak and costs a heart. With no hearts left the game ends.</p></details>'+
-  '<div class="tl-title" style="margin-top:14px"><span>From when to when?</span><span id="rlab">'+rangeLabel()+'</span></div>'+
-  '<div class="rs"><div class="rs-track"><i id="rfill"></i></div><input type="range" min="0" max="1000" id="r0" value="'+Math.round(yearToPos(range[0])*1000)+'" aria-label="Earliest year"><input type="range" min="0" max="1000" id="r1" value="'+Math.round(yearToPos(range[1])*1000)+'" aria-label="Latest year"></div>'+
-  '<div class="rs-ticks"><span>Ice Age</span><span>3000 BC</span><span>AD 1</span><span>800</span><span>1500</span><span>today</span></div>'+
-  '<div class="tl-title" style="margin-top:14px"><span>Where in the world?</span></div><div class="cats"><button class="cat'+(region==='europe'?' on':'')+'" data-region="europe" aria-pressed="'+(region==='europe')+'"><span class="ci">✦</span><span><b>Europe</b><small>Only works and events from Europe</small></span></button><button class="cat'+(region==='world'?' on':'')+'" data-region="world" aria-pressed="'+(region==='world')+'"><span class="ci">◍</span><span><b>Whole world</b><small>Europe, Asia, Africa and the Americas</small></span></button></div>'+
-  '<div class="tl-title" style="margin-top:14px"><span>What goes on the timeline?</span><span>choose at least one</span></div><div class="cats">'+
-  KORDER.map(k=>'<button class="cat'+(chosen.includes(k)?' on':'')+'" data-cat="'+k+'" aria-pressed="'+chosen.includes(k)+'"><span class="ci">'+KINDS[k][1]+'</span><span><b>'+KINDS[k][0]+'</b><small>'+KDESC[k]+' · <span data-n="'+k+'">'+PIECES.filter(p=>p.k===k&&inRegion(p)&&p.y>=range[0]&&p.y<=range[1]).length+'</span></small></span></button>').join('')+
-  '</div><div class="row" style="margin-top:16px"><button class="btn" id="start"'+(cnt<10?' disabled':'')+'>Begin</button><button class="btn ghost" id="credits">Recordings &amp; credits</button></div>'+
-  '<div class="best" id="avail">'+availText(cnt)+'</div>'+(best?'<div class="best">Best score: '+best+'</div>':'')+'</div>'+
-  '<p class="best">Use headphones if you can. Dates are for the composition (or the earliest firm evidence), and “c.” marks an approximate date. Dates are editorial and still being checked: if you find a mistake, please use the feedback button at the bottom of the page.</p></div>';
+  '<li><b>1</b><span>'+ui('Each card is a mystery: a treatise, event, painting, sculpture, building or piece of music (with 30 seconds of a real recording where we have one). You start with one dated card on the timeline.')+'</span></li>'+
+  '<li><b>2</b><span>'+ui('Decide where the new card falls among the cards already placed, earlier or later. Tap a gap, then lock it in.')+'</span></li>'+
+  '<li><b>3</b><span>'+ui('Scored game: right earns points and builds a streak, wrong costs a heart (three in all). Free play has no score and no hearts. Either way the card takes its true place, with links to read or listen more.')+'</span></li>'+
+  '<li><b>4</b><span>'+ui('Every card is harder. Names fade to clues, listens run out, the clock starts, and the dates crowd together until you are separating decades.')+'</span></li>'+
+  '</ul><div class="tl-title" style="margin-top:6px"><span>'+ui('How do you want to play?')+'</span></div><div class="cats"><button class="cat'+(mode==='scored'?' on':'')+'" data-mode="scored"><span class="ci">♥</span><span><b>'+ui('Scored')+'</b><small>'+ui('Points, streaks, three hearts')+'</small></span></button><button class="cat'+(mode==='free'?' on':'')+'" data-mode="free"><span class="ci">∞</span><span><b>'+ui('Free play')+'</b><small>'+ui('No score, no hearts, no clock')+'</small></span></button></div>'+
+  '<details class="how"><summary>'+ui('How is the score calculated?')+'</summary><p>'+ui('Every correct card gives <b>100</b> points, plus <b>25</b> for each correct card in a row before it (the streak bonus stops growing at 10 in a row), plus <b>10 × the card number</b>, so later cards are worth more. From the Maestro level on there is a clock, and each second left when you lock in adds one more point. A wrong placement scores nothing, breaks the streak and costs a heart. With no hearts left the game ends.')+'</p></details>'+
+  '<div class="tl-title" style="margin-top:14px"><span>'+ui('From when to when?')+'</span><span id="rlab">'+rangeLabel()+'</span></div>'+
+  '<div class="rs"><div class="rs-track"><i id="rfill"></i></div><input type="range" min="0" max="1000" id="r0" value="'+Math.round(yearToPos(range[0])*1000)+'" aria-label="'+ui('Earliest year')+'"><input type="range" min="0" max="1000" id="r1" value="'+Math.round(yearToPos(range[1])*1000)+'" aria-label="'+ui('Latest year')+'"></div>'+
+  '<div class="rs-ticks"><span>'+ui('Ice Age')+'</span><span>'+ui('3000 BC')+'</span><span>'+ui('AD 1')+'</span><span>800</span><span>1500</span><span>'+ui('today')+'</span></div>'+
+  '<div class="tl-title" style="margin-top:14px"><span>'+ui('Where in the world?')+'</span></div><div class="cats"><button class="cat'+(region==='europe'?' on':'')+'" data-region="europe" aria-pressed="'+(region==='europe')+'"><span class="ci">✦</span><span><b>'+ui('Europe')+'</b><small>'+ui('Only works and events from Europe')+'</small></span></button><button class="cat'+(region==='world'?' on':'')+'" data-region="world" aria-pressed="'+(region==='world')+'"><span class="ci">◍</span><span><b>'+ui('Whole world')+'</b><small>'+ui('Europe, Asia, Africa and the Americas')+'</small></span></button></div>'+
+  '<div class="tl-title" style="margin-top:14px"><span>'+ui('What goes on the timeline?')+'</span><span>'+ui('choose at least one')+'</span></div><div class="cats">'+
+  KORDER.map(k=>'<button class="cat'+(chosen.includes(k)?' on':'')+'" data-cat="'+k+'" aria-pressed="'+chosen.includes(k)+'"><span class="ci">'+KINDS[k][1]+'</span><span><b>'+ui(KINDS[k][0])+'</b><small>'+ui(KDESC[k])+' · <span data-n="'+k+'">'+PIECES.filter(p=>p.k===k&&inRegion(p)&&p.y>=range[0]&&p.y<=range[1]).length+'</span></small></span></button>').join('')+
+  '</div><div class="row" style="margin-top:16px"><button class="btn" id="start"'+(cnt<10?' disabled':'')+'>'+ui('Begin')+'</button><button class="btn ghost" id="credits">'+ui('Recordings & credits')+'</button></div>'+
+  '<div class="best" id="avail">'+availText(cnt)+'</div>'+(best?'<div class="best">'+ui('Best score: {0}',[best])+'</div>':'')+'</div>'+
+  '<p class="best">'+ui('Use headphones if you can. Dates are for the composition (or the earliest firm evidence), and “c.” marks an approximate date. Dates are editorial and still being checked: if you find a mistake, please use the feedback button at the bottom of the page.')+'</p></div>';
   paintRange();
 }
 function renderEnd(){
-  let h='<div class="wrap end"><div class="panel"><div class="eyebrow" style="color:var(--muted);letter-spacing:.16em;text-transform:uppercase;font-size:12px">'+(S.free?'Free play':(S.won?'Every piece placed':'Game over'))+'</div>'+
-   '<h2>'+(S.free?'Your timeline':(S.won?'Magister saeculorum':'You reached the '+tierOf(S.round).n+' level'))+'</h2>'+
+  let h='<div class="wrap end"><div class="panel"><div class="eyebrow" style="color:var(--muted);letter-spacing:.16em;text-transform:uppercase;font-size:12px">'+(S.free?ui('Free play'):(S.won?ui('Every piece placed'):ui('Game over')))+'</div>'+
+   '<h2>'+(S.free?ui('Your timeline'):(S.won?'Magister saeculorum':ui('You reached the {0} level',[ui(tierOf(S.round).n)])))+'</h2>'+
    (S.free?'<div class="big">'+S.right+' / '+Math.max(0,S.round-(S.phase==='placing'?1:0))+'</div>':'<div class="big">'+S.score+'</div>')+
-   '<p class="sub">'+(S.free?'placed correctly':S.right+' placed correctly out of '+S.round)+' · longest streak '+S.maxStreak+(S.free?'':(S.newBest?' · new best score':(best?' · best '+best:'')))+'</p>'+
-   '<div class="row"><button class="btn" id="again">Play again</button><button class="btn ghost" id="menu">Settings</button><button class="btn ghost" id="credits">Recordings &amp; credits</button></div></div>'+
-   '<div class="tl-title" style="margin-top:18px"><span>Your timeline</span><span>tap ▶ to listen</span></div>';
+   '<p class="sub">'+(S.free?ui('placed correctly'):ui('{0} placed correctly out of {1}',[S.right,S.round]))+' · '+ui('longest streak {0}',[S.maxStreak])+(S.free?'':(S.newBest?' · '+ui('new best score'):(best?' · '+ui('best {0}',[best]):'')))+'</p>'+
+   '<div class="row"><button class="btn" id="again">'+ui('Play again')+'</button><button class="btn ghost" id="menu">'+ui('Settings')+'</button><button class="btn ghost" id="credits">'+ui('Recordings & credits')+'</button></div></div>'+
+   '<div class="tl-title" style="margin-top:18px"><span>'+ui('Your timeline')+'</span><span>'+ui('tap ▶ to listen')+'</span></div>';
   S.line.forEach((p,i)=>{h+=cardHtml(p,i,2,'',true);});
   h+='</div>'; $app.innerHTML=h;
 }
 function renderCredits(){
   const L=PIECES.filter(p=>p.a).sort((a,b)=>a.y-b.y);
-  $app.innerHTML='<div class="wrap"><h1 style="font-size:34px">Recordings</h1><p class="sub">All audio comes from Wikimedia Commons, edited down to short excerpts. Thanks to the performers and uploaders.</p>'+
-   '<div class="panel credits"><ul style="list-style:none;padding:0;margin:0">'+L.map(p=>'<li><b style="color:var(--ink)">'+fmtY(p)+'</b> · '+esc(p.c)+', <i>'+esc(p.w)+'</i>'+(p.a?'<br><a href="'+esc(p.u)+'" target="_blank" rel="noopener noreferrer">'+esc(p.f)+'</a> · '+(p.l?esc(p.l):'licence on the file page')+(p.r?' · '+esc(p.r):''):'')+'</li>').join('')+'</ul></div>'+
-   '<div class="row" style="margin-top:16px"><button class="btn" id="back">Back</button></div></div>';
+  $app.innerHTML='<div class="wrap"><h1 style="font-size:34px">'+ui('Recordings')+'</h1><p class="sub">'+ui('All audio comes from Wikimedia Commons, edited down to short excerpts. Thanks to the performers and uploaders.')+'</p>'+
+   '<div class="panel credits"><ul style="list-style:none;padding:0;margin:0">'+L.map(p=>'<li><b style="color:var(--ink)">'+fmtY(p)+'</b> · '+esc(C(p))+', <i>'+esc(W(p))+'</i>'+(p.a?'<br><a href="'+esc(p.u)+'" target="_blank" rel="noopener noreferrer">'+esc(p.f)+'</a> · '+(p.l?esc(ui(p.l)):ui('licence on the file page'))+(p.r?' · '+esc(p.r):''):'')+'</li>').join('')+'</ul></div>'+
+   '<div class="row" style="margin-top:16px"><button class="btn" id="back">'+ui('Back')+'</button></div></div>';
 }
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const t=e.target.closest('button'); if(!t) return;
+  const lb=e.target.closest('.lang button'); if(lb){setLang(lb.dataset.lang);return;}
   const ct=e.target.closest('.cat[data-cat]');
   const rgb=e.target.closest('[data-region]'); if(rgb){region=rgb.dataset.region;try{localStorage.setItem('saecula-region',region);}catch(x){}renderStart();return;}
   if(ct){const k=ct.dataset.cat;const i=chosen.indexOf(k);if(i>=0){if(chosen.length>1)chosen.splice(i,1);}else chosen.push(k);try{localStorage.setItem('saecula-cats',JSON.stringify(chosen));}catch(x){}renderStart();return;}
@@ -452,7 +487,12 @@ document.addEventListener('input',e=>{
   range=[a<=0?-40000:posToYear(a/1000), b>=1000?2030:posToYear(b/1000)]; saveSet(); paintRange();
 });
 window.addEventListener('pagehide',stopAudio);
-renderStart();paintRange();
+(function(){
+  let l=new URL(location.href).searchParams.get('lang');
+  if(!l){try{l=localStorage.getItem('lang');}catch(e){}}
+  if(!l){const pref=(navigator.languages||[navigator.language||'en']).map(x=>x.slice(0,2).toLowerCase());l=pref.filter(x=>['de','fr','cs','sk','en'].indexOf(x)>=0)[0]||'en';if(l==='sk')l='cs';}
+  setLang(l,true);
+})();
 })();
 </script>
 <script src="../gym/feedback.js" data-topic="Saecula" defer></script>
