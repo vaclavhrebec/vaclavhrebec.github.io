@@ -87,6 +87,10 @@ input[type=search]{width:100%;font:16px var(--sans);padding:11px 13px;border:1px
 .res b{font-weight:600}
 .foot{font-family:var(--sans);font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:12px}
 .foot a{color:inherit}
+.ex{margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+.ex figcaption{font-size:16px;margin-bottom:4px}
+.exl{font-family:var(--sans);font-size:11px;color:var(--muted);margin-top:6px}
+.ex svg text{font-family:var(--serif)}
 .about p,.about li{max-width:700px}
 .about li{margin-bottom:6px}
 </style>
@@ -102,6 +106,7 @@ input[type=search]{width:100%;font:16px var(--sans);padding:11px 13px;border:1px
 
 <script src="tml.js"></script>
 <script src="tree.js"></script>
+<script src="examples.js"></script>
 <script>
 /* ---------- data ---------- */
 const NODES={}, PARENT={};
@@ -184,6 +189,12 @@ function vquotes(wid,nid,qs){
   const body=open?qs.map(([loc,tx,url])=>`<div class="q"><div class="w"><b>${esc(loc)}</b>${url?` · <a href="${esc(url)}" target="_blank" rel="noopener">see the page ↗</a>`:""}</div><blockquote>${esc(tx)}</blockquote></div>`).join(""):"";
   return body+toggleBtn(k,(qs.length===1?"Passage":"Passages")+" from the text ("+qs.length+")");
 }
+function examples(wid,nid){
+  const h=((typeof EXAMPLES!=="undefined"?EXAMPLES:{})[nid]||{})[wid];
+  if(!h) return "";
+  const k="m|"+wid+"|"+nid, shut=OPEN.has(k);
+  return (shut?"":h)+`<button class="more" data-open="${esc(k)}">${shut?"Show music examples":"Hide music examples"}</button> `;
+}
 function workPassages(wid,nodeIds,tag){
   const w=WORKS[wid]; if(!w||!w.tml.length||!IDX) return "";
   const per=w.tml.map(k=>[k,hitsIn(k,nodeIds)]).filter(x=>x[1].length);
@@ -246,7 +257,7 @@ function topicsView(r){
     html+=`<h3 class="sec">What the treatises say</h3>`;
     html+=n.s.slice().sort((a,b)=>(WORKS[a[0]].y-WORKS[b[0]].y)).map(([wid,note,qs])=>{const w=WORKS[wid];return `<div class="card">
       <div class="loc">${esc(w.d)} · ${esc(w.p)}</div><h3><a href="#w-${wid}">${esc(w.a)}, <i>${esc(w.t)}</i></a></h3>
-      <p class="note">${esc(note)}</p>${vquotes(wid,n.id,qs)}${workPassages(wid,sub.filter(i=>NODES[i].hasq),n.id)}${repoLinks(w)}</div>`}).join("");
+      <p class="note">${esc(note)}</p>${examples(wid,n.id)}${vquotes(wid,n.id,qs)}${workPassages(wid,sub.filter(i=>NODES[i].hasq),n.id)}${repoLinks(w)}</div>`}).join("");
   }
   // sources of the subtopics
   const seen=new Set(n.s.map(x=>x[0])); const below=[];
@@ -286,7 +297,7 @@ function workView(id){
    <h2><i>${esc(w.t)}</i></h2><div class="meta" style="font-size:15px">${esc(w.a)}</div><div class="ctx">${esc(w.ctx)}</div>${repoLinks(w)}`;
   if(refs.length){
     html+=`<h3 class="sec">Topics</h3>`+refs.map(([nid,note,qs])=>`<div class="card"><div class="crumbs" style="margin:0 0 4px">${path(nid).map(p=>`<a href="#t-${p}">${esc(NODES[p].l)}</a>`).join("<i>›</i>")}</div>
-      <p class="note">${esc(note)}</p>${vquotes(id,nid,qs)}${workPassages(id,[nid,...descendants(nid)].filter(i=>NODES[i].hasq),nid)}</div>`).join("");
+      <p class="note">${esc(note)}</p>${examples(id,nid)}${vquotes(id,nid,qs)}${workPassages(id,[nid,...descendants(nid)].filter(i=>NODES[i].hasq),nid)}</div>`).join("");
   }
   if(w.tml.length&&IDX){
     const listed=new Set(refs.flatMap(([nid])=>[nid,...descendants(nid)]));
