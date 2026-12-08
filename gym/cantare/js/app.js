@@ -429,7 +429,7 @@ function renderRoll(p0, opts) {
   S.rollZ = z;
   const head = el('div', { class: 'rollhead', style: `width:${(hw * z).toFixed(1)}px` },
     parse(`<svg class="system" viewBox="0 0 ${hw.toFixed(2)} ${sys.h.toFixed(2)}" width="${(hw * z).toFixed(1)}" height="${(sys.h * z).toFixed(1)}" xmlns="http://www.w3.org/2000/svg">${sys.svg}</svg>`));
-  head.querySelectorAll('.note, .brevenum').forEach(n => n.remove());
+  head.querySelectorAll('.note, .brevenum, .divisio').forEach(n => n.remove());
   const roll = el('div', { class: 'roll' }, el('div', { class: 'rollin' }, el('div', { class: 'sys', 'data-sys': 0, 'data-t0': sys.t0, 'data-t1': sys.t1 }, parse(systemSVG(sys, z))), head));
   paper.append(roll);
   paper.classList.toggle('singing', p !== p0);

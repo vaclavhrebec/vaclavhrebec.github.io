@@ -121,6 +121,13 @@ function textWidth(t) {
   } catch (e) { return t.length * .62; }
 }
 
+/* what stands under a note: the syllable, after the sign of verse or respond if one begins there */
+const underText = n => (n.vm ? n.vm + '.' + (n.text ? ' ' + n.text : '') : n.text || '');
+/* the stroke through the V of the verse (℣) and through the leg of the R of the respond (℟), drawn so that no font need have them */
+const signStroke = (vm, x, y) => `<path d="${vm === 'V' ? `M${f(x - .1)} ${f(y - .12)}L${f(x + .56)} ${f(y - .74)}` : `M${f(x + .34)} ${f(y + .16)}L${f(x + .92)} ${f(y - .36)}`}" class="lyric-line"/>`;
+/* the room a division line takes after its note */
+const barRoom = k => (k === '::' ? 1.5 : 1.1);
+
 /* ---------- column model ---------- */
 /* the distance between notes; the Spacing setting (View) widens or narrows it, the size of the notes stays */
 let SPACING = 1;
@@ -155,12 +162,13 @@ export function buildColumns(piece, vidx) {
       const e = c.notes[v];
       if (!e) continue;
       need = Math.max(need, glyphNeed(e.n, style));
-      if (e.n.text) textW = Math.max(textW, textWidth(e.n.text) + (e.n.hyphen ? .8 : .3));
+      if (e.n.text || e.n.vm) textW = Math.max(textW, textWidth(underText(e.n)) + (e.n.hyphen ? .8 : .3));
     }
     c.textW = textW;
     if (flow) {
       const e = c.notes[vidx[0]];
-      c.ligature = !!(hasText && k > 0 && e && !e.n.rest && !e.n.text && !cols[k - 1].restHere);
+      /* a division line parts the notes on either side of it */
+      c.ligature = !!(hasText && k > 0 && e && !e.n.rest && !e.n.text && !e.n.vm && !cols[k - 1].restHere && !cols[k - 1].notes[vidx[0]]?.n.bar);
       c.need = c.ligature ? 1.18 : Math.max(need + .5, textW + .15);
     } else {
       const next = k + 1 < cols.length ? cols[k + 1].t : c.t + Math.max(...vidx.map(v => (c.notes[v] ? c.notes[v].n.len : 0)), 1);
@@ -188,6 +196,8 @@ export function buildColumns(piece, vidx) {
       }
     });
   }
+  /* room for the division lines */
+  if (style === 'chant') cols.forEach(c => { const n = c.notes[vidx[0]]?.n; if (n?.bar) c.need = Math.max(c.need, glyphNeed(n, style) + .5 + barRoom(n.bar)); });
   return cols;
 }
 
@@ -424,6 +434,18 @@ function drawStaff(piece, vi, cols, xs, opts) {
     notesHere.push({ n, x, k, i });
     body += pre + `<g class="note" data-v="${vi}" data-i="${n.src ?? i}" data-t="${n.t}" data-len="${n.len}">${g}<rect x="${f(x - .8)}" y="${f(Math.min(y, 0) - 1)}" width="1.6" height="${f(Math.abs(Math.max(y, lines - 1) - Math.min(y, 0)) + 2)}" class="hit"/></g>`;
   });
+  /* division lines: a short stroke across the top line, the half bar, the whole bar and the double bar */
+  if (style === 'chant') notesHere.forEach(({ n, x, k, i }) => {
+    if (!n.bar || (xs.final && i === voice.notes.length - 1)) return;
+    const next = notesHere.find(e => e.k === k + 1);
+    /* midway to the next note, but before any flat or change of clef that stands in front of that one */
+    const crowded = !next || next.n.acc || (plan && plan[next.i] !== plan[i]);
+    const bx = crowded ? x + 1.15 : (x + next.x) / 2;
+    const [a, b] = n.bar === '`' ? [-.35, .3] : n.bar === ',' ? [-.5, .5] : n.bar === ';' ? [.5, lines - 1.5] : [0, lines - 1];
+    const line = at => `<rect x="${f(at - .055)}" y="${f(a)}" width=".11" height="${f(b - a)}" class="fill"/>`;
+    body += `<g class="divisio">${n.bar === '::' ? line(bx - .2) + line(bx + .2) : line(bx)}</g>`;
+    top = Math.min(top, a - .1);
+  });
   /* text underlay */
   const base = Math.max(textY, lowest + 1.3);
   /* between the syllables of one word a stroke (the hyphen, drawn across the whole gap);
@@ -451,9 +473,10 @@ function drawStaff(piece, vi, cols, xs, opts) {
     }
   }
   notesHere.forEach(({ n, x }, j) => {
+    if (!n.text && !n.vm) return;
+    words += `<text x="${f(x - .5)}" y="${f(base)}" class="lyric">${esc(underText(n))}</text>` + (n.vm ? signStroke(n.vm, x - .5, base) : '');
     if (!n.text) return;
-    words += `<text x="${f(x - .5)}" y="${f(base)}" class="lyric">${esc(n.text)}</text>`;
-    const end = x - .5 + textWidth(n.text);
+    const end = x - .5 + textWidth(underText(n));
     if (n.hyphen) {
       let m = j + 1;
       while (m < notesHere.length && !notesHere[m].n.text) m++;

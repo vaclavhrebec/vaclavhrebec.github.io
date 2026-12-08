@@ -184,6 +184,9 @@ export function pieceFrom(item, trail) {
     voices = [{ clef: item.c || 'c4', name: '', lyrics: item.lyr,
       notes: s.map((step, i) => ({ v: i === s.length - 1 ? 'L' : 'B', rest: false, step, acc: (item.a && item.a[i]) || '', dot: false, col: false, ficta: false })) }];
   }
+  /* the division lines of the chant books (after a note) and the signs of verse and respond (before its syllable) */
+  (item.d || []).forEach(([i, k]) => { const n = voices[0].notes[i]; if (n) n.bar = k; });
+  Object.entries(item.vm || {}).forEach(([i, k]) => { const n = voices[0].notes[i]; if (n) n.vm = k; });
   if (item.st && item.v) { /* further voices written note against note beneath the tune */
     const sounding = voices[0].notes.filter(n => !n.rest);
     item.st.forEach((clef, k) => {
