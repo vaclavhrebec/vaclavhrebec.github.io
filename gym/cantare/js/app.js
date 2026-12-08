@@ -152,9 +152,6 @@ async function loadLibrary() {
     { group: 'Ars antiqua and Ars nova', note: 'Motets of the thirteenth and fourteenth centuries: the Montpellier Codex, the Roman de Fauvel, and the isorhythmic motets of Philippe de Vitry and his contemporaries, at the original pitch.', lazy: 'c/Med.json', count: 63 },
     { group: 'Masses, motets and songs, 1420–1600', note: 'By Josquin, Ockeghem, La Rue, Du Fay, Gombert, Willaert, Morales, Lassus, Palestrina, Victoria, Guerrero and many more, in all their voices, sorted by composer.', lazy: 'index.json', count: 2224 },
     { group: 'Canons', note: 'Every piece here that contains a canon, sorted by the interval of the answer. Each entry says which voice follows which: use Hide on the following voice and improvise it yourself.', lazy: 'canons.json', count: 216 });
-  /* Gregorian chant: about eleven hundred scores from GregoBase (CC0), fetched by kind of chant only when opened */
-  const planus = lib.find(g => g.group === 'Cantus planus');
-  (planus.subs ||= []).push({ group: 'Gregorian chant from GregoBase', note: 'Introits, graduals, alleluias, offertories, communions, tracts, sequences, hymns, the Mass Ordinary, antiphons and responsories, mostly in the Solesmes editions. Scores from GregoBase (gregobase.selapa.net), the open database of chant, CC0.', lazy: 'chant/index.json', count: 1103 });
   S.library = lib;
   (function walk(list, trail) { list.forEach(g => { const t = [...trail, g.group]; (g.items || []).forEach(it => { it.id ??= ++uid; S.flat.push({ item: it, trail: t }); }); if (g.subs) walk(g.subs, t); }); })(lib.filter(g => !g.lazy), []);
   S.tagline = tags[Math.floor(Math.random() * tags.length)]; $('#tagline').textContent = tr(S.tagline);
@@ -168,9 +165,11 @@ async function fillLazy(g, trail) {
     const data = await jrpGet(g.lazy);
     if (g.lazy === 'index.json') g.subs = data.map(c => ({ group: c.group, note: c.note, lazy: 'c/' + c.code + '.json', count: c.count }));
     else g.subs = data.subs || [];
-    if (data.items) g.items = data.items;
+    /* a genre of chant keeps its own pieces first and adds the GregoBase scores after them */
+    const had = (g.items || []).length;
+    if (data.items) g.items = [...(g.items || []), ...data.items];
     (function walk(list, t) { list.forEach(x => { const tt = [...t, x.group]; (x.items || []).forEach(it => { it.id ??= ++uid; S.flat.push({ item: it, trail: tt }); }); if (x.subs) walk(x.subs, tt); }); })(g.subs || [], trail);
-    (g.items || []).forEach(it => { it.id ??= ++uid; S.flat.push({ item: it, trail: [...trail, g.group] }); });
+    (g.items || []).slice(had).forEach(it => { it.id ??= ++uid; S.flat.push({ item: it, trail: [...trail, g.group] }); });
     g.loaded = true;
   } catch (e) { g.failed = true; }
   g.loading = false;
@@ -196,7 +195,7 @@ async function randomPick() {
     k -= jrp.length;
     const [u, i] = chant[k];
     const data = await jrpGet('chant/' + u + '.json'), it = data.items[i]; it.id ??= ++uid;
-    return { item: it, trail: ['Cantus planus', 'Gregorian chant from GregoBase', CHANT_KINDS[u]] };
+    return { item: it, trail: ['Cantus planus', CHANT_KINDS[u]] };
   } catch (e) { return here[Math.floor(Math.random() * here.length)]; }
 }
 
@@ -250,7 +249,7 @@ function renderTree(filter = '') {
         const d = el('details', {}, el('summary', {}, tr('Gregorian chant from GregoBase'), el('small', {}, String(hits.length) + (hits.length === 80 ? '+' : ''))));
         d.open = true;
         hits.forEach(([u, k, t]) => d.append(el('button', { class: 'item', onclick: async () => {
-          try { const it = (await jrpGet('chant/' + u + '.json')).items[k]; it.id ??= ++uid; openItem(it, ['Cantus planus', 'Gregorian chant from GregoBase', CHANT_KINDS[u]]); if (innerWidth < 1100) closeDrawer('library'); } catch (e) { toast(tr('Could not load that piece (offline?).')); }
+          try { const it = (await jrpGet('chant/' + u + '.json')).items[k]; it.id ??= ++uid; openItem(it, ['Cantus planus', CHANT_KINDS[u]]); if (innerWidth < 1100) closeDrawer('library'); } catch (e) { toast(tr('Could not load that piece (offline?).')); }
         } }, el('b', {}, t), el('small', { class: 'hitkind' }, CHANT_KINDS[u]))));
         tree.append(d);
       }
