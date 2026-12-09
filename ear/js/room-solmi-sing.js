@@ -53,14 +53,14 @@
   function newItem() {
     const hex = S.cfg.mode === 'hex';
     if (hex && cfg.level === 'mutation') {
-      const it = S.genMutation(), v = it.valid[it.valid.length - 1], H = S.HXSETS.find(H => H.t === v.t && it.mel.slice(v.j).every(m => H.set.includes(m)));
-      const SY = MODES.hex.syl;
-      return { mel: it.mel, notes: it.mel.map(S.spellMidi), labels: it.mel.map((m, i) => { const a = SY[it.h1.set.indexOf(m)], b = H ? SY[H.set.indexOf(m)] : '';
-        return i < v.j ? a : i === v.j ? a + '=' + b : b; }), info: T('A melody with a mutation: it starts in the {hex} hexachord.', { hex: S.hexName(it.h1.t) }) };
+      const it = S.genMutation(), other = it.types[1];
+      return { mel: it.mel, notes: it.notes, clef: it.clef, flat: it.flat, labels: S.solLabels(it.sol.path).map(l => Array.isArray(l) ? l.join('=') : l),
+        info: T('A melody with mutation: the natural and the {other} hexachord.', { other: T(other) }) };
     }
-    const m = MODES[S.cfg.mode], n = m.syl.length, sc = E.pick(hex ? S.HEX.filter(x => x.b < 70) : S.HEP);
+    const m = MODES[S.cfg.mode], n = m.syl.length, sc = E.pick(hex ? S.HEXG : S.HEP);
     let deg; do { deg = S.melodyWalk(5 + E.rand(4), 0, n - 1, E.rand(n), [-2, -1, 1, 2, -3, 3]); } while (deg.some((d, i) => i && d === deg[i - 1]));
-    return { mel: deg.map(d => sc.b + m.semis[d]), notes: deg.map(d => S.spell(sc, d, m.semis)), labels: deg.map(d => m.syl[d]),
+    const notes = deg.map(d => S.spell(sc, d, m.semis));
+    return { mel: deg.map(d => sc.b + m.semis[d]), notes, clef: S.pickClef(notes.map(x => x.dia)), labels: deg.map(d => m.syl[d]),
       info: hex ? T('A melody in the {hex} hexachord.', { hex: S.hexName(sc.t) }) : T('A melody in the major scale, with {letter} as do.', { letter: E.noteName({ l: sc.L, a: 0, o: 0 }) }) };
   }
 
@@ -81,7 +81,7 @@
 
     function draw() {
       const it = st.it, svg0 = stage.querySelector('svg');
-      stage.innerHTML = S.staff(it.notes, { labels: cfg.show || st.state === 'done' ? it.labels : null, numbers: true });
+      stage.innerHTML = S.staff(it.notes, { labels: cfg.show || st.state === 'done' ? it.labels : null, numbers: true, clef: it.clef, flat: it.flat });
       const svg = stage.querySelector('svg');
       svg.querySelectorAll('.nt').forEach(g => { const i = +g.dataset.i; if (st.state !== 'idle' && i < st.i || st.state === 'done') g.classList.add('ok'); else if (st.state === 'sing' && i === st.i) g.classList.add('on'); });
     }

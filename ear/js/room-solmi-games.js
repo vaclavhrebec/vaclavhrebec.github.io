@@ -3,7 +3,7 @@
 'use strict';
 (function () {
   const h = E.h, T = E.t, S = E.solmi, MODES = S.MODES, HEXSYL = MODES.hex.syl;
-  const HX = S.HEX.map(x => Object.assign({}, x, { set: MODES.hex.semis.map(s => x.b + s) }));   // the hexachords with their six notes
+  const HX = S.HEXG.map(x => Object.assign({}, x, { set: MODES.hex.semis.map(s => x.b + s) }));   // the hexachords with their six notes
   const SIX = [-2, -1, 1, 2], rel = (m, H) => H.set.indexOf(m);
   const TYPES = Object.keys(S.TYPES);
   const num = n => String(n);
@@ -21,105 +21,181 @@
   const mark = (svg, i, cls) => { const g = svg.querySelector(`.nt[data-i="${i}"]`); if (g) g.classList.add(cls); };
   const clearMarks = svg => svg && svg.querySelectorAll('.nt').forEach(g => g.classList.remove('on', 'ok', 'bad', 'sel'));
 
-  /* ================= 1. mutation ================= */
-  function genMutation() {
-    for (let tries = 0; tries < 800; tries++) {
-      const h1 = E.pick(HX), h2 = E.pick(HX.filter(x => x.t !== h1.t));
-      if (!h1.set.some(m => h2.set.includes(m))) continue;
-      const p1 = S.melodyWalk(3 + E.rand(3), 0, 5, E.rand(3), SIX).map(d => h1.set[d]);
-      const pivot = p1[p1.length - 1]; if (!h2.set.includes(pivot)) continue;
-      const p2 = S.melodyWalk(4 + E.rand(2), 0, 5, rel(pivot, h2), SIX).map(d => h2.set[d]).slice(1);
-      const mel = p1.concat(p2);
-      if (!p2.some(m => !h1.set.includes(m)) || Math.min(...mel) < 53 || Math.max(...mel) > 81) continue;
-      if (mel.some((m, i) => i && m === mel[i - 1])) continue;
-      const valid = [];
-      for (let j = 0; j < mel.length - 1; j++) {
-        if (!mel.slice(0, j + 1).every(m => h1.set.includes(m))) break;
-        TYPES.forEach(t => { if (t !== h1.t && HX.some(H => H.t === t && mel.slice(j).every(m => H.set.includes(m)))) valid.push({ j, t }); });
-      }
-      if (!valid.length) continue;
-      const e = mel.findIndex(m => !h1.set.includes(m));
-      return { mel, h1, valid, e };
-    }
-  }
-  S.genMutation = genMutation; S.HXSETS = HX;
-  function mountMutation(host) {
-    const st = { it: null, sel: -1, ty: null, done: false }, sc = board(), fb = feedback();
-    const stage = h('div', { class: 'solstage' }), task = h('p', { class: 'soltask' });
-    const tyBtns = TYPES.map(t => h('button', { type: 'button', class: 'btn', 'data-t': t, onclick: () => pickType(t) }, S.hexName(t)));
-    const bHear = h('button', { type: 'button', class: 'btn', onclick: () => hear() }, '▶ ' + T('Hear the melody'));
-    const bShow = h('button', { type: 'button', class: 'btn', onclick: () => reveal(null) }, T('Show the solution'));
-    const bNext = h('button', { type: 'button', class: 'btn primary', onclick: () => next() }, T('Next melody'));
-    const sylOf = (m, H) => HEXSYL[rel(m, H)];
-    function labels(sol) {
-      const it = st.it;
-      return it.mel.map((m, i) => {
-        if (!sol) return i < it.e ? sylOf(m, it.h1) : '?';
-        const s1 = i <= sol.j ? sylOf(m, it.h1) : '', s2 = i >= sol.j ? sylOf(m, sol.H) : '';
-        return i < sol.j ? s1 : i === sol.j ? s1 + '=' + s2 : s2;
+  /* ================= 1. mutation =================
+     A melody is always built from two hexachords: the natural one (on C) and either the soft one (on F; B♭ in the signature)
+     or the hard one (on G; B natural). The rules of the solmizer (S.solve):
+       - every note is sung in one hexachord; the hexachord changes only by a mutation, on a note both hexachords have;
+       - going up, the note takes the re of the new hexachord; going down, its la;
+       - as few mutations as possible;
+       - fa super la: a note a semitone above la, when the melody returns to that la (la fa la), is sung fa without mutating. */
+  const SEM = MODES.hex.semis, BASES = { natural: [48, 60, 72], hard: [43, 55, 67], soft: [53, 65] };
+  function solve(mel, types, ans) {
+    const I = types.reduce((a, t) => a.concat(BASES[t].map(b => ({ t, set: SEM.map(s => b + s) }))), []);
+    const n = mel.length, A = Array.from({ length: n + 2 }, () => I.map(() => null));
+    const syl = (m, k) => { const j = I[k].set.indexOf(m); return j < 0 ? null : HEXSYL[j]; };
+    const put = (i, k, c, from) => { if (!A[i][k] || c < A[i][k].c) A[i][k] = { c, from }; };
+    I.forEach((_, k) => { A[0][k] = { c: 0 }; });
+    for (let i = 0; i < n; i++) {
+      const x = ans && ans[i], dir = i < n - 1 ? Math.sign(mel[i + 1] - mel[i]) : 0;
+      I.forEach((_, k) => {
+        const cur = A[i][k]; if (!cur) return;
+        const s = syl(mel[i], k); if (s == null || (x && x.a !== s)) return;
+        if (!x || !x.b) {
+          put(i + 1, k, cur.c, { i, k, w: 'p' });
+          if (s === 'la' && i + 2 < n && mel[i + 1] === mel[i] + 1 && mel[i + 2] === mel[i] && (!ans || (ans[i + 1].a === 'fa' && !ans[i + 1].b))) put(i + 2, k, cur.c, { i, k, w: 'f' });
+        }
+        if (dir && (!x || x.b)) I.forEach((J, k2) => {
+          if (J.t === I[k].t) return;
+          const s2 = syl(mel[i], k2);
+          if (s2 == null || s2 !== (dir > 0 ? 're' : 'la') || (x && x.b !== s2)) return;
+          put(i + 1, k2, cur.c + 1, { i, k, w: 'm', s1: s, s2, to: k2 });
+        });
       });
     }
-    function draw(sol) {
+    let reach = 0, best = null;
+    for (let j = 0; j <= n; j++) if (A[j].some(Boolean)) reach = j;
+    A[n].forEach((c, k) => { if (c && (!best || c.c < best.c)) best = { c: c.c, k }; });
+    if (!best) return { cost: null, reach: Math.min(reach, n - 1) };
+    const path = new Array(n); let idx = n, k = best.k;
+    while (idx > 0) {
+      const e = A[idx][k].from;
+      if (e.w === 'p') path[e.i] = { a: syl(mel[e.i], e.k), hex: I[e.k].t };
+      else if (e.w === 'm') path[e.i] = { a: e.s1, b: e.s2, hex: I[e.k].t, to: I[e.to].t };
+      else { path[e.i] = { a: 'la', hex: I[e.k].t }; path[e.i + 1] = { a: 'fa', fsl: true, hex: I[e.k].t }; }
+      idx = e.i; k = e.k;
+    }
+    return { cost: best.c, path, fsl: path.some(p => p.fsl) };
+  }
+  S.solve = solve;
+
+  const NATL = [0, 2, 4, 5, 7, 9, 11], STEPS = [-1, -1, -1, 1, 1, 1, -2, 2, -3, 3];
+  function genMutation() {
+    const N = E.notation, clefs = Object.keys(N.CLEFS);
+    for (let tries = 0; tries < 6000; tries++) {
+      const flat = Math.random() < .5, types = flat ? ['natural', 'soft'] : ['natural', 'hard'];
+      const clef = E.pick(clefs), bot = N.CLEFS[clef].bottom, lo = bot - 1, hi = bot + 9;
+      const midiOf = d => 12 * (Math.floor(d / 7) + 1) + NATL[d % 7] - (flat && d % 7 === 6 ? 1 : 0);
+      const covered = new Set(types.reduce((a, t) => a.concat(BASES[t].reduce((b, base) => b.concat(SEM.map(x => base + x)), [])), []));
+      const ok = d => d >= lo && d <= hi && covered.has(midiOf(d));
+      let d = lo + E.rand(hi - lo + 1); if (!ok(d)) continue;
+      const len = 8 + E.rand(4), ds = [d]; let bad = false;
+      while (ds.length < len) {
+        const last = ds[ds.length - 1], opts = STEPS.filter(s => ok(last + s));
+        if (!opts.length) { bad = true; break; }
+        ds.push(last + E.pick(opts));
+      }
+      if (bad) continue;
+      /* now and then a fa super la: a la, the note a semitone above it, and back */
+      let withF = false;
+      if (Math.random() < .35) {
+        const cand = E.shuffle(ds.map((_, i) => i)).find(i => ok(ds[i] + 1) && midiOf(ds[i] + 1) === midiOf(ds[i]) + 1 && ds[i + 1] !== ds[i] + 1);
+        if (cand !== undefined) {
+          const ds2 = ds.slice(0, cand + 1).concat([ds[cand] + 1, ds[cand]], ds.slice(cand + 1));
+          const r2 = solve(ds2.map(midiOf), types);
+          if (r2.cost !== null && r2.fsl && r2.cost <= 3) { ds.splice(0, ds.length, ...ds2); withF = true; }
+        }
+      }
+      const mel = ds.map(midiOf), r = solve(mel, types);
+      if (r.cost === null || r.cost > 3 || (r.cost < 1 && !withF)) continue;
+      return { mel, notes: ds.map((dd, i) => ({ midi: mel[i], dia: dd, acc: null })), clef, flat, types, sol: r, min: r.cost };
+    }
+  }
+  S.genMutation = genMutation;
+  /* the labels of a solution, as the staff wants them: a syllable, or [old, new] on a mutation */
+  S.solLabels = path => path.map(p => p.b ? [p.a, p.b] : p.a);
+
+  function mountMutation(host) {
+    const st = { it: null, ans: [], sel: 0, mut: false, done: false, checked: false, marks: {} }, sc = board(), fb = feedback();
+    const stage = h('div', { class: 'solstage' }), task = h('p', { class: 'soltask' });
+    const rules = h('p', { class: 'note' });
+    const syBtns = HEXSYL.map(s => h('button', { type: 'button', class: 'btn sybtn', 'data-s': s, onclick: () => press(s) }, s));
+    const bMut = h('button', { type: 'button', class: 'btn', 'aria-pressed': 'false', onclick: () => { if (st.done) return; st.mut = !st.mut; paintKeys(); } }, '⇄ ' + T('Mutation'));
+    const bClr = h('button', { type: 'button', class: 'btn', onclick: () => clearNote() }, T('Clear note'));
+    const bChk = h('button', { type: 'button', class: 'btn primary', onclick: () => check() }, T('Check'));
+    const bHear = h('button', { type: 'button', class: 'btn', onclick: () => hear() }, '▶ ' + T('Hear the melody'));
+    const bShow = h('button', { type: 'button', class: 'btn', onclick: () => reveal(false) }, T('Show the solution'));
+    const bNext = h('button', { type: 'button', class: 'btn primary', onclick: () => next() }, T('Next melody'));
+    const hexTxt = t => '<b>' + S.hexName(t) + '</b>';
+    function paintKeys() {
+      bMut.classList.toggle('on', st.mut); bMut.setAttribute('aria-pressed', st.mut);
+      [bMut, bClr, bChk, ...syBtns].forEach(b => { b.disabled = st.done; });
+      bShow.disabled = st.done; bNext.disabled = !st.done;
+    }
+    function draw(labels) {
       const it = st.it;
-      stage.innerHTML = S.staff(it.mel.map(S.spellMidi), { labels: labels(sol), numbers: true });
-      const svg = stage.querySelector('svg');
-      svg.classList.add('pick');
-      svg.querySelectorAll('.nt').forEach(g => g.addEventListener('click', () => pickNote(+g.dataset.i)));
-      if (st.sel >= 0) mark(svg, st.sel, 'sel');
+      stage.innerHTML = S.staff(it.notes, { labels: labels || st.ans.map(a => a.a == null ? '·' : a.b ? [a.a, a.b] : a.a), numbers: true, clef: it.clef, flat: it.flat, tall: true });
+      const svg = stage.querySelector('svg'); svg.classList.add('pick');
+      svg.querySelectorAll('.nt').forEach(g => g.addEventListener('click', () => { if (st.done) return; st.sel = +g.dataset.i; st.mut = false; draw(); paintKeys(); }));
+      Object.keys(st.marks).forEach(i => mark(svg, i, st.marks[i]));
+      if (!st.done) mark(svg, st.sel, 'sel');
     }
     function next() {
-      E.audio.stop(); st.it = genMutation(); st.sel = -1; st.ty = null; st.done = false;
-      tyBtns.forEach(b => b.classList.remove('on', 'is-right', 'is-wrong'));
-      draw(null);
-      const it = st.it;
-      task.innerHTML = T('You sing in the {hex} hexachord, and the first note is {syl}. At some point the melody leaves it. Tap the note where you mutate, then choose the hexachord you mutate to.', { hex: hexTxt(it.h1.t), syl: sylHtml(sylOf(it.mel[0], it.h1)) });
-      tell(fb, '', '<span class="muted">' + T('A mutation changes the hexachord on a note that both hexachords have in common: the note gets a new syllable, and the melody goes on.') + '</span>');
-      bNext.disabled = true; bShow.disabled = false;
+      E.audio.stop(); const it = genMutation(); st.it = it;
+      st.ans = it.mel.map(() => ({ a: null, b: null })); st.sel = 0; st.mut = false; st.done = false; st.checked = false; st.marks = {};
+      task.textContent = T('Solmize this melody. With a B♭ in the signature the melody uses the natural and the soft hexachord, without it the natural and the hard hexachord.');
+      rules.textContent = T('Press a syllable for each note. For a mutation press “Mutation”, then the old and the new syllable. Going up, a mutation takes the re of the new hexachord; going down, its la. Use as few mutations as possible. Fa super la: the note a semitone above la is sung fa, and the melody returns to that la.');
+      tell(fb, '', '');
+      draw(); paintKeys();
     }
-    function pickNote(i) { if (st.done) return; st.sel = i; clearMarks(stage.querySelector('svg')); mark(stage.querySelector('svg'), i, 'sel'); if (st.ty) check(); }
-    function pickType(t) {
-      if (st.done) return; st.ty = t;
-      tyBtns.forEach(b => b.classList.toggle('on', b.dataset.t === t));
-      if (st.sel >= 0) check();
+    function press(s) {
+      if (st.done) return;
+      const a = st.ans[st.sel]; st.marks = {}; tell(fb, '', '');
+      if (st.mut && a.a == null) a.a = s;                        // old syllable first, mutation mode stays on
+      else if (st.mut) { a.b = s; st.mut = false; st.sel = Math.min(st.sel + 1, st.ans.length - 1); }
+      else { a.a = s; a.b = null; st.sel = Math.min(st.sel + 1, st.ans.length - 1); }
+      draw(); paintKeys();
     }
-    function solOf(j, t) { const it = st.it; return { j, t, H: HX.find(H => H.t === t && it.mel.slice(j).every(m => H.set.includes(m))) }; }
+    function clearNote() { if (st.done) return; const a = st.ans[st.sel]; a.a = a.b = null; st.mut = false; st.marks = {}; draw(); paintKeys(); }
+    function explain(path) {
+      const out = [];
+      path.forEach((p, i) => {
+        if (p.b) out.push(T('Mutation on note {n}: {a} becomes {b} in the {hex} hexachord.', { n: i + 1, a: sylHtml(p.a), b: sylHtml(p.b), hex: S.hexName(p.to) }));
+        if (p.fsl) out.push(T('Fa super la on note {n}: the note a semitone above la is sung fa, then the melody returns to la.', { n: i + 1 }));
+      });
+      return out.length ? out.join(' ') : T('No mutation is needed.');
+    }
     function check() {
-      const it = st.it, j = st.sel, t = st.ty, mel = it.mel;
-      const pre = mel.slice(0, j + 1).every(m => it.h1.set.includes(m));
-      const sol = solOf(j, t), ok = pre && sol.H && t !== it.h1.t && j < mel.length - 1;
-      sc.add(!!ok);
-      if (ok) return reveal(sol, true);
-      let why;
-      if (!pre) { const k = mel.findIndex(m => !it.h1.set.includes(m)); why = T('Too late: note {n} has no syllable in the {hex} hexachord, so you have to mutate on note {m} at the latest.', { n: k + 1, hex: S.hexName(it.h1.t), m: k }); }
-      else if (t === it.h1.t) why = T('That is the same hexachord: choose another one.');
-      else if (j >= mel.length - 1) why = T('The last note is too late: the melody must go on after the mutation.');
-      else {
-        const best = HX.filter(H => H.t === t).map(H => ({ H, k: mel.findIndex((m, i) => i >= j && !H.set.includes(m)) })).sort((a, b) => (b.k < 0 ? 99 : b.k) - (a.k < 0 ? 99 : a.k))[0];
-        why = T('The {hex} hexachord does not contain note {n}, which comes after the mutation.', { hex: S.hexName(t), n: best.k + 1 });
+      if (st.done) return;
+      const it = st.it, empty = st.ans.findIndex(a => a.a == null);
+      if (empty >= 0) { st.sel = empty; draw(); tell(fb, 'bad', T('Give a syllable to every note: note {n} is still empty.', { n: empty + 1 })); return; }
+      const r = solve(it.mel, it.types, st.ans);
+      if (r.cost !== null && r.cost === it.min) {
+        if (!st.checked) sc.add(true);
+        st.checked = true; reveal(true); return;
       }
-      tell(fb, 'bad', '<b>' + T('Not yet.') + '</b> ' + why);
+      if (!st.checked) sc.add(false);
+      st.checked = true;
+      if (r.cost !== null) {
+        tell(fb, 'bad', '<b>' + T('Not yet.') + '</b> ' + T('Valid, but with {n} mutations: it can be done with {m}.', { n: r.cost, m: it.min }));
+        return;
+      }
+      st.marks = { [r.reach]: 'bad' }; draw();
+      tell(fb, 'bad', '<b>' + T('Not yet.') + '</b> ' + T('From note {n} on, these syllables do not work: a mutation must happen on a note both hexachords share, with the re (going up) or the la (going down) of the new hexachord.', { n: r.reach + 1 }));
     }
-    function reveal(sol, ok) {
-      const it = st.it; st.done = true; E.audio.stop();
-      if (!sol) { const v = it.valid[it.valid.length - 1]; sol = solOf(v.j, v.t); }
-      draw(sol);
-      mark(stage.querySelector('svg'), sol.j, ok ? 'ok' : 'on');
-      const others = it.valid.filter(v => !(v.j === sol.j && v.t === sol.t)).map(v => T('note {n} into the {hex} hexachord', { n: v.j + 1, hex: S.hexName(v.t) }));
-      const s1 = sylOf(it.mel[sol.j], it.h1), s2 = sylOf(it.mel[sol.j], sol.H);
-      tell(fb, ok ? 'ok' : '', '<b>' + (ok ? T('Right.') : T('One solution.')) + '</b> ' + T('Mutate on note {n}: {a} becomes {b} in the {hex} hexachord.', { n: sol.j + 1, a: sylHtml(s1), b: sylHtml(s2), hex: S.hexName(sol.t) }) +
-        (others.length ? ' ' + T('Also possible') + E.colon() + others.join('; ') + '.' : ''));
-      bNext.disabled = false; bShow.disabled = true;
-      bNext.focus({ preventScroll: true });
+    function reveal(ok) {
+      const it = st.it; st.done = true; st.mut = false; st.marks = {}; E.audio.stop();
+      draw(S.solLabels(it.sol.path));
+      const svg = stage.querySelector('svg'); it.sol.path.forEach((p, i) => { if (p.b || p.fsl) mark(svg, i, ok ? 'ok' : 'on'); });
+      tell(fb, ok ? 'ok' : '', '<b>' + (ok ? T('Right.') : T('One solution.')) + '</b> ' + explain(it.sol.path));
+      paintKeys(); bNext.focus({ preventScroll: true });
     }
     function hear() {
       const svg = stage.querySelector('svg');
-      S.play(st.it.mel, { gap: .6, on: i => { clearMarks(svg); mark(svg, i, 'on'); if (st.sel >= 0 && !st.done) mark(svg, st.sel, 'sel'); }, end: () => { clearMarks(svg); if (st.sel >= 0 && !st.done) mark(svg, st.sel, 'sel'); } });
+      S.play(st.it.mel, { gap: .6, on: i => { svg.querySelectorAll('.nt').forEach(g => g.classList.toggle('on', +g.dataset.i === i)); }, end: () => draw(st.done ? S.solLabels(st.it.sol.path) : null) });
     }
+    S.mutState = () => st;     // for tests
     next();
-    host.append(h('div', { class: 'panel solmi' }, task, stage, h('div', { class: 'acts' }, tyBtns), h('div', { class: 'acts' }, bHear, bShow, bNext, h('span', { class: 'keys-hint' }, T('Enter: next melody'))), fb), sc.el);
-    return { keys: e => { if (e.target.closest('input,select,textarea,summary,button')) return; if (e.key === 'Enter' && st.done) { e.preventDefault(); next(); } }, leave() { E.audio.stop(); } };
+    host.append(h('div', { class: 'panel solmi' }, task, stage, h('div', { class: 'acts sylrow' }, syBtns), h('div', { class: 'acts' }, bMut, bClr, bChk),
+      h('div', { class: 'acts' }, bHear, bShow, bNext, h('span', { class: 'keys-hint' }, T('Enter: next melody'))), fb, rules), sc.el);
+    return { keys: e => {
+      if (e.target.closest('input,select,textarea,summary')) return;
+      if (e.key === 'Enter' && st.done) { e.preventDefault(); next(); }
+      else if (!st.done && e.key === 'ArrowRight') { e.preventDefault(); st.sel = Math.min(st.sel + 1, st.ans.length - 1); st.mut = false; draw(); paintKeys(); }
+      else if (!st.done && e.key === 'ArrowLeft') { e.preventDefault(); st.sel = Math.max(st.sel - 1, 0); st.mut = false; draw(); paintKeys(); }
+    }, leave() { E.audio.stop(); } };
   }
   S.games.push({ id: 'mutation', title: 'Mutation', mount: mountMutation });
+
 
   /* ================= 2. which hexachord? ================= */
   function mountWhich(host) {
@@ -134,7 +210,7 @@
       E.audio.stop(); st.done = false; st.ty = st.syl = null;
       const H = E.pick(HX);
       do { st.mel = S.melodyWalk(4 + E.rand(3), 0, 5, E.rand(6), SIX).map(d => H.set[d]); } while (st.mel.some((m, i) => i && m === st.mel[i - 1]));
-      stage.innerHTML = S.staff(st.mel.map(S.spellMidi), {});
+      const sp = st.mel.map(S.spellMidi); stage.innerHTML = S.staff(sp, { clef: S.pickClef(sp.map(x => x.dia)) });
       tyBtns.concat(syBtns).forEach(b => b.classList.remove('on', 'is-right', 'is-wrong'));
       syBtns.concat(tyBtns).forEach(b => b.disabled = false);
       task.textContent = T('In which hexachord can you sing this fragment, and which syllable does its first note have? Choose a hexachord and a syllable.');
@@ -174,6 +250,11 @@
   function mountSound(host) {
     const st = { sc: null, deg: [], mel: [], i: 1, errs: 0, done: false, played: false }, sc = board(), fb = feedback();
     const modeSw = S.modeSwitch(() => next());
+    const lvNum = () => Math.max(1, Math.min(8, S.cfg.slevel || 3));
+    const lvNote = h('span', { class: 'muted' });
+    const lvBtns = [1, 2, 3, 4, 5, 6, 7, 8].map(v => h('button', { type: 'button', class: 'mini', 'data-v': v, title: T('{n} notes', { n: v + 2 }), onclick: () => { S.cfg.slevel = v; S.save(); lvPaint(); next(); } }, v));
+    const lv = h('div', { class: 'seg modeseg', role: 'group', 'aria-label': T('Level') }, lvBtns, lvNote);
+    function lvPaint() { lvBtns.forEach(b => { const on = +b.dataset.v === lvNum(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); lvNote.textContent = ' ' + T('Level {n}: {m} notes', { n: lvNum(), m: lvNum() + 2 }); }
     const stage = h('div', { class: 'solchips' }), task = h('p', { class: 'soltask' });
     const syWrap = h('div', { class: 'acts sylrow' });
     const bHear = h('button', { type: 'button', class: 'btn', onclick: () => hear() }, '▶ ' + T('Hear the melody'));
@@ -182,20 +263,19 @@
     let chips = [], syBtns = [];
     function next() {
       E.audio.stop(); const m = M(), n = m.syl.length;
-      st.sc = E.pick(S.cfg.mode === 'hex' ? S.HEX.filter(x => x.b < 70) : S.HEP);
-      const len = 5 + E.rand(3);
-      do { st.deg = S.melodyWalk(len, 0, n - 1, E.rand(n), [-3, -2, -1, 1, 2, 3]); } while (st.deg.some((d, i) => i && d === st.deg[i - 1]));
-      st.mel = st.deg.map(d => st.sc.b + m.semis[d]);
+      const lev = lvNum(), len = lev + 2, steps = lev <= 2 ? [-2, -1, 1, 2] : lev <= 5 ? [-3, -2, -1, 1, 2, 3] : [-4, -3, -2, -1, 1, 2, 3, 4];
+      do { st.deg = S.melodyWalk(len, 0, n - 1, E.rand(n), steps); } while (st.deg.some((d, i) => i && d === st.deg[i - 1]));
+      st.base = 45 + Math.random() * 16;                    // the first note (ut or do) lies at a random pitch, A2 to about C♯4
+      st.mel = st.deg.map(d => st.base + m.semis[d]);
       st.i = 1; st.errs = 0; st.done = false;
       chips = st.deg.map((d, i) => h('button', { type: 'button', class: 'chip2', title: T('Hear this note'), onclick: () => { E.audio.stop(); E.audio.tone(E.mtof(st.mel[i]), E.audio.now(), .9, {}); } },
         h('span', { class: 'sn' }, i + 1), h('span', { class: 'st' }, i === 0 ? m.syl[d] : '·')));
       chips[0].classList.add('given');
       stage.textContent = ''; stage.append(...chips); mark2();
       syWrap.textContent = ''; syBtns = m.syl.map((s, k) => h('button', { type: 'button', class: 'btn sybtn', onclick: () => answer(k) }, s)); syWrap.append(...syBtns);
-      const letter = E.noteName({ l: st.sc.L, a: 0, o: 0 });
       task.innerHTML = S.cfg.mode === 'hex'
-        ? T('A melody in the {hex} hexachord, with {letter} as ut. The first note is {syl}. Listen, then give the syllable of each following note.', { hex: '<b>' + T(st.sc.t) + '</b>', letter: '<b>' + letter + '</b>', syl: sylHtml(m.syl[st.deg[0]]) })
-        : T('A melody in the major scale with {letter} as do. The first note is {syl}. Listen, then give the syllable of each following note.', { letter: '<b>' + letter + '</b>', syl: sylHtml(m.syl[st.deg[0]]) });
+        ? T('A melody in a hexachord (ut re mi fa sol la), starting on a random pitch. The first note is {syl}. Listen, then give the syllable of each following note.', { syl: sylHtml(m.syl[st.deg[0]]) })
+        : T('A melody in the major scale (do re mi fa sol la si), starting on a random pitch. The first note is {syl}. Listen, then give the syllable of each following note.', { syl: sylHtml(m.syl[st.deg[0]]) });
       tell(fb, '', '<span class="muted">' + T('Press “Hear the melody”, as often as you like.') + '</span>');
       bNext.disabled = true; bHear.disabled = false; syBtns.forEach(b => b.disabled = false);
       hear();
@@ -218,8 +298,8 @@
         syBtns.forEach(b => b.disabled = true); bNext.disabled = false; bNext.focus({ preventScroll: true });
       } else { mark2(); tell(fb, 'ok', '<b>' + T('Right.') + '</b> ' + T('Note {n} next.', { n: st.i + 1 })); }
     }
-    next();
-    host.append(h('div', { class: 'panel solmi' }, modeSw, task, stage, syWrap, h('div', { class: 'acts' }, bHear, bNext, h('span', { class: 'keys-hint' }, T('Space: hear · Enter: next melody'))), fb), sc.el);
+    lvPaint(); next();
+    host.append(h('div', { class: 'panel solmi' }, modeSw, lv, task, stage, syWrap, h('div', { class: 'acts' }, bHear, bNext, h('span', { class: 'keys-hint' }, T('Space: hear · Enter: next melody'))), fb), sc.el);
     return { keys: e => { if (e.target.closest('input,select,textarea,summary,button')) return; if (e.code === 'Space') { e.preventDefault(); hear(); } else if (e.key === 'Enter' && st.done) { e.preventDefault(); next(); } }, leave() { E.audio.stop(); } };
   }
   S.games.push({ id: 'sound', title: 'Syllables from the sound', mount: mountSound });
@@ -289,4 +369,9 @@
     return { keys: e => { if (e.target.closest('input,select,textarea,summary,button')) return; if (e.key === 'Enter' && st.done) { e.preventDefault(); next(); } }, leave() { E.audio.stop(); } };
   }
   S.games.push({ id: 'hand', title: 'Guidonian hand', mount: mountHand });
+  /* translations of the mutation, level and random-pitch texts */
+  (function () {
+    const K = ["Solmize a melody that changes hexachord: mutation and fa super la.", "Solmize this melody. With a B♭ in the signature the melody uses the natural and the soft hexachord, without it the natural and the hard hexachord.", "Press a syllable for each note. For a mutation press “Mutation”, then the old and the new syllable. Going up, a mutation takes the re of the new hexachord; going down, its la. Use as few mutations as possible. Fa super la: the note a semitone above la is sung fa, and the melody returns to that la.", "Check", "Clear note", "Level", "Level {n}: {m} notes", "{n} notes", "Give a syllable to every note: note {n} is still empty.", "Valid, but with {n} mutations: it can be done with {m}.", "From note {n} on, these syllables do not work: a mutation must happen on a note both hexachords share, with the re (going up) or the la (going down) of the new hexachord.", "Fa super la on note {n}: the note a semitone above la is sung fa, then the melody returns to la.", "No mutation is needed.", "A melody in a hexachord (ut re mi fa sol la), starting on a random pitch. The first note is {syl}. Listen, then give the syllable of each following note.", "A melody in the major scale (do re mi fa sol la si), starting on a random pitch. The first note is {syl}. Listen, then give the syllable of each following note.", "A melody with mutation: the natural and the {other} hexachord."], D = {"de": ["Solmisiere eine Melodie, die das Hexachord wechselt: Mutation und Fa super la.", "Solmisiere diese Melodie. Mit einem B♭ vorgezeichnet verwendet die Melodie das Hexachordum naturale und molle, ohne B♭ das naturale und das durum.", "Drücke für jede Note eine Silbe. Für eine Mutation drücke „Mutation“, dann die alte und die neue Silbe. Aufwärts nimmt die Mutation das re des neuen Hexachords, abwärts sein la. Nimm so wenige Mutationen wie möglich. Fa super la: Der Ton einen Halbton über dem la wird fa gesungen, und die Melodie kehrt zu diesem la zurück.", "Prüfen", "Note löschen", "Stufe", "Stufe {n}: {m} Töne", "{n} Töne", "Gib jeder Note eine Silbe: Note {n} ist noch leer.", "Gültig, aber mit {n} Mutationen: Es geht mit {m}.", "Ab Note {n} gehen diese Silben nicht auf: Eine Mutation muss auf einer Note geschehen, die beide Hexachorde teilen, mit dem re (aufwärts) oder dem la (abwärts) des neuen Hexachords.", "Fa super la auf Note {n}: Der Ton einen Halbton über dem la wird fa gesungen, dann kehrt die Melodie zum la zurück.", "Es ist keine Mutation nötig.", "Eine Melodie in einem Hexachord (ut re mi fa sol la), beginnend auf einem zufälligen Ton. Die erste Note ist {syl}. Höre zu und nenne die Silbe jeder folgenden Note.", "Eine Melodie in der Durtonleiter (do re mi fa sol la si), beginnend auf einem zufälligen Ton. Die erste Note ist {syl}. Höre zu und nenne die Silbe jeder folgenden Note.", "Eine Melodie mit Mutation: das Hexachord naturale und das {other}."], "fr": ["Solmisez une mélodie qui change d’hexacorde : mutation et fa super la.", "Solmisez cette mélodie. Avec un si♭ à l’armure, la mélodie utilise l’hexacorde naturel et le mou, sans si♭ le naturel et le dur.", "Appuyez sur une syllabe pour chaque note. Pour une mutation, appuyez sur « Mutation », puis sur l’ancienne et la nouvelle syllabe. En montant, la mutation prend le ré du nouvel hexacorde ; en descendant, son la. Faites aussi peu de mutations que possible. Fa super la : la note un demi-ton au-dessus du la se chante fa, et la mélodie revient à ce la.", "Vérifier", "Effacer la note", "Niveau", "Niveau {n} : {m} notes", "{n} notes", "Donnez une syllabe à chaque note : la note {n} est encore vide.", "Valable, mais avec {n} mutations : on peut le faire avec {m}.", "À partir de la note {n}, ces syllabes ne fonctionnent pas : une mutation doit se faire sur une note commune aux deux hexacordes, avec le ré (en montant) ou le la (en descendant) du nouvel hexacorde.", "Fa super la sur la note {n} : la note un demi-ton au-dessus du la se chante fa, puis la mélodie revient au la.", "Aucune mutation n’est nécessaire.", "Une mélodie dans un hexacorde (ut ré mi fa sol la), commençant sur une hauteur aléatoire. La première note est {syl}. Écoutez, puis donnez la syllabe de chaque note suivante.", "Une mélodie en gamme majeure (do ré mi fa sol la si), commençant sur une hauteur aléatoire. La première note est {syl}. Écoutez, puis donnez la syllabe de chaque note suivante.", "Une mélodie avec mutation : l’hexacorde naturel et le {other}."], "cs": ["Solmizuj melodii, která mění hexachord: mutace a fa super la.", "Solmizuj tuto melodii. S předznamenaným B♭ melodie používá hexachord naturale a molle, bez něj naturale a durum.", "Stiskni slabiku pro každý tón. Pro mutaci stiskni „Mutace“, pak starou a novou slabiku. Nahoru mutace bere re nového hexachordu, dolů jeho la. Použij co nejméně mutací. Fa super la: tón půltón nad la se zpívá fa a melodie se vrací k tomuto la.", "Zkontrolovat", "Smazat tón", "Úroveň", "Úroveň {n}: {m} tónů", "{n} tónů", "Dej slabiku každému tónu: tón {n} je ještě prázdný.", "Platné, ale s {n} mutacemi: jde to s {m}.", "Od tónu {n} tyto slabiky nefungují: mutace musí nastat na tónu, který oba hexachordy sdílejí, s re (nahoru) nebo la (dolů) nového hexachordu.", "Fa super la na tónu {n}: tón půltón nad la se zpívá fa, pak se melodie vrací k la.", "Mutace není potřeba.", "Melodie v hexachordu (ut re mi fa sol la), začínající na náhodném tónu. První tón je {syl}. Poslouchej a řekni slabiku každého dalšího tónu.", "Melodie v durové stupnici (do re mi fa sol la si), začínající na náhodném tónu. První tón je {syl}. Poslouchej a řekni slabiku každého dalšího tónu.", "Melodie s mutací: hexachord naturale a {other}."]};
+    for (const l in D) { const o = {}; K.forEach((k, i) => { o[k] = D[l][i]; }); window.EAR_T[l] = Object.assign({}, o, window.EAR_T[l] || {}); }
+  })();
 })();

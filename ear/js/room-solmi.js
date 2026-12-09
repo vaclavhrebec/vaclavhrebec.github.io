@@ -76,7 +76,8 @@
   S.staff = (notes, o) => {
     o = o || {};
     const SP = o.SP || 11, top = 3.8 * SP, clef = o.clef || 'treble', f = v => +v.toFixed(1), yb = top + 4 * SP, gap = o.gap || SP * 3.5;
-    let x = SP * .6 + N.clefWidth(SP) + SP * 1.4, g = '';
+    let x = SP * .6 + N.clefWidth(SP) + SP * 1.4, g = '', ks = '', two = false;
+    if (o.flat) { const k = N.keySig(clef, -1, SP * .6 + N.clefWidth(SP) + SP * .6, top, SP); ks = k.svg; x += k.w + SP * .6; }
     notes.forEach((n, i) => {
       const y = N.yOf(clef, n.dia, top, SP), st = Math.round((yb - y) / (SP / 2));
       let s = '';
@@ -84,13 +85,28 @@
       for (let l = 10; l <= st; l += 2) s += N.line(x - SP, yb - l * SP / 2, x + SP, yb - l * SP / 2, SP * .1, 'stl');
       if (n.acc) s += N.acc(n.acc, x - SP * 1.55, y, SP, 2.6);
       s += N.head(x, y, SP, false);
-      const lab = o.labels && o.labels[i] != null ? `<text class="lab" x="${f(x)}" y="${f(yb + SP * 4.6)}" text-anchor="middle" font-size="${f(SP * 1.5)}">${o.labels[i]}</text>` : '';
-      g += `<g class="nt" data-i="${i}"><rect class="hit" x="${f(x - SP * 1.6)}" y="0" width="${f(SP * 3.2)}" height="${f(yb + SP * 6)}" fill="transparent"/>${s}${lab}` +
+      const L = o.labels && o.labels[i] != null ? o.labels[i] : null;
+      let lab = '';
+      if (Array.isArray(L)) {      // a mutation: the old syllable, and under it the new one
+        two = true;
+        lab = `<text class="lab" x="${f(x)}" y="${f(yb + SP * 4.6)}" text-anchor="middle" font-size="${f(SP * 1.5)}">${L[0]}</text>` +
+              `<text class="lab" x="${f(x)}" y="${f(yb + SP * 6.2)}" text-anchor="middle" font-size="${f(SP * 1.5)}">= ${L[1]}</text>`;
+      } else if (L != null) lab = `<text class="lab" x="${f(x)}" y="${f(yb + SP * 4.6)}" text-anchor="middle" font-size="${f(SP * 1.5)}">${L}</text>`;
+      g += `<g class="nt" data-i="${i}"><rect class="hit" x="${f(x - SP * 1.6)}" y="0" width="${f(SP * 3.2)}" height="${f(yb + SP * 8)}" fill="transparent"/>${s}${lab}` +
            (o.numbers ? `<text class="num" x="${f(x)}" y="${f(SP * 1.4)}" text-anchor="middle" font-size="${f(SP * .95)}">${i + 1}</text>` : '') + '</g>';
       x += gap;
     });
-    const w = Math.max(x - gap + SP * 2, SP * 15), H = yb + SP * 6;
-    return `<svg class="score solstaff" viewBox="0 0 ${f(w)} ${f(H)}" role="img" style="max-width:${Math.round(w * 1.9)}px">` + N.staff(0, w, top, SP) + N.CLEFS[clef].draw(SP * .6, top, SP) + g + '</svg>';
+    const w = Math.max(x - gap + SP * 2, SP * 15), H = yb + SP * (two || o.tall ? 7.8 : 6);
+    return `<svg class="score solstaff" viewBox="0 0 ${f(w)} ${f(H)}" role="img" style="max-width:${Math.round(w * 1.9)}px">` + N.staff(0, w, top, SP) + N.CLEFS[clef].draw(SP * .6, top, SP) + ks + g + '</svg>';
+  };
+  /* every hexachord of the gamut, from Γ ut upwards (hard on G, natural on C, soft on F) */
+  S.HEXG = [[43, 'hard'], [48, 'natural'], [53, 'soft'], [55, 'hard'], [60, 'natural'], [65, 'soft'], [67, 'hard'], [72, 'natural']].map(([b, t]) => ({ b, t, L: S.TYPES[t].L }));
+  /* a random clef (of those the notation draws) in which the given staff positions need few ledger lines */
+  S.pickClef = dias => {
+    const lo = Math.min(...dias), hi = Math.max(...dias);
+    const fit = Object.keys(N.CLEFS).map(c => { const b = N.CLEFS[c].bottom; return { c, over: Math.max(0, b - lo) + Math.max(0, hi - (b + 8)) }; });
+    const best = Math.min(...fit.map(x => x.over));
+    return E.pick(fit.filter(x => x.over <= Math.max(best, 3))).c;
   };
   /* the hexachord a note belongs to, in words: "natural (C)" */
   S.hexName = t => T(t) + ' (' + S.TYPES[t].name + ')';
@@ -306,7 +322,7 @@
   /* the room: first a menu of tiles, one per game; a tile opens its game, "All games" returns to the menu */
   const TILES = {
     die:      { glyph: 'ut re mi', desc: 'A random pitch and a die: sing the syllables in a new order.' },
-    mutation: { glyph: 're ⇄ sol', desc: 'Change from one hexachord to another on a note they share.' },
+    mutation: { glyph: 're ⇄ sol', desc: 'Solmize a melody that changes hexachord: mutation and fa super la.' },
     which:    { glyph: 'ut = ?',   desc: 'Name the hexachord a fragment fits, and the syllable of its first note.' },
     sing:     { glyph: 'sol fa',   desc: 'Sing a melody on its syllables; the microphone checks the pitches.' },
     sound:    { glyph: 'mi ♪ ?',   desc: 'Hear a melody and give the syllable of each note.' },
