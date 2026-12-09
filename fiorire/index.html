@@ -35,13 +35,17 @@
       <label class="fld grow">Piece<select id="selPiece"></select></label>
       <button id="btnRandom" class="btn" title="A random polyphonic piece">Random</button>
     </div>
+    <div class="row btns mainbtns">
+      <button id="btnDim" class="btn primary">Diminute</button>
+      <button id="btnAgain" class="btn" title="Take the last diminution back and try another">Another way</button>
+      <button id="btnPlain" class="btn" title="Remove every diminution">Plain</button>
+    </div>
+    <details class="setup" id="setup">
+    <summary>Voices and settings</summary>
     <div id="voices" class="voices"></div>
     <div class="row btns">
       <label class="stylesel">In the manner of <select id="style"></select></label>
-    <button id="btnDim" class="btn primary">Diminute</button>
-      <button id="btnAgain" class="btn" title="Take the last diminution back and try another">Another way</button>
       <button id="btnUndo" class="btn" title="Undo the last change">Undo</button>
-      <button id="btnPlain" class="btn" title="Remove every diminution">Plain</button>
       <button id="btnReduce" class="btn" title="Strip the quick notes from the chosen voices, leaving the skeleton">Reduce</button>
           </div>
     <details id="rules" class="rules">
@@ -70,6 +74,7 @@
           <label><input type="checkbox" id="noCross" checked> Do not cross the other voices</label>
         </fieldset>
       </div>
+    </details>
     </details>
     <p id="info" class="info"></p>
   </div>
