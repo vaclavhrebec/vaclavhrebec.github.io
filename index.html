@@ -56,13 +56,22 @@
   .tagline { font-family: "EB Garamond", Georgia, serif; font-style: italic;
     font-size: 1.35rem; color: var(--muted); margin: 0 0 1.2rem; }
 
-  nav { display: flex; flex-direction: column; gap: .55rem; margin: 0 0 2rem; }
-  nav .nav-site, nav .nav-proj { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; }
-  nav .nav-proj { justify-content: flex-end; }
-  /* two rows: this page's sections, then the projects */
-  nav .nav-proj { justify-content: flex-start; gap: .4rem 1rem; font-size: .93em; }
-  nav a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--line); }
-  nav a:hover { color: var(--accent); border-color: var(--accent); }
+  nav { margin: 0 0 2rem; }
+  nav .nav-site { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .4rem 1.5rem; }
+  nav a, nav .dd-btn { color: var(--fg); text-decoration: none; border: 0; border-bottom: 1px solid var(--line);
+    background: none; font: inherit; padding: 0; cursor: pointer; }
+  nav a:hover, nav .dd-btn:hover, nav .dd.open .dd-btn { color: var(--accent); border-color: var(--accent); }
+  /* Projects: a drop-down that opens on hover (mouse) or on click / tap */
+  nav .dd { position: relative; }
+  nav .dd-btn::after { content: " ▾"; font-size: .8em; color: var(--accent); }
+  nav .dd-menu { display: none; position: absolute; left: -.8rem; top: 100%; z-index: 20; min-width: 20rem;
+    margin: 0; padding: .5rem 0; list-style: none; background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; box-shadow: 0 14px 34px -14px rgba(0,0,0,.7); }
+  nav .dd-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -.6rem; height: .6rem; } /* keeps hover alive across the gap */
+  nav .dd.open .dd-menu { display: block; }
+  @media (hover: hover) { nav .dd:hover .dd-menu { display: block; } nav .dd:hover .dd-btn { color: var(--accent); border-color: var(--accent); } }
+  nav .dd-menu a { display: block; white-space: nowrap; border: 0; padding: .4rem 1.1rem; }
+  nav .dd-menu a:hover, nav .dd-menu a:focus-visible { background: rgba(229,57,79,.12); outline: none; }
 
   .staff { height: 33px; margin: 0 0 2.5rem; opacity: .55;
     background: repeating-linear-gradient(to bottom, var(--accent) 0 1px, transparent 1px 8px); }
@@ -230,23 +239,23 @@
 
 <div class="wrap">
   <nav>
-    <div class="nav-site" aria-label="This page">
+    <div class="nav-site">
       <a href="#about" data-i18n>About</a>
-      <a href="#lessons" data-i18n>Lessons</a>
+      <div class="dd">
+        <button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false" data-i18n>Projects</button>
+        <ul class="dd-menu">
+          <li><a href="gym/">The Ultimate Counterpoint Gym</a></li>
+          <li><a href="ear/">The Ultimate Ear Trainer</a></li>
+          <li><a href="atlas/">Atlas of Musical Style</a></li>
+          <li><a href="fiorire/">Fiorire</a></li>
+          <li><a href="concordantia/">Concordantia</a></li>
+          <li><a href="saecula/">Saecula</a></li>
+        </ul>
+      </div>
       <a href="#agenda" data-i18n>Agenda</a>
-      <a href="#projects" data-i18n>Projects</a>
-      <a href="#gallery" data-i18n>Gallery</a>
       <a href="#socials" data-i18n>Socials</a>
       <a href="#contact" data-i18n>Contact</a>
-    </div>
-    <div class="nav-proj" aria-label="Projects">
-      <a href="rheinfelden2027/" data-i18n>Course Rheinfelden 2027</a>
-      <a href="gym/">The Ultimate Counterpoint Gym</a>
-      <a href="ear/">The Ultimate Ear Trainer</a>
-      <a href="atlas/">Atlas of Musical Style</a>
-      <a href="fiorire/">Fiorire</a>
-      <a href="concordantia/">Concordantia</a>
-      <a href="saecula/">Saecula</a>
+      <a href="#gallery" data-i18n>Gallery</a>
     </div>
   </nav>
 
@@ -272,6 +281,52 @@
     </ul>
     <p data-i18n>Tell me what you would like to work on, and we will find a time together.</p>
     <div class="links"><a class="btn big" href="#contact" id="book-lesson" data-i18n>Book a lesson</a></div>
+  </section>
+
+  <section id="projects">
+    <h2 data-i18n>Projects</h2>
+    <article class="card">
+      <h3>The Ultimate Counterpoint Gym</h3>
+      <p data-i18n>Three rooms in the browser: <em>Cantare super librum</em>, with plainchant and mensural melodies to sing and improvise against; <em>Improvising canons</em>, where your own voice answers you as the comes; and the <em>Guidonian hand</em>, which plays the notes you show on your hand to the camera.</p>
+      <div class="links">
+        <a class="btn" href="gym/" data-i18n>Enter the gym</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Fiorire</h3>
+      <p data-i18n>The art of diminution: polyphonic models to ornament with figures in the manner of Coclico, Ortiz, Dalla Casa and others, under rules you choose, and a list of the treatises.</p>
+      <div class="links">
+        <a class="btn" href="fiorire/" data-i18n>Open Fiorire</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>The Ultimate Ear Trainer</h3>
+      <p data-i18n>Six rooms for the ear: intervals, intonation down to half a cent, key signatures in five clefs, graded rhythm reading and dictation, chords from triads to the Prometheus chord, and scales from the church modes to Arabic maqamat with quarter tones. In English, German, French and Czech.</p>
+      <div class="links">
+        <a class="btn" href="ear/" data-i18n>Start training</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Atlas of Musical Style</h3>
+      <p data-i18n>Nearly 200 musical elements – cadences, textures, harmonies, rhythms, instruments, tunings – each dated from its first appearance to its fading and linked like notes in Obsidian. A graph and a timeline show how their combinations make 55 styles, from plainchant and the troubadours through Bach, Beethoven and Debussy to spectralism, jazz and hip hop; the style finder dates a piece from what you hear in it.</p>
+      <div class="links">
+        <a class="btn" href="atlas/" data-i18n>Open the atlas</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Concordantia</h3>
+      <p data-i18n>Music treatises sorted by topic: choose a question – modes, musica ficta, improvised counterpoint, tuning – and read what Boethius, Guido, Tinctoris, Ornithoparchus, Zarlino and others say about it, each with links to its digitised sources, its historical context and a timeline of manuscripts, science and events around it.</p>
+      <div class="links">
+        <a class="btn" href="concordantia/" data-i18n>Open Concordantia</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Saecula</h3>
+      <p data-i18n>A game of chronology: you are dealt cards one at a time – a treatise, a battle or council, a painting, a sculpture, a piece of music – and place each one on a timeline from the Ice Age to today. Choose which kinds of cards and which period to play, with or without score and hearts. The game gets harder with every card, as names fade into clues, listens run out and the dates crowd together, and each card links to its source.</p>
+      <div class="links">
+        <a class="btn" href="saecula/" data-i18n>Play Saecula</a>
+      </div>
+    </article>
   </section>
 
   <!-- AGENDA
@@ -444,77 +499,6 @@
     </div>
   </section>
 
-  <section id="projects">
-    <h2 data-i18n>Projects</h2>
-    <article class="card">
-      <h3 data-i18n>Renaissance Music Course Rheinfelden</h3>
-      <p data-i18n>22–28 February 2027 · Reformed Church, Rheinfelden. A full week dedicated to the music of the 15th and 16th centuries: vocal and instrumental polyphony, cantare super librum, organ and lute improvisation. Course fee CHF 270 (reduced CHF 180).</p>
-      <div class="links">
-        <a class="btn big" href="rheinfelden2027/" data-i18n>More information &amp; registration</a>
-      </div>
-    </article>
-    <article class="card">
-      <h3>The Ultimate Counterpoint Gym</h3>
-      <p data-i18n>Three rooms in the browser: <em>Cantare super librum</em>, with plainchant and mensural melodies to sing and improvise against; <em>Improvising canons</em>, where your own voice answers you as the comes; and the <em>Guidonian hand</em>, which plays the notes you show on your hand to the camera.</p>
-      <div class="links">
-        <a class="btn" href="gym/" data-i18n>Enter the gym</a>
-      </div>
-    </article>
-    <article class="card">
-      <h3>Fiorire</h3>
-      <p data-i18n>The art of diminution: polyphonic models to ornament with figures in the manner of Coclico, Ortiz, Dalla Casa and others, under rules you choose, and a list of the treatises.</p>
-      <div class="links">
-        <a class="btn" href="fiorire/" data-i18n>Open Fiorire</a>
-      </div>
-    </article>
-    <article class="card">
-      <h3>The Ultimate Ear Trainer</h3>
-      <p data-i18n>Six rooms for the ear: intervals, intonation down to half a cent, key signatures in five clefs, graded rhythm reading and dictation, chords from triads to the Prometheus chord, and scales from the church modes to Arabic maqamat with quarter tones. In English, German, French and Czech.</p>
-      <div class="links">
-        <a class="btn" href="ear/" data-i18n>Start training</a>
-      </div>
-    </article>
-    <article class="card">
-      <h3>Atlas of Musical Style</h3>
-      <p data-i18n>Nearly 200 musical elements – cadences, textures, harmonies, rhythms, instruments, tunings – each dated from its first appearance to its fading and linked like notes in Obsidian. A graph and a timeline show how their combinations make 55 styles, from plainchant and the troubadours through Bach, Beethoven and Debussy to spectralism, jazz and hip hop; the style finder dates a piece from what you hear in it.</p>
-      <div class="links">
-        <a class="btn" href="atlas/" data-i18n>Open the atlas</a>
-      </div>
-    </article>
-    <article class="card">
-      <h3>Concordantia</h3>
-      <p data-i18n>Music treatises sorted by topic: choose a question – modes, musica ficta, improvised counterpoint, tuning – and read what Boethius, Guido, Tinctoris, Ornithoparchus, Zarlino and others say about it, each with links to its digitised sources, its historical context and a timeline of manuscripts, science and events around it.</p>
-      <div class="links">
-        <a class="btn" href="concordantia/" data-i18n>Open Concordantia</a>
-      </div>
-    </article>
-    <article class="card">
-      <h3>Saecula</h3>
-      <p data-i18n>A game of chronology: you are dealt cards one at a time – a treatise, a battle or council, a painting, a sculpture, a piece of music – and place each one on a timeline from the Ice Age to today. Choose which kinds of cards and which period to play, with or without score and hearts. The game gets harder with every card, as names fade into clues, listens run out and the dates crowd together, and each card links to its source.</p>
-      <div class="links">
-        <a class="btn" href="saecula/" data-i18n>Play Saecula</a>
-      </div>
-    </article>
-  </section>
-
-  <section id="gallery">
-    <h2 data-i18n>Gallery</h2>
-    <div class="gallery">
-      <button class="wide"><img decoding="async" src="photos/w/lute-1-edoardo-gatta-960.webp" srcset="photos/w/lute-1-edoardo-gatta-480.webp 480w, photos/w/lute-1-edoardo-gatta-960.webp 960w" sizes="(max-width: 860px) 100vw, 830px" data-full="photos/lute-1-edoardo-gatta.jpg" width="1400" height="1050" alt="" loading="lazy"></button>
-      <button><img decoding="async" src="photos/w/lute-2-edoardo-gatta-960.webp" srcset="photos/w/lute-2-edoardo-gatta-480.webp 480w, photos/w/lute-2-edoardo-gatta-960.webp 960w" sizes="(max-width: 700px) 50vw, 280px" data-full="photos/lute-2-edoardo-gatta.jpg" width="1050" height="1400" alt="" loading="lazy"></button>
-      <button><img decoding="async" src="photos/w/lute-3-edoardo-gatta-960.webp" srcset="photos/w/lute-3-edoardo-gatta-480.webp 480w, photos/w/lute-3-edoardo-gatta-960.webp 960w" sizes="(max-width: 700px) 50vw, 280px" data-full="photos/lute-3-edoardo-gatta.jpg" width="1050" height="1400" alt="" loading="lazy"></button>
-      <button><img decoding="async" src="photos/w/lute-4-edoardo-gatta-960.webp" srcset="photos/w/lute-4-edoardo-gatta-480.webp 480w, photos/w/lute-4-edoardo-gatta-960.webp 960w" sizes="(max-width: 700px) 50vw, 280px" data-full="photos/lute-4-edoardo-gatta.jpg" width="1050" height="1400" alt="" loading="lazy"></button>
-      <button><img decoding="async" src="photos/w/lute-5-edoardo-gatta-960.webp" srcset="photos/w/lute-5-edoardo-gatta-480.webp 480w, photos/w/lute-5-edoardo-gatta-960.webp 960w" sizes="(max-width: 700px) 50vw, 280px" data-full="photos/lute-5-edoardo-gatta.jpg" width="1050" height="1400" alt="" loading="lazy"></button>
-      <button class="wide"><img decoding="async" src="photos/w/organ-smiling-marie-stefanova-960.webp" srcset="photos/w/organ-smiling-marie-stefanova-480.webp 480w, photos/w/organ-smiling-marie-stefanova-960.webp 960w" sizes="(max-width: 860px) 100vw, 830px" data-full="photos/organ-smiling-marie-stefanova.jpg" width="1600" height="1066" alt="Václav Hřebec at the organ, smiling" loading="lazy"></button>
-      <button class="span-m"><img decoding="async" src="photos/w/organ-valentin-richter-960.webp" srcset="photos/w/organ-valentin-richter-480.webp 480w, photos/w/organ-valentin-richter-960.webp 960w" sizes="(max-width: 860px) 100vw, 830px" data-full="photos/organ-valentin-richter.jpg" width="1050" height="1575" alt="Václav Hřebec at the organ" loading="lazy"><span class="credit tile-credit" data-i18n>Photo: Valentin Richter</span></button>
-      <button class="solo"><img decoding="async" class="top" src="photos/w/organ-bench-marie-stefanova-960.webp" srcset="photos/w/organ-bench-marie-stefanova-480.webp 480w, photos/w/organ-bench-marie-stefanova-960.webp 960w" sizes="(max-width: 700px) 50vw, 280px" data-full="photos/organ-bench-marie-stefanova.jpg" width="1200" height="1800" alt="Václav Hřebec seated at the organ bench" loading="lazy"></button>
-      <button class="full"><img decoding="async" src="photos/w/organ-hand-marie-stefanova-960.webp" srcset="photos/w/organ-hand-marie-stefanova-480.webp 480w, photos/w/organ-hand-marie-stefanova-960.webp 960w" sizes="(max-width: 860px) 100vw, 830px" data-full="photos/organ-hand-marie-stefanova.jpg" width="1600" height="1066" alt="Václav Hřebec at the organ" loading="lazy"></button>
-      <button class="solo"><img decoding="async" class="top" src="photos/w/organ-playing-close-marie-stefanova-960.webp" srcset="photos/w/organ-playing-close-marie-stefanova-480.webp 480w, photos/w/organ-playing-close-marie-stefanova-960.webp 960w" sizes="(max-width: 700px) 50vw, 280px" data-full="photos/organ-playing-close-marie-stefanova.jpg" width="1200" height="1800" alt="Václav Hřebec playing the organ" loading="lazy"></button>
-      <button class="full"><img decoding="async" src="photos/w/organ-playing-marie-stefanova-960.webp" srcset="photos/w/organ-playing-marie-stefanova-480.webp 480w, photos/w/organ-playing-marie-stefanova-960.webp 960w" sizes="(max-width: 860px) 100vw, 830px" data-full="photos/organ-playing-marie-stefanova.jpg" width="1600" height="1066" alt="Václav Hřebec playing the organ, smiling" loading="lazy"></button>
-    </div>
-    <p class="credit gallery-credit" data-i18n>Photos: Edoardo Gatta (lute), Marie Štefanová (organ), Valentin Richter</p>
-  </section>
-
   <section id="socials">
     <h2 data-i18n>Socials</h2>
     <div class="links">
@@ -553,6 +537,34 @@
       </div>
       <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
     </form>
+  </section>
+
+  <section id="gallery">
+    <h2 data-i18n>Gallery</h2>
+    <div class="gallery">
+      <button class="wide"><img decoding="async" src="photos/w/lute-1-edoardo-gatta-960.webp" srcset="photos/w/lute-1-edoardo-gatta-480.webp 480w, photos/w/lute-1-edoardo-gatta-960.webp 960w" sizes="(max-width: 860px) 100vw, 830px" data-full="photos/lute-1-edoardo-gatta.jpg" width="1400" height="1050" alt="" loading="lazy"></button>
+      <button><img decoding="async" src="photos/w/lute-2-edoardo-gatta-960.webp" srcset="photos/w/lute-2-edoardo-gatta-480.webp 480w, photos/w/lute-2-edoardo-gatta-960.webp 960w" sizes="(max-width: 700px) 50vw, 280px" data-full="photos/lute-2-edoardo-gatta.jpg" width="1050" height="1400" alt="" loading="lazy"></button>
+      <button><img decoding="async" src="photos/w/lute-3-edoardo-gatta-960.webp" srcset="photos/w/lute-3-edoardo-gatta-480.webp 480w, photos/w/lute-3-edoardo-gatta-960.webp 960w" sizes="(max-width: 700px) 50vw, 280px" data-full="photos/lute-3-edoardo-gatta.jpg" width="1050" height="1400" alt="" loading="lazy"></button>
+      <button><img decoding="async" src="photos/w/lute-4-edoardo-gatta-960.webp" srcset="photos/w/lute-4-edoardo-gatta-480.webp 480w, photos/w/lute-4-edoardo-gatta-960.webp 960w" sizes="(max-width: 700px) 50vw, 280px" data-full="photos/lute-4-edoardo-gatta.jpg" width="1050" height="1400" alt="" loading="lazy"></button>
+      <button><img decoding="async" src="photos/w/lute-5-edoardo-gatta-960.webp" srcset="photos/w/lute-5-edoardo-gatta-480.webp 480w, photos/w/lute-5-edoardo-gatta-960.webp 960w" sizes="(max-width: 700px) 50vw, 280px" data-full="photos/lute-5-edoardo-gatta.jpg" width="1050" height="1400" alt="" loading="lazy"></button>
+      <button class="wide"><img decoding="async" src="photos/w/organ-smiling-marie-stefanova-960.webp" srcset="photos/w/organ-smiling-marie-stefanova-480.webp 480w, photos/w/organ-smiling-marie-stefanova-960.webp 960w" sizes="(max-width: 860px) 100vw, 830px" data-full="photos/organ-smiling-marie-stefanova.jpg" width="1600" height="1066" alt="Václav Hřebec at the organ, smiling" loading="lazy"></button>
+      <button class="span-m"><img decoding="async" src="photos/w/organ-valentin-richter-960.webp" srcset="photos/w/organ-valentin-richter-480.webp 480w, photos/w/organ-valentin-richter-960.webp 960w" sizes="(max-width: 860px) 100vw, 830px" data-full="photos/organ-valentin-richter.jpg" width="1050" height="1575" alt="Václav Hřebec at the organ" loading="lazy"><span class="credit tile-credit" data-i18n>Photo: Valentin Richter</span></button>
+      <button class="solo"><img decoding="async" class="top" src="photos/w/organ-bench-marie-stefanova-960.webp" srcset="photos/w/organ-bench-marie-stefanova-480.webp 480w, photos/w/organ-bench-marie-stefanova-960.webp 960w" sizes="(max-width: 700px) 50vw, 280px" data-full="photos/organ-bench-marie-stefanova.jpg" width="1200" height="1800" alt="Václav Hřebec seated at the organ bench" loading="lazy"></button>
+      <button class="full"><img decoding="async" src="photos/w/organ-hand-marie-stefanova-960.webp" srcset="photos/w/organ-hand-marie-stefanova-480.webp 480w, photos/w/organ-hand-marie-stefanova-960.webp 960w" sizes="(max-width: 860px) 100vw, 830px" data-full="photos/organ-hand-marie-stefanova.jpg" width="1600" height="1066" alt="Václav Hřebec at the organ" loading="lazy"></button>
+      <button class="solo"><img decoding="async" class="top" src="photos/w/organ-playing-close-marie-stefanova-960.webp" srcset="photos/w/organ-playing-close-marie-stefanova-480.webp 480w, photos/w/organ-playing-close-marie-stefanova-960.webp 960w" sizes="(max-width: 700px) 50vw, 280px" data-full="photos/organ-playing-close-marie-stefanova.jpg" width="1200" height="1800" alt="Václav Hřebec playing the organ" loading="lazy"></button>
+      <button class="full"><img decoding="async" src="photos/w/organ-playing-marie-stefanova-960.webp" srcset="photos/w/organ-playing-marie-stefanova-480.webp 480w, photos/w/organ-playing-marie-stefanova-960.webp 960w" sizes="(max-width: 860px) 100vw, 830px" data-full="photos/organ-playing-marie-stefanova.jpg" width="1600" height="1066" alt="Václav Hřebec playing the organ, smiling" loading="lazy"></button>
+    </div>
+    <p class="credit gallery-credit" data-i18n>Photos: Edoardo Gatta (lute), Marie Štefanová (organ), Valentin Richter</p>
+  </section>
+
+  <section id="course">
+    <article class="card">
+      <h3 data-i18n>Renaissance Music Course Rheinfelden</h3>
+      <p data-i18n>22–28 February 2027 · Reformed Church, Rheinfelden. A full week dedicated to the music of the 15th and 16th centuries: vocal and instrumental polyphony, cantare super librum, organ and lute improvisation. Course fee CHF 270 (reduced CHF 180).</p>
+      <div class="links">
+        <a class="btn big" href="rheinfelden2027/" data-i18n>More information &amp; registration</a>
+      </div>
+    </article>
   </section>
 
   <footer>
@@ -643,6 +655,16 @@
     }));
     ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => document.documentElement.dataset.userScrolled = '1', { passive: true }));
     if (location.hash.length > 1) addEventListener('load', () => go(location.hash.slice(1), false));
+  })();
+
+  // Projects drop-down: opens on hover (CSS) and on click / tap / keyboard
+  (function () {
+    const dd = document.querySelector('nav .dd'); if (!dd) return;
+    const btn = dd.querySelector('.dd-btn');
+    const set = o => { dd.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); };
+    btn.addEventListener('click', e => { e.stopPropagation(); set(!dd.classList.contains('open')); });
+    document.addEventListener('click', e => { if (!dd.contains(e.target)) set(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') { set(false); btn.focus(); } });
   })();
 </script>
 <script>
