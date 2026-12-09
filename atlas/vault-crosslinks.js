@@ -23,3 +23,10 @@
   drop('holy-minimalism', ['church-modes']);
   drop('ragtime', ['binary-form']);
 })(window.VAULT);
+/* date corrections: no style lists a technique that had not yet begun or had already ended */
+(function (V) {
+  const drop = (style, ids) => { const s = V.styles.find(x => x.id === style); if (s) s.elements = s.elements.filter(e => !ids.includes(e)); };
+  drop('notre-dame', ['rector-improvisation']);
+  drop('josquin', ['musique-mesuree']);
+  drop('opera-seria', ['monody']);
+})(window.VAULT);

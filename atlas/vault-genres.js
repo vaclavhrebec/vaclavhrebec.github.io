@@ -442,7 +442,7 @@
       scope: 'Mateo Flecha el Viejo (La Bomba, El Fuego, La Justa); Las ensaladas de Flecha, published by his nephew Mateo Flecha el Joven in Prague (1581)',
       uncertain: 'the first date; Flecha’s ensaladas were written in the 1520s–40s and only printed in 1581.',
       text: 'A “salad”: a long polyphonic piece on a mixture of texts – Spanish, Latin, French, Italian, popular tunes and street cries – in changing style, comic and satirical. The Iberian cousin of the [[quodlibet]] and the French chanson of everyday life, built on the [[villancico]].'},
-    {id: 'folia', title: 'Folia', folder: 'genre', first: 1490, common: 1700, fade: null, forces: 'i',
+    {id: 'folia', title: 'Folia', folder: 'genre', first: 1490, common: 1700, fade: 1750, forces: 'i',
       scope: 'the Portuguese and Spanish folía of the 15th–16th centuries; Lully (1672); Corelli, op. 5 no. 12 (1700); Vivaldi; Marais, Les Folies d’Espagne (1701); C. P. E. Bach; Rachmaninoff, Corelli Variations (1931)',
       uncertain: 'the beginning; folias are named in Iberian sources about 1500 but the melodic and harmonic formula is only fixed in the late 17th century.',
       text: 'A [[ground-bass]] and a harmonic pattern in a slow triple time, set in variations. First a lively Portuguese dance, then a stately theme for a set of variations in Italy and France ([[variation-form]]).'},
@@ -647,7 +647,6 @@
   add('ars-antiqua', ['cantiga']);
   add('parisian-chanson', ['chanson']);
   add('franco-flemish', ['humanist-ode', 'bicinium', 'motet-renaissance']);
-  add('josquin', ['musique-mesuree']);
   add('english-instrumental', ['consort-song', 'in-nomine']);
   add('palestrina', ['te-deum']);
   add('high-baroque', ['orchestral-suite', 'ode']);

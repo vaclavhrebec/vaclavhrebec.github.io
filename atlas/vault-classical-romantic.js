@@ -29,7 +29,7 @@
     {id: 'mannheim-effects', title: 'Orchestral dynamics (Mannheim crescendo)', folder: 'timbre', first: 1745, common: 1760, fade: null,
       scope: 'Johann Stamitz and the Mannheim orchestra; Burney’s report (1773)',
       text: 'A long crescendo over a pedal, the “Mannheim rocket” (a rising arpeggio), sudden forte–piano contrasts. Dynamics become structural – the [[orchestra]] as an instrument in itself.'},
-    {id: 'classical-orchestra', title: 'Classical orchestra', folder: 'timbre', first: 1760, common: 1780, fade: null,
+    {id: 'classical-orchestra', title: 'Classical orchestra', folder: 'timbre', first: 1760, common: 1780, fade: 1830,
       scope: 'strings with pairs of oboes (or flutes), bassoons, horns; trumpets and timpani; clarinets from Mozart',
       text: 'The wind section becomes standard and the keyboard continuo disappears. Beethoven adds trombones, piccolo and contrabassoon (Fifth Symphony, 1808).'},
     {id: 'fortepiano', title: 'Piano idiom', folder: 'timbre', first: 1730, common: 1785, fade: null,

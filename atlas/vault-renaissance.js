@@ -61,7 +61,7 @@
     {id: 'chorale-prelude', title: 'Chorale prelude', folder: 'form', first: 1600, common: 1650, fade: null,
       scope: 'Scheidt (Tabulatura nova 1624), Pachelbel, Buxtehude, Bach’s Orgelbüchlein; Brahms, Reger',
       text: 'An organ piece on a [[chorale]] melody: as cantus firmus, ornamented, in canon or as a fugue. The Lutheran heir of [[alternatim]] organ playing.'},
-    {id: 'lute-song', title: 'Accompanied solo song', folder: 'texture', first: 1500, common: 1580, fade: null,
+    {id: 'lute-song', title: 'Accompanied solo song', folder: 'texture', first: 1500, common: 1580, fade: 1650,
       scope: 'vihuela songs (Milán 1536), air de cour, English lute ayre (Dowland 1597)',
       text: 'A voice with plucked accompaniment, often arranged from polyphony. It prepares the ear for [[monody]] and later for the [[lied]].'}
   );

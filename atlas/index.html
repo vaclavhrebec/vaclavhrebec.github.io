@@ -168,7 +168,7 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
 .panel { position: absolute; top: 10px; right: 10px; width: 250px; background: var(--bg2); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; font-size: 13px; box-shadow: 0 8px 24px -10px rgba(0,0,0,.5); }
 .panel h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .panel h4 button { border: 0; background: none; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
-.panel.min > :not(h4):not(.row):not(.yrs) { display: none; }
+.panel.min > :not(h4):not(.row):not(.yrs):not(.catbtn) { display: none; }
 .panel.min { width: 230px; }
 .panel label { display: flex; align-items: center; gap: 8px; margin: 3px 0; cursor: pointer; }
 .panel .row { display: flex; align-items: center; gap: 8px; }
@@ -184,6 +184,16 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
 .yearnow { position: absolute; left: 14px; top: 10px; font: 600 40px/1 var(--mono); color: var(--fg); opacity: .14; pointer-events: none; }
 .panel .playyr { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; height: 26px; padding: 0 9px; cursor: pointer; font-size: 12.5px; }
 .panel .mini { color: var(--faint); font-size: 11.5px; margin-top: 6px; line-height: 1.4; }
+.catbtn, #cats button { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 6px; padding: 5px 10px; font: inherit; font-size: 12.5px; cursor: pointer; }
+.panel .catbtn { display: block; width: 100%; margin: 4px 0; }
+#cats { background: var(--bg2); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; width: min(320px, 92vw); max-height: 86vh; }
+#cats::backdrop { background: rgba(0,0,0,.45); }
+#cats h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+#cats label { display: flex; align-items: center; gap: 9px; padding: 4px 0; font-size: 14px; cursor: pointer; }
+#cats label i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.catfoot { display: flex; gap: 8px; margin-top: 10px; }
+.catfoot [data-cat="close"] { margin-left: auto; }
+.tree .file.off, .tree .folder.empty { display: none; }
 /* two-handled year range */
 .dual { position: relative; flex: 1; height: 24px; min-width: 120px; }
 .dual .trk, .dual .fill { position: absolute; top: 10px; height: 4px; border-radius: 2px; pointer-events: none; }
@@ -330,7 +340,7 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
         <div class="row"><span class="yr-big" id="yrLab">all years</span><button class="playyr" id="yrPlay" title="Let the centuries pass">▶ Play</button></div>
         <div class="row"><div class="dual" id="gRange"><div class="trk"></div><div class="fill"></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="From year"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="To year"></div></div>
         <div class="yrs" id="gYrs"><label>from <input type="number" step="1" placeholder="start" aria-label="From year (negative = BC)"></label><label>to <input type="number" step="1" placeholder="today" aria-label="To year"></label><button type="button" title="Show all years">all</button></div>
-        <label><input type="checkbox" id="showStyles" checked> Styles</label>
+        <button type="button" class="catbtn">Categories: all</button>
         <label><input type="checkbox" id="showLabels" checked> Labels</label>
         <label title="Line the nodes up from left (early) to right (today)"><input type="checkbox" id="timeAxis"> Time axis</label>
         <div class="legend" id="legend"></div>
@@ -340,7 +350,7 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
     </section>
     <section class="view" id="v-timeline" role="tabpanel" hidden>
       <div class="tl">
-        <div class="ctl"><span>Year</span><input type="range" id="tlyr" min="0" max="1000" step="1" value="335" aria-label="Year on the timeline"><b id="tlyrLab" style="font-family:var(--mono);color:var(--fg)">1450</b>
+        <div class="ctl"><button type="button" class="catbtn">Categories: all</button><span>Year</span><input type="range" id="tlyr" min="0" max="1000" step="1" value="335" aria-label="Year on the timeline"><b id="tlyrLab" style="font-family:var(--mono);color:var(--fg)">1450</b>
           <span>Period</span><div class="dual" id="tRange" style="flex:none;width:220px"><div class="trk"></div><div class="fill"></div><input type="range" min="0" max="1000" step="1" value="0" aria-label="Timeline from"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="Timeline to"></div>
           <div class="yrs" id="tYrs"><label>from <input type="number" step="1" placeholder="start" aria-label="Timeline from year (negative = BC)"></label><label>to <input type="number" step="1" placeholder="today" aria-label="Timeline to year"></label><button type="button" title="Whole timeline">all</button></div>
           <select id="tlShow" aria-label="Show"><option value="all">Everything</option><option value="styles">Styles only</option><option value="composers">Composers</option><option value="treatises">Treatises</option><option value="eltr">Elements & treatises</option></select>
@@ -356,6 +366,11 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
     <div id="links"></div>
   </aside>
 </div>
+<dialog id="cats" aria-labelledby="catsH">
+  <h4 id="catsH">Show</h4>
+  <div class="catlist"></div>
+  <div class="catfoot"><button type="button" data-cat="all">All</button><button type="button" data-cat="none">None</button><button type="button" data-cat="close">Done</button></div>
+</dialog>
 <script src="vault.js"></script>
 <script src="vault-renaissance.js"></script>
 <script src="vault-baroque.js"></script>
@@ -365,6 +380,7 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
 <script src="vault-longue-duree.js"></script>
 <script src="vault-more.js"></script>
 <script src="vault-continuo.js"></script>
+<script src="vault-techniques.js"></script>
 <script src="vault-crosslinks.js"></script>
 <script src="vault-voices.js"></script>
 <script src="vault-composers.js"></script>
@@ -478,6 +494,11 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
         return `<a class="il${n.kind === 'style' ? ' style' : ''}" href="#note/${id}" data-id="${id}">${lab || n.title}</a>`;
       }));
   }
+
+  /* ---------- categories the reader has switched off (remembered in this browser) ---------- */
+  const HIDE = new Set();
+  try { JSON.parse(localStorage.getItem('atlas-hide') || '[]').forEach(k => HIDE.add(k)); } catch (e) {}
+  const on = k => !HIDE.has(k);
 
   /* ---------- file explorer ---------- */
   const ICON = {cal: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
@@ -680,7 +701,7 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
   }
 
   /* ---------- force-directed graph ---------- */
-  const G = {scale: 1, ox: 0, oy: 0, a: MIN, b: MAX, hover: null, drag: null, alpha: 1, labels: true, styles: true, axis: false, only: null};
+  const G = {scale: 1, ox: 0, oy: 0, a: MIN, b: MAX, hover: null, drag: null, alpha: 1, labels: true, axis: false, only: null};
   const AXW = 2400;
   const timeOf = n => n.kind === 'style' ? (n.from + Math.min(n.to, n.from + 80)) / 2 : n.first;
   nodes.forEach(n => n.tx = (tOf(timeOf(n)) - .5) * AXW);
@@ -697,7 +718,7 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
   const cv = $('#graph'), cx = cv.getContext('2d');
   function sizeCanvas(c) { const r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1; c.width = Math.max(1, r.width * d); c.height = Math.max(1, r.height * d); return {w: r.width, h: r.height, d}; }
   let dims = {w: 1, h: 1, d: 1};
-  function visible(n) { if (n.kind === 'style' && !G.styles) return false; if (G.only && n.kind !== 'style' && n.folder !== G.only) return false; if (G.only && n.kind === 'style' && ![...nb[n.id]].some(i => byId[i].folder === G.only)) return false; return pres(n) > 0; }
+  function visible(n) { if (!on(n.folder)) return false; if (G.only && n.kind !== 'style' && n.folder !== G.only) return false; if (G.only && n.kind === 'style' && ![...nb[n.id]].some(i => byId[i].folder === G.only)) return false; return pres(n) > 0; }
   const allYrs = () => G.a <= MIN && G.b >= MAX - 2;
   /* presence within a span of years: 1 established somewhere in it, 0.5 only emerging, 0 absent */
   function presR(n, a, b) { if (n.kind === 'style') return n.from <= b && n.to >= a ? 1 : 0; if (n.first > b) return 0; if (n.fade && n.fade < a) return 0; return n.common <= b ? 1 : 0.5; }
@@ -780,7 +801,6 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
   if (window.innerWidth <= 760) { document.querySelector('.panel').classList.add('min'); $('#panelBtn').setAttribute('aria-expanded', 'false'); $('#panelBtn span').textContent = '▸'; }
   const gR = DualYears($('#gRange'), $('#gYrs'), (a, b) => { stopPlay(); setRange(a, b); });
   $('#timeAxis').onchange = e => { G.axis = e.target.checked; G.alpha = 1; kick(1); setTimeout(fit, 1200); };
-  $('#showStyles').onchange = e => { G.styles = e.target.checked; setRange(G.a, G.b); };
   $('#showLabels').onchange = e => { G.labels = e.target.checked; draw(); };
   /* Play: a single year, or the chosen window of years, travels through the centuries */
   let playT = 0, playKeep = null;
@@ -828,11 +848,12 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
     else if (only === 'treatises') addTrs();
     else if (only === 'eltr') { addEls(); addTrs(); }
     else if (only !== 'styles') { rows.push({grp: V.folders[only]}); V.elements.filter(e => e.folder === only).sort((a, b) => a.first - b.first).forEach(e => rows.push({n: byId[e.id]})); }
-    const showTr = only !== 'styles' && only !== 'composers';
+    const showTr = only !== 'styles' && only !== 'composers' && on('treatise');
+    { const kept = rows.filter(r => r.grp || on(r.c ? 'composer' : r.t ? 'treatise' : r.n.folder)); rows.length = 0; kept.forEach((r, i) => { if (!r.grp || (kept[i + 1] && !kept[i + 1].grp)) rows.push(r); }); }
     if (cropped) { /* keep only what reaches into the chosen period, and the headings that still have rows */
       const keep = r => r.c ? inW(r.c.born, r.c.died || NOW) : r.t ? inW(r.t.year, r.t.year) : r.n.kind === 'style' ? inW(r.n.from, r.n.to) : inW(r.n.maybe || r.n.first, r.n.fade || NOW);
       const kept = rows.filter(r => r.grp || keep(r)); rows.length = 0; kept.forEach((r, i) => { if (!r.grp || (kept[i + 1] && !kept[i + 1].grp)) rows.push(r); }); }
-    if (!rows.length) rows.push({grp: 'Nothing in ' + rangeLab(A, B)});
+    if (!rows.length) rows.push({grp: HIDE.size ? 'Nothing to show: check Categories' : 'Nothing in ' + rangeLab(A, B)});
     const ticks = !cropped ? TICKS : (() => { const span = B2 - A, steps = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000], st = steps.find(s => span / s <= (W - lab) / 60) || 1000, out = []; let last = -1e9;
       for (let c = Math.ceil(A / st) * st; c <= B2; c += st) { if (xr(c) - last >= 46) { out.push(c); last = xr(c); } } return out; })();
     const major = cropped ? (ticks.length > 1 ? (ticks[1] - ticks[0]) * 5 : 1) : 100;
@@ -872,7 +893,7 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
     let h = `<h1>Style finder</h1><p class="lead">Choose the elements you hear in a piece. The finder shows when all of them could have coexisted and which styles share the combination – a style is a set of elements present at the same time.</p><div>`;
     h += `<fieldset><legend>Number of real voices</legend><div class="opts">${[1, 2, 3, 4, 5, 6, 8, 12, 16, 24, 40].map(n => `<button class="pill" type="button" data-v="${n}" aria-pressed="${vpick === n}">${n}</button>`).join('')}</div></fieldset>`;
     h += `<fieldset><legend>Medium</legend><div class="opts">${Object.entries(V.MEDIA || {}).map(([k, t]) => `<button class="pill" type="button" data-m="${k}" aria-pressed="${mpick === k}">${esc(t)}</button>`).join('')}</div></fieldset>`;
-    for (const f in V.folders) h += `<fieldset><legend>${esc(V.folders[f])}</legend><div class="opts">${V.elements.filter(e => e.folder === f).sort((a, b) => a.first - b.first).map(e => `<button class="pill" type="button" data-p="${e.id}" aria-pressed="${pick.has(e.id)}">${esc(e.title)}</button>`).join('')}</div></fieldset>`;
+    for (const f in V.folders) if (on(f)) h += `<fieldset><legend>${esc(V.folders[f])}</legend><div class="opts">${V.elements.filter(e => e.folder === f).sort((a, b) => a.first - b.first).map(e => `<button class="pill" type="button" data-p="${e.id}" aria-pressed="${pick.has(e.id)}">${esc(e.title)}</button>`).join('')}</div></fieldset>`;
     h += `</div><div class="res" id="res"></div>`;
     $('#cmb').innerHTML = h;
     $('#cmb').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pick.has(b.dataset.p) ? pick.delete(b.dataset.p) : pick.add(b.dataset.p); b.setAttribute('aria-pressed', pick.has(b.dataset.p)); results(); });
@@ -1001,7 +1022,32 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
     const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
     document.documentElement.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('morph-theme', document.documentElement.dataset.theme); } catch (e) {}
     draw(); if (byId[lastNote]) drawLocal(byId[lastNote]); };
-  tree(); route();
+  /* the Categories window */
+  const CATS = [['style', 'Styles', '--c-style'], ['genre', 'Genres', '--c-genre']]
+    .concat(Object.keys(V.folders).filter(f => f !== 'genre').map(f => [f, V.folders[f], '--c-' + f]))
+    .concat([['composer', 'Composers', '--muted'], ['treatise', 'Treatises', '--faint']]);
+  const dlg = $('#cats');
+  dlg.querySelector('.catlist').innerHTML = CATS.map(([k, t, c]) => `<label><input type="checkbox" value="${k}"><i style="background:var(${c})"></i>${esc(t)}</label>`).join('');
+  function filterTree() {
+    document.querySelectorAll('#tree .file').forEach(f => { const id = f.dataset.id, k = byId[id] ? byId[id].folder : CP[id] ? 'composer' : TR[id] ? 'treatise' : null; f.classList.toggle('off', !!k && !on(k)); });
+    document.querySelectorAll('#tree .folder').forEach(d => d.classList.toggle('empty', !d.querySelector('.file:not(.off)')));
+  }
+  function applyCats(redraw) {
+    dlg.querySelectorAll('input').forEach(i => i.checked = on(i.value));
+    const shown = CATS.filter(c => on(c[0])).length;
+    document.querySelectorAll('.catbtn').forEach(b => b.textContent = 'Categories: ' + (shown === CATS.length ? 'all' : shown + ' of ' + CATS.length));
+    filterTree();
+    if (!redraw) return;
+    try { localStorage.setItem('atlas-hide', JSON.stringify([...HIDE])); } catch (e) {}
+    setRange(G.a, G.b); timeline(); builtC = false;
+  }
+  document.querySelectorAll('.catbtn').forEach(b => b.onclick = () => dlg.showModal());
+  dlg.addEventListener('change', e => { if (e.target.checked) HIDE.delete(e.target.value); else HIDE.add(e.target.value); applyCats(true); });
+  dlg.addEventListener('click', e => { const a = e.target.dataset.cat;
+    if (a === 'close' || e.target === dlg) { dlg.close(); return; }
+    if (a === 'all') HIDE.clear(); else if (a === 'none') CATS.forEach(c => HIDE.add(c[0])); else return;
+    applyCats(true); });
+  tree(); applyCats(false); nodes.forEach(n => n.vis = visible(n)); route();
 })();
 </script>
 <script src="../gym/feedback.js" data-topic="Atlas of Musical Style" defer></script>

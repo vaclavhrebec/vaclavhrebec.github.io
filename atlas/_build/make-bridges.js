@@ -10,7 +10,7 @@ const slug = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').repla
 /* ---- the Atlas ---- */
 const W = {}; global.window = W;
 ['vault.js', 'vault-renaissance.js', 'vault-baroque.js', 'vault-classical-romantic.js', 'vault-modern.js', 'vault-popular.js', 'vault-longue-duree.js',
-  'vault-more.js', 'vault-continuo.js', 'vault-crosslinks.js', 'vault-voices.js', 'vault-composers.js', 'vault-works.js', 'vault-treatises.js', 'vault-sources.js', 'vault-forces.js', 'vault-genres.js']
+  'vault-more.js', 'vault-continuo.js', 'vault-techniques.js', 'vault-crosslinks.js', 'vault-voices.js', 'vault-composers.js', 'vault-works.js', 'vault-treatises.js', 'vault-sources.js', 'vault-forces.js', 'vault-genres.js']
   .forEach(f => new Function('window', fs.readFileSync(path.join(ROOT, 'atlas', f), 'utf8'))(W));
 const V = W.VAULT, EL = new Set(V.elements.map(e => e.id)), TR = new Set(V.treatises.map(t => t.id));
 
