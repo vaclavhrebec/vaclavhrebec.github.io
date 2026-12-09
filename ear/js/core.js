@@ -448,7 +448,7 @@ window.E = (function () {
     document.querySelectorAll('.lang').forEach(g => g.setAttribute('aria-label', ({de: 'Sprache', fr: 'Langue', cs: 'Jazyk'})[E.lang] || 'Language'));
     const main = document.getElementById('main');
     main.innerHTML = '';
-    document.title = room ? E.t(room.title) + ' · The Ultimate Ear Trainer' : 'The Ultimate Ear Trainer · Václav Hřebec';
+    document.title = room ? E.t(room.title) + ' · The Ear Trainer' : 'The Ear Trainer · Václav Hřebec';
     const ob = ownBanner(); if (ob) main.append(ob);
     if (!room) { E.hub(main); window.scrollTo(0, 0); return; }
     const box = h('div', { class: 'roombox' });
@@ -481,7 +481,7 @@ window.E = (function () {
         h('a', { class: 'tv', href: '#' + sug.id }, E.t(sug.title) + ' →')),
       h('div', { class: 'tcol grow' },
         h('span', { class: 'tl' }, E.t('Then sing it')),
-        h('a', { class: 'tv', href: '../gym/' }, 'The Ultimate Counterpoint Gym →'))));
+        h('a', { class: 'tv', href: '../gym/' }, 'The Counterpoint Gym →'))));
     main.append(h('div', { class: 'rooms' }, shown.map(r =>
       h('a', { class: 'card', href: '#' + r.id },
         h('div', { class: 'pic', html: r.icon ? r.icon() : '' }),

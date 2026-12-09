@@ -35,7 +35,7 @@ CARDS = {
 """,
  'gym': """
 <div style="position:absolute;left:64px;top:58px;right:64px">
-  <h1 style="font-family:F;font-weight:400;font-size:70px">The Ultimate Counterpoint Gym</h1>
+  <h1 style="font-family:F;font-weight:400;font-size:70px">The Counterpoint Gym</h1>
   <p class="sub" style="font-size:28px;margin-top:14px">Cantare super librum · Improvising canons · Guidonian hand</p>
 </div>
 <div style="position:absolute;left:64px;right:64px;top:240px;height:250px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px">
@@ -49,7 +49,7 @@ CARDS = {
   <p class="sub" style="font-size:29px;line-height:1.32;margin-top:24px">Plainchant, mensural melodies and whole polyphonic pieces in their original notation, to sing and improvise against.</p>
 </div>
 <div class="panel" style="position:absolute;right:64px;top:110px;width:470px;height:360px"><img src="gym0.png"></div>
-<div class="url" style="left:64px;bottom:50px"><span class="dia"></span>The Ultimate Counterpoint Gym · Václav Hřebec</div>
+<div class="url" style="left:64px;bottom:50px"><span class="dia"></span>The Counterpoint Gym · Václav Hřebec</div>
 """,
  'canon': """
 <div style="position:absolute;left:64px;top:96px;width:560px">
@@ -57,7 +57,7 @@ CARDS = {
   <p class="sub" style="font-size:29px;line-height:1.32;margin-top:24px">Sing the dux, and the comes answers you at the unison, fourth, fifth or octave.</p>
 </div>
 <div class="panel" style="position:absolute;right:64px;top:110px;width:470px;height:360px"><img src="gym1.png"></div>
-<div class="url" style="left:64px;bottom:50px"><span class="dia"></span>The Ultimate Counterpoint Gym · Václav Hřebec</div>
+<div class="url" style="left:64px;bottom:50px"><span class="dia"></span>The Counterpoint Gym · Václav Hřebec</div>
 """,
  'hand': """
 <div style="position:absolute;left:64px;top:96px;width:560px">
@@ -65,11 +65,11 @@ CARDS = {
   <p class="sub" style="font-size:29px;line-height:1.32;margin-top:24px">Show a note on your hand to the camera, and hear it sung back.</p>
 </div>
 <div class="panel" style="position:absolute;right:64px;top:110px;width:470px;height:360px"><img src="gym2.png"></div>
-<div class="url" style="left:64px;bottom:50px"><span class="dia"></span>The Ultimate Counterpoint Gym · Václav Hřebec</div>
+<div class="url" style="left:64px;bottom:50px"><span class="dia"></span>The Counterpoint Gym · Václav Hřebec</div>
 """,
  'ear': """
 <div style="position:absolute;left:64px;top:58px;right:64px">
-  <h1 style="font-size:74px;font-weight:700">The Ultimate Ear Trainer</h1>
+  <h1 style="font-size:74px;font-weight:700">The Ear Trainer</h1>
   <p class="sub" style="font-size:28px;margin-top:14px">Intervals, intonation, key signatures, rhythm, chords and scales</p>
 </div>
 <div style="position:absolute;left:64px;right:64px;top:236px;height:250px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px">
@@ -83,7 +83,7 @@ CARDS = {
   <p class="sub" style="font-size:29px;line-height:1.32;margin-top:24px">Pythagorean, meantone, Werckmeister, Vallotti, Neidhardt and more: how they work, how to tune them, and how they sound.</p>
 </div>
 <div style="position:absolute;right:64px;top:118px;width:420px;height:360px">%(wheel)s</div>
-<div class="url" style="left:64px;bottom:50px"><span class="dia"></span>The Ultimate Ear Trainer · Václav Hřebec</div>
+<div class="url" style="left:64px;bottom:50px"><span class="dia"></span>The Ear Trainer · Václav Hřebec</div>
 """,
  'rheinfelden': """
 <div style="position:absolute;left:64px;top:78px;width:640px">

@@ -42,13 +42,13 @@
       var st = document.createElement('style');
       st.textContent = '.pal{position:relative;display:inline-block;align-self:center}.pal.corner{position:fixed;top:12px;right:52px;z-index:50}' +
         '.pal-b{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--line,#888);border-radius:50%;background:var(--card,transparent);cursor:pointer;padding:0}' +
-        '.pal-b i{width:14px;height:14px;border-radius:50%;background:var(--pal-dot,#ccc);border:1px solid rgba(0,0,0,.25)}' +
+        '.pal-b{color:inherit}' +
         '.pal-m{position:absolute;right:0;top:38px;display:none;gap:8px;padding:8px;background:var(--card,#fff);border:1px solid var(--line,#888);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:60}' +
         '.pal.open .pal-m{display:flex}.pal-m button{width:28px;height:28px;border-radius:50%;border:2px solid rgba(0,0,0,.2);padding:0;cursor:pointer}' +
         '.pal-m button[aria-pressed=true]{border-color:#ff5160;box-shadow:0 0 0 2px var(--card,#fff) inset}';
       document.head.appendChild(st);
       var w = document.createElement('span'); w.className = 'pal';
-      btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pal-b'; btn.innerHTML = '<i></i>';
+      btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pal-b'; btn.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.6-1.4.2-2.6 1.7-2.6H18a3 3 0 0 0 3-3C21 7.600 17 3 12 3z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7.500" r="1"/><circle cx="15" cy="7.500" r="1"/></svg>';
       btn.setAttribute('aria-label', 'Colour palette'); btn.title = 'Colour palette';
       menu = document.createElement('span'); menu.className = 'pal-m';
       ORDER.forEach(function (k) {
