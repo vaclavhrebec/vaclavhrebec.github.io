@@ -2,7 +2,7 @@ import { pieceFrom, stepName, midiOf } from '../../gym/cantare/js/music.js';
 import { engraveSystems, systemSVG } from '../../gym/cantare/js/engrave.js';
 import * as snd from '../../gym/cantare/js/audio.js';
 import { bookPlan, bookOrder } from './book.js';
-import { SCHOOLS, RHYTHMS, DEFAULTS, makeRng, fromPiece, expand, engravable, context, rankVoices, candidates, applyFigure, diminuteVoice, stripAll, reduceVoice, snapshot, restore, countDims, smallest, violations } from './engine.js';
+import { SCHOOLS, RHYTHMS, DEFAULTS, makeRng, fromPiece, expand, engravable, context, rankVoices, candidates, applyFigure, diminuteVoice, stripAll, reduceVoice, snapshot, restore, countDims, smallest, violations, dropParallels } from './engine.js';
 import { TREATISES } from './treatises.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -45,7 +45,7 @@ function setStyle(v) {
 function opts() {
   const num = id => +$('#' + id).value, chk = id => $('#' + id).checked;
   return { ...DEFAULTS, schools: $$('#schools input:checked').map(x => x.value), density: num('density'), maxSimul: num('maxSimul'), together: num('together'), minDur: num('minDur'), minValue: num('minValue'), maxLeap: num('maxLeap'), targetLeap: Math.max(3, num('maxLeap') + 1),
-    noSeventh: chk('noSeventh'), consBeat: chk('consBeat'), passDiss: chk('passDiss'), noParallels: chk('noParallels'), noCross: chk('noCross'), noTritone: chk('noTritone'), keepRange: chk('keepRange'), keepFinal: chk('keepFinal'), cadences: chk('cadences') };
+    noSeventh: chk('noSeventh'), consBeat: chk('consBeat'), passDiss: chk('passDiss'), noCross: chk('noCross'), noTritone: chk('noTritone'), keepRange: chk('keepRange'), keepFinal: chk('keepFinal'), cadences: chk('cadences') };
 }
 const toast = (m, ms = 2200) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), ms); };
 const nextSeed = () => (S.seed = (S.seed * 1664525 + 1013904223) >>> 0);
@@ -93,14 +93,14 @@ $('#voices').addEventListener('change', e => { const i = e.target.dataset.on; if
 $('#voices').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.mute != null) { const v = S.st.voices[b.dataset.mute]; v.mute = !v.mute; b.setAttribute('aria-pressed', v.mute); b.textContent = v.mute ? '🔇' : '🔊'; render(); }
-  if (b.dataset.plain != null) { push(); stripAll(S.st, +b.dataset.plain); render(); }
+  if (b.dataset.plain != null) { push(); stripAll(S.st, +b.dataset.plain); dropParallels(S.st); render(); }
 });
 
 /* ---------- history and the buttons ---------- */
 function push() { S.undo.push(snapshot(S.st)); if (S.undo.length > 60) S.undo.shift(); }
 $('#btnUndo').onclick = () => { if (!S.undo.length) { toast('Nothing to undo'); return; } restore(S.st, S.undo.pop()); closeSheet(); render(); };
 $('#btnPlain').onclick = () => { if (!countDims(S.st)) { toast('Already plain'); return; } push(); stripAll(S.st); render(); };
-$('#btnReduce').onclick = () => { const vs = S.st.voices.filter(v => v.on); if (!vs.length) { toast('Tick a voice first'); return; } push(); vs.forEach(v => reduceVoice(v, 2)); render(); toast('Reduced to the skeleton'); };
+$('#btnReduce').onclick = () => { const vs = S.st.voices.filter(v => v.on); if (!vs.length) { toast('Tick a voice first'); return; } push(); vs.forEach(v => reduceVoice(v, 2)); dropParallels(S.st); render(); toast('Reduced to the skeleton'); };
 function run() {
   const o = opts(), vs = S.st.voices.map((v, i) => [v, i]).filter(([v]) => v.on);
   if (!vs.length) { toast('Tick at least one voice to ornament'); return; }
@@ -205,7 +205,7 @@ $('#shBody').addEventListener('click', e => {
   if (e.target.closest('#shAll')) { showAll = !showAll; openSheet(); return; }
   const b = e.target.closest('.cand'); if (!b || !S.sel) return;
   const { v: vi, k } = S.sel; push();
-  if (b.dataset.plain) S.st.voices[vi].dims.delete(k); else applyFigure(S.st, vi, k, S.cands[+b.dataset.i]);
+  if (b.dataset.plain) { S.st.voices[vi].dims.delete(k); dropParallels(S.st); } else applyFigure(S.st, vi, k, S.cands[+b.dataset.i]);
   render(); S.sel = { v: vi, k }; markSel(); const t = S.exps[vi].find(x => x.k === k); openSheet();
   if (!b.dataset.plain) startPlayback(Math.max(0, (t ? t.t : 0) - 4), (t ? t.t : 0) + S.st.voices[vi].base[k].len + 4);
 });
@@ -389,7 +389,7 @@ $('#aboutBody').innerHTML = `
 <h2>What this is</h2>
 <p>Fiorire (“to flower”) puts the art of diminution into a workshop, from the florid organum of the Middle Ages to the passaggi of 1600. Take a polyphonic model, choose which voices to ornament, and either let the engine place figures at random under rules you choose, or tap a single note and choose its figure yourself. Everything can be taken back: undo, <em>Plain</em> for the bare model, <em>Reduce</em> to strip the quick notes from a voice that already has them, or <em>Plain again</em> on one note.</p>
 <h2>How the engine works</h2>
-<p>When you ask Fiorire to diminute, the engine works with a modern model, not with a printed table. A figure always begins on the original pitch, fills exactly the length of the note it replaces and runs toward the next note of the voice. It is built from a pattern of pitches and a pattern of rhythms (even notes, a long note and then quick ones, dotted, snapped), and each “manner” prefers different mixes: how many notes, how quick, how much leaping, how much dotting. A figure is kept only if it passes every rule you switched on: leaps, the quickest note, consonance on the beat, dissonance off the beat only by step, no sevenths, no parallel fifths or octaves, no crossing of voices, and a stay within the voice’s range. These generated figures are not named, because the treatises do not agree on names: what one author calls a <em>passaggio</em> or a <em>tirata</em> another describes differently.</p>
+<p>When you ask Fiorire to diminute, the engine works with a modern model, not with a printed table. A figure always begins on the original pitch, fills exactly the length of the note it replaces and runs toward the next note of the voice. It is built from a pattern of pitches and a pattern of rhythms (even notes, a long note and then quick ones, dotted, snapped), and each “manner” prefers different mixes: how many notes, how quick, how much leaping, how much dotting. A figure is kept only if it passes every rule you switched on: leaps, the quickest note, consonance on the beat, dissonance off the beat only by step, no sevenths, no crossing of voices, and a stay within the voice’s range. Two rules are always on: no figure makes parallel fifths or octaves, and a figure that closes a phrase (before a rest or at the end) comes to rest on a minim or longer. These generated figures are not named, because the treatises do not agree on names: what one author calls a <em>passaggio</em> or a <em>tirata</em> another describes differently.</p>
 <h2>The catalogue</h2>
 <p>The catalogue is the other way round: it shows only what a source prints, under the source’s own headings. At present it holds the hundred <em>Cento variati passaggi</em> of Banchieri’s <em>Cartella musicale</em> (1614), each a plain Memoria followed by its Pasaggio, for soprano, alto, tenor and bass, as strips cut from the Library of Congress scan. They are pictures, not yet playable notes; Banchieri himself says they may be moved between voices by octave and sung by pupil and teacher together. Coclico’s <em>De modo ornate canendi</em>, Ortiz’s glosas on cadences, Dalla Casa’s passaggi by interval and the other tutors can be added in the same way, once each facsimile has been read carefully.</p>
 <h2>What it is not (yet)</h2>

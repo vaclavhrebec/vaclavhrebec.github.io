@@ -121,7 +121,7 @@ const isCons = (semis, vsBass) => { const m = ((semis % 12) + 12) % 12; return C
 
 export const DEFAULTS = {
   schools: ['coclico', 'ortiz', 'dallacasa'], density: 60, minDur: 2, minValue: .5, maxLeap: 2, targetLeap: 3,
-  noSeventh: true, consBeat: true, passDiss: true, noParallels: true, noCross: true, noTritone: true, keepRange: true, keepFinal: true, cadences: true, beat: 2, maxSimul: 2, together: 50,
+  noSeventh: true, consBeat: true, passDiss: true, noCross: true, noTritone: true, keepRange: true, keepFinal: true, cadences: true, beat: 2, maxSimul: 2, together: 50,
 };
 
 /* Check a figure (array of {step, len, acc?}) that would replace base note k of voice vi. Returns a list of broken rules. */
@@ -133,6 +133,9 @@ export function check(ctx, vi, k, fig, o) {
   const orig = st.voices[vi].base[k], tNext = st.voices[vi].base[k + 1];
   const nextT = fig.next;
   const mid = n => midiOf(n, st.bflat);
+  /* a figure that closes a phrase (a rest or the end follows) comes to rest on a minim or longer: always */
+  const follows = st.voices[vi].base[k + 1];
+  if ((!follows || follows.rest) && notes[notes.length - 1].len < 1 - 1e-9) bad.add('phrase ends on a quick note');
   /* melodic */
   const seq = [...notes]; if (nextT) seq.push({ step: nextT.step, acc: nextT.acc });
   for (let i = 1; i < seq.length; i++) {
@@ -168,20 +171,21 @@ export function check(ctx, vi, k, fig, o) {
       }
     }
   });
-  /* parallel fifths and octaves on the minim grid */
-  if (o.noParallels) {
-    const sample = (arr, tt) => at(arr, tt);
-    const ownAt = tt => { if (tt >= t0 - 1e-9 && tt < t0 + first.len - 1e-9) { for (const n of notes) if (tt >= n.t - 1e-9 && tt < n.t + n.len - 1e-9) return n; } return sample(own, tt); };
-    for (let tt = Math.ceil(t0 - 1 - 1e-9); tt <= t0 + first.len + 1e-9; tt++) {
-      if (tt < t0 - 1 - 1e-9) continue;
-      const a1 = ownAt(tt), a2 = ownAt(tt + 1); if (!a1 || !a2 || a1 === a2 || a1.rest || a2.rest) continue;
-      if (a1.step === a2.step && a1.acc === a2.acc) continue;
-      for (const j of others) {
-        const b1 = at(ctx.ex[j], tt), b2 = at(ctx.ex[j], tt + 1); if (!b1 || !b2 || b1 === b2 || b1.rest || b2.rest) continue;
-        const i1 = Math.abs(mid(a1) - mid(b1)) % 12, i2 = Math.abs(mid(a2) - mid(b2)) % 12;
-        const perf = x => x === 0 || x === 7;
-        if (perf(i1) && i1 === i2) { const da = Math.sign(mid(a2) - mid(a1)), db = Math.sign(mid(b2) - mid(b1)); if (da && da === db) bad.add('parallels'); }
-      }
+  /* parallel fifths and octaves are never allowed: from each note to the next, however quick, and from minim to minim */
+  {
+    const end = t0 + orig.len;
+    const ownAt = tt => { if (tt >= t0 - 1e-9 && tt < end - 1e-9) return notes.find(n => tt >= n.t - 1e-9 && tt < n.t + n.len - 1e-9) || null; return at(own, tt); };
+    const added = n => notes.indexOf(n) > 0; /* the first note of a figure is the model's own pitch */
+    const compare = (j, u, v) => {
+      const a1 = ownAt(u), a2 = ownAt(v), b1 = at(ctx.ex[j], u), b2 = at(ctx.ex[j], v);
+      if (!a1 || !a2 || !b1 || !b2 || a1.rest || a2.rest || b1.rest || b2.rest || !(added(a1) || added(a2))) return;
+      const i1 = Math.abs(mid(a1) - mid(b1)) % 12, i2 = Math.abs(mid(a2) - mid(b2)) % 12;
+      if ((i1 === 0 || i1 === 7) && i1 === i2) { const da = Math.sign(mid(a2) - mid(a1)), db = Math.sign(mid(b2) - mid(b1)); if (da && da === db) bad.add('parallels'); }
+    };
+    for (const j of others) {
+      const onsets = [...notes.map(n => n.t), end, ...overlapping(ctx.ex[j], t0, end + 1e-3).map(x => x.t)];
+      for (const u of onsets) if (u > t0 + 1e-9 && u < end + 1e-9) compare(j, u - 1e-3, u);
+      for (let tt = Math.ceil(t0 - 1 - 1e-9); tt < end - 1e-9; tt++) compare(j, tt, tt + 1);
     }
   }
   return [...bad];
@@ -202,7 +206,10 @@ function grow(ctx, vi, k, o, rng, schoolKey) {
   const sc = SCHOOLS[schoolKey], v = ctx.st.voices[vi], n = v.base[k], T = nextOf(v, k), D = n.len;
   const cad = isCadence(v, k);
   const len = pick(rng, Object.fromEntries(sc.n.map(x => [x, 1]))); const nn = +len;
-  const rhf = pick(rng, sc.rh); const lens = rhythmFor(D, nn, rhf, o.minValue); if (!lens) return null;
+  /* closing a phrase: quick notes, then a final note of at least a minim */
+  const closes = !T, tail = closes ? [8, 4, 2, 1].find(x => x <= D / 2 + 1e-9) : 0; if (closes && !tail) return null;
+  const rhf = pick(rng, sc.rh); const run = rhythmFor(D - tail, closes ? nn - 1 : nn, rhf, o.minValue); if (!run) return null;
+  const lens = closes ? [...run, tail] : run;
   const rel = T ? T.step - n.step : 0; const dir = rel === 0 ? (rng() < .5 ? 1 : -1) : Math.sign(rel);
   const p = [0]; let cur = 0;
   for (let j = 1; j < nn; j++) {
@@ -212,12 +219,14 @@ function grow(ctx, vi, k, o, rng, schoolKey) {
     cur += step; p.push(cur);
   }
   const last = p[p.length - 1];
-  if (T) { if (last === rel) return null; if (cad && Math.abs(rel - last) !== 1) return null; } else if (Math.abs(last) > 1) return null;
+  if (T) { if (last === rel) return null; if (cad && Math.abs(rel - last) !== 1) return null; } else if (last !== 0) return null;
   if (new Set(p).size < 2) return null;
   const fam = classify(p);
   if (rng() * 5 > sc.fam[fam] + .6 + (cad ? sc.cad * .3 : 0)) return null;
   return { notes: p.map((x, i) => ({ step: n.step + x, acc: i === 0 ? n.acc : '', len: lens[i] })), fam, rh: rhf, school: schoolKey, next: T ? { step: T.step, acc: T.acc } : null, cad };
 }
+
+const NEVER = ['parallels', 'phrase ends on a quick note'];
 
 export function candidates(ctx, vi, k, o, rng, want = 10, all = false) {
   const out = [], seen = new Set(); let tries = 0;
@@ -225,7 +234,7 @@ export function candidates(ctx, vi, k, o, rng, want = 10, all = false) {
   while (out.length < want && tries++ < (all ? 700 : 160)) {
     const f = grow(ctx, vi, k, o, rng, schools[Math.floor(rng() * schools.length)]); if (!f) continue;
     const key = f.notes.map(x => x.step + ':' + x.len).join(' '); if (seen.has(key)) continue; seen.add(key);
-    f.broken = check(ctx, vi, k, f, o); if (f.broken.length && !all) continue;
+    f.broken = check(ctx, vi, k, f, o); if (f.broken.some(b => NEVER.includes(b)) || (f.broken.length && !all)) continue;
     out.push(f);
   }
   if (all) out.sort((a, b) => a.broken.length - b.broken.length);
@@ -258,6 +267,19 @@ export function diminuteVoice(st, vi, o, rng) {
     if (c.length) { applyFigure(st, vi, k, c[0]); count++; }
   }
   return count;
+}
+
+/* taking a figure away can leave a neighbouring one in parallels with the plain note: such figures go too */
+export function dropParallels(st) {
+  let removed = 0;
+  for (let again = true; again;) {
+    again = false; const ctx = context(st);
+    for (const [vi, v] of st.voices.entries()) {
+      for (const [k, d] of v.dims) if (check(ctx, vi, k, { notes: d.notes, next: nextOf(v, k) }, DEFAULTS).includes('parallels')) { v.dims.delete(k); removed++; again = true; break; }
+      if (again) break;
+    }
+  }
+  return removed;
 }
 
 export function countDims(st) { return st.voices.reduce((a, v) => a + v.dims.size, 0); }
