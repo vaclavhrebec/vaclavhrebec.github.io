@@ -174,8 +174,9 @@
 
   /* hexachord permutations: the die, the pitch, the six syllables */
   .solmi .dicestage { display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: center; justify-content: center; }
-  .solmi .diebox { --s: 96px; width: var(--s); height: var(--s); margin: 34px 24px; perspective: 520px; }
-  .solmi .die { position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; transition: transform 1.25s cubic-bezier(.2, .75, .25, 1); }
+  .solmi .diebox { --s: 96px; position: relative; width: var(--s); height: var(--s); margin: 64px 24px 30px; perspective: 520px; }
+  .solmi .dieshadow { position: absolute; left: 8px; right: 8px; bottom: -22px; height: 14px; border-radius: 50%; background: #000; opacity: .3; filter: blur(5px); }
+  .solmi .die { position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; }
   .solmi .face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border: 2px solid var(--fg); border-radius: 14px; background: var(--soft); color: var(--fg);
     font: italic 600 2.1rem/1 var(--serif); backface-visibility: hidden; }
   .solmi .face.front { transform: translateZ(calc(var(--s) / 2)); }

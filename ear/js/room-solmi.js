@@ -32,14 +32,35 @@
   function mount(box) {
     box.classList.add('quiz');          // the shared key handler looks for .quiz
     const A = E.audio;
-    const st = { f0: 0, d: 0, perm: [], throws: 0, x: -20, y: 30, shown: false };
+    const st = { f0: 0, d: 0, perm: [], throws: 0, x: -20, y: 30, z: 0, shown: false, raf: 0 };
 
     /* the die */
     const faces = FACE.map((name, i) => h('div', { class: 'face ' + name, 'aria-hidden': 'true' }, SYL[i]));
     const die = h('div', { class: 'die' }, faces);
-    const setDie = (x, y) => { st.x = x; st.y = y; die.style.transform = `rotateX(${x}deg) rotateY(${y}deg)`; };
-    setDie(st.x, st.y);
-    const dieBox = h('div', { class: 'diebox', role: 'img', 'aria-label': T('A die with the six syllables ut re mi fa sol la') }, die);
+    const shadow = h('div', { class: 'dieshadow' });
+    const place = (px, py, x, y, z) => {
+      die.style.transform = `translate3d(${px}px,${py}px,0) rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z}deg)`;
+      const k = Math.max(.35, 1 - Math.abs(py) / 260);
+      shadow.style.transform = `translateX(${px}px) scale(${k})`; shadow.style.opacity = (.32 * k).toFixed(2);
+    };
+    place(0, 0, st.x, st.y, st.z);
+    const dieBox = h('div', { class: 'diebox', role: 'img', 'aria-label': T('A die with the six syllables ut re mi fa sol la') }, shadow, die);
+    /* a real throw: the die flies in from the left, bounces four times with less height each time, tumbling on all three axes, and settles */
+    function tumble(x1, y1, z1, dur, done) {
+      cancelAnimationFrame(st.raf);
+      const x0 = st.x, y0 = st.y, z0 = st.z, t0 = performance.now();
+      const B = [0, .36, .62, .82, 1], H = [100, 46, 18, 6], dirx = -(110 + E.rand(40));
+      const step = now => {
+        const u = Math.min(1, (now - t0) / dur);
+        const r = 1 - Math.pow(1 - u, 2.4), px = dirx * Math.pow(1 - u, 1.6);
+        let k = 0; while (k < 3 && u > B[k + 1]) k++;
+        const sl = (u - B[k]) / (B[k + 1] - B[k]), py = -H[k] * 4 * sl * (1 - sl);
+        place(px, py, x0 + (x1 - x0) * r, y0 + (y1 - y0) * r, z0 + (z1 - z0) * r);
+        if (u < 1 && box.isConnected) st.raf = requestAnimationFrame(step);
+        else { place(0, 0, x1, y1, z1); st.x = x1; st.y = y1; st.z = z1; done && done(); }
+      };
+      st.raf = requestAnimationFrame(step);
+    }
     const hz = h('div', { class: 'pitchhz' }, '–');
     const lm = h('div', { class: 'pitchnote muted' }, ' ');
     const sylNow = h('div', { class: 'pitchsyl' }, '');
@@ -82,7 +103,7 @@
     }
 
     function roll() {
-      A.stop(); light(-1);
+      A.stop(); light(-1); cancelAnimationFrame(st.raf);
       st.throws++; E.practised(); drawStats();
       const lo = Math.max(20, Math.min(cfg.lo, cfg.hi - 1)), hi = Math.max(cfg.hi, lo + 1);
       st.f0 = Math.round(lo * Math.pow(hi / lo, Math.random()) * 10) / 10;       // evenly by pitch
@@ -91,13 +112,14 @@
       bPitch.disabled = bAns.disabled = true;
       /* the die turns a few times and lands with the chosen syllable in front */
       const [tx, ty] = TURN[st.d];
-      const nx = Math.ceil(st.x / 360) * 360 + 360 * (1 + E.rand(2)) + tx;
-      const ny = Math.ceil(st.y / 360) * 360 + 360 * (1 + E.rand(2)) + ty;
-      const wait = reduced() ? 0 : 1300;
+      const nx = Math.ceil(st.x / 360) * 360 + 360 * (2 + E.rand(2)) + tx;
+      const ny = Math.ceil(st.y / 360) * 360 + 360 * (2 + E.rand(2)) + ty;
+      const nz = Math.ceil(st.z / 360) * 360 + 360 * (1 + E.rand(2));
+      const wait = reduced() ? 0 : 2000;
       sylNow.textContent = ''; hz.textContent = '…'; lm.textContent = ' ';
       cards.forEach(c => { c.classList.remove('in', 'given', 'on'); c.querySelector('.st').textContent = '·'; c.querySelector('.sh').textContent = ' '; });
       say('<span class="muted">…</span>');
-      setDie(nx, ny);
+      if (wait) tumble(nx, ny, nz, wait); else { place(0, 0, nx, ny, nz); st.x = nx; st.y = ny; st.z = nz; }
       A.later(() => {
         const t = A.now();
         sylNow.textContent = SYL[st.d];
