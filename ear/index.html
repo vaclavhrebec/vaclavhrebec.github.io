@@ -172,6 +172,34 @@
   .lamp { height: 64px; border-radius: 10px; border: 1px solid var(--line); background: var(--soft); display: grid; place-items: center; font: 600 1.6rem var(--serif); color: var(--muted); transition: background .08s, color .08s; }
   .lamp.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
+  /* hexachord permutations: the die, the pitch, the six syllables */
+  .solmi .dicestage { display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: center; justify-content: center; }
+  .solmi .diebox { --s: 96px; width: var(--s); height: var(--s); margin: 34px 24px; perspective: 520px; }
+  .solmi .die { position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; transition: transform 1.25s cubic-bezier(.2, .75, .25, 1); }
+  .solmi .face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border: 2px solid var(--fg); border-radius: 14px; background: var(--soft); color: var(--fg);
+    font: italic 600 2.1rem/1 var(--serif); backface-visibility: hidden; }
+  .solmi .face.front { transform: translateZ(calc(var(--s) / 2)); }
+  .solmi .face.back { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+  .solmi .face.right { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+  .solmi .face.left { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+  .solmi .face.top { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+  .solmi .face.bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+  .solmi .readout { display: flex; flex-direction: column; align-items: center; min-width: 11rem; }
+  .solmi .pitchsyl { font: italic 600 2.4rem/1.1 var(--serif); color: var(--accent); min-height: 1.1em; }
+  .solmi .pitchhz { font: 600 1.6rem/1.2 var(--sans); font-variant-numeric: tabular-nums; }
+  .solmi .pitchnote { font-size: .9rem; }
+  .solmi .syls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 560px) { .solmi .syls { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .solmi .syl { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px 8px; border: 1px dashed var(--line); border-radius: 10px; background: var(--soft);
+    opacity: .55; transition: opacity .3s, transform .3s, background .08s, border-color .08s; }
+  .solmi .syl.in { opacity: 1; border-style: solid; background: var(--card); }
+  .solmi .syl.given { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .solmi .syl.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .solmi .syl.on .sn, .solmi .syl.on .sh { color: inherit; }
+  .solmi .sn { font-size: .72rem; color: var(--muted); }
+  .solmi .st { font: italic 600 2rem/1.1 var(--serif); }
+  .solmi .sh { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.2em; }
+
   .rhythmroom .sheet { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 14px; margin-top: 14px; overflow-x: auto; }
   .rhythmroom .sheet svg { display: block; max-width: none; }
   .rhythmroom .sheet .veil { display: none; }
@@ -280,6 +308,7 @@
 <script src="js/metre-recordings.js"></script>
 <script src="js/room-metre.js"></script>
 <script src="js/room-cents.js"></script>
+<script src="js/room-solmi.js"></script>
 <script src="js/room-mix.js"></script>
 <script src="js/i18n-more.js"></script>
 <script src="js/i18n-rhythm.js"></script>
