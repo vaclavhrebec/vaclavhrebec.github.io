@@ -611,11 +611,14 @@ function patSVG(P) {
   return systemSVG(sys, 12);
 }
 let patCtx = null, patStop = [];
-function hearPattern(P, merge) {
+function hearPattern(P, merge, low100) {
   patCtx = patCtx || new (window.AudioContext || window.webkitAudioContext)();
   const c = patCtx; if (c.state === 'suspended') c.resume();
   patStop.forEach(o => { try { o.stop(); } catch (e) { /* done */ } }); patStop = [];
-  const beat = Math.min(unitSec(), 1.6), t0 = c.currentTime + .08, ref = S.ref || 440, f = m => ref * Math.pow(2, (m - 69) / 12);
+  const beat = Math.min(unitSec(), 1.6), t0 = c.currentTime + .08, ref = S.ref || 440;
+  /* the composed examples: transposed so that the lowest note sounds at 100 Hz */
+  const lowM = Math.min(...P.voices.flatMap(v => v.notes.filter(Boolean).map(x => x.midi)));
+  const f = low100 ? m => 100 * Math.pow(2, (m - lowM) / 12) : m => ref * Math.pow(2, (m - 69) / 12);
   const g0 = .2 / Math.sqrt(P.voices.length);
   const tone = (m, at, len, g1) => {
     const o = c.createOscillator(), g = c.createGain();
@@ -654,15 +657,31 @@ function exTokens(v) {
   });
   return out.join(' ');
 }
+/* a clef that holds every note of the voice on the five lines: never a ledger line */
+const EX_CLEFS = ['c4', 'c3', 'c2', 'c1', 'baritone', 'bass', 'treble', 'g1', 'f5'];
+function exClef(v) {
+  const st = v.notes.filter(Boolean).map(x => x.step), lo = Math.min(...st), hi = Math.max(...st);
+  const ok = EX_CLEFS.map(clefFor).filter(c => lo >= c.bottom && hi <= c.bottom + 8);
+  return (ok[0] || fitClef(st, 5, 'c4', PAT_CLEFS)).id;
+}
 function exSVG(P) {
   const vs = [...P.voices].sort((a, b) => b.t - a.t || a.d - b.d);
-  const poly = vs.map(v => ({ c: fitClef(v.notes.filter(Boolean).map(x => x.step), 5, 'c4', PAT_CLEFS).id, n: exTokens(v) }));
+  const poly = vs.map(v => ({ c: exClef(v), n: exTokens(v) }));
   const p = pieceFrom({ title: '', t: 'C', b: 0, poly }, []);
   p.talea = true;
   let sys = null;
   for (const w of [60, 80, 100, 130, 170, 210, 260, 330, 420]) { const all = engraveSystems(p, vs.map((_, i) => i), w, { names: false, fullLast: true }); sys = all[0]; if (all.length === 1) break; }
   return systemSVG(sys, 12);
 }
+const VOICES_N = { 2: 'Two voices', 3: 'Three voices', 4: 'Four voices', 5: 'Five voices' };
+const exItem = (gi, si, ii) => { const b = LIB[gi].sub[si]; return { ts: b.ts, dux: b.items[ii].dux }; };
+const exMotions = dux => [...new Set(dux.slice(1).map((x, k) => x - dux[k]))].sort((a, b) => Math.abs(a) - Math.abs(b) || a - b);
+function exCard(gi, si, ii) {
+  const it = exItem(gi, si, ii), P = { voices: exVoices(it) };
+  return `<div class="cn"><h4>Example ${ii + 1}</h4><div class="mv">Dux: ${exMotions(it.dux).map(m => `<span>${MOTION_NAME[m] || m}</span>`).join(', ')}</div>` +
+    `<div class="scroll">${exSVG(P)}</div><div class="acts"><button class="b" type="button" data-ex="${gi}:${si}:${ii}">Hear it</button><button class="b" type="button" data-pracx="${gi}:${si}:${ii}" title="Set this page to this canon">Practise</button></div></div>`;
+}
+const exTypeName = ts => ts.map(t => INTERVAL_NAME(t)).map(n => `<span>${n}</span>`).join(', ');
 function renderPatterns() {
   const box = $('patList'); if (!box) return;
   let list = [];
@@ -682,15 +701,19 @@ function renderLib() {
   const q = $('libSearch').value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), body = $('libBody');
   if (!LIB) { body.innerHTML = '<p class="note">Loading…</p>'; return; }
   body.innerHTML = LIB.map((g, gi) => {
+    if (g.sub) {
+      const subs = g.sub.map((b, si) => [b, si]).filter(([b]) => words.every(w => ('composed examples ' + VOICES_N[b.v] + ' ' + b.ts.map(t => INTERVAL_NAME(t)).join(' ')).toLowerCase().includes(w)));
+      if (!subs.length) return '';
+      const nt = '<p class="note">Written for practice and not taken from a source. Every note has been checked against the rules of this page: consonances, no parallel fifths or octaves, no tritone leaps. The examples of one canon show different movements of the dux. Written without ledger lines; the playback is set so that the lowest note sounds at 100 Hz.</p>';
+      let lastV = 0;
+      return `<details${q ? ' open' : ''}><summary>${escH(g.g)}<small>${subs.length}</small></summary>` + nt + subs.map(([b, si]) => {
+        const head = b.v !== lastV ? `<h3 class="vh">${VOICES_N[b.v]}</h3>` : ''; lastV = b.v;
+        return head + `<details class="sub" data-lazy="${gi}:${si}"${q ? ' open' : ''}><summary><span>${exTypeName(b.ts)}</span><small>${b.items.length}</small></summary><div class="exbody"></div></details>`;
+      }).join('') + '</details>';
+    }
     const items = g.items.map((it, ii) => [it, ii]).filter(([it]) => { const h = (it.t + ' ' + it.w + ' ' + it.f.join(' ') + ' ' + it.e).toLowerCase(); return words.every(w => h.includes(w)); });
     if (!items.length) return '';
-    const noteC = g.c ? '<p class="note">Written for practice and not taken from a source. Every note has been checked against the rules of this page: consonances, no parallel fifths or octaves, no tritone leaps.</p>' : '';
-    return `<details${q ? ' open' : ''}><summary>${escH(g.g)}<small>${items.length}</small></summary>` + noteC + items.map(([it, ii]) => {
-      if (it.ts) {
-        const P = { voices: exVoices(it) }, ln = it.ts.map((t, k) => `comes ${k + 1} ${EX_AT[t] || ''}`).join(', ') + '; each enters one note after the one before.';
-        return `<div class="cn"><h4>${escH(it.t)}</h4><div class="w">${escH(it.w)} · ${escH(it.v)}</div><ul><li>${escH(ln.charAt(0).toUpperCase() + ln.slice(1))}</li></ul>` +
-          `<div class="scroll">${exSVG(P)}</div><div class="acts"><button class="b" type="button" data-ex="${gi}:${ii}">Hear it</button><button class="b" type="button" data-pracx="${gi}:${ii}" title="Set this page to this canon">Practise</button></div></div>`;
-      }
+    return `<details${q ? ' open' : ''}><summary>${escH(g.g)}<small>${items.length}</small></summary>` + items.map(([it, ii]) => {
       const lines = it.f.length ? it.f : (it.e ? [it.e] : []);
       return `<div class="cn"><h4>${escH(it.t)}</h4><div class="w">${escH(it.w)}${it.v ? ' · ' + escH(it.v) : ''}</div>` +
         (lines.length ? `<ul>${lines.map(l => `<li>${escH(l)}</li>`).join('')}</ul>` : '') +
@@ -698,13 +721,16 @@ function renderLib() {
         `<a href="../cantare/#jrp:${encodeURIComponent(it.id)}" target="_blank" rel="noopener">See the score</a></div></div>`;
     }).join('') + '</details>';
   }).join('') || '<p class="note">Nothing found.</p>';
-  body.querySelectorAll('[data-ex]').forEach(b => { b.onclick = () => { const [gi, ii] = b.dataset.ex.split(':').map(Number); hearPattern({ voices: exVoices(LIB[gi].items[ii]) }, true); }; });
-  body.querySelectorAll('[data-pracx]').forEach(b => { b.onclick = () => {
-    const [gi, ii] = b.dataset.pracx.split(':').map(Number), it = LIB[gi].items[ii], n = it.ts.length + 1;
-    S.n = n; S.canon[n] = it.ts.join(','); S.unit = 'S';
-    save(); buildUnits(); afterCanon();
-    $('lib').close(); window.scrollTo({ top: 0, behavior: 'smooth' });
-  }; });
+  const fill = d => { const box = d.querySelector('.exbody'); if (!box || box.dataset.done) return; box.dataset.done = 1; const [gi, si] = d.dataset.lazy.split(':').map(Number);
+    box.innerHTML = LIB[gi].sub[si].items.map((_, ii) => exCard(gi, si, ii)).join('');
+    box.querySelectorAll('[data-ex]').forEach(b => { b.onclick = () => { const [g, s2, i] = b.dataset.ex.split(':').map(Number); hearPattern({ voices: exVoices(exItem(g, s2, i)) }, true, true); }; });
+    box.querySelectorAll('[data-pracx]').forEach(b => { b.onclick = () => {
+      const [g, s2, i] = b.dataset.pracx.split(':').map(Number), it = exItem(g, s2, i), n = it.ts.length + 1;
+      S.n = n; S.canon[n] = it.ts.join(','); S.unit = 'S';
+      save(); buildUnits(); afterCanon();
+      $('lib').close(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }; }); };
+  body.querySelectorAll('details[data-lazy]').forEach(d => { d.addEventListener('toggle', () => { if (d.open) fill(d); }); if (d.open) fill(d); });
   body.querySelectorAll('[data-prac]').forEach(b => { b.onclick = () => {
     const [gi, ii] = b.dataset.prac.split(':').map(Number), g = LIB[gi], it = g.items[ii];
     S.n = 2; S.canon[2] = String(PRE_T[g.p]);
