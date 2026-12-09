@@ -220,6 +220,15 @@
     color: rgba(255,255,255,.9); background: none; border: 0; border-radius: 999px;
     padding: .42rem .7rem; cursor: pointer; }
   .lang button[aria-pressed="true"] { background: #fff; color: #1c1a17; }
+
+  /* projects first, as cards */
+  #projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  #projects h2 { grid-column: 1 / -1; margin-bottom: 0; }
+  #projects .card { margin: 0; display: flex; flex-direction: column; }
+  #projects .card:first-of-type { grid-column: 1 / -1; border-color: var(--accent); }
+  #projects .card p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  #projects .card .links { margin-top: auto; }
+  @media (max-width: 640px) { #projects { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -262,28 +271,6 @@
   </nav>
 
   <div class="staff" aria-hidden="true"></div>
-
-  <section id="about">
-    <h2 data-i18n>About</h2>
-    <div class="bio">
-      <figure class="bio-fig"><img decoding="async" src="photos/w/lute-portrait-edoardo-gatta-960.webp" srcset="photos/w/lute-portrait-edoardo-gatta-480.webp 480w, photos/w/lute-portrait-edoardo-gatta-960.webp 960w" sizes="(max-width: 700px) 100vw, 320px" data-full="photos/lute-portrait-edoardo-gatta.jpg" width="1050" height="1400" alt="" loading="lazy"><figcaption class="credit" data-i18n>Photo: Edoardo Gatta</figcaption></figure>
-      <p data-i18n>Václav Hřebec is a Czech music theorist and organist based in Basel, Switzerland. He studied classical guitar at the conservatories in Pilsen and Prague. His interest in early music brought him to Basel in 2023, where he is currently pursuing a Master’s degree in historical music theory, focusing on contrapunto alla mente and improvisation, alongside his studies in organ and lute. He works as a church organist and gives concerts, lectures, and workshops on early music.</p>
-    </div>
-  </section>
-
-  <section id="lessons">
-    <h2 data-i18n>Lessons</h2>
-    <p data-i18n>Would you like to study with me? I give lessons in:</p>
-    <ul class="lessons">
-      <li><button type="button" data-i18n>Music theory and composition in historical styles</button></li>
-      <li><button type="button" data-i18n>Organ improvisation</button></li>
-      <li><button type="button" data-i18n>Contrapunto alla mente – improvised counterpoint</button></li>
-      <li><button type="button" data-i18n>Lute improvisation</button></li>
-      <li><button type="button" data-i18n>Guitar improvisation</button></li>
-    </ul>
-    <p data-i18n>Tell me what you would like to work on, and we will find a time together.</p>
-    <div class="links"><a class="btn big" href="#contact" id="book-lesson" data-i18n>Book a lesson</a></div>
-  </section>
 
   <section id="projects">
     <h2 data-i18n>Projects</h2>
@@ -337,6 +324,29 @@
       </div>
     </article>
   </section>
+
+  <section id="about">
+    <h2 data-i18n>About</h2>
+    <div class="bio">
+      <figure class="bio-fig"><img decoding="async" src="photos/w/lute-portrait-edoardo-gatta-960.webp" srcset="photos/w/lute-portrait-edoardo-gatta-480.webp 480w, photos/w/lute-portrait-edoardo-gatta-960.webp 960w" sizes="(max-width: 700px) 100vw, 320px" data-full="photos/lute-portrait-edoardo-gatta.jpg" width="1050" height="1400" alt="" loading="lazy"><figcaption class="credit" data-i18n>Photo: Edoardo Gatta</figcaption></figure>
+      <p data-i18n>Václav Hřebec is a Czech music theorist and organist based in Basel, Switzerland. He studied classical guitar at the conservatories in Pilsen and Prague. His interest in early music brought him to Basel in 2023, where he is currently pursuing a Master’s degree in historical music theory, focusing on contrapunto alla mente and improvisation, alongside his studies in organ and lute. He works as a church organist and gives concerts, lectures, and workshops on early music.</p>
+    </div>
+  </section>
+
+  <section id="lessons">
+    <h2 data-i18n>Lessons</h2>
+    <p data-i18n>Would you like to study with me? I give lessons in:</p>
+    <ul class="lessons">
+      <li><button type="button" data-i18n>Music theory and composition in historical styles</button></li>
+      <li><button type="button" data-i18n>Organ improvisation</button></li>
+      <li><button type="button" data-i18n>Contrapunto alla mente – improvised counterpoint</button></li>
+      <li><button type="button" data-i18n>Lute improvisation</button></li>
+      <li><button type="button" data-i18n>Guitar improvisation</button></li>
+    </ul>
+    <p data-i18n>Tell me what you would like to work on, and we will find a time together.</p>
+    <div class="links"><a class="btn big" href="#contact" id="book-lesson" data-i18n>Book a lesson</a></div>
+  </section>
+
 
   <!-- AGENDA
        To add an event, copy one <li class="event"> block into the "upcoming" list.
