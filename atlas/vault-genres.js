@@ -769,4 +769,11 @@
     ['Hungarian Rhapsodies', 'imslp', 'Hungarian Rhapsodies, S.244 (Liszt, Franz)'],
     ['Concerti ecclesiastici', 'imslp', 'Concerti ecclesiastici (Cima, Giovanni Paolo)']
   ].forEach(([text, where, q]) => { if (!S.some(w => w.text === text)) S.push({text, where, href: url(where, q)}); });
+  /* ---------- precision for the style finder ---------- */
+  /* the basics of common-practice harmony belong to every one of these styles */
+  ['french-baroque', 'opera-seria', 'galant', 'empfindsamkeit', 'mannheim', 'viennese-classical', 'bel-canto-opera', 'early-romantic', 'late-romantic', 'nationalism', 'ragtime'
+  ].forEach(id => ['bass-cadence', 'full-triad'].forEach(e => { const s = st(id); if (s && !s.elements.includes(e)) s.elements.push(e); }));
+  /* genres of other traditions that were listed in a style they are not a mark of */
+  [['late-romantic', ['shape-note', 'english-hymn']], ['swing-era', ['tango', 'gospel']]
+  ].forEach(([id, no]) => { const s = st(id); if (s) s.elements = s.elements.filter(e => !no.includes(e)); });
 })(window.VAULT);

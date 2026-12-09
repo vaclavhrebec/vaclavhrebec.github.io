@@ -890,7 +890,7 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
   /* ---------- style finder ---------- */
   const pick = new Set(); let vpick = null, mpick = null;
   function combine() {
-    let h = `<h1>Style finder</h1><p class="lead">Choose the elements you hear in a piece. The finder shows when all of them could have coexisted and which styles share the combination – a style is a set of elements present at the same time.</p><div>`;
+    let h = `<h1>Style finder</h1><p class="lead">Choose the elements you hear in a piece. The finder shows when all of them could have coexisted and which styles really combine them – a style is a set of elements present at the same time. Styles that could not have used one of them (wrong century, or voices only for a keyboard technique) are left out.</p><div>`;
     h += `<fieldset><legend>Number of real voices</legend><div class="opts">${[1, 2, 3, 4, 5, 6, 8, 12, 16, 24, 40].map(n => `<button class="pill" type="button" data-v="${n}" aria-pressed="${vpick === n}">${n}</button>`).join('')}</div></fieldset>`;
     h += `<fieldset><legend>Medium</legend><div class="opts">${Object.entries(V.MEDIA || {}).map(([k, t]) => `<button class="pill" type="button" data-m="${k}" aria-pressed="${mpick === k}">${esc(t)}</button>`).join('')}</div></fieldset>`;
     for (const f in V.folders) if (on(f)) h += `<fieldset><legend>${esc(V.folders[f])}</legend><div class="opts">${V.elements.filter(e => e.folder === f).sort((a, b) => a.first - b.first).map(e => `<button class="pill" type="button" data-p="${e.id}" aria-pressed="${pick.has(e.id)}">${esc(e.title)}</button>`).join('')}</div></fieldset>`;
@@ -913,9 +913,17 @@ dialog.fb h2 { font-family: var(--sans) !important; font-weight: 700 !important;
       h += `<div class="box"><h3>Possible period</h3>` + (lo <= hi
         ? `<div class="era">c. ${lo}–${hi === NOW ? 'today' : hi}</div><p class="small">${loC <= hi ? `All of them normal together from c. ${loC}.` : 'They overlap only while some are still new.'}</p>`
         : `<div class="era">—</div><p class="small">These elements never coexisted in the sources: one had faded before another appeared.</p>`) + `</div>`;
-      const ranked = V.styles.map(s => { const inter = sel.filter(n => s.elements.includes(n.id)).length; const union = new Set(s.elements.concat([...pick])).size; return {s, inter, score: inter / union, cover: inter / sel.length}; })
-        .filter(r => r.inter && (!vpick || usual(r.s) || rare(r.s)) && (!mpick || r.s.medium === mpick)).sort((a, b) => b.cover - a.cover || b.score - a.score).slice(0, 6);
-      h += `<div class="box"><h3>Styles with this combination</h3>${ranked.length ? ranked.map(r => `<div class="match"><a class="il style" href="#note/${r.s.id}" data-id="${r.s.id}">${esc(r.s.title)}</a><span class="pc">${r.inter}/${sel.length}</span><span class="barw"><i style="width:${Math.round(r.cover * 100)}%"></i></span></div>`).join('') : '<p class="small">No style in the vault uses these elements.</p>'}</div>`;
+      /* A style is offered only if every chosen element can exist in it: within its years (all at the same time) and in its medium.
+         "All of these" lists styles that really contain the whole selection; partial matches are shown apart and say what is missing. */
+      const BAD = {vocal: ['i', 'm'], instrumental: ['v', 'm']};
+      const possible = s => Math.max(s.from, ...sel.map(n => n.first)) <= Math.min(s.to, ...sel.map(n => n.fade || NOW)) && !sel.some(n => (BAD[s.medium] || []).includes(n.forces));
+      const ranked = V.styles.filter(s => possible(s) && (!vpick || usual(s) || rare(s)) && (!mpick || s.medium === mpick))
+        .map(s => { const miss = sel.filter(n => !s.elements.includes(n.id)); return {s, miss, inter: sel.length - miss.length, score: sel.filter(n => s.elements.includes(n.id)).reduce((t, n) => t + 1 / stylesOf(n.id).length, 0)};  /* rarer, more telling elements weigh more */ })
+        .filter(r => r.inter).sort((a, b) => b.inter - a.inter || b.score - a.score);
+      const full = ranked.filter(r => !r.miss.length), part = full.length ? [] : ranked.filter(r => r.miss.length && r.inter * 2 >= sel.length).slice(0, 5);
+      const row = r => `<div class="match"><a class="il style" href="#note/${r.s.id}" data-id="${r.s.id}">${esc(r.s.title)}</a><span class="pc">${r.inter}/${sel.length}</span><span class="barw"><i style="width:${Math.round(r.inter / sel.length * 100)}%"></i></span></div>`;
+      h += `<div class="box"><h3>Styles with all of these</h3>${full.length ? full.map(row).join('') : '<p class="small">No style in the atlas combines all of them.</p>'}</div>`;
+      if (part.length) h += `<div class="box"><h3>Only part of the selection</h3>${part.map(r => row(r) + `<p class="small">not typical there: ${r.miss.map(n => esc(n.title)).join(', ')}</p>`).join('')}</div>`;
       h += `<p><button class="linkbtn" id="clr">Clear the selection</button></p>`;
     }
     if (mpick && !sel.length) {
