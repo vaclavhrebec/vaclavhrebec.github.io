@@ -172,6 +172,53 @@
   .lamp { height: 64px; border-radius: 10px; border: 1px solid var(--line); background: var(--soft); display: grid; place-items: center; font: 600 1.6rem var(--serif); color: var(--muted); transition: background .08s, color .08s; }
   .lamp.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
+
+  /* solmization room: the games */
+  .solshell { margin: 0 0 12px; }
+  .solshell .gametabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .solshell .gametabs .mini, .solmi .modeseg .mini { margin: 0; }
+  .solshell .gametabs .mini { padding: .4rem .95rem; font-size: .9rem; }
+  .solshell .mini.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .solgame .soltask { margin: 0; font-size: 1.02rem; }
+  .solgame .sylw, .solmi .sylw { font: italic 600 1.15rem var(--serif); color: var(--accent); font-style: italic; margin: 0 .1em; }
+  .solstage { overflow-x: auto; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; }
+  .solstage svg.solstaff { margin: 0 auto; width: 100%; height: auto; }
+  .solstaff .lab { fill: var(--fg); font: italic 600 15px var(--serif); }
+  .solstaff .num { fill: var(--muted); font: 500 10px var(--sans); }
+  .solstaff.pick .nt { cursor: pointer; }
+  .solstaff .nt.sel ellipse, .solstaff .nt.on ellipse { fill: var(--accent); }
+  .solstaff .nt.ok ellipse { fill: var(--ok); }
+  .solstaff .nt.sel .lab, .solstaff .nt.on .lab { fill: var(--accent); }
+  .solstaff .nt.ok .lab { fill: var(--ok); }
+  .solmi .btn.on { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+  .solmi .btn.is-right { background: var(--ok-soft); border-color: var(--ok); }
+  .solmi .btn.is-wrong { background: var(--bad-soft); border-color: var(--accent); }
+  .solmi .btn.sybtn { font: italic 600 1.2rem var(--serif); min-width: 3.4rem; }
+  .solmi .sylrow { gap: 8px; }
+  .solmi .solchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .solmi .chip2 { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 3.6rem; padding: 8px 6px; border: 1px dashed var(--line); border-radius: 10px; background: var(--soft); color: var(--fg); cursor: pointer; font: inherit; }
+  .solmi .chip2 .sn { font-size: .72rem; color: var(--muted); }
+  .solmi .chip2 .st { font: italic 600 1.5rem/1.1 var(--serif); }
+  .solmi .chip2.given { border-style: solid; border-color: var(--accent); }
+  .solmi .chip2.ok { border-style: solid; background: var(--ok-soft); border-color: var(--ok); }
+  .solmi .chip2.cur { border-style: solid; border-color: var(--fg); }
+  .solmi .chip2.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .solmi .chip2.on .sn { color: inherit; }
+  .solmi .singmeter { font: 500 .95rem var(--sans); min-height: 1.4em; font-variant-numeric: tabular-nums; }
+  .solmi .handwrap { max-width: 330px; margin: 0 auto; }
+  .guihand { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .guihand .skin { fill: var(--soft); stroke: var(--fg); stroke-width: 3; stroke-linejoin: round; }
+  .guihand .crease { stroke: var(--fg); stroke-width: 1.2; opacity: .3; fill: none; stroke-linecap: round; }
+  .guihand .pos { cursor: pointer; }
+  .guihand .pos circle { fill: var(--card); stroke: var(--fg); stroke-width: 1.3; }
+  .guihand .pos text { font: 600 12.5px var(--serif); font-style: italic; fill: var(--fg); text-anchor: middle; dominant-baseline: central; stroke: none; pointer-events: none; }
+  .guihand .pos:hover circle, .guihand .pos:focus-visible circle { stroke: var(--accent); stroke-width: 2.2; outline: none; }
+  .guihand .pos.tgt circle { fill: var(--accent); stroke: var(--accent); }
+  .guihand .pos.tgt text { fill: var(--accent-ink); }
+  .guihand .pos.ok circle { fill: var(--ok); stroke: var(--ok); } .guihand .pos.ok text { fill: #fff; }
+  .guihand .pos.bad circle { fill: var(--bad-soft); stroke: var(--accent); }
+  .solmi .bigname { font: italic 600 1.5rem var(--serif); color: var(--accent); }
+
   /* hexachord permutations: the die, the pitch, the six syllables */
   .solmi .dicestage { display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: center; justify-content: center; }
   .solmi .diebox { --s: 96px; position: relative; width: var(--s); height: var(--s); margin: 64px 24px 30px; perspective: 520px; }
@@ -318,6 +365,10 @@
 <script src="js/room-metre.js"></script>
 <script src="js/room-cents.js"></script>
 <script src="js/room-solmi.js"></script>
+<script src="js/hand-data.js"></script>
+<script src="js/room-solmi-games.js"></script>
+<script src="js/room-solmi-sing.js"></script>
+<script src="js/i18n-solmi.js"></script>
 <script src="js/room-mix.js"></script>
 <script src="js/i18n-more.js"></script>
 <script src="js/i18n-rhythm.js"></script>

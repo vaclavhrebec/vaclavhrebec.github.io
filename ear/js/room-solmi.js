@@ -1,12 +1,14 @@
 /* Room XI — Solmization room.
-   Game 1: permutations with the die. A random pitch sounds (100-700 Hz, evenly by musical pitch). A die with the syllables of
+   A shell with several games, which register themselves in E.solmi.games (this file: the die; room-solmi-games.js:
+   mutation, which hexachord, syllables from the sound, the Guidonian hand; room-solmi-sing.js: solmize the melody).
+   Game "Permutations with the die": a random pitch sounds (100-700 Hz, evenly by musical pitch). A die with the syllables of
    the scale on its faces says which syllable that pitch is: a cube for the hexachord (ut re mi fa sol la), a seven-sided
    prism for the heptachord (do re mi fa sol la si). Then the syllables appear in a random order and the singer sings them one
    after the other: the other notes are found from the given one by the steps of the scale. "Hear the answer" plays them,
    with their frequencies. */
 'use strict';
 (function () {
-  const h = E.h, T = E.t;
+  const h = E.h, T = E.t, N = E.notation;
   const MODES = {
     hex: { syl: ['ut', 're', 'mi', 'fa', 'sol', 'la'], semis: [0, 2, 4, 5, 7, 9],
            pyth: [1, 9 / 8, 81 / 64, 4 / 3, 3 / 2, 27 / 16], pure: [1, 9 / 8, 5 / 4, 4 / 3, 3 / 2, 5 / 3] },
@@ -19,11 +21,79 @@
   /* the heptagonal prism: seven rectangular faces round the horizontal axis, a heptagon at each end */
   const PW = 96, PH = 54, PA = PH / (2 * Math.tan(Math.PI / 7)), PR = PH / (2 * Math.sin(Math.PI / 7)), PREST = -16;
   const UP = [[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [3, 0], [3, 1], [4, 0], [4, 1], [5, 0], [5, 1], [6, 0]];   // spelled with sharps
-  const cfg = Object.assign({ lo: 100, hi: 700, tun: 'equal', gap: .9, mode: 'hex' }, E.load('cfg.solmi', {}));
+  const cfg = Object.assign({ lo: 100, hi: 700, tun: 'equal', gap: .9, mode: 'hex', game: 'die' }, E.load('cfg.solmi', {}));
   if (!MODES[cfg.mode]) cfg.mode = 'hex';
   const save = () => E.save('cfg.solmi', cfg);
   const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const num = (x, d) => x.toLocaleString(E.lang, { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false });
+
+  /* ---------- shared by all the games ---------- */
+  const S = E.solmi = { games: [], cfg, save, MODES, cur: null };
+  /* the seven hexachords of the gamut, from G3 up (the ones that fit the treble clef): the letter of ut is C (natural), G (hard, with B♮) or F (soft, with B♭) */
+  S.TYPES = { natural: { L: 0, name: 'C' }, hard: { L: 4, name: 'G' }, soft: { L: 3, name: 'F' } };
+  S.HEX = [[53, 'soft'], [55, 'hard'], [60, 'natural'], [65, 'soft'], [67, 'hard'], [72, 'natural']].map(([b, t]) => ({ b, t, L: S.TYPES[t].L }));
+  S.HEP = [[60, 0], [62, 1], [65, 3], [67, 4], [55, 4]].map(([b, L]) => ({ b, t: 'major', L }));
+  const NAT = [0, 2, 4, 5, 7, 9, 11];
+  /* a degree of a scale built on base (a MIDI note whose letter index is L): its MIDI note, its place on the staff and its accidental */
+  S.spell = (sc, i, semis) => {
+    const dia = (Math.floor(sc.b / 12) - 1) * 7 + sc.L + i, midi = sc.b + semis[i];
+    const a = midi - ((Math.floor(dia / 7) + 1) * 12 + NAT[dia % 7]);
+    return { midi, dia, acc: a > 0 ? 'sharp' : a < 0 ? 'flat' : null, i };
+  };
+  S.notes = (sc, semis) => semis.map((_, i) => S.spell(sc, i, semis));
+  /* the same for any MIDI note that belongs to some hexachord: spelled with B♭ only */
+  S.spellMidi = m => {
+    const pc = ((m % 12) + 12) % 12, oct = Math.floor(m / 12) - 1;
+    const L = { 0: 0, 2: 1, 4: 2, 5: 3, 7: 4, 9: 5, 11: 6, 10: 6 }[pc];
+    return { midi: m, dia: oct * 7 + L, acc: pc === 10 ? 'flat' : null };
+  };
+  S.melodyWalk = (n, lo, hi, start, steps) => {
+    const out = [start === undefined ? lo + E.rand(hi - lo + 1) : start];
+    while (out.length < n) {
+      const opts = steps.filter(d => out[out.length - 1] + d >= lo && out[out.length - 1] + d <= hi);
+      out.push(out[out.length - 1] + E.pick(opts));
+    }
+    return out;
+  };
+  S.modeSwitch = onChange => {
+    const btns = Object.keys(MODES).map(m => h('button', { type: 'button', class: 'mini', 'data-m': m, onclick: () => { if (m === cfg.mode) return; cfg.mode = m; save(); show(); onChange(m); } },
+      T(m === 'hex' ? 'Hexachord' : 'Heptachord') + ': ' + MODES[m].syl.join(' ')));
+    const show = () => btns.forEach(b => { const on = b.dataset.m === cfg.mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    show();
+    return h('div', { class: 'seg modeseg', role: 'group', 'aria-label': T('Scale') }, btns);
+  };
+  /* play MIDI notes one after the other; on(i) as each starts, end() after the last */
+  S.play = (midis, o) => {
+    o = o || {}; const A = E.audio; A.stop();
+    const t = A.now(), g = o.gap || .7, ahead = t - A.get().currentTime;
+    midis.forEach((m, i) => {
+      A.tone(E.mtof(m), t + i * g, g * .92, {});
+      if (o.on) A.later(() => o.on(i), (ahead + i * g) * 1000);
+    });
+    if (o.end) A.later(o.end, (ahead + midis.length * g) * 1000);
+  };
+  /* a staff with the notes as clickable groups; labels (syllables) under them */
+  S.staff = (notes, o) => {
+    o = o || {};
+    const SP = o.SP || 11, top = 3.8 * SP, clef = o.clef || 'treble', f = v => +v.toFixed(1), yb = top + 4 * SP, gap = o.gap || SP * 3.5;
+    let x = SP * .6 + N.clefWidth(SP) + SP * 1.4, g = '';
+    notes.forEach((n, i) => {
+      const y = N.yOf(clef, n.dia, top, SP), st = Math.round((yb - y) / (SP / 2));
+      let s = '';
+      for (let l = -2; l >= st; l -= 2) s += N.line(x - SP, yb - l * SP / 2, x + SP, yb - l * SP / 2, SP * .1, 'stl');
+      for (let l = 10; l <= st; l += 2) s += N.line(x - SP, yb - l * SP / 2, x + SP, yb - l * SP / 2, SP * .1, 'stl');
+      if (n.acc) s += N.acc(n.acc, x - SP * 1.55, y, SP, 2.6);
+      s += N.head(x, y, SP, false);
+      const lab = o.labels && o.labels[i] != null ? `<text class="lab" x="${f(x)}" y="${f(yb + SP * 4.6)}" text-anchor="middle" font-size="${f(SP * 1.5)}">${o.labels[i]}</text>` : '';
+      g += `<g class="nt" data-i="${i}"><rect class="hit" x="${f(x - SP * 1.6)}" y="0" width="${f(SP * 3.2)}" height="${f(yb + SP * 6)}" fill="transparent"/>${s}${lab}` +
+           (o.numbers ? `<text class="num" x="${f(x)}" y="${f(SP * 1.4)}" text-anchor="middle" font-size="${f(SP * .95)}">${i + 1}</text>` : '') + '</g>';
+      x += gap;
+    });
+    const w = Math.max(x - gap + SP * 2, SP * 15), H = yb + SP * 6;
+    return `<svg class="score solstaff" viewBox="0 0 ${f(w)} ${f(H)}" role="img" style="max-width:${Math.round(w * 1.9)}px">` + N.staff(0, w, top, SP) + N.CLEFS[clef].draw(SP * .6, top, SP) + g + '</svg>';
+  };
+  /* the hexachord a note belongs to, in words: "natural (C)" */
+  S.hexName = t => T(t) + ' (' + S.TYPES[t].name + ')';
 
   function freqs(f0, d) {
     const M = MODES[cfg.mode], r = cfg.tun === 'equal' ? M.semis.map(x => Math.pow(2, x / 12)) : (M[cfg.tun] || M.pure);
@@ -37,8 +107,7 @@
   }
   const measure = document.createElement('canvas').getContext('2d');
 
-  function mount(box) {
-    box.classList.add('quiz');          // the shared key handler looks for .quiz
+  function mountDie(box) {
     const A = E.audio;
     const st = { f0: 0, d: 0, perm: [], throws: 0, x: -20, y: 30, z: 0, shown: false, raf: 0 };
     let n = MODES[cfg.mode].syl.length, SYL = MODES[cfg.mode].syl, cards = [];
@@ -196,24 +265,21 @@
       }, wait);
     }
 
-    box._keys = e => {
+    const keys = e => {
       if (e.target.closest('input,select,textarea,summary')) return;
       if (e.code === 'Space') { e.preventDefault(); if (st.f0 && st.shown) playPitch(); else roll(); }
       else if (e.key === 'Enter') { e.preventDefault(); roll(); }
     };
 
     /* the scale: hexachord or heptachord */
-    const modeBtns = Object.keys(MODES).map(m => h('button', { type: 'button', class: 'mini', 'data-m': m, onclick: () => setMode(m) },
-      T(m === 'hex' ? 'Hexachord' : 'Heptachord') + ': ' + MODES[m].syl.join(' ')));
-    const showMode = () => modeBtns.forEach(b => { const on = b.dataset.m === cfg.mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    const modeSw = S.modeSwitch(m => setMode(m, true));
     function setMode(m) {
-      if (m === cfg.mode) return;
-      cfg.mode = m; save(); A.stop(); cancelAnimationFrame(st.raf);
+      A.stop(); cancelAnimationFrame(st.raf);
       n = MODES[m].syl.length; SYL = MODES[m].syl;
       Object.assign(st, { f0: 0, d: 0, perm: [], shown: false, x: -20, y: n === 6 ? 30 : PREST + 40, z: 0 });
       sylNow.textContent = ''; hz.textContent = '–'; lm.textContent = ' ';
       bPitch.disabled = bAns.disabled = true;
-      buildDie(); place(0, 0, st.x, st.y, st.z); buildCards(); showMode(); intro();
+      buildDie(); place(0, 0, st.x, st.y, st.z); buildCards(); intro();
     }
 
     /* settings */
@@ -229,32 +295,53 @@
       h('p', { class: 'note' }, T('The pitch is drawn evenly in musical terms: every octave of the range is equally likely. The other notes of the scale lie around it, so some may fall slightly outside the range.'))));
 
     drawStats(); buildDie(); place(0, 0, st.x, n === 6 ? st.y : PREST + 40, st.z); if (n !== 6) st.y = PREST + 40;
-    buildCards(); showMode(); intro();
+    buildCards(); intro();
     box.append(h('div', { class: 'panel solmi' },
-      h('h2', { class: 'gametitle' }, T('Permutations with the die')),
-      h('div', { class: 'seg modeseg', role: 'group', 'aria-label': T('Scale') }, modeBtns),
+      modeSw,
       h('div', { class: 'dicestage' }, dieBox, readout), row, acts, fb), stats, set);
+    return { keys, leave() { A.stop(); cancelAnimationFrame(st.raf); } };
+  }
+  S.games.push({ id: 'die', title: 'Permutations with the die', mount: mountDie });
+
+  /* the room: a row of games, one open at a time */
+  function mount(box) {
+    box.classList.add('quiz');          // the shared key handler looks for .quiz
+    const host = h('div', { class: 'solgame' });
+    const ORDER = ['die', 'mutation', 'which', 'sing', 'sound', 'hand'];
+    S.games.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+    const tabs = S.games.map(g => h('button', { type: 'button', class: 'mini', 'data-g': g.id, onclick: () => open(g.id) }, T(g.title)));
+    const bar = h('div', { class: 'seg gametabs', role: 'tablist', 'aria-label': T('Games') }, tabs);
+    function open(id) {
+      if (S.cur && S.cur.leave) S.cur.leave();
+      const g = S.games.find(x => x.id === id) || S.games[0];
+      cfg.game = g.id; save();
+      tabs.forEach(b => { const on = b.dataset.g === g.id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      host.textContent = '';
+      S.cur = g.mount(host) || {};
+      host.className = 'solgame sg-' + g.id;
+    }
+    box._keys = e => { if (S.cur && S.cur.keys) S.cur.keys(e); };
+    box.append(h('div', { class: 'solshell' }, bar), host);
+    open(cfg.game);
   }
 
   E.room({
     id: 'solmi', num: 'XI', title: 'Solmization room',
-    desc: 'Games with the solmization syllables. First: a die and a random pitch, then sing ut re mi fa sol la, or do re mi fa sol la si, in a scrambled order.',
-    meta: 'Hexachord or heptachord · permutations',
-    lede: 'Games with the solmization syllables, in the hexachord (ut re mi fa sol la) or the heptachord (do re mi fa sol la si). In the first game a random pitch sounds and a die decides which syllable it is. Then the syllables appear in a new order: sing them one after the other, keeping the steps of the scale.',
+    desc: 'Games with the solmization syllables: a die and a random pitch, mutation, naming hexachords, solmizing melodies by singing and by ear, and the Guidonian hand.',
+    meta: 'Six games · hexachord or heptachord',
+    lede: 'Games with the solmization syllables of the hexachord (ut re mi fa sol la) and, in some, of the heptachord (do re mi fa sol la si): a die and a random pitch, mutation from one hexachord to another, naming the hexachord of a chant, solmizing a melody by singing it and by ear, and finding the places of the Guidonian hand.',
     icon: () => '<svg viewBox="0 0 160 80" class="score"><g class="stl" stroke-width="2.5" stroke-linecap="round">' +
       '<line x1="22" y1="22" x2="50" y2="10"/><line x1="50" y1="10" x2="78" y2="22"/><line x1="78" y1="22" x2="50" y2="34"/><line x1="50" y1="34" x2="22" y2="22"/>' +
       '<line x1="22" y1="22" x2="22" y2="52"/><line x1="22" y1="52" x2="50" y2="66"/><line x1="50" y1="66" x2="78" y2="52"/><line x1="78" y1="52" x2="78" y2="22"/><line x1="50" y1="34" x2="50" y2="66"/></g>' +
       '<g><text x="96" y="30" font-size="17" font-style="italic">sol</text><text x="96" y="52" font-size="17" font-style="italic">ut</text><text x="124" y="41" font-size="17" font-style="italic">fa</text></g></svg>',
-    mount
+    mount,
+    leave() { if (S.cur && S.cur.leave) S.cur.leave(); S.cur = null; }
   });
 
   /* translations */
   const add = {
     de: {
       'Solmization room': 'Solmisationsraum',
-      'Games with the solmization syllables. First: a die and a random pitch, then sing ut re mi fa sol la, or do re mi fa sol la si, in a scrambled order.': 'Spiele mit den Solmisationssilben. Zuerst: ein Würfel und ein zufälliger Ton, dann ut re mi fa sol la oder do re mi fa sol la si in durcheinandergewürfelter Reihenfolge singen.',
-      'Hexachord or heptachord · permutations': 'Hexachord oder Heptachord · Permutationen',
-      'Games with the solmization syllables, in the hexachord (ut re mi fa sol la) or the heptachord (do re mi fa sol la si). In the first game a random pitch sounds and a die decides which syllable it is. Then the syllables appear in a new order: sing them one after the other, keeping the steps of the scale.': 'Spiele mit den Solmisationssilben, im Hexachord (ut re mi fa sol la) oder im Heptachord (do re mi fa sol la si). Im ersten Spiel erklingt ein zufälliger Ton, und ein Würfel bestimmt, welche Silbe er ist. Dann erscheinen die Silben in neuer Reihenfolge: Sing sie nacheinander und halte dabei die Schritte der Tonleiter ein.',
       'Permutations with the die': 'Permutationen mit dem Würfel', 'Hexachord': 'Hexachord', 'Heptachord': 'Heptachord', 'Scale': 'Tonleiter',
       'Throw the die': 'Würfel werfen', 'Hear the pitch': 'Ton hören', 'Hear the answer': 'Lösung hören',
       'Space: hear the pitch · Enter: throw the die': 'Leertaste: Ton hören · Enter: würfeln',
@@ -271,9 +358,6 @@
     },
     fr: {
       'Solmization room': 'Salle de solmisation',
-      'Games with the solmization syllables. First: a die and a random pitch, then sing ut re mi fa sol la, or do re mi fa sol la si, in a scrambled order.': 'Des jeux avec les syllabes de solmisation. D’abord : un dé et une hauteur aléatoire, puis chantez ut re mi fa sol la, ou do re mi fa sol la si, dans un ordre mélangé.',
-      'Hexachord or heptachord · permutations': 'Hexacorde ou heptacorde · permutations',
-      'Games with the solmization syllables, in the hexachord (ut re mi fa sol la) or the heptachord (do re mi fa sol la si). In the first game a random pitch sounds and a die decides which syllable it is. Then the syllables appear in a new order: sing them one after the other, keeping the steps of the scale.': 'Des jeux avec les syllabes de solmisation, dans l’hexacorde (ut re mi fa sol la) ou l’heptacorde (do re mi fa sol la si). Dans le premier jeu, une hauteur aléatoire retentit et un dé décide quelle syllabe elle est. Les syllabes apparaissent ensuite dans un nouvel ordre : chantez-les l’une après l’autre en gardant les pas de la gamme.',
       'Permutations with the die': 'Permutations avec le dé', 'Hexachord': 'Hexacorde', 'Heptachord': 'Heptacorde', 'Scale': 'Gamme',
       'Throw the die': 'Lancer le dé', 'Hear the pitch': 'Écouter la hauteur', 'Hear the answer': 'Écouter la solution',
       'Space: hear the pitch · Enter: throw the die': 'Espace : écouter la hauteur · Entrée : lancer le dé',
@@ -290,9 +374,6 @@
     },
     cs: {
       'Solmization room': 'Solmizační místnost',
-      'Games with the solmization syllables. First: a die and a random pitch, then sing ut re mi fa sol la, or do re mi fa sol la si, in a scrambled order.': 'Hry se solmizačními slabikami. První: kostka a náhodný tón, pak zazpívej ut re mi fa sol la nebo do re mi fa sol la si v pomíchaném pořadí.',
-      'Hexachord or heptachord · permutations': 'Hexachord nebo heptachord · permutace',
-      'Games with the solmization syllables, in the hexachord (ut re mi fa sol la) or the heptachord (do re mi fa sol la si). In the first game a random pitch sounds and a die decides which syllable it is. Then the syllables appear in a new order: sing them one after the other, keeping the steps of the scale.': 'Hry se solmizačními slabikami, v hexachordu (ut re mi fa sol la) nebo v heptachordu (do re mi fa sol la si). V první hře zazní náhodný tón a kostka určí, kterou slabikou je. Pak se slabiky objeví v novém pořadí: zazpívej je jednu po druhé a dodrž kroky stupnice.',
       'Permutations with the die': 'Permutace s kostkou', 'Hexachord': 'Hexachord', 'Heptachord': 'Heptachord', 'Scale': 'Stupnice',
       'Throw the die': 'Hodit kostkou', 'Hear the pitch': 'Slyšet tón', 'Hear the answer': 'Slyšet řešení',
       'Space: hear the pitch · Enter: throw the die': 'Mezerník: tón znovu · Enter: hodit kostkou',
