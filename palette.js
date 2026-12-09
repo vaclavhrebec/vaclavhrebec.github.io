@@ -59,7 +59,7 @@
       btn.addEventListener('click', function (e) { e.stopPropagation(); w.classList.toggle('open'); });
       document.addEventListener('click', function () { w.classList.remove('open'); });
       w.appendChild(btn); w.appendChild(menu);
-      var t = document.querySelector('[data-theme-toggle], #toggleTheme, #theme, .theme');
+      var t = document.querySelector('[data-theme-toggle], #toggleTheme, #themeBtn, #theme, .theme');
       if (t && t.parentNode && getComputedStyle(t).position !== 'fixed') t.parentNode.insertBefore(w, t.nextSibling);
       else {
         w.classList.add('corner'); document.body.appendChild(w);

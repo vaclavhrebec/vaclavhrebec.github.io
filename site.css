@@ -1,0 +1,19 @@
+/* Shared polish for all of vaclavhrebec.ch. Loaded after each page's own styles. */
+
+/* --- phones --- */
+@media (max-width: 640px) {
+  header.bar { flex-wrap: wrap; row-gap: 4px; }
+  header.bar .brand { flex: 1 0 100%; margin: 0; }
+  header.bar .brand h1 { font-size: 21px !important; }
+  header.bar > .grow { flex: 1 1 0 !important; }
+  .piece-head h2 { font-size: 19px !important; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .piece-head .titlerow { flex: 1 1 100% !important; }
+  .titlebar { gap: 5px !important; }
+  .titlebar .vault { font-size: 12px; flex: 1 1 0; }
+  .titlebar .lang button { padding: .3em .3em !important; letter-spacing: 0 !important; }
+  .titlebar nav { margin-left: 0 !important; gap: 0 !important; }
+  .titlebar nav > a:first-child { font-size: 0; }
+  .titlebar nav > a:first-child::before { content: "←"; font-size: 18px; padding: 0 6px; }
+  .titlebar .vault { order: 0; }
+  .titlebar .pal-b, .titlebar .helplink { width: 28px; height: 28px !important; flex: none; }
+}
