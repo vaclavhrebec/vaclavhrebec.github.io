@@ -3,6 +3,7 @@ import { engraveSystems, systemSVG } from '../../gym/cantare/js/engrave.js';
 import * as snd from '../../gym/cantare/js/audio.js';
 import { bookPlan, bookOrder } from './book.js';
 import { SCHOOLS, RHYTHMS, DEFAULTS, makeRng, fromPiece, expand, engravable, context, rankVoices, candidates, applyFigure, diminuteVoice, stripAll, reduceVoice, snapshot, restore, countDims, smallest, violations, dropParallels } from './engine.js';
+import { underlay } from './sing.js';
 import { TREATISES } from './treatises.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -54,8 +55,9 @@ const nextSeed = () => (S.seed = (S.seed * 1664525 + 1013904223) >>> 0);
 async function loadIndex() {
   const [search, lib] = await Promise.all([fetch(JRP + 'search.json').then(r => r.json()), fetch('../gym/cantare/data/library.json').then(r => r.json())]);
   S.index_ = search.map(([id, title, comp]) => ({ id, title, comp }));
-  const poly = lib.find(g => g.group === 'Polyphonic models');
-  (poly.subs || []).forEach(sub => (sub.items || []).forEach(it => { if (it.poly) S.models.push({ item: it, title: it.title, trail: ['Polyphonic models', sub.group] }); }));
+  /* every polyphonic piece of Cantare's library, wherever it is filed there */
+  const walk = (g, trail) => { const t = [...trail, g.group]; (g.items || []).forEach(it => { if (it.poly) S.models.push({ item: it, title: it.title, trail: t }); }); (g.subs || []).forEach(s => walk(s, t)); };
+  lib.forEach(g => walk(g, []));
   try { const extra = await fetch('data/models.json').then(r => r.ok ? r.json() : []); extra.forEach(it => { if (it.poly) S.models.push({ item: it, title: it.title, trail: ['Polyphonic models', 'Keyboard arrangements'] }); }); } catch { /* Fiorire-only models are optional */ }
   const comps = [...new Set(S.index_.map(x => x.comp))].sort((a, b) => a.localeCompare(b));
   $('#selComp').innerHTML = `<option value="@models">Polyphonic models</option>` + comps.map(c => `<option>${esc(c)}</option>`).join('');
@@ -171,7 +173,7 @@ $('#paper').addEventListener('click', e => {
   const g = e.target.closest('.note'); if (!g) return;
   const vi = +g.dataset.v, x = S.exps[vi]?.[+g.dataset.i]; if (!x) return;
   S.sel = { v: vi, k: x.k }; markSel();
-  if (!x.rest && !S.playing) { const c = snd.ensure(); playNote({ timbre: P.timbre, midi: midiOf(x, S.st.bflat), a4: P.a4, at: c.currentTime + .02, dur: .7, text: 'a', key: vi }); }
+  if (!x.rest && !S.playing) { const c = snd.ensure(); playNote({ timbre: P.timbre, midi: midiOf(x, S.st.bflat), a4: P.a4, at: c.currentTime + .02, dur: .7, text: underlay(S.st.voices[vi], S.exps[vi]).get(x)?.text || 'a', key: vi }); }
   openSheet();
 });
 
@@ -259,7 +261,7 @@ function phrase(events, bflat) {
       if (joined) {
         e.joined = true;
         if (flowing) p.legato = true;
-        if (P.timbre === 'voice') { e.tied = true; p.last = false; }
+        if (P.timbre === 'voice') { if (!e.own) { e.tied = true; p.last = false; } else { p.next = e; if (p.hyphen) p.inWord = true; } }
       }
       ph.push(e);
     });
@@ -273,10 +275,11 @@ async function startPlayback(from = 0, until = Infinity, src = null) {
   const follow = !src, exps = src ? src.exps : S.exps, bflat = src ? src.bflat : S.st.bflat, mute = src ? [] : S.st.voices.map(v => v.mute);
   const b = $('#play'); b.disabled = true;
   const events = []; exps.forEach((ex, vi) => { if (mute[vi]) return; ex.forEach(n => { if (!n.rest && n.t + n.len > from + 1e-6 && n.t < until) events.push({ vi, n }); }); });
+  if (!src) { const words = exps.map((ex, vi) => underlay(S.st.voices[vi], ex)); events.forEach(e => Object.assign(e, words[e.vi].get(e.n))); }
   phrase(events, bflat);
   events.sort((a, c) => a.n.t - c.n.t);
-  /* the voice sings on "a": its files for the pitches of the piece load first */
-  const ready = P.timbre === 'voice' ? snd.prepare().then(() => snd.load(events.map(e => ({ u: snd.units(null), midi: midiOf(e.n, bflat) })))) : snd.warm(P.timbre);
+  /* the voice's syllables (or "a" where a voice has no text) load before it sings */
+  const ready = P.timbre === 'voice' ? snd.prepare().then(() => { events.forEach(e => { e.u = snd.units(e.sy || null); }); return snd.load(events.map(e => ({ u: e.u, midi: midiOf(e.n, bflat) }))); }) : snd.warm(P.timbre);
   await Promise.race([ready, new Promise(r => setTimeout(r, 8000))]);
   b.disabled = false;
   const k = spm(), t0 = ctx.currentTime + .15, end = Math.min(until, Math.max(0, ...exps.map(ex => ex.length ? ex[ex.length - 1].t + ex[ex.length - 1].len : 0)));
@@ -287,7 +290,10 @@ async function startPlayback(from = 0, until = Infinity, src = null) {
     while (ei < events.length && t0 + (events[ei].n.t - from) * k < horizon) {
       const e = events[ei++], { vi, n } = e, nt = n.t + (e.dt || 0); const cut = Math.max(0, from - nt), at = t0 + Math.max(0, nt - from) * k;
       const shaped = P.timbre !== 'organ';
-      playNote({ timbre: P.timbre, midi: midiOf(n, bflat), a4: P.a4, at, text: 'a', value: n.len, dur: Math.max(.08, (n.len + (e.dl || 0) - cut) * k - (e.legato ? 0 : .03)),
+      const dur = Math.max(.08, (n.len + (e.dl || 0) - cut) * k - (e.legato ? 0 : .03));
+      /* a syllable closes before the next one's consonants begin; inside a word the vowel runs on into them */
+      const lead = e.next && e.next.u ? Math.min(.25, snd.leadOf(e.next.u, midiOf(e.next.n, bflat))) : 0;
+      playNote({ timbre: P.timbre, midi: midiOf(n, bflat), a4: P.a4, at, text: e.text || 'a', u: e.u, close: at + dur - (e.inWord ? lead * .3 : lead), inWord: !!e.inWord, value: n.len, dur,
         tied: !!e.tied && cut === 0, legato: !!e.legato, joined: !!e.joined && cut === 0, last: e.last !== false, key: vi,
         swell: shaped && e.legato ? e.swell : null, fade: shaped ? e.fade : null, lift: !!e.pairA,
         level: .2 / Math.sqrt(Math.max(1, exps.length)) * (shaped ? e.dyn || 1 : 1) });

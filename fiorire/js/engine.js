@@ -105,7 +105,9 @@ export function reduceVoice(v, unit = 2) {
   for (const n of ex) {
     const prev = out[out.length - 1];
     const keep = n.rest || !prev || prev.rest || (t % unit === 0 && n.len >= 1 - 1e-9) || n.len >= unit;
-    if (keep) out.push({ step: n.step, acc: n.acc, len: n.len, rest: n.rest }); else prev.len += n.len;
+    /* the words stay with the notes that remain */
+    const o = (!n.dim || n.j === 0) && v.base[n.k].o, text = o && o.text ? { text: o.text, hyphen: o.hyphen } : null;
+    if (keep) out.push({ step: n.step, acc: n.acc, len: n.len, rest: n.rest, ...(text && { o: text }) }); else { prev.len += n.len; if (text && !prev.o?.text) prev.o = { ...prev.o, ...text }; }
     t += n.len;
   }
   v.base = out; v.dims = new Map();
