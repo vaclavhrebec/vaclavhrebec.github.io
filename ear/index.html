@@ -177,8 +177,15 @@
   .solmi .diebox { --s: 96px; position: relative; width: var(--s); height: var(--s); margin: 64px 24px 30px; perspective: 520px; }
   .solmi .dieshadow { position: absolute; left: 8px; right: 8px; bottom: -22px; height: 14px; border-radius: 50%; background: #000; opacity: .3; filter: blur(5px); }
   .solmi .die { position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; }
+  .solmi .gametitle { font: 600 1.15rem var(--serif); margin: 0 0 .6rem; }
+  .solmi .modeseg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 .4rem; }
+  .solmi .modeseg .mini { margin: 0; padding: .35rem .9rem; font-size: .88rem; }
+  .solmi .mini.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
   .solmi .face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border: 2px solid var(--fg); border-radius: 14px; background: var(--soft); color: var(--fg);
     font: italic 600 2.1rem/1 var(--serif); backface-visibility: hidden; }
+  .solmi .fs { display: block; line-height: 1; white-space: nowrap; }
+  .solmi .face.pf { border-radius: 4px; border-width: 1.5px; }
+  .solmi .face.cap { inset: auto; border: 0; border-radius: 0; background: var(--card); }
   .solmi .face.front { transform: translateZ(calc(var(--s) / 2)); }
   .solmi .face.back { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
   .solmi .face.right { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
@@ -190,7 +197,8 @@
   .solmi .pitchhz { font: 600 1.6rem/1.2 var(--sans); font-variant-numeric: tabular-nums; }
   .solmi .pitchnote { font-size: .9rem; }
   .solmi .syls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
-  @media (max-width: 560px) { .solmi .syls { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .solmi .syls[data-n="7"] { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  @media (max-width: 560px) { .solmi .syls, .solmi .syls[data-n="7"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .solmi .syl { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px 8px; border: 1px dashed var(--line); border-radius: 10px; background: var(--soft);
     opacity: .55; transition: opacity .3s, transform .3s, background .08s, border-color .08s; }
   .solmi .syl.in { opacity: 1; border-style: solid; background: var(--card); }
