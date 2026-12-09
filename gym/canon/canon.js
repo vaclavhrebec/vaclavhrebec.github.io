@@ -3,7 +3,7 @@ import { pieceFrom, fitClef, clefFor, CLEF_ORDER, readTokens } from '../cantare/
 import { readScoreFile, ACCEPT } from '../cantare/js/scorefile.js';
 import { engraveSystems, systemSVG, glyphIcon } from '../cantare/js/engrave.js';
 import { analyse, rules, nextSteps, MOTION_NAME, INTERVAL_NAME, consonant } from './rules.js';
-import { findPatterns } from './patterns.js';
+import { findPatterns, realise } from './patterns.js';
 
 const $ = id => document.getElementById(id);
 const escH = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -607,11 +607,11 @@ function patSVG(P) {
   const p = pieceFrom({ title: '', t: 'C', b: S.bb ? 1 : 0, poly }, []);
   p.talea = true;
   let sys = null;
-  for (const w of [44, 52, 62, 76, 92, 112, 140]) { const all = engraveSystems(p, vs.map((_, i) => i), w, { names: false, fullLast: true }); sys = all[0]; if (all.length === 1) break; }
+  for (const w of [44, 52, 62, 76, 92, 112, 140, 170, 210, 260, 330]) { const all = engraveSystems(p, vs.map((_, i) => i), w, { names: false, fullLast: true }); sys = all[0]; if (all.length === 1) break; }
   return systemSVG(sys, 12);
 }
 let patCtx = null, patStop = [];
-function hearPattern(P) {
+function hearPattern(P, merge) {
   patCtx = patCtx || new (window.AudioContext || window.webkitAudioContext)();
   const c = patCtx; if (c.state === 'suspended') c.resume();
   patStop.forEach(o => { try { o.stop(); } catch (e) { /* done */ } }); patStop = [];
@@ -623,7 +623,45 @@ function hearPattern(P) {
     g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(g1, at + .03); g.gain.setValueAtTime(g1, at + len - .06); g.gain.linearRampToValueAtTime(0, at + len);
     o.connect(g).connect(c.destination); o.start(at); o.stop(at + len + .02); patStop.push(o);
   };
-  P.voices.forEach((v, i) => v.notes.forEach((x, k) => { if (x) tone(x.midi, t0 + k * beat, beat * .96, i ? g0 * .8 : g0); }));
+  P.voices.forEach((v, i) => {
+    /* a note repeated in the next slots is one longer note (the composed examples are written that way) */
+    for (let k = 0; k < v.notes.length; k++) {
+      const x = v.notes[k]; if (!x) continue;
+      let n = 1; while (merge && v.notes[k + n] && v.notes[k + n].midi === x.midi && v.notes[k + n].step === x.step) n++;
+      tone(x.midi, t0 + k * beat, beat * n - beat * .04, i ? g0 * .8 : g0); k += n - 1;
+    }
+  });
+}
+/* ---------- composed examples: a dux written for a canon, every voice worked out and checked by rules.js/patterns.js ---------- */
+const exVoices = it => realise(it.dux, it.ts, SCN, { 0: [0, 1], 3: [5, 4 / 3], '-3': [-5, 3 / 4], 4: [7, 3 / 2], '-4': [-7, 2 / 3], 7: [12, 2], '-7': [-12, 1 / 2] });
+function exTokens(v) {
+  /* equal notes in a row are one long note; the unit is the semibreve (two minims) */
+  const runs = [];
+  v.notes.forEach(x => {
+    const last = runs.at(-1), same = last && ((!x && !last.x) || (x && last.x && x.step === last.x.step && x.midi === last.x.midi));
+    if (same) last.n++; else runs.push({ x, n: 1 });
+  });
+  const sc = SCN, out = [];
+  runs.forEach(({ x, n }) => {
+    let len = n * 2;
+    for (const [m, val] of (x ? [[8, 'L'], [6, 'B.'], [4, 'B'], [3, 'S.'], [2, 'S'], [1, 'M']] : [[8, 'L'], [4, 'B'], [2, 'S'], [1, 'M']])) {
+      while (len >= m) {
+        if (!x) out.push(`r${val}`);
+        else { const has = stepMidi(x.step, sc), deg = ((x.step % 7) + 7) % 7; out.push(`${x.step}${x.midi === has ? '' : x.midi > has ? '#' : 'b'}${val}`); }
+        len -= m;
+      }
+    }
+  });
+  return out.join(' ');
+}
+function exSVG(P) {
+  const vs = [...P.voices].sort((a, b) => b.t - a.t || a.d - b.d);
+  const poly = vs.map(v => ({ c: fitClef(v.notes.filter(Boolean).map(x => x.step), 5, 'c4', PAT_CLEFS).id, n: exTokens(v) }));
+  const p = pieceFrom({ title: '', t: 'C', b: 0, poly }, []);
+  p.talea = true;
+  let sys = null;
+  for (const w of [60, 80, 100, 130, 170, 210, 260, 330, 420]) { const all = engraveSystems(p, vs.map((_, i) => i), w, { names: false, fullLast: true }); sys = all[0]; if (all.length === 1) break; }
+  return systemSVG(sys, 12);
 }
 function renderPatterns() {
   const box = $('patList'); if (!box) return;
@@ -638,6 +676,7 @@ function renderPatterns() {
 
 /* ---------- the library of canons (from the Josquin Research Project) ---------- */
 let LIB = null;
+const EX_AT = { 7: 'at the upper octave', '-7': 'at the lower octave', 4: 'at the upper fifth', '-4': 'at the lower fifth', 3: 'at the upper fourth', '-3': 'at the lower fourth', 2: 'at the upper third', '-2': 'at the lower third', 5: 'at the upper sixth', '-5': 'at the lower sixth' };
 const PRE_T = { u: 0, '5u': 4, '5d': -4, '4u': 3, '4d': -3, '8u': 7, '8d': -7 };
 function renderLib() {
   const q = $('libSearch').value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), body = $('libBody');
@@ -645,7 +684,13 @@ function renderLib() {
   body.innerHTML = LIB.map((g, gi) => {
     const items = g.items.map((it, ii) => [it, ii]).filter(([it]) => { const h = (it.t + ' ' + it.w + ' ' + it.f.join(' ') + ' ' + it.e).toLowerCase(); return words.every(w => h.includes(w)); });
     if (!items.length) return '';
-    return `<details${q ? ' open' : ''}><summary>${escH(g.g)}<small>${items.length}</small></summary>` + items.map(([it, ii]) => {
+    const noteC = g.c ? '<p class="note">Written for practice and not taken from a source. Every note has been checked against the rules of this page: consonances, no parallel fifths or octaves, no tritone leaps.</p>' : '';
+    return `<details${q ? ' open' : ''}><summary>${escH(g.g)}<small>${items.length}</small></summary>` + noteC + items.map(([it, ii]) => {
+      if (it.ts) {
+        const P = { voices: exVoices(it) }, ln = it.ts.map((t, k) => `comes ${k + 1} ${EX_AT[t] || ''}`).join(', ') + '; each enters one note after the one before.';
+        return `<div class="cn"><h4>${escH(it.t)}</h4><div class="w">${escH(it.w)} · ${escH(it.v)}</div><ul><li>${escH(ln.charAt(0).toUpperCase() + ln.slice(1))}</li></ul>` +
+          `<div class="scroll">${exSVG(P)}</div><div class="acts"><button class="b" type="button" data-ex="${gi}:${ii}">Hear it</button><button class="b" type="button" data-pracx="${gi}:${ii}" title="Set this page to this canon">Practise</button></div></div>`;
+      }
       const lines = it.f.length ? it.f : (it.e ? [it.e] : []);
       return `<div class="cn"><h4>${escH(it.t)}</h4><div class="w">${escH(it.w)}${it.v ? ' · ' + escH(it.v) : ''}</div>` +
         (lines.length ? `<ul>${lines.map(l => `<li>${escH(l)}</li>`).join('')}</ul>` : '') +
@@ -653,6 +698,13 @@ function renderLib() {
         `<a href="../cantare/#jrp:${encodeURIComponent(it.id)}" target="_blank" rel="noopener">See the score</a></div></div>`;
     }).join('') + '</details>';
   }).join('') || '<p class="note">Nothing found.</p>';
+  body.querySelectorAll('[data-ex]').forEach(b => { b.onclick = () => { const [gi, ii] = b.dataset.ex.split(':').map(Number); hearPattern({ voices: exVoices(LIB[gi].items[ii]) }, true); }; });
+  body.querySelectorAll('[data-pracx]').forEach(b => { b.onclick = () => {
+    const [gi, ii] = b.dataset.pracx.split(':').map(Number), it = LIB[gi].items[ii], n = it.ts.length + 1;
+    S.n = n; S.canon[n] = it.ts.join(','); S.unit = 'S';
+    save(); buildUnits(); afterCanon();
+    $('lib').close(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }; });
   body.querySelectorAll('[data-prac]').forEach(b => { b.onclick = () => {
     const [gi, ii] = b.dataset.prac.split(':').map(Number), g = LIB[gi], it = g.items[ii];
     S.n = 2; S.canon[2] = String(PRE_T[g.p]);
