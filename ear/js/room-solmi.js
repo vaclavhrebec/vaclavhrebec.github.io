@@ -303,26 +303,57 @@
   }
   S.games.push({ id: 'die', title: 'Permutations with the die', mount: mountDie });
 
-  /* the room: a row of games, one open at a time */
+  /* the room: first a menu of tiles, one per game; a tile opens its game, "All games" returns to the menu */
+  const TILES = {
+    die:      { glyph: 'ut re mi', desc: 'A random pitch and a die: sing the syllables in a new order.' },
+    mutation: { glyph: 're ⇄ sol', desc: 'Change from one hexachord to another on a note they share.' },
+    which:    { glyph: 'ut = ?',   desc: 'Name the hexachord a fragment fits, and the syllable of its first note.' },
+    sing:     { glyph: 'sol fa',   desc: 'Sing a melody on its syllables; the microphone checks the pitches.' },
+    sound:    { glyph: 'mi ♪ ?',   desc: 'Hear a melody and give the syllable of each note.' },
+    hand:     { glyph: 'Γ ut',     desc: 'Find the places of the Guidonian hand and name them.' }
+  };
   function mount(box) {
     box.classList.add('quiz');          // the shared key handler looks for .quiz
     const host = h('div', { class: 'solgame' });
     const ORDER = ['die', 'mutation', 'which', 'sing', 'sound', 'hand'];
     S.games.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
-    const tabs = S.games.map(g => h('button', { type: 'button', class: 'mini', 'data-g': g.id, onclick: () => open(g.id) }, T(g.title)));
-    const bar = h('div', { class: 'seg gametabs', role: 'tablist', 'aria-label': T('Games') }, tabs);
-    function open(id) {
-      if (S.cur && S.cur.leave) S.cur.leave();
-      const g = S.games.find(x => x.id === id) || S.games[0];
-      cfg.game = g.id; save();
-      tabs.forEach(b => { const on = b.dataset.g === g.id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-      host.textContent = '';
-      S.cur = g.mount(host) || {};
-      host.className = 'solgame sg-' + g.id;
+    const menu = h('div', { class: 'soltiles', role: 'list', 'aria-label': T('Games') }, S.games.map((g, i) => {
+      const t = TILES[g.id] || { glyph: '', desc: '' };
+      return h('button', { type: 'button', class: 'soltile', role: 'listitem', 'data-g': g.id, onclick: () => open(g.id) },
+        h('span', { class: 'pic', 'aria-hidden': 'true' }, t.glyph),
+        h('span', { class: 'tb' },
+          h('span', { class: 'tn' }, i + 1),
+          h('span', { class: 'tt' }, T(g.title)),
+          h('span', { class: 'td' }, T(t.desc))));
+    }));
+    const title = h('span', { class: 'gametitle' });
+    const head = h('div', { class: 'solshell solhead' },
+      h('button', { type: 'button', class: 'mini', onclick: () => showMenu() }, '‹ ' + T('All games')), title);
+    function leaveCur() { if (S.cur && S.cur.leave) S.cur.leave(); S.cur = null; host.textContent = ''; }
+    function showMenu() {
+      leaveCur();
+      cfg.game = ''; save();
+      head.hidden = host.hidden = true; menu.hidden = false;
+      host.className = 'solgame';
+      const first = menu.querySelector('.soltile'); if (first && box.isConnected) try { first.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+      window.scrollTo && window.scrollTo({ top: 0 });
     }
-    box._keys = e => { if (S.cur && S.cur.keys) S.cur.keys(e); };
-    box.append(h('div', { class: 'solshell' }, bar), host);
-    open(cfg.game);
+    function open(id) {
+      const g = S.games.find(x => x.id === id); if (!g) return showMenu();
+      leaveCur();
+      cfg.game = g.id; save();
+      menu.hidden = true; head.hidden = host.hidden = false;
+      title.textContent = T(g.title);
+      host.className = 'solgame sg-' + g.id;
+      S.cur = g.mount(host) || {};
+    }
+    box._keys = e => {
+      if (!S.cur) return;
+      if (e.key === 'Escape' && !e.target.closest('input,select,textarea')) { e.preventDefault(); showMenu(); return; }
+      if (S.cur.keys) S.cur.keys(e);
+    };
+    box.append(menu, head, host);
+    showMenu();
   }
 
   E.room({

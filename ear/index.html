@@ -175,6 +175,20 @@
 
   /* solmization room: the games */
   .solshell { margin: 0 0 12px; }
+  .solhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .solhead .mini { margin: 0; }
+  .solhead .gametitle { font: 600 1.25rem var(--serif); margin: 0; }
+  .soltiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0 0 12px; }
+  @media (max-width: 900px) { .soltiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .soltiles { grid-template-columns: 1fr; } }
+  .soltiles[hidden], .solhead[hidden], .solgame[hidden] { display: none; }
+  .soltile { display: flex; flex-direction: column; text-align: left; padding: 0; font: inherit; color: var(--fg); cursor: pointer; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: transform .15s, border-color .15s, box-shadow .15s; }
+  .soltile:hover, .soltile:focus-visible { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 16px 32px -20px rgba(0,0,0,.4); outline: none; }
+  .soltile .pic { display: grid; place-items: center; height: 96px; background: var(--soft); border-bottom: 1px solid var(--line); font: italic 600 1.9rem var(--serif); color: var(--accent); padding: 0 10px; white-space: nowrap; }
+  .soltile .tb { display: flex; flex-direction: column; padding: 12px 16px 16px; gap: 4px; }
+  .soltile .tn { font: 600 .72rem var(--sans); letter-spacing: .08em; color: var(--muted); }
+  .soltile .tt { font: 600 1.2rem/1.2 var(--serif); }
+  .soltile .td { color: var(--muted); font-size: .92rem; }
   .solshell .gametabs { display: flex; flex-wrap: wrap; gap: 6px; }
   .solshell .gametabs .mini, .solmi .modeseg .mini { margin: 0; }
   .solshell .gametabs .mini { padding: .4rem .95rem; font-size: .9rem; }

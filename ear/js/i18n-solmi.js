@@ -3,6 +3,13 @@
 (function () {
   const add = {
     de: {
+      "All games": "Alle Spiele",
+      "A random pitch and a die: sing the syllables in a new order.": "Ein zufälliger Ton und ein Würfel: Sing die Silben in neuer Reihenfolge.",
+      "Change from one hexachord to another on a note they share.": "Wechsle auf einer gemeinsamen Note von einem Hexachord ins andere.",
+      "Name the hexachord a fragment fits, and the syllable of its first note.": "Nenne das Hexachord, in das ein Fragment passt, und die Silbe seiner ersten Note.",
+      "Sing a melody on its syllables; the microphone checks the pitches.": "Sing eine Melodie auf ihre Silben; das Mikrofon prüft die Tonhöhen.",
+      "Hear a melody and give the syllable of each note.": "Höre eine Melodie und nenne die Silbe jeder Note.",
+      "Find the places of the Guidonian hand and name them.": "Finde die Stellen der Guidonischen Hand und benenne sie.",
       'Games': 'Spiele', 'Mutation': 'Mutation', 'Which hexachord?': 'Welches Hexachord?', 'Solmize the melody': 'Melodie solmisieren', 'Syllables from the sound': 'Silben nach Gehör', 'Guidonian hand': 'Guidonische Hand',
       'natural': 'naturale', 'hard': 'durum', 'soft': 'molle',
       'Right': 'Richtig', 'In a row': 'In Folge', 'Right.': 'Richtig.', 'Not yet.': 'Noch nicht.', 'Not quite.': 'Nicht ganz.', 'Not that one.': 'Das nicht.', 'Done.': 'Fertig.', 'Try again.': 'Versuch es noch einmal.',
@@ -46,6 +53,13 @@
       'Games with the solmization syllables of the hexachord (ut re mi fa sol la) and, in some, of the heptachord (do re mi fa sol la si): a die and a random pitch, mutation from one hexachord to another, naming the hexachord of a chant, solmizing a melody by singing it and by ear, and finding the places of the Guidonian hand.': 'Spiele mit den Solmisationssilben des Hexachords (ut re mi fa sol la) und in manchen des Heptachords (do re mi fa sol la si): ein Würfel und ein zufälliger Ton, Mutation von einem Hexachord ins andere, das Hexachord eines Gesangs benennen, eine Melodie singend und nach Gehör solmisieren und die Stellen der Guidonischen Hand finden.'
     },
     fr: {
+      "All games": "Tous les jeux",
+      "A random pitch and a die: sing the syllables in a new order.": "Une hauteur au hasard et un dé : chantez les syllabes dans un nouvel ordre.",
+      "Change from one hexachord to another on a note they share.": "Passez d’un hexacorde à l’autre sur une note qu’ils ont en commun.",
+      "Name the hexachord a fragment fits, and the syllable of its first note.": "Nommez l’hexacorde qui convient à un fragment et la syllabe de sa première note.",
+      "Sing a melody on its syllables; the microphone checks the pitches.": "Chantez une mélodie sur ses syllabes ; le microphone vérifie les hauteurs.",
+      "Hear a melody and give the syllable of each note.": "Écoutez une mélodie et donnez la syllabe de chaque note.",
+      "Find the places of the Guidonian hand and name them.": "Trouvez les places de la main guidonienne et nommez-les.",
       'Games': 'Jeux', 'Mutation': 'Mutation', 'Which hexachord?': 'Quel hexacorde ?', 'Solmize the melody': 'Solmiser la mélodie', 'Syllables from the sound': 'Syllabes à l’oreille', 'Guidonian hand': 'Main guidonienne',
       'natural': 'naturale', 'hard': 'durum', 'soft': 'molle',
       'Right': 'Juste', 'In a row': 'D’affilée', 'Right.': 'Juste.', 'Not yet.': 'Pas encore.', 'Not quite.': 'Pas tout à fait.', 'Not that one.': 'Pas celle-là.', 'Done.': 'Terminé.', 'Try again.': 'Essayez encore.',
@@ -89,6 +103,13 @@
       'Games with the solmization syllables of the hexachord (ut re mi fa sol la) and, in some, of the heptachord (do re mi fa sol la si): a die and a random pitch, mutation from one hexachord to another, naming the hexachord of a chant, solmizing a melody by singing it and by ear, and finding the places of the Guidonian hand.': 'Des jeux avec les syllabes de solmisation de l’hexacorde (ut re mi fa sol la) et, dans certains, de l’heptacorde (do re mi fa sol la si) : un dé et une hauteur aléatoire, la mutation d’un hexacorde à l’autre, nommer l’hexacorde d’un chant, solmiser une mélodie en la chantant et à l’oreille, et trouver les endroits de la main guidonienne.'
     },
     cs: {
+      "All games": "Všechny hry",
+      "A random pitch and a die: sing the syllables in a new order.": "Náhodný tón a kostka: zazpívej slabiky v nové řadě.",
+      "Change from one hexachord to another on a note they share.": "Přejdi z jednoho hexachordu do druhého na společném tónu.",
+      "Name the hexachord a fragment fits, and the syllable of its first note.": "Urči hexachord, do kterého úryvek patří, a slabiku jeho prvního tónu.",
+      "Sing a melody on its syllables; the microphone checks the pitches.": "Zazpívej melodii na její slabiky; mikrofon kontroluje výšky tónů.",
+      "Hear a melody and give the syllable of each note.": "Poslechni si melodii a řekni slabiku každého tónu.",
+      "Find the places of the Guidonian hand and name them.": "Najdi místa na Guidonské ruce a pojmenuj je.",
       'Games': 'Hry', 'Mutation': 'Mutace', 'Which hexachord?': 'Který hexachord?', 'Solmize the melody': 'Solmizuj melodii', 'Syllables from the sound': 'Slabiky podle sluchu', 'Guidonian hand': 'Guidova ruka',
       'natural': 'naturale', 'hard': 'durum', 'soft': 'molle',
       'Right': 'Správně', 'In a row': 'V řadě', 'Right.': 'Správně.', 'Not yet.': 'Ještě ne.', 'Not quite.': 'Ne tak docela.', 'Not that one.': 'Ne ta.', 'Done.': 'Hotovo.', 'Try again.': 'Zkus to znovu.',
