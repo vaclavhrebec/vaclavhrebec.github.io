@@ -1,0 +1,19 @@
+# Second pass over the scan7 hits, after reading samples of every new vocabulary (2026-12-11).
+# DROP_TOPICS: vocabularies that matched mostly the wrong sense; their hits are not added.
+# KEEP: a passage is kept only if it matches this stricter pattern (normalised text); an entry with no passage left is dropped.
+# CENTURIES: only texts from these century folders are kept for the topic.
+DROP_TOPICS = {"alternatim",   # 'alternatim' = alternately, rarely organ versets
+               "tempo",        # 'celerius', 'tardius' of anything
+               "invertible"}   # 'contrapunctus duplex' = simple and florid, not invertible
+KEEP = {
+ "grocheio-forms": __import__("regex6").REGEX["grocheio-forms"],   # 'cantus versiculi' is a responsory verse
+ "clavichord": r"\bclauicord\w*|\bclauichord\w*",                       # 'monacordum' is the monochord
+ "inventors": r"\biubal\b|\btubal(cain|chaim|kain)?\b|\borphe(us|i|o|um)\b|\bamphion\w*|\bmercuri(us|i|o|um)\b",  # not 'tubalius'
+ "etymology": r"\ba musis\b|\bmoys\b|\bmusa\b[^.]{0,30}\bdict\w*|\bmusica\b[^.]{0,30}\bdicitur a\b|\bnomen musicae\b",  # not Moyses
+ "varietas": r"\bredict(a|ae|as|is)\b|\buarietat\w*[^.]{0,40}\b(cant|compos|concent|harmon|contrapunct)\w*|\b(cant|compos|concent|harmon|contrapunct)\w*[^.]{0,40}\buarietat\w*",
+ "angels": r"\bangel(i|orum|is|os|ic\w*)\b|\bcherub\w*|\bseraph\w*",      # 'Angelus Domini' is a chant incipit
+ "pueri": r"^(?!.*laudate pueri).*(\bpuer(i|is|orum|os|ulis|ulorum)\b|\bscholar(es|ium|ibus)\b|\bdiscipul\w*)",
+ "fantasia": r"\bfantasi\w*|\bricercar\w*",                              # 'phantasia' = the imagination
+ "enigmatic-canon": r"\b(a)?enigmat\w*[^.]{0,40}\bcanon\w*|\bcanon\w*[^.]{0,40}\b((a)?enigm|obscur|occult)\w*",  # not 'in aenigmate' (1 Cor 13)
+}
+CENTURIES = {"voices-number": {"15th","16th","17th"}}   # earlier, 'tribus vocibus' means three pitches of a chant

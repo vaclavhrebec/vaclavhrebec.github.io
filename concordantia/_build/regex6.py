@@ -16,7 +16,7 @@ REGEX = {
               r"|\bspezzat\w*|\b(due|tre|piu|doppi)\w* cori\b|\bchor(us|o|um) (primus|secundus|tertius|primo|secundo|tertio)\b",
 "parody": r"\bmiss(a|am|ae|as|is)\b (ad imitationem|super)\b|\bparodi\w*|\bad imitationem (motet|mutet|cantilen|madrigal|chanson)\w*",
 "grocheio-forms": r"\bcantus coronat\w*|\bcantum coronat\w*|\bductia\w*|\bstantip\w*|\bestampi\w*|\bcantilen\w* rotund\w*|\brotund\w* cantilen\w*"
-                  r"|\bcant(us|um|u) gestual\w*|\bcant(us|um|u) uersicul\w*|\bmusic(a|am|ae) (ciuil|uulgal)\w*",
+                  r"|\bcant(us|um|u) gestual\w*|\bmusic(a|am|ae) (ciuil|uulgal)\w*",
 "legislation": r"\bdocta sanctorum|\bextrauagant\w*|\bconcili\w* tridentin\w*|\btridentin\w*|\bdecretal\w*"
                r"|\bsynod\w*[^.]{0,80}\b(cant|music|organ)\w*|\b(cant|music|organ)\w*[^.]{0,80}\bsynod\w*"
                r"|\b(summ\w* pontific\w*|papa|papae|papam)\b[^.]{0,80}\b(cantor|cantu|music)\w*",
