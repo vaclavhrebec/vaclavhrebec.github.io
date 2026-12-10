@@ -10,6 +10,7 @@ import sources4 as S4
 import sources4q as S4Q
 import sources4r as S4R
 import sources5 as S5
+import sources6 as S6
 keys=list(json.load(open(os.path.join(H,'..','data','index.json'))).keys())
 W=dict(W); W.update(V.WORKS)
 for _k in S.WORKS: assert _k not in W,('duplicate work id',_k)
@@ -20,6 +21,8 @@ for _k in S4.WORKS: assert _k not in W,('duplicate work id',_k)
 W.update(S4.WORKS)
 for _k in S5.WORKS: assert _k not in W,('duplicate work id',_k)
 W.update(S5.WORKS)
+for _k in S6.WORKS: assert _k not in W,('duplicate work id',_k)
+W.update(S6.WORKS)
 works={}
 for k,v in W.items():
     a,t,y,d,p,ctx,spec=v[:7]; q=v[7] if len(v)>7 else f"{a} {t}"
@@ -37,10 +40,10 @@ def find(ns,i):
 def lists(ns):
     for n in ns: n['s']=[list(x) for x in n['s']]; lists(n['c'])
 lists(TREE)
-for par,i,l,a,d in V.NEW_NODES+S.NEW_NODES+S3.NEW_NODES+S4.NEW_NODES:
+for par,i,l,a,d in V.NEW_NODES+S.NEW_NODES+S3.NEW_NODES+S4.NEW_NODES+S6.NEW_NODES:
     P=find(TREE,par); assert P,par; assert not find(TREE,i),i
     P['c'].append({"id":i,"l":l,"a":a,"d":d,"s":[],"q":None,"c":[]})
-for nid,wid,note,qs in V.ADD+[(n,w,t,[]) for n,w,t in S.ADD+S3.ADD+S4.ADD+S5.ADD]+[(n,w,t or '',q) for n,w,t,q in S4Q.ADD+S4R.ADD]:
+for nid,wid,note,qs in V.ADD+[(n,w,t,[]) for n,w,t in S.ADD+S3.ADD+S4.ADD+S5.ADD]+[(n,w,t or '',q) for n,w,t,q in S4Q.ADD+S4R.ADD+S6.ADD]:
     n=find(TREE,nid); assert n,nid; assert wid in works,wid
     qs=[list(x) for x in qs]
     for s in n['s']:
