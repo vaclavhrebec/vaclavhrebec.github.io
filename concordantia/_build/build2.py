@@ -40,9 +40,13 @@ def find(ns,i):
 def lists(ns):
     for n in ns: n['s']=[list(x) for x in n['s']]; lists(n['c'])
 lists(TREE)
+import regex6 as R6
+IDX=json.load(open(os.path.join(H,'..','data','index.json')))
+HASDATA={t for h in IDX.values() for t in h}
 for par,i,l,a,d in V.NEW_NODES+S.NEW_NODES+S3.NEW_NODES+S4.NEW_NODES+S6.NEW_NODES:
     P=find(TREE,par); assert P,par; assert not find(TREE,i),i
-    P['c'].append({"id":i,"l":l,"a":a,"d":d,"s":[],"q":None,"c":[]})
+    q=R6.REGEX.get(i) if i in HASDATA else None   # the 2026-12-10 topics show TML passages once merge6.py has added them
+    P['c'].append({"id":i,"l":l,"a":a,"d":d,"s":[],"q":q,"c":[]})
 for nid,wid,note,qs in V.ADD+[(n,w,t,[]) for n,w,t in S.ADD+S3.ADD+S4.ADD+S5.ADD]+[(n,w,t or '',q) for n,w,t,q in S4Q.ADD+S4R.ADD+S6.ADD]:
     n=find(TREE,nid); assert n,nid; assert wid in works,wid
     qs=[list(x) for x in qs]
