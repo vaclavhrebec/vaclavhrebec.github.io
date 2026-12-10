@@ -180,17 +180,25 @@
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
     catch (e) {
       try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e2) { /* ignore */ } st.msg = e && e.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it for this site, then press Start again.' : 'No microphone could be opened.'; return false; }
+    mic.stream = stream; mic.on = true;
+    connect(ctx);
+    return true;
+  }
+  function connect(ctx) {
+    mic.nodes.forEach(n => { try { n.disconnect(); } catch (e) { /* ignore */ } });
+    const stream = mic.stream;
     const src = ctx.createMediaStreamSource(stream);
     const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 55; hp.Q.value = .7;
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400; lp.Q.value = .6;   /* tilts the voice towards its fundamental */
     const an = ctx.createAnalyser(); an.fftSize = 4096; an.smoothingTimeConstant = 0;
     const mute = ctx.createGain(); mute.gain.value = 0;
     src.connect(hp); hp.connect(lp); lp.connect(an); an.connect(mute); mute.connect(ctx.destination);
-    mic.nodes = [src, hp, lp, an, mute]; mic.an = an; mic.stream = stream; mic.sr = ctx.sampleRate / 2;
+    mic.nodes = [src, hp, lp, an, mute]; mic.an = an; mic.sr = ctx.sampleRate / 2;
     mic.raw = new Float32Array(an.fftSize); mic.dec = new Float32Array(an.fftSize >> 1);
-    mic.on = true;
-    return true;
+    mic.ctx = ctx; mic.last = 0;
   }
+  /* the phone can take the microphone away while the page is in the background */
+  const micLost = () => mic.on && mic.stream.getTracks().every(t => t.readyState === 'ended');
   function micStop() {
     mic.on = false;
     mic.nodes.forEach(n => { try { n.disconnect(); } catch (e) {} });
@@ -202,12 +210,18 @@
   function listen() {
     if (E.sing && E.sing._f !== undefined) return E.sing._f ? { f: E.sing._f, clarity: 1 } : null;
     if (!mic.on) return null;
+    const ctx = E.audio.get();                         // also wakes it if the phone has put it to sleep
+    if (ctx !== mic.ctx) connect(ctx);                 // a fresh audio context after the page was left
     mic.an.getFloatTimeDomainData(mic.raw);
     let e = 0;
     for (let i = 0; i < mic.dec.length; i++) { const v = (mic.raw[2 * i] + mic.raw[2 * i + 1]) / 2; mic.dec[i] = v; e += v * v; }
-    if (Math.sqrt(e / mic.dec.length) < .008) return null;
+    /* strict to start a note, lenient to keep it: otherwise a steady but soft or breathy voice drops in and out */
+    const on = mic.last > 0;
+    if (Math.sqrt(e / mic.dec.length) < (on ? .003 : .008)) { mic.last = 0; return null; }
     const r = yin(mic.dec, mic.sr);
-    return r && r.clarity > .8 && r.f >= FMIN && r.f <= FMAX ? r : null;
+    const ok = r && r.f >= FMIN && r.f <= FMAX && (r.clarity > .8 || (on && r.clarity > .6 && Math.abs(Math.log2(r.f / mic.last)) < 1 / 12));
+    mic.last = ok ? r.f : 0;
+    return ok ? r : null;
   }
 
   /* ---------- state and flow ---------- */
@@ -246,7 +260,8 @@
     const frame = now => {
       st.raf = requestAnimationFrame(frame);
       const dt = Math.min(100, now - prev); prev = now;
-      if (st.state !== 'sing' || now < st.mute) { updateMeter(null); return; }
+      if (micLost()) { micStop(); st.state = 'idle'; st.msg = ''; setStatus(); }
+      if (st.state !== 'sing' || now < st.mute) { st.cents = null; st.sung = null; updateMeter(null); return; }   // no frozen dot while a note plays
       let r = listen();
       if (r) {
         st.hist.push(r.f); if (st.hist.length > 3) st.hist.shift();
@@ -256,7 +271,7 @@
         st.cents = c; st.sung = 69 + 12 * Math.log2(f / A4()); st.gap = 0;
         if (Math.abs(c) <= cfg.tol) st.held += dt; else st.held = 0;
       } else {
-        st.gap += dt; if (st.gap > 140) { st.held = 0; st.cents = null; st.sung = null; st.hist = []; }
+        st.gap += dt; if (st.gap > 400) { st.held = 0; st.cents = null; st.sung = null; st.hist = []; }
       }
       updateMeter(r);
       if (st.held >= holdOf(target()) * 1000) hit();

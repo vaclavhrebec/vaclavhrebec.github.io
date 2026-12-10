@@ -21,15 +21,24 @@
       try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e2) { /* ignore */ }
       mic.err = e && e.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it for this site, then try again.' : 'No microphone could be opened.'; return false;
     }
+    mic.stream = stream; mic.on = true; mic.err = '';
+    connect(ctx);
+    return true;
+  }
+  function connect(ctx) {
+    mic.nodes.forEach(n => { try { n.disconnect(); } catch (e) { /* ignore */ } });
+    const stream = mic.stream;
     const src = ctx.createMediaStreamSource(stream);
     const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 55; hp.Q.value = .7;
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400; lp.Q.value = .6;
     const an = ctx.createAnalyser(); an.fftSize = 4096; an.smoothingTimeConstant = 0;
     const mute = ctx.createGain(); mute.gain.value = 0;
     src.connect(hp); hp.connect(lp); lp.connect(an); an.connect(mute); mute.connect(ctx.destination);
-    Object.assign(mic, { nodes: [src, hp, lp, an, mute], an, stream, sr: ctx.sampleRate / 2, raw: new Float32Array(an.fftSize), dec: new Float32Array(an.fftSize >> 1), on: true, err: '' });
-    return true;
+    Object.assign(mic, { nodes: [src, hp, lp, an, mute], an, stream, sr: ctx.sampleRate / 2, raw: new Float32Array(an.fftSize), dec: new Float32Array(an.fftSize >> 1) });
+    mic.ctx = ctx; mic.last = 0;
   }
+  /* the phone can take the microphone away while the page is in the background */
+  const micLost = () => mic.on && mic.stream.getTracks().every(t => t.readyState === 'ended');
   function micStop() {
     mic.on = false;
     mic.nodes.forEach(n => { try { n.disconnect(); } catch (e) { /* ignore */ } });
@@ -41,12 +50,18 @@
   function listen() {
     if (E.sing && E.sing._f !== undefined) return E.sing._f ? { f: E.sing._f, clarity: 1 } : null;     // a test hook, as in the singing room
     if (!mic.on) return null;
+    const ctx = E.audio.get();                         // also wakes it if the phone has put it to sleep
+    if (ctx !== mic.ctx) connect(ctx);                 // a fresh audio context after the page was left
     mic.an.getFloatTimeDomainData(mic.raw);
     let e = 0;
     for (let i = 0; i < mic.dec.length; i++) { const v = (mic.raw[2 * i] + mic.raw[2 * i + 1]) / 2; mic.dec[i] = v; e += v * v; }
-    if (Math.sqrt(e / mic.dec.length) < .008) return null;
+    /* strict to start a note, lenient to keep it: otherwise a steady but soft or breathy voice drops in and out */
+    const on = mic.last > 0;
+    if (Math.sqrt(e / mic.dec.length) < (on ? .003 : .008)) { mic.last = 0; return null; }
     const r = E.sing.yin(mic.dec, mic.sr);
-    return r && r.clarity > .8 && r.f >= FMIN && r.f <= FMAX ? r : null;
+    const ok = r && r.f >= FMIN && r.f <= FMAX && (r.clarity > .8 || (on && r.clarity > .6 && Math.abs(Math.log2(r.f / mic.last)) < 1 / 12));
+    mic.last = ok ? r.f : 0;
+    return ok ? r : null;
   }
 
   /* ---------- the game ---------- */
@@ -113,6 +128,7 @@
         st.raf = requestAnimationFrame(frame);
         if (!host.isConnected) return stop();
         const dt = Math.min(100, now - prev); prev = now;
+        if (micLost()) { micStop(); return next(); }
         if (st.state !== 'sing' || now < st.mute) { return; }
         const r = listen(), target = hz(st.it.mel[st.i]);
         if (r) {
@@ -122,7 +138,7 @@
           st.gap = 0;
           meter.textContent = (Math.abs(c) <= cfg.tol ? '● ' : '○ ') + (c > 0 ? '+' : c < 0 ? '−' : '') + Math.abs(Math.round(c)) + ' ¢';
           if (Math.abs(c) <= cfg.tol) st.held += dt; else st.held = 0;
-        } else { st.gap += dt; if (st.gap > 160) { st.held = 0; st.hist = []; meter.textContent = ' '; } }
+        } else { st.gap += dt; if (st.gap > 400) { st.held = 0; st.hist = []; meter.textContent = ' '; } }
         if (st.held >= cfg.hold * 1000) {
           st.i++; st.held = 0; st.hist = []; st.mute = now + 250;
           if (st.i >= st.it.mel.length) {
