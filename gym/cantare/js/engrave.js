@@ -511,6 +511,22 @@ function drawStaff(piece, vi, cols, xs, opts) {
   return { top, bottom, segs, svg: svg + `<g class="${state === 'mute' ? 'muted' : ''}">${body}${words}</g>` + cap };
 }
 
+/* Where to part a melisma between the columns lo (its first on this line) and k (the first that no longer fits):
+   as late as possible, at least two notes on either side, and rather at a leap or a repeated note, where one neume
+   is likely to end and the next to begin. */
+function melismaBreak(cols, lo, k) {
+  const step = j => Object.values(cols[j].notes)[0]?.n.step;
+  let last = k;
+  if (!cols[last + 1]?.ligature) last--; /* never a single note left over for the next line */
+  const first = lo + (cols[lo].ligature ? 1 : 2);
+  if (last < first) return null;
+  for (let j = last; j >= Math.max(first, last - 3); j--) {
+    const d = Math.abs(step(j) - step(j - 1));
+    if (d === 0 || d > 1) return j;
+  }
+  return last;
+}
+
 /* Place the columns on lines of the given width (in staff spaces). Returns arrays of column ranges. */
 export function breakLines(cols, width, headW, firstIndent = 0) {
   const out = [];
@@ -518,9 +534,16 @@ export function breakLines(cols, width, headW, firstIndent = 0) {
   for (let k = 0; k < cols.length; k++) {
     if (!cols[k].ligature) head = k;
     const w = cols[k].need;
-    if (k > start && used + w > width - headW - (out.length ? 0 : firstIndent)) {
-      /* never break inside a ligature: the whole syllable moves to the next line */
-      const at = cols[k].ligature ? head : k;
+    const room = width - headW - (out.length ? 0 : firstIndent);
+    if (k > start && used + w > room) {
+      /* a short syllable is not parted: it moves whole to the next line. But where that would leave the line
+         visibly unfinished, the melisma runs on to the end of the line and continues on the next, as in a chant book */
+      let at = cols[k].ligature ? head : k;
+      if (cols[k].ligature) {
+        let filled = 0;
+        for (let j = start; j < head; j++) filled += cols[j].need;
+        if (filled < room * .9) at = melismaBreak(cols, Math.max(head, start), k) ?? at;
+      }
       if (at > start) { out.push([start, at]); start = at; used = 0; for (let j = at; j < k; j++) used += cols[j].need; }
       /* a ligature or syllable longer than the whole line: it must break inside, or its notes would run on past the custos */
       else { out.push([start, k]); start = k; used = 0; }
@@ -601,7 +624,9 @@ export function engraveSystems(piece, vidx, width, opts = {}) {
     const at = [];
     let x = headW;
     slice.forEach(c => { at.push(x + .35); x += c.need * (c.tight ? 1 : stretch); });
-    const xs = { at, end: slice.length && !(last && opts.fullLast) ? Math.min(Math.max(x + (last ? .9 : CUST - .2), headW + 2), width - ind) : width - ind, final: last && slice.length > 0 };
+    /* every line but the last runs to the right edge, with the custos at its end */
+    const short = slice.length && (last ? !opts.fullLast : opts.justify === false);
+    const xs = { at, end: short ? Math.min(Math.max(x + (last ? .9 : CUST - .2), headW + 2), width - ind) : width - ind, final: last && slice.length > 0 };
     /* the custos: at the end of every line but the last, the pitch of each voice's next note */
     if (!last) {
       xs.custos = {}; xs.custosI = {};

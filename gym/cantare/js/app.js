@@ -320,7 +320,8 @@ function rebuildPiece() {
 
 /* ------------------------------------------------------------------ drawing the page */
 const paper = $('#paper');
-const spaceW = () => Math.max(20, (paper.clientWidth || $('#stage').clientWidth - 40) - 40) / prefs.zoom;
+/* the width of the music: the page less its own padding, so that the lines reach the right edge */
+const spaceW = () => Math.max(20, (paper.clientWidth || $('#stage').clientWidth - 40) - 2 * (parseFloat(getComputedStyle(paper).paddingLeft) || 0) - 6) / prefs.zoom;
 
 function render(resetLeaf) {
   const p = S.piece;
