@@ -160,6 +160,7 @@ if __name__ == '__main__':
                 if fold(r[3])[:1] != want[:1] or r[15] == '1': continue
                 p, divs, signs = get(i)
                 mp, share = align(it['s'], p)
+                if mp and min(mp, key=mp.get) > 2: continue  # must start where the source starts, not in a later verse or a translation
                 key = (round(share, 3), -abs(len(p) - len(it['s'])))
                 if key > best[:2]: best = (*key, (i, mp, divs, signs))
             if best[0] >= .9:
