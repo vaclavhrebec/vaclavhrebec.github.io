@@ -38,10 +38,14 @@
   const cfg = Object.assign({ on: SIMPLE.slice(), dirs: ['up', 'down', 'harm'], dur: .9 }, E.load('cfg.intervals', {}));
   const save = () => E.save('cfg.intervals', cfg);
 
-  function playIv(lowMidi, semi, dir) {
+  // Each question is moved off the standard pitches by 20 to 50 cents, up or down,
+  // so that absolute pitch does not give the note names away. The interval itself is unchanged.
+  const detune = () => (Math.random() < .5 ? -1 : 1) * (20 + Math.random() * 30);
+
+  function playIv(lowMidi, semi, dir, cents) {
     const A = E.audio; A.stop();
     const t = A.now(), d = cfg.dur;
-    const a = E.mtof(lowMidi), b = E.mtof(lowMidi + semi);
+    const a = E.mtof(lowMidi + cents / 100), b = E.mtof(lowMidi + semi + cents / 100);
     if (dir === 'harm') { A.tone(a, t, d * 1.8); A.tone(b, t, d * 1.8); }
     else if (dir === 'up') { A.tone(a, t, d); A.tone(b, t + d * 1.05, d * 1.2); }
     else { A.tone(b, t, d); A.tone(a, t + d * 1.05, d * 1.2); }
@@ -63,15 +67,15 @@
       }
       root = root || { l: 0, a: 0, o: 4 };
       const top = E.addInterval(root, iv.steps, iv.semi);
-      return { answer: iv.id, iv, dir, root, top, low: E.midiOf(root) };
+      return { answer: iv.id, iv, dir, root, top, low: E.midiOf(root), cents: detune() };
     },
-    play: q => playIv(q.low, q.iv.semi, q.dir),
-    compare: (q, id) => playIv(q.low, BY[id].semi, q.dir),
+    play: q => playIv(q.low, q.iv.semi, q.dir, q.cents),
+    compare: (q, id) => playIv(q.low, BY[id].semi, q.dir, q.cents),
     prompt: q => T({ up: 'Ascending interval. Which one is it?', down: 'Descending interval. Which one is it?', harm: 'Harmonic interval. Which one is it?' }[q.dir]),
     reveal(q) {
       const a = E.noteName(q.root), b = E.noteName(q.top);
       const pair = q.dir === 'down' ? b + ' – ' + a : a + ' – ' + b;
-      return `${T('It was')}${E.colon()}<b>${E.tn(q.iv.name)}</b> (${pair}, ${q.iv.semi} ${T(q.iv.semi === 1 ? 'semitone' : 'semitones')})`;
+      return `${T('It was')}${E.colon()}<b>${E.tn(q.iv.name)}</b> (${pair}, ${q.iv.semi} ${T(q.iv.semi === 1 ? 'semitone' : 'semitones')}; ${q.cents > 0 ? '+' : '−'}${Math.round(Math.abs(q.cents))} ¢)`;
     },
     settings(el, rerun) {
       el.append(h('div', { class: 'sethead' }, T('Intervals')),
