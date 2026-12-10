@@ -32,7 +32,7 @@
     options: () => {
       const ks = [];
       for (let k = -cfg.max; k <= cfg.max; k++) ks.push(k);
-      return ks.map(k => ({ id: String(k), label: cfg.mode === 'count' ? accCount(k) : keyName(k, cfg.mode), sub: cfg.mode === 'count' ? null : accCount(k) }));
+      return ks.map(k => ({ id: String(k), label: cfg.mode === 'count' ? accCount(k) : keyName(k, cfg.mode) }));
     },
     ask() {
       const clef = E.pick(cfg.clefs.length ? cfg.clefs : CLEFS);
@@ -44,7 +44,7 @@
     reveal: q => `<b>${keyName(q.k, 'major')}</b> / <b>${keyName(q.k, 'minor')}</b> · ${accCount(q.k)} · ${E.tn(CLEF_NAME[q.clef])}`,
     stage(q, el) {
       el.append(h('div', { class: 'keystage', html: q ? E.notation.keySigSVG(q.clef, q.k) : E.notation.keySigSVG('treble', 0) }),
-        q ? h('div', { class: 'cap' }, E.tn(CLEF_NAME[q.clef])) : null);
+        ...(q ? [h('div', { class: 'cap' }, E.tn(CLEF_NAME[q.clef]))] : []));
     },
     settings(el, rerun) {
       el.append(
