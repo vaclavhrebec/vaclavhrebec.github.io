@@ -1151,23 +1151,60 @@ let timer = 0, raf = 0, clock = null;
 
 /* the tactus hand: down on the beat (positio), up halfway through it (elevatio) */
 const thArm = document.getElementById('thArm');
-/* lift 0: the hand down (the downbeat), 1: up (the upbeat) */
-function poseHand(lift) {
+/* the joints: the drawing is bent point by point, so the skin stays whole at the wrist, knuckles and finger joint.
+   Each path is read once into absolute points; a joint turns everything left of it, softly across its own width. */
+const thParts = [...thArm.querySelectorAll('#thPalm path, #thBaton path')].map(path => {
+  let cur = [0, 0];
+  const cmds = path.getAttribute('d').match(/[MLCcZ][^MLCcZ]*/g).map(c => {
+    const k = c[0], n = (c.slice(1).match(/-?(?:\d*\.)?\d+/g) || []).map(Number), pts = [];
+    for (let i = 0; i < n.length; i += 2) {
+      const rel = k === 'c';
+      pts.push(rel ? [cur[0] + n[i], cur[1] + n[i + 1]] : [n[i], n[i + 1]]);
+      if (k !== 'C' && k !== 'c' || (i / 2) % 3 === 2) cur = pts[pts.length - 1];
+    }
+    return [k.toUpperCase(), pts];
+  });
+  return { path, cmds, palm: !!path.closest('#thPalm') };
+});
+const soft = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
+/* turn p by deg about the joint at (jx, jy); how much a point follows depends on where it lies on the drawing (x0) */
+function turn(p, x0, jx, jy, half, deg) {
+  const a = deg * soft((jx + half - x0) / (2 * half)) * Math.PI / 180;
+  if (!a) return p;
+  const dx = p[0] - jx, dy = p[1] - jy, c = Math.cos(a), s = Math.sin(a);
+  return [jx + dx * c - dy * s, jy + dx * s + dy * c];
+}
+/* positive angles raise the part. The finger joints come first, then the wrist carries them */
+function bendHand(wrist, fingers) {
+  thParts.forEach(({ path, cmds, palm }) => {
+    path.setAttribute('d', cmds.map(([k, pts]) => k + pts.map(p => {
+      let q = p;
+      if (palm) { q = turn(q, p[0], 245, 132, 14, fingers * .7); q = turn(q, p[0], 298, 130, 22, fingers); }
+      q = turn(q, p[0], 382, 134, 18, wrist);
+      return q[0].toFixed(1) + ' ' + q[1].toFixed(1);
+    }).join(' ')).join(''));
+  });
+}
+/* lift 0: the hand down (the downbeat), 1: up (the upbeat). The forearm swings, the wrist goes with it by up to
+   10 degrees each way, and the fingers trail a little behind (trail: where the hand was a moment ago, minus where it is) */
+function poseHand(lift, trail = 0) {
   thArm.style.transform = `rotate(${(lift - .5) * (prefs.handStyle === 'palm' ? 9 : 8)}deg)`;
+  bendHand((lift - .5) * 20, trail * 14);
 }
 /* the tactus: equal in duple time (down on the beat, up halfway);
    in tempus perfectum, when the brevis is counted, unequal (tactus inaequalis): down on 1, still on 2, up on 3 */
-const ease = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+const ease = (a, b, x) => soft((x - a) / (b - a));
 function beatHand(pos) {
   const r = regionNow(pos), unit = beatOf(r);
   const ph = (((pos - r.t) / unit) % 1 + 1) % 1;
   const tri = r.parts === 3 && unit === r.bar, up = tri ? 2 / 3 : 1 / 2;
-  /* in tempus perfectum the hand stays down through the first two semibreves and up through the third,
-     moving only briefly into each position, so that the 2 + 1 is plain to see */
-  const fall = tri ? .07 : Math.min(.18, (1 - up) * .6), rise = tri ? .07 : Math.min(.18, up * .45);
+  /* in duple time the hand travels gradually and rests only briefly; in tempus perfectum it stays down through the
+     first two semibreves and up through the third, so that the 2 + 1 is plain to see */
+  const move = tri ? .13 : .36;
   /* the hand arrives up exactly on the upbeat and down exactly on the downbeat */
-  const lift = ph < up ? ease(up - rise, up, ph) : 1 - ease(1 - fall, 1, ph);
-  poseHand(lift);
+  const liftAt = x => { x = (x % 1 + 1) % 1; return x < up ? ease(up - move, up, x) : 1 - ease(1 - move, 1, x); };
+  const lift = liftAt(ph);
+  poseHand(lift, liftAt(ph - move * .3) - lift);
 }
 /* the pendulum swings once for each part of the tactus (each semibrevis under a brevis tactus: two in duple, three in triple time),
    reaching the end of its swing exactly on each part, as a real pendulum: a sine */
