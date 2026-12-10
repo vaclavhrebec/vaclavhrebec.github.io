@@ -165,6 +165,7 @@
     }
   };
 
+  spec.cfg = cfg;                                   // the daily mix sets levels through this
   E.room({
     id: 'scales', num: 'V', title: 'Scales and modes',
     desc: 'Major and minor, church modes, jazz scales, Messiaen’s modes, Gypsy scales, Indian thaats, Japanese scales and Arabic maqamat with quarter tones.',

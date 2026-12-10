@@ -169,6 +169,7 @@
         E.rangeField(T('Time per chord'), cfg.sec, .5, 2, .1, v => v.toFixed(1) + ' s', v => { cfg.sec = v; save(); }));
     }
   };
+  spec.cfg = cfg;                                   // the daily mix sets levels through this
   E.room({
     id: 'cadences', num: 'VIII', title: 'Cadences and progressions',
     desc: 'Cadences, common progressions, ground basses such as the romanesca, folia and passamezzo, and the clausulae of Renaissance counterpoint.',

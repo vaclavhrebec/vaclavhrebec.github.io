@@ -105,6 +105,7 @@
     }
   };
 
+  spec.cfg = cfg;                                   // the daily mix sets levels through this
   E.room({
     id: 'chords', num: 'IV', title: 'Chords',
     desc: 'Triads, seventh chords, jazz harmony and famous sonorities such as the Tristan and Prometheus chords.',

@@ -3,6 +3,7 @@
 (function () {
   const add = {
     de: {
+      'My own settings': 'Meine Einstellungen', 'Levels 1 to 10 set every room for you. With “My own settings”, the mix asks what you chose in each room.': 'Die Stufen 1 bis 10 stellen jeden Raum für dich ein. Mit „Meine Einstellungen“ fragt die Mischung, was du in jedem Raum gewählt hast.',
       '8 levels · 5 clefs · major, minor and modes': '8 Stufen · 5 Schlüssel · Dur, Moll und Modi',
       '9 time signatures · 4 mensuration signs': '9 Taktarten · 4 Mensurzeichen',
       'A few bars of real music play, from freely licensed recordings. Name the metre. In the settings you can add irregular metres, switch to synthetic examples with a melody over a bass, or answer with mensuration signs.': 'Einige Takte echter Musik erklingen, aus frei lizenzierten Aufnahmen. Bestimme die Taktart. In den Einstellungen kannst du unregelmäßige Taktarten hinzufügen, auf synthetische Beispiele (eine Melodie über einem Bass) umstellen oder mit Mensurzeichen antworten.',
@@ -30,7 +31,7 @@
       'Modes': 'Modi', 'Notes right': 'Noten richtig', 'Octave': 'Oktave',
       'Play the key chord before the melody': 'Vor der Melodie den Tonika-Akkord spielen', 'Play what I wrote': 'Spielen, was ich geschrieben habe',
       'Press Start. The first note of the melody is written for you.': 'Drücke auf Start. Die erste Note der Melodie steht schon da.',
-      'Questions from all rooms in turn, for as long as you choose. What you get wrong comes back a little later, and rooms where you make more mistakes come up more often.': 'Fragen aus allen Räumen im Wechsel, so lange du willst. Was du falsch hast, kommt etwas später wieder, und Räume mit mehr Fehlern kommen öfter dran.',
+      'Questions from all rooms in turn, for as long as you choose. Every room comes up equally often, and what you get wrong comes back a little later.': 'Fragen aus allen Räumen im Wechsel, so lange du willst. Jeder Raum kommt gleich oft dran, und was du falsch hast, kommt etwas später wieder.',
       'Rooms in the mix': 'Räume in der Mischung',
       'Space: play · ↑↓ move the note · Backspace: delete · Enter: check': 'Leertaste: abspielen · ↑↓ Note verschieben · Rücktaste: löschen · Enter: prüfen',
       'Steps': 'Schritte', 'Tap the staff to write note {n} of {m}.': 'Tippe ins Notensystem, um Note {n} von {m} zu schreiben.', 'The melody': 'Die Melodie',
@@ -47,6 +48,7 @@
       'Answer with': 'Antworten mit', 'Metre': 'Taktart', 'Clefs': 'Schlüssel', 'Rhythm': 'Rhythmus', 'Tempo': 'Tempo', 'Level': 'Stufe'
     },
     fr: {
+      'My own settings': 'Mes réglages', 'Levels 1 to 10 set every room for you. With “My own settings”, the mix asks what you chose in each room.': 'Les niveaux 1 à 10 règlent chaque salle pour vous. Avec « Mes réglages », le mélange pose ce que vous avez choisi dans chaque salle.',
       '8 levels · 5 clefs · major, minor and modes': '8 niveaux · 5 clés · majeur, mineur et modes',
       '9 time signatures · 4 mensuration signs': '9 mesures · 4 signes de mensuration',
       'A few bars of real music play, from freely licensed recordings. Name the metre. In the settings you can add irregular metres, switch to synthetic examples with a melody over a bass, or answer with mensuration signs.': 'Quelques mesures de musique réelle sonnent, tirées d’enregistrements librement licenciés. Trouvez la mesure. Dans les réglages, vous pouvez ajouter des mesures irrégulières, passer aux exemples synthétiques (une mélodie sur une basse) ou répondre par des signes de mensuration.',
@@ -74,7 +76,7 @@
       'Modes': 'Modes', 'Notes right': 'Notes justes', 'Octave': 'Octave',
       'Play the key chord before the melody': 'Jouer l’accord de tonique avant la mélodie', 'Play what I wrote': 'Jouer ce que j’ai écrit',
       'Press Start. The first note of the melody is written for you.': 'Appuyez sur Commencer. La première note de la mélodie est déjà écrite.',
-      'Questions from all rooms in turn, for as long as you choose. What you get wrong comes back a little later, and rooms where you make more mistakes come up more often.': 'Des questions de toutes les salles à tour de rôle, aussi longtemps que vous le souhaitez. Ce que vous ratez revient un peu plus tard, et les salles où vous faites plus d’erreurs reviennent plus souvent.',
+      'Questions from all rooms in turn, for as long as you choose. Every room comes up equally often, and what you get wrong comes back a little later.': 'Des questions de toutes les salles à tour de rôle, aussi longtemps que vous le souhaitez. Chaque salle revient aussi souvent que les autres, et ce que vous ratez revient un peu plus tard.',
       'Rooms in the mix': 'Salles du mélange',
       'Space: play · ↑↓ move the note · Backspace: delete · Enter: check': 'Espace : écouter · ↑↓ déplacer la note · Retour arrière : effacer · Entrée : vérifier',
       'Steps': 'Degrés conjoints', 'Tap the staff to write note {n} of {m}.': 'Touchez la portée pour écrire la note {n} sur {m}.', 'The melody': 'La mélodie',
@@ -91,6 +93,7 @@
       'Answer with': 'Répondre par', 'Metre': 'Mesure', 'Clefs': 'Clés', 'Rhythm': 'Rythme', 'Tempo': 'Tempo', 'Level': 'Niveau'
     },
     cs: {
+      'My own settings': 'Moje nastavení', 'Levels 1 to 10 set every room for you. With “My own settings”, the mix asks what you chose in each room.': 'Úrovně 1 až 10 nastaví každou místnost za vás. S volbou „Moje nastavení“ se mix ptá na to, co jste si zvolili v jednotlivých místnostech.',
       '8 levels · 5 clefs · major, minor and modes': '8 úrovní · 5 klíčů · dur, moll a mody',
       '9 time signatures · 4 mensuration signs': '9 taktů · 4 menzurní znaky',
       'A few bars of real music play, from freely licensed recordings. Name the metre. In the settings you can add irregular metres, switch to synthetic examples with a melody over a bass, or answer with mensuration signs.': 'Zazní několik taktů skutečné hudby z volně licencovaných nahrávek. Urči takt. V nastavení můžeš přidat nepravidelné takty, přepnout na syntetické příklady (melodie nad basem) nebo odpovídat menzurními znaky.',
@@ -118,7 +121,7 @@
       'Modes': 'Mody', 'Notes right': 'Správné noty', 'Octave': 'Oktáva',
       'Play the key chord before the melody': 'Před melodií zahrát tónický akord', 'Play what I wrote': 'Zahrát, co jsem napsal',
       'Press Start. The first note of the melody is written for you.': 'Stiskni Start. První nota melodie je už napsaná.',
-      'Questions from all rooms in turn, for as long as you choose. What you get wrong comes back a little later, and rooms where you make more mistakes come up more often.': 'Otázky ze všech místností na střídačku, jak dlouho chceš. Co spleteš, se zakrátko vrátí, a místnosti, kde chybuješ víc, přicházejí častěji.',
+      'Questions from all rooms in turn, for as long as you choose. Every room comes up equally often, and what you get wrong comes back a little later.': 'Otázky ze všech místností na střídačku, jak dlouho chceš. Každá místnost přijde na řadu stejně často a co spleteš, se zakrátko vrátí.',
       'Rooms in the mix': 'Místnosti v mixu',
       'Space: play · ↑↓ move the note · Backspace: delete · Enter: check': 'Mezerník: přehrát · ↑↓ posunout notu · Backspace: smazat · Enter: zkontrolovat',
       'Steps': 'Kroky', 'Tap the staff to write note {n} of {m}.': 'Ťukni do osnovy a zapiš notu {n} z {m}.', 'The melody': 'Melodie',

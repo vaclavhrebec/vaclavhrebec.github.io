@@ -90,7 +90,7 @@ window.E = (function () {
   /* ---------- sound ---------- */
   const A = E.audio = { ctx: null, out: null, live: new Set() };
   A.get = function () {
-    if (!A.ctx) {
+    if (!A.ctx || A.ctx.state === 'closed') {
       const C = window.AudioContext || window.webkitAudioContext;
       A.ctx = new C();
       const comp = A.ctx.createDynamicsCompressor();
@@ -99,9 +99,25 @@ window.E = (function () {
       A.out.connect(comp); comp.connect(A.ctx.destination);
       A.waves = {};
     }
-    if (A.ctx.state === 'suspended') A.ctx.resume();
+    if (A.ctx.state !== 'running') { const p = A.ctx.resume(); if (p && p.catch) p.catch(() => {}); }   // 'suspended', or 'interrupted' on iPhone
     return A.ctx;
   };
+  /* After the page has been left, iPhone and iPad can leave the audio dead, even when it still claims to be running.
+     So the first tap or key after coming back opens a fresh one (it has to happen inside a tap to be allowed to sound). */
+  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  let away = false;
+  function revive() {
+    if (!away || document.visibilityState === 'hidden') return;
+    away = false;
+    if (!A.ctx || (!IOS && A.ctx.state === 'running')) return;
+    A.stop();
+    const old = A.ctx; A.ctx = null;
+    try { const p = old.close(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    A.get();
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') away = true; });
+  window.addEventListener('pagehide', () => { away = true; });
+  ['touchend', 'click', 'keydown'].forEach(ev => window.addEventListener(ev, revive, true));
   A.stop = function () {
     const ctx = A.ctx; if (!ctx) return;
     const t = ctx.currentTime;

@@ -58,6 +58,7 @@
     }
   };
 
+  spec.cfg = cfg;                                   // the daily mix sets levels through this
   E.room({
     id: 'keys', num: 'II', title: 'Key signatures',
     desc: 'Read a key signature at a glance, in treble, bass, soprano, alto and tenor clef.',

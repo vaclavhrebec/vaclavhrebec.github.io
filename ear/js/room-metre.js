@@ -151,6 +151,7 @@
         h('p', { class: 'note' }, T('Mensuration signs are played with the minim as the pulse: O and C sound like 3/2 and 2/2, ⊙ and C· like 9/4 and 6/4.')));
     }
   };
+  spec.cfg = cfg;                                   // the daily mix sets levels through this
   E.room({
     id: 'metre', num: 'IX', title: 'Metre',
     desc: 'Hear a few bars and name the metre: duple, triple, compound and irregular time, or the mensuration signs of Renaissance music.',

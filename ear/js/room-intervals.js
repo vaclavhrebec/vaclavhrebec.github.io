@@ -93,6 +93,7 @@
     }
   };
 
+  spec.cfg = cfg;                                   // the daily mix sets levels through this
   E.room({
     id: 'intervals', num: 'I', title: 'Intervals',
     desc: 'Hear two notes, melodic or together, and name the interval. From seconds to the double octave.',

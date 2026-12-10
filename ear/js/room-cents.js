@@ -78,6 +78,7 @@
     }
   };
 
+  spec.cfg = cfg;                                   // the daily mix sets levels through this
   E.room({
     id: 'cents', num: 'X', title: 'Intonation',
     desc: 'Four tones of the same pitch, but one is slightly higher or lower. Nine levels, from 10 cents down to half a cent.',
