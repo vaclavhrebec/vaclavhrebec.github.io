@@ -51,6 +51,10 @@ import regex7 as R7   # 2026-12-11: new topics with TML passages only, and vocab
 for par,i,l,a,d,q in R7.NEW_NODES:
     P=find(TREE,par); assert P,par; assert not find(TREE,i),i
     P['c'].append({"id":i,"l":l,"a":a,"d":d,"s":[],"q":q if i in HASDATA else None,"c":[]})
+import regex8 as R8   # second batch of 2026-12-11
+for par,i,l,a,d,q in R8.NEW_NODES:
+    P=find(TREE,par); assert P,par; assert not find(TREE,i),i
+    P['c'].append({"id":i,"l":l,"a":a,"d":d,"s":[],"q":q if i in HASDATA else None,"c":[]})
 for i,q in R7.EXISTING.items():
     n=find(TREE,i); assert n,i
     if i in HASDATA and not n['q']: n['q']=q

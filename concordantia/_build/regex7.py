@@ -24,7 +24,6 @@ EXISTING = {
 "genres": r"\bmiss(ae|am|as|arum)\b|\bmadrigal\w*|\bchanson\w*|\bfrottol\w*|\bmutet\w*|\bmotett\w*|\bmotect\w*",
 "tempo": r"\b(tardius|uelocius|celerius|morosius|lentius|tardior|uelocior|celerior)\b|\b(mensur|tact)\w* (tard|celer|uelo|lent|incitat|concitat)\w*",
 "clavichord": r"\bclauicord\w*|\bclauichord\w*|\bmonacord\w*",
-"alternatim": r"\balternatim\b",
 "bassadanza": r"\bbassadanz\w*|\bbassa danza\b|\bbasse dans\w*",
 }
 
@@ -117,5 +116,5 @@ NEW_NODES = [
 
 BROAD = {"fathers":(5,1200),"philosophers":(5,1200),"boethius-cited":(5,1200),"scripture":(5,1200),"chant-genres":(5,1200),
          "mensurabilis":(5,1200),"cantor-office":(5,1200),"genres":(5,1200),"pueri":(4,1500),"affects":(4,1500),"practising":(4,1500)}
-RARE = {"invertible","enigmatic-canon","bassadanza","harp","alternatim","tablature","fantasia","lute","harpsichord","clavichord",
+RARE = {"invertible","enigmatic-canon","bassadanza","harp","tablature","fantasia","lute","harpsichord","clavichord",
         "composer","contrary-motion","plica","inventors","etymology","ancient-instruments"}
