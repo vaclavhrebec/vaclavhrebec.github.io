@@ -25,3 +25,16 @@ KEEP.update({
  "faults": r"\bulula\w*|\bboa(re|nt|tus)\b|\buiti\w*[^.]{0,40}\b(cant|uoc|cantor|pronunt)\w*|\b(cant|uoc|cantor)\w*[^.]{0,40}\buiti\w*|\bclamor\w*[^.]{0,30}\b(cant|uoc|chor)\w*|\b(cant|uoc|chor)\w*[^.]{0,30}\bclamor\w*",
 })
 CENTURIES = {"voices-number": {"15th","16th","17th"}}   # earlier, 'tribus vocibus' means three pitches of a chant
+
+# 2026-12-11: interval topics keep only passages that explain the interval, not those that only name it (see clean9.py).
+EXPLAINS = (
+ r"\bdupl(a|ae|am|um|o|i)\b|\bsesqui\w*|\bsuperbipartien\w*|\bsuperparticular\w*|\bproportion\w*|\bratio(ne|nem)?\b"
+ r"|\b(constat|consistit|continet|continent|componitur|compositus|composita|resultat|nascitur|fit) (ex|de)\b|\bex (duobus|tribus|quinque|quatuor|tonis|tono|semitoni\w*|ditono|semiditono|diatessaron|diapente)\b"
+ r"|\b(habet|continet|continent|includit|includens) (duos|tres|quinque|quatuor|sex|septem|octo|tonum|tonos|semiton\w*|ditonum|diatessaron|diapente|nullum)\b"
+ r"|\b(hemitonia|semitonia|toni|tonos) (duo|duos|tres|quinque|quatuor|sex)\b|\b(duo|duos|tres|quinque|quatuor|sex) (toni|tonos|semitonia|hemitonia)\b"
+ r"|\b(diapason|diapente|ditonus|semiditonus|unisonus|semitonium|tonus|tertia|sexta|octaua|quinta)\w* (est|dicitur|dicuntur|appellatur|uocatur|interpretatur|sonat|consonat)\b"
+ r"|\b(ditonus|semiditonus|tonus|semitonium|diatessaron|diapente|diapason) uel (tertia|quarta|quinta|sexta|octaua|secunda)\w*"
+ r"|\bdicitur (diapason|diapente|ditonus|semiditonus|unisonus|semitonium)|\bdicuntur\b|\b(uocant|appellant|appellat|nominant|dicimus|uocamus|appellamus|nominatur)\b"
+ r"|\binterpretatur\b|\bquasi\b|\bgraece\b|\bspecies\b|\bconsonanti\w* (perfect|imperfect)\w*|\b(perfect|imperfect)\w* consonan\w*"
+ r"|\b(maius|minus|maior|minor) (semitonium|est)\b|\bcomma\b|\bapotome\b|\blimma\b|\bdiesis\b")
+for _t in ['octave','fifth','thirds-sixths','unison','semitones']: KEEP[_t]=EXPLAINS

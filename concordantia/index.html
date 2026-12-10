@@ -103,7 +103,7 @@ input[type=search]{width:100%;font:16px var(--sans);padding:11px 13px;border:1px
 <nav class="sitenav" style="max-width:1000px;margin:0 auto;padding:12px 20px 0;display:flex;flex-wrap:wrap" aria-label="Václav Hřebec"><a href="../">← Václav Hřebec</a></nav>
 <header>
   <h1>Concordantia<small>A topical concordance of music treatises, with their sources and their world</small></h1>
-  <div class="count">28,933 passages quoted from the treatises</div>
+  <div class="count">26,974 passages quoted from the treatises</div>
   <div class="sketch">summaries are editorial paraphrase; Latin passages are quoted from the Thesaurus Musicarum Latinarum, passages in Spanish, Italian and German from the original prints, checked against the scans</div>
 </header>
 <nav><div class="in" id="nav"></div></nav>
@@ -157,6 +157,17 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/ß/g,"ss").replace(/æ/g,"ae").replace(/œ/g,"oe");
 const enc=encodeURIComponent;
 const TML_LINK=k=>TML_BASE+k;
+const RELATED={};
+function related(id){ /* topics whose Latin vocabulary turns up in the same TML texts, weighted against very common topics */
+  if(!IDX) return "";
+  if(!RELATED[id]){const cnt={},tot={};let base=0;const keys=Object.keys(IDX);
+    keys.forEach(k=>{const h=IDX[k];for(const t in h)tot[t]=(tot[t]||0)+1;if(h[id]){base++;for(const t in h)if(t!==id)cnt[t]=(cnt[t]||0)+1}});
+    const fam=new Set([...path(id),...descendants(id)]);
+    RELATED[id]=base<2?[]:Object.entries(cnt).filter(([t,c])=>NODES[t]&&!fam.has(t)&&c>=2)
+      .map(([t,c])=>[t,c,(c/base)*Math.log(keys.length/tot[t])]).sort((a,b)=>b[2]-a[2]).slice(0,10);}
+  const r=RELATED[id]; if(!r.length) return "";
+  return `<h3 class="sec">Related topics</h3><p class="meta">Topics found together with this one in the same texts of the Thesaurus.</p><div>${r.map(([t,c])=>`<a class="pill" href="#t-${t}" title="${c} texts in common">${esc(NODES[t].l)}</a>`).join("")}</div>`;
+}
 function path(id){const p=[];while(id){p.unshift(id);id=PARENT[id]}return p}
 function descendants(id){const out=[];(function d(n){n.c.forEach(c=>{out.push(c.id);d(c)})})(NODES[id]);return out}
 function countSub(n){return descendants(n.id).length}
@@ -259,6 +270,7 @@ function topicsView(r){
   html+=`<h2>${esc(n.l)}</h2><div class="aka">${esc(n.a)}</div><p class="lede" style="margin-bottom:6px">${esc(n.d)}</p>`;
   if(n.c.length) html+=`<div class="tiles">${n.c.map(c=>`<a class="tile" href="#t-${c.id}"><b>${esc(c.l)}</b><span>${[c.c.length?countSub(c)+" subtopics":"",c.s.length?c.s.length+(c.s.length===1?" source":" sources"):""].filter(Boolean).join(" · ")}</span></a>`).join("")}</div>`;
   const sub=[n.id,...descendants(n.id)];
+  html+=related(n.id);
   if(n.s.length){
     html+=`<h3 class="sec">What the treatises say</h3>`;
     html+=n.s.slice().sort((a,b)=>(WORKS[a[0]].y-WORKS[b[0]].y)).map(([wid,note,qs])=>{const w=WORKS[wid];return `<div class="card">

@@ -11,6 +11,7 @@ import sources4q as S4Q
 import sources4r as S4R
 import sources5 as S5
 import sources6 as S6
+import sources9 as S9
 keys=list(json.load(open(os.path.join(H,'..','data','index.json'))).keys())
 W=dict(W); W.update(V.WORKS)
 for _k in S.WORKS: assert _k not in W,('duplicate work id',_k)
@@ -49,16 +50,18 @@ for par,i,l,a,d in V.NEW_NODES+S.NEW_NODES+S3.NEW_NODES+S4.NEW_NODES+S6.NEW_NODE
     P['c'].append({"id":i,"l":l,"a":a,"d":d,"s":[],"q":q,"c":[]})
 import regex7 as R7   # 2026-12-11: new topics with TML passages only, and vocabulary for topics that had none
 for par,i,l,a,d,q in R7.NEW_NODES:
+    if i not in HASDATA: continue   # a vocabulary that found nothing makes no topic
     P=find(TREE,par); assert P,par; assert not find(TREE,i),i
     P['c'].append({"id":i,"l":l,"a":a,"d":d,"s":[],"q":q if i in HASDATA else None,"c":[]})
 import regex8 as R8   # second batch of 2026-12-11
 for par,i,l,a,d,q in R8.NEW_NODES:
+    if i not in HASDATA: continue   # a vocabulary that found nothing makes no topic
     P=find(TREE,par); assert P,par; assert not find(TREE,i),i
     P['c'].append({"id":i,"l":l,"a":a,"d":d,"s":[],"q":q if i in HASDATA else None,"c":[]})
 for i,q in R7.EXISTING.items():
     n=find(TREE,i); assert n,i
     if i in HASDATA and not n['q']: n['q']=q
-for nid,wid,note,qs in V.ADD+[(n,w,t,[]) for n,w,t in S.ADD+S3.ADD+S4.ADD+S5.ADD]+[(n,w,t or '',q) for n,w,t,q in S4Q.ADD+S4R.ADD+S6.ADD]:
+for nid,wid,note,qs in V.ADD+[(n,w,t,[]) for n,w,t in S.ADD+S3.ADD+S4.ADD+S5.ADD]+[(n,w,t or '',q) for n,w,t,q in S4Q.ADD+S4R.ADD+S6.ADD+S9.ADD]:
     n=find(TREE,nid); assert n,nid; assert wid in works,wid
     qs=[list(x) for x in qs]
     for s in n['s']:
