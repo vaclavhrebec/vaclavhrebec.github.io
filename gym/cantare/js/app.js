@@ -2141,7 +2141,9 @@ function withTake(p) {
   S.clefs[vi] = undefined;
   const at = above ? order.indexOf(first < 0 ? 0 : first) : order.length;
   order.splice(at, 0, vi);
-  return { p: { ...p, voices, end: Math.max(p.end, tk.end) }, order };
+  /* over plainchant the singing is measured against it: each chant note is one brevis, so the chant is spaced by
+     duration and what was sung is written in mensural values (four notes to a chant note are minims) */
+  return { p: { ...p, voices, end: Math.max(p.end, tk.end), measured: p.kind === 'chant' }, order };
 }
 
 /* the sung pitch as a faint red dot on the staff: next to the note being played, or at the end when nothing plays.
@@ -2234,7 +2236,7 @@ function buildMic() {
   card.append(el('p', { class: 'hint' }, tr('The note you sing shows as a faint red dot on the staff: next to the note being played, or at the end when nothing plays.')));
   card.append(el('div', { class: 'row wrap' },
     sw('micFlex', 'Flexible pitch', 'On: the dot follows your exact pitch, a little above or below its note when you are sharp or flat. Off: it sits on the nearest note, like a written second voice'),
-    sw('micNotate', 'Notate', 'While the music plays, what you sing is written out in red on a staff of its own, down to fusae', () => { if (!prefs.micNotate) { take.clear(); render(); } }),
+    sw('micNotate', 'Notate', 'While the music plays, what you sing is written out in red on a staff of its own, in mensural values down to fusae. Over plainchant each chant note counts as one brevis: four notes sung to one chant note are written as minims', () => { if (!prefs.micNotate) { take.clear(); render(); } }),
     sw('micDia', 'Diatonic', 'What you sing is written with the notes of the scale only (B or B flat as the music has it), never a chromatic note', () => { if (take.frames.length && take.quantize(true, takeCtx())) takeChanged(); }),
     sw('micPhones', 'Headphones', 'On: no filtering, so unisons and octaves with the organ show too. Off: the organ is filtered out of what the microphone hears, for singing along through speakers')));
   const lat = el('input', { type: 'number', min: 0, max: 600, step: 1, inputmode: 'numeric', placeholder: tr('auto'), value: prefs.micCal == null ? '' : Math.round(prefs.micCal * 1000), 'aria-label': tr('Latency'),

@@ -144,10 +144,13 @@ function glyphNeed(n, style) {
 }
 
 export const styleOf = piece => piece.kind === 'chant' ? 'chant' : piece.kind === 'fractus' ? 'black' : 'white';
+/* the style of one voice: the singing written out over a chant (Visualize) is measured, so it is written in white
+   mensural notes, each chant note counting as one brevis */
+const voiceStyle = (piece, vi) => { const s = styleOf(piece); return s === 'chant' && piece.voices[vi]?.sung ? 'white' : s; };
 
 /* Columns: one for each moment at which any of the chosen voices begins a note. */
 export function buildColumns(piece, vidx) {
-  const style = styleOf(piece), flow = style === 'chant' && !piece.talea; /* a talea gives the chant notes real values: they are spaced by duration, not run together as ligatures */
+  const style = styleOf(piece), flow = style === 'chant' && !piece.talea && !piece.measured; /* a talea, or a measured voice sung beside the chant, gives the chant notes real values: they are spaced by duration, not run together as ligatures */
   const times = [...new Set(vidx.flatMap(v => piece.voices[v].notes.map(n => Math.round(n.t * 1e4) / 1e4)))].sort((a, b) => a - b);
   const at = new Map(times.map((t, i) => [t, i]));
   const cols = times.map(t => ({ t, notes: Object.create(null), need: 0, ligature: false }));
@@ -161,7 +164,7 @@ export function buildColumns(piece, vidx) {
     for (const v of vidx) {
       const e = c.notes[v];
       if (!e) continue;
-      need = Math.max(need, glyphNeed(e.n, style));
+      need = Math.max(need, glyphNeed(e.n, voiceStyle(piece, v)));
       if (e.n.text || e.n.vm) textW = Math.max(textW, textWidth(underText(e.n)) + (e.n.hyphen ? .8 : .3));
     }
     c.textW = textW;
@@ -207,7 +210,7 @@ export function buildColumns(piece, vidx) {
    if it can be helped, and always preferring the voice's own clef. Returns the clef for every note of the voice, or null. */
 const CHANT_POOL = ['c1', 'c2', 'c3', 'c4', 'baritone', 'bass'];
 export function clefPlan(piece, vi, opts = {}) {
-  const style = styleOf(piece);
+  const style = voiceStyle(piece, vi);
   if (style === 'white') return null;
   const voice = piece.voices[vi], notes = voice.notes, lines = piece.lines, shift = opts.shift || 0, top = 2 * (lines - 1);
   const main = clefFor(opts.clefs?.[vi] || voice.clef);
@@ -315,7 +318,7 @@ export const headWidth = (piece, clef) => HEAD(piece, clef);
 
 /* Draw one staff for one voice over the given columns. Returns {svg, top, bottom} relative to the staff's top line. */
 function drawStaff(piece, vi, cols, xs, opts) {
-  const voice = piece.voices[vi], lines = piece.lines, style = styleOf(piece);
+  const voice = piece.voices[vi], lines = piece.lines, style = voiceStyle(piece, vi);
   const plan = opts.plans?.[vi];
   /* the line begins with the clef of its first note */
   let clef = clefFor(opts.clefs?.[vi] || voice.clef);
