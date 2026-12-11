@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 Václav Hřebec.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clavemusicum Omnitonum · Tuning Lab</title>
+<meta name="description" content="Play a harpsichord with 31 keys to the octave, after Vito Trasuntino's Clavemusicum Omnitonum (Venice, 1606) and Nicola Vicentino's division of the whole tone into five dieses, in extended meantone or 31 equal parts, and adjust every key yourself.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Václav Hřebec">
+<meta property="og:url" content="https://vaclavhrebec.ch/tuninglab/clavemusicum/">
+<meta property="og:title" content="Clavemusicum Omnitonum · Tuning Lab">
+<meta property="og:description" content="31 keys to the octave: Vicentino's diatonic, chromatic and enharmonic genera on a playable keyboard.">
+<meta property="og:image" content="https://vaclavhrebec.ch/og/tuning.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 27 16 16 29 5 16Z' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lab.css">
+</head>
+<body data-room="clavemusicum" data-instrument="omnitonum" data-title="Clavemusicum Omnitonum">
+<div class="wrap">
+  <div data-top></div>
+  <header class="site">
+    <p class="kicker" data-t="Tuning Lab · Room V">Tuning Lab · Room V</p>
+    <h1>Clavemusicum Omnitonum</h1>
+    <p class="lede" data-h="cmLede">A harpsichord with 31 keys to the octave: four short keys between every whole tone, two between E and F and between B and C. Play it, tune it, and hear the diatonic, chromatic and enharmonic genera of Nicola Vicentino.</p>
+  </header>
+  <div class="staff" aria-hidden="true"></div>
+
+  <section class="prose">
+    <p data-h="cm1">In 1606 the Venetian builder Vito Trasuntino finished a harpsichord whose name-board calls it <em>Clavemusicum omnitonum modulis diatonicis cromaticis et enearmonicis</em> – a keyboard “of all tones”, for the diatonic, chromatic and enharmonic kinds of melody. It is the only fully preserved Renaissance keyboard with 31 keys to the octave (Museo internazionale e biblioteca della musica, Bologna, inv. 1766); its compass C–c‴ holds 125 keys. In Basel, Studio31 at the Schola Cantorum Basiliensis had a new instrument built after it by Markus Krebs in 2016.</p>
+    <p data-h="cm2">The idea is Vicentino’s. In <em>L’antica musica ridotta alla moderna prattica</em> (Rome, 1555) he divides the whole tone into five <em>dieses</em>: the minor semitone is two of them, the major semitone three. Every natural, every sharp and every flat can then be raised by one diesis – the “dotted” notes of his notation (Ċ, Ė, Ḋ♭ …). In quarter-comma meantone the diesis is the small step 128:125 (41 c) between G♯ and A♭; continue the chain of meantone fifths to 31 notes and it almost closes: 31 such fifths miss 18 octaves by only 6 cents, so the scale is very nearly 31 equal parts of the octave, as Christiaan Huygens showed in 1691.</p>
+  </section>
+
+  <section>
+    <h2 data-t="Play">Play</h2>
+    <div class="panel">
+      <div id="ctl"></div>
+      <p id="sum" class="note" aria-live="polite"></p>
+      <div class="kbwrap" style="margin-top:10px"><div id="kb"></div></div>
+      <div class="legend">
+        <span><i style="background:#fffdf9"></i><span data-t="order 1: naturals">order 1: naturals</span></span>
+        <span><i style="background:#1c1a17"></i><span data-t="order 2: C♯ E♭ F♯ G♯ B♭">order 2: C♯ E♭ F♯ G♯ B♭</span></span>
+        <span><i style="background:#4a3a28"></i><span data-t="order 3: D♭ D♯ G♭ A♭ A♯, E♯, B♯">order 3: D♭ D♯ G♭ A♭ A♯, E♯, B♯</span></span>
+        <span><i style="background:#e6d3b0"></i><span data-t="order 4: naturals raised by a diesis">order 4: naturals raised by a diesis</span></span>
+        <span><i style="background:#7e2a32"></i><span data-t="order 5: flats raised by a diesis">order 5: flats raised by a diesis</span></span>
+      </div>
+      <div id="ivl" class="ivl" aria-live="polite"></div>
+      <div id="line" style="margin-top:8px;color:var(--fg)"></div>
+      <p class="note" data-t="The line shows one octave: the faint ticks are the 31 equal steps, the longer ones the 12 equal semitones; the dots are the keys (above: orders 1–3, below: orders 4–5).">The line shows one octave: the faint ticks are the 31 equal steps, the longer ones the 12 equal semitones; the dots are the keys (above: orders 1–3, below: orders 4–5).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="Listen">Listen</h2>
+    <div class="panel">
+      <div class="pg"><span class="pl" data-t="Diesis">Diesis</span>
+        <button type="button" class="btn" data-ex="tone5" data-t="The whole tone in five dieses: C Ċ C♯ D♭ Ḋ♭ D">The whole tone in five dieses: C Ċ C♯ D♭ Ḋ♭ D</button>
+        <button type="button" class="btn" data-ex="gsab" data-t="E–G♯ against E–A♭">E–G♯ against E–A♭</button>
+        <button type="button" class="btn" data-ex="diesisM" data-t="C–E–G♯, C–E–A♭, B♯–E–G♯">C–E–G♯, C–E–A♭, B♯–E–G♯</button></div>
+      <div class="pg" style="margin-top:10px"><span class="pl" data-t="Genera">Genera</span>
+        <button type="button" class="btn" data-ex="diat" data-t="Diatonic: E F G A">Diatonic: E F G A</button>
+        <button type="button" class="btn" data-ex="chrom" data-t="Chromatic: E F F♯ A">Chromatic: E F F♯ A</button>
+        <button type="button" class="btn" data-ex="enh" data-t="Enharmonic: E Ė F A">Enharmonic: E Ė F A</button></div>
+      <div class="pg" style="margin-top:10px"><span class="pl" data-t="Triads">Triads</span>
+        <button type="button" class="btn" data-ex="triads" data-t="Major triads up the circle: C G D A E B F♯ C♯">Major triads up the circle: C G D A E B F♯ C♯</button></div>
+      <p class="note" data-h="cmListen">Vicentino’s three genera fill the fourth E–A in different ways: diatonic with a major semitone and two whole tones (3 + 5 + 5 dieses), chromatic with a major semitone, a minor semitone and a minor third (3 + 2 + 8), enharmonic with a minor diesis, a major diesis (his name for the step of two dieses) and a major third (1 + 2 + 10). On a 12-key instrument only the first exists; on this keyboard all three, on every degree.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="Tune it yourself">Tune it yourself</h2>
+    <div class="aside">
+      <p data-h="cmTune">The slider sets how much every fifth is narrowed. At ¼ comma the major thirds are pure and the 31 notes are Vicentino’s first tuning; at ⅓ comma the minor thirds are pure (Salinas); at ²⁄₇ comma both thirds are equally impure – the tuning that recent research finds on the monochord which Trasuntino’s workshop made for this very instrument, after Zarlino (1558); at 0 the fifths are pure and the chain becomes Pythagorean, so that B♯ lies a comma <em>above</em> C. Below, every key can be moved by hand. Your changes are kept in this browser.</p>
+    </div>
+    <details id="keysbox" class="panel" style="margin-top:14px">
+      <summary data-t="All 31 keys: cents and your adjustments">All 31 keys: cents and your adjustments</summary>
+      <div class="scroll" id="keys" style="margin-top:10px"></div>
+      <p class="pg" style="margin-top:10px"><button type="button" class="btn ghost" id="resetAdj" data-t="Reset all adjustments">Reset all adjustments</button></p>
+    </details>
+  </section>
+
+  <section class="prose">
+    <h2 data-t="Sources">Sources</h2>
+    <ul class="note">
+      <li>Nicola Vicentino, <em>L’antica musica ridotta alla moderna prattica</em>, Rome 1555 (book V, on the archicembalo); trans. Maria Rika Maniates, <em>Ancient Music Adapted to Modern Practice</em>, New Haven 1996.</li>
+      <li>Henry W. Kaufmann, “More on the Tuning of the Archicembalo”, <em>JAMS</em> 23 (1970).</li>
+      <li>Martin Kirnbauer, <em>Vieltönige Musik: Spielarten chromatischer und enharmonischer Musik in Rom in der ersten Hälfte des 17. Jahrhunderts</em>, Basel 2013.</li>
+      <li>Jonathan Wild, “Genus, Species and Mode in Vicentino’s 31-tone Compositional Theory”, <a href="https://mtosmt.org/issues/mto.14.20.2/mto.14.20.2.wild.html" target="_blank" rel="noopener">Music Theory Online 20.2</a> (2014).</li>
+      <li>Studio31, Basel: <a href="https://studio31.bearblog.dev/the-clavemusicum-omnitonum" target="_blank" rel="noopener">the Clavemusicum Omnitonum</a>.</li>
+    </ul>
+  </section>
+
+  <footer>© 2026 Václav Hřebec · <a href="../" data-keeplang data-t="Tuning Lab">Tuning Lab</a></footer>
+</div>
+<script src="../l10n.js"></script>
+<script src="../lab.js"></script>
+<script src="../vicentino.js"></script>
+<script>
+  document.getElementById('resetAdj').addEventListener('click', () => {
+    try { const s = JSON.parse(localStorage.getItem('tl-omnitonum') || '{}'); s.adj = {}; localStorage.setItem('tl-omnitonum', JSON.stringify(s)); } catch (e) {}
+    location.reload();
+  });
+</script>
+<script src="../../gym/feedback.js" data-topic="Tuning Lab" defer></script>
+<script data-goatcounter="https://vaclavhrebec.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

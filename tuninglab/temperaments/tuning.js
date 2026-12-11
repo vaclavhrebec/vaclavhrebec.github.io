@@ -1,4 +1,4 @@
-/* Tuning systems — The Ear Trainer.
+/* Tuning systems — Tuning Lab (formerly part of The Ear Trainer).
    Every temperament is defined by how much each of the twelve fifths is narrowed (in cents), going round the circle
    C–G–D–A–E–B–F♯–C♯–G♯ | E♭–B♭–F–C. From that chain all pitches, tables, beat rates and sounds are computed,
    so nothing in the tables is typed in by hand. */
@@ -443,7 +443,7 @@
       n.innerHTML = (lang !== 'en' && TL[lang] && TL[lang].html && TL[lang].html[n.dataset.h]) || n.dataset.en;
     });
     document.querySelectorAll('[data-ta]').forEach(n => n.setAttribute('aria-label', t(n.dataset.ta)));
-    document.title = t('Tuning systems') + ' · The Ear Trainer';
+    document.title = t('Tuning systems') + ' · ' + t('Tuning Lab');
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     document.querySelectorAll('a[data-keeplang]').forEach(a => { const u = new URL(a.getAttribute('href'), location.href); if (lang === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang); a.href = u.href; });
     $('#commas').innerHTML = commas();

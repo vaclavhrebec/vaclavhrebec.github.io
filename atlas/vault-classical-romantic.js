@@ -57,7 +57,7 @@
     {id: 'equal-temperament', title: 'Equal temperament', folder: 'pitch', first: 1800, common: 1850, fade: null,
       scope: 'piano tuning from the early 19th century; general by c.1850–1900',
       text: 'Twelve identical semitones: every key sounds the same, every third is wide. It allows [[chromatic-mediants]] and [[tristan-chromaticism]] without key colour – and the [[twelve-tone]] method treats all twelve notes as equal.',
-      link: {href: '../ear/tuning/', label: 'Hear it in the Ear Trainer'}},
+      link: {href: '../tuninglab/temperaments/', label: 'Hear it in the Tuning Lab'}},
     {id: 'program-music', title: 'Programme music & symphonic poem', folder: 'form', first: 1830, common: 1850, fade: 1950,
       scope: 'Berlioz, Symphonie fantastique (1830); Liszt’s symphonic poems (1848–58); Smetana, R. Strauss',
       text: 'Instrumental music telling a story or painting a subject given in a title or programme. Earlier examples exist (Vivaldi, Kuhnau, Beethoven’s Pastoral), but now it becomes a genre opposed to “absolute music”.'},

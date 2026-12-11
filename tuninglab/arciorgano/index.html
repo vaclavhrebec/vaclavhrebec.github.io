@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 Václav Hřebec.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arciorgano · Tuning Lab</title>
+<meta name="description" content="Play Nicola Vicentino's arciorgano (and archicembalo): two manuals, 19 keys to the octave below and 17 above, six orders of keys, in Vicentino's first and second manner of tuning, 31 equal parts or your own adjustments.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Václav Hřebec">
+<meta property="og:url" content="https://vaclavhrebec.ch/tuninglab/arciorgano/">
+<meta property="og:title" content="Arciorgano · Tuning Lab">
+<meta property="og:description" content="Vicentino's two-manual organ with 36 keys to the octave, playable in his two manners of tuning.">
+<meta property="og:image" content="https://vaclavhrebec.ch/og/tuning.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 27 16 16 29 5 16Z' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lab.css">
+</head>
+<body data-room="arciorgano" data-instrument="arciorgano" data-title="Arciorgano">
+<div class="wrap">
+  <div data-top></div>
+  <header class="site">
+    <p class="kicker" data-t="Tuning Lab · Room VI">Tuning Lab · Room VI</p>
+    <h1>Arciorgano</h1>
+    <p class="lede" data-h="aoLede">Vicentino’s organ with two keyboards: 19 keys to the octave below, 17 above, six orders of keys in all. Play it in his first manner – one chain of 31 meantone notes – or in his second, where the upper keyboard stands a quarter comma higher and gives pure fifths across the manuals.</p>
+  </header>
+  <div class="staff" aria-hidden="true"></div>
+
+  <section class="prose">
+    <p data-h="ao1">Nicola Vicentino describes his <em>archicembalo</em> in the fifth book of <em>L’antica musica</em> (1555) and the <em>arciorgano</em>, an organ with the same keyboards, in a printed leaflet of 1561 (<em>Descrizione dell’arciorgano</em>). Each instrument has two manuals with three “orders” of keys each, 36 keys to the octave. The <b>lower manual</b> looks almost like an ordinary keyboard: the naturals (order 1), every black key split into a front half (order 2: C♯ E♭ F♯ G♯ B♭) and a back half (order 3: D♭ D♯ G♭ A♭ A♯), and an extra short key between E and F and between B and C (E♯, B♯) – 19 keys. The <b>upper manual</b> has the same naturals and split keys but no extra ones – 17 keys: its white keys are the naturals raised by a diesis (order 4, Ċ Ḋ Ė …), the front halves the flats raised by a diesis (order 5, Ḋ♭ Ė♭ Ġ♭ Ȧ♭ Ḃ♭), the back halves five “comma” keys (order 6).</p>
+    <p data-h="ao2"><b>First manner.</b> Orders 1 to 5 are tuned as one chain of quarter-comma meantone fifths, 31 notes from Ġ♭ to B♯ – practically 31 equal parts. The five keys of order 6 would only repeat notes already present, so Vicentino tuned them differently: here they are pure fifths above C, D, E, G and A (G′, A′, B′, D′, E′), so that the chords of the common keys can be played with a pure fifth. <b>Second manner.</b> The lower manual is ordinary meantone; the upper manual repeats it note for note, every key a quarter comma higher. A note below and the key a fifth above it on the upper manual make a pure fifth: with the meantone major third this gives a purely tuned triad, though now only by playing across the two keyboards.</p>
+    <p data-h="ao3">In Basel, Studio31 had an arciorgano reconstructed by Bernhard Fleig in 2016; Johannes Keller plays Vicentino’s madrigals on it.</p>
+  </section>
+
+  <section>
+    <h2 data-t="Play">Play</h2>
+    <div class="panel">
+      <div id="ctl"></div>
+      <p id="sum" class="note" aria-live="polite"></p>
+      <div class="kbwrap" style="margin-top:10px"><div id="kb"></div></div>
+      <div class="legend">
+        <span><i style="background:#fffdf9"></i><span data-t="order 1: naturals">order 1: naturals</span></span>
+        <span><i style="background:#1c1a17"></i><span data-t="order 2: C♯ E♭ F♯ G♯ B♭">order 2: C♯ E♭ F♯ G♯ B♭</span></span>
+        <span><i style="background:#4a3a28"></i><span data-t="order 3: D♭ D♯ G♭ A♭ A♯, E♯, B♯">order 3: D♭ D♯ G♭ A♭ A♯, E♯, B♯</span></span>
+        <span><i style="background:#e6d3b0"></i><span data-t="order 4: naturals raised by a diesis">order 4: naturals raised by a diesis</span></span>
+        <span><i style="background:#7e2a32"></i><span data-t="order 5: flats raised by a diesis">order 5: flats raised by a diesis</span></span>
+        <span><i style="background:#3d5a8a"></i><span data-t="order 6: comma keys">order 6: comma keys</span></span>
+      </div>
+      <div id="ivl" class="ivl" aria-live="polite"></div>
+      <div id="line" style="margin-top:8px;color:var(--fg)"></div>
+      <p class="note" data-t="The line shows one octave: the faint ticks are the 31 equal steps, the longer ones the 12 equal semitones; the dots are the keys (above: orders 1–3, below: orders 4–6).">The line shows one octave: the faint ticks are the 31 equal steps, the longer ones the 12 equal semitones; the dots are the keys (above: orders 1–3, below: orders 4–6).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="Listen">Listen</h2>
+    <div class="panel">
+      <div class="pg"><span class="pl" data-t="First manner">First manner</span>
+        <button type="button" class="btn" data-ex="across" data-t="C–E–G and C–E–G′ (pure fifth)">C–E–G and C–E–G′ (pure fifth)</button>
+        <button type="button" class="btn" data-ex="commaF" data-t="G–D and G–D′, C–G and C–G′">G–D and G–D′, C–G and C–G′</button>
+        <button type="button" class="btn" data-ex="tone5" data-t="The whole tone in five dieses: C Ċ C♯ D♭ Ḋ♭ D">The whole tone in five dieses: C Ċ C♯ D♭ Ḋ♭ D</button></div>
+      <div class="pg" style="margin-top:10px"><span class="pl" data-t="Second manner">Second manner</span>
+        <button type="button" class="btn" data-ex="second" data-t="C–E–G, then G on the upper manual; F–A–C, then C above">C–E–G, then G on the upper manual; F–A–C, then C above</button></div>
+      <div class="pg" style="margin-top:10px"><span class="pl" data-t="Genera">Genera</span>
+        <button type="button" class="btn" data-ex="diat" data-t="Diatonic: E F G A">Diatonic: E F G A</button>
+        <button type="button" class="btn" data-ex="chrom" data-t="Chromatic: E F F♯ A">Chromatic: E F F♯ A</button>
+        <button type="button" class="btn" data-ex="enh" data-t="Enharmonic: E Ė F A">Enharmonic: E Ė F A</button></div>
+      <p class="note" data-h="aoListen">The examples use the tuning chosen above, except the second-manner buttons, which always use it. Hold keys on both manuals to see what you get: a pure fifth shows as 701.96 c ≈ 3:2 without beats.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="Tune it yourself">Tune it yourself</h2>
+    <div class="aside">
+      <p data-h="aoTune">The slider sets how much the meantone fifths are narrowed; the comma keys and, in the second manner, the whole upper manual follow it, so that the fifths across the manuals stay pure. “Lower manual in 19 equal parts” turns the lower keyboard into the 19-note division that Francisco de Salinas (1577) and Gioseffo Zarlino considered and that Guillaume Costeley used in 1558 for his chanson <em>Seigneur Dieu ta pitié</em>. Every key can be moved by hand in the table; your changes are kept in this browser.</p>
+    </div>
+    <details id="keysbox" class="panel" style="margin-top:14px">
+      <summary data-t="All 36 keys: cents and your adjustments">All 36 keys: cents and your adjustments</summary>
+      <div class="scroll" id="keys" style="margin-top:10px"></div>
+      <p class="pg" style="margin-top:10px"><button type="button" class="btn ghost" id="resetAdj" data-t="Reset all adjustments">Reset all adjustments</button></p>
+    </details>
+  </section>
+
+  <section class="prose">
+    <h2 data-t="Sources">Sources</h2>
+    <ul class="note">
+      <li>Nicola Vicentino, <em>L’antica musica ridotta alla moderna prattica</em>, Rome 1555, book V; <em>Descrizione dell’arciorgano</em>, Venice 1561, trans. Henry W. Kaufmann, “Vicentino’s Arciorgano: An Annotated Translation”, <em>Journal of Music Theory</em> 5 (1961).</li>
+      <li>Henry W. Kaufmann, “More on the Tuning of the Archicembalo”, <em>JAMS</em> 23 (1970); Maria Rika Maniates, “Vicentino’s Incerta et Occulta Scientia Reexamined”, <em>JAMS</em> 28 (1975).</li>
+      <li>Johannes Keller and Caspar Johannes Walter, <a href="https://www.voxhumanajournal.com/keller2018.html" target="_blank" rel="noopener">“36 Keys per Octave: The Arciorgano”</a>, Vox Humana (2018); Studio31, <a href="https://studio31.bearblog.dev/the-archicembalo" target="_blank" rel="noopener">the archicembalo</a>.</li>
+      <li>The comma keys of order 6 are placed here as pure fifths above C, D, E, G and A, following Vicentino’s advice to tune the five redundant keys in the second manner; other readings exist.</li>
+    </ul>
+  </section>
+
+  <footer>© 2026 Václav Hřebec · <a href="../" data-keeplang data-t="Tuning Lab">Tuning Lab</a></footer>
+</div>
+<script src="../l10n.js"></script>
+<script src="../lab.js"></script>
+<script src="../vicentino.js"></script>
+<script>
+  document.getElementById('resetAdj').addEventListener('click', () => {
+    try { const s = JSON.parse(localStorage.getItem('tl-arciorgano') || '{}'); s.adj = {}; localStorage.setItem('tl-arciorgano', JSON.stringify(s)); } catch (e) {}
+    location.reload();
+  });
+</script>
+<script src="../../gym/feedback.js" data-topic="Tuning Lab" defer></script>
+<script data-goatcounter="https://vaclavhrebec.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

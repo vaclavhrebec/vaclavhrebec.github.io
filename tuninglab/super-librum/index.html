@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 Václav Hřebec.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super librum in tune · Tuning Lab</title>
+<meta name="description" content="Renaissance polyphony from the Counterpoint Gym – models for cantare super librum and 2,200 pieces of the Josquin Research Project – played in Pythagorean tuning, meantone, equal temperament, or adaptively pure over the long notes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Václav Hřebec">
+<meta property="og:url" content="https://vaclavhrebec.ch/tuninglab/super-librum/">
+<meta property="og:title" content="Super librum in tune · Tuning Lab">
+<meta property="og:description" content="Josquin, Ockeghem, Clemens non Papa … in Pythagorean, meantone and pure tuning, switchable while the music plays.">
+<meta property="og:image" content="https://vaclavhrebec.ch/og/tuning.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 27 16 16 29 5 16Z' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lab.css">
+<style>
+  #roll { width: 100%; height: 380px; background: var(--soft); border-radius: 10px; cursor: crosshair; }
+  @media (max-width: 640px) { #roll { height: 300px; } }
+  #sys button { font-size: .95rem; padding: .55rem .95rem; }
+  #now { min-height: 3.2em; font-size: .86rem; margin: .6rem 0 0; }
+  #title { font: 600 1.4rem/1.2 var(--serif); margin: .9rem 0 .2rem; }
+  #credit { font-size: .8rem; color: var(--muted); max-width: 90ch; margin: 0 0 .6rem; }
+  .src { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) minmax(0, 2fr); gap: 10px; }
+  @media (max-width: 760px) { .src { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-room="super-librum" data-title="Super librum in tune">
+<div class="wrap">
+  <div data-top></div>
+  <header class="site">
+    <p class="kicker" data-t="Tuning Lab · Room IV">Tuning Lab · Room IV</p>
+    <h1 data-t="Super librum in tune">Super librum in tune</h1>
+    <p class="lede" data-h="slLede">The polyphony of the Counterpoint Gym – the models for singing <em>super librum</em> and the masses, motets and chansons of the Josquin Research Project – played Pythagorean, in meantone, in equal temperament, or purely, the way singers tune to the long notes. Switch while it plays.</p>
+  </header>
+  <div class="staff" aria-hidden="true"></div>
+
+  <section>
+    <div class="panel">
+      <div class="src">
+        <label class="fld"><span data-t="Collection">Collection</span><select id="src"></select></label>
+        <label class="fld"><span data-t="Filter">Filter</span><input type="search" id="filter" data-ta="Filter"></label>
+        <label class="fld"><span data-t="Piece">Piece</span><select id="piece"></select></label>
+      </div>
+      <p id="title"></p>
+      <p id="credit"></p>
+      <div class="row" style="align-items:center">
+        <div class="seg" id="sys" role="group" data-ta="Tuning">
+          <button type="button" data-sys="pyth" data-t="Pythagorean">Pythagorean</button>
+          <button type="button" data-sys="mean" data-t="Meantone">Meantone</button>
+          <button type="button" data-sys="et" data-t="Equal">Equal</button>
+          <button type="button" data-sys="pure" data-t="Pure (adaptive)">Pure (adaptive)</button>
+        </div>
+        <button type="button" class="btn primary" id="play" data-t="Play">Play</button>
+        <button type="button" class="btn ghost" id="rewind" data-t="From the beginning">From the beginning</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div class="fld" id="meanbox" style="flex:1 1 300px"><span data-t="Meantone fifths narrowed by">Meantone fifths narrowed by</span>
+          <div class="row" style="align-items:center;gap:8px"><input type="range" id="frac" min="0.1" max="0.34" step="0.0025" style="flex:1"><output id="fracout"></output></div>
+          <div class="pg"><button type="button" class="btn ghost" style="padding:.25rem .5rem;font-size:.8rem" data-frac="0.25">¼</button><button type="button" class="btn ghost" style="padding:.25rem .5rem;font-size:.8rem" data-frac="0.2857142857">²⁄₇</button><button type="button" class="btn ghost" style="padding:.25rem .5rem;font-size:.8rem" data-frac="0.3333333333">⅓</button><button type="button" class="btn ghost" style="padding:.25rem .5rem;font-size:.8rem" data-frac="0.2">⅕</button><button type="button" class="btn ghost" style="padding:.25rem .5rem;font-size:.8rem" data-frac="0.1666666667">⅙</button></div></div>
+        <label class="fld" id="limbox" style="flex:1 1 300px"><span data-t="How far a long note may leave the meantone grid to stay pure">How far a long note may leave the meantone grid to stay pure</span><span class="row" style="align-items:center;gap:8px"><input type="range" id="limit" min="0" max="30" step="1" style="flex:1"><output id="limout"></output></span></label>
+        <label class="chk" id="twbox"><input type="checkbox" id="twelve"> <span data-t="only 12 keys (E♭ … G♯), as on an ordinary keyboard">only 12 keys (E♭ … G♯), as on an ordinary keyboard</span></label>
+      </div>
+      <p id="stats" class="note" aria-live="polite"></p>
+      <canvas id="roll" role="img" data-ta="The voices in time; below, each note’s distance from equal temperament"></canvas>
+      <div id="now" aria-live="off"></div>
+      <div class="row" style="margin-top:12px">
+        <div id="voices" class="pg"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label class="fld"><span data-t="Tactus (semibreves per minute)">Tactus (semibreves per minute)</span><span class="row" style="gap:8px;align-items:center"><input type="range" id="tactus" min="30" max="110" step="1"><output id="tacout"></output></span></label>
+        <label class="fld"><span data-t="Visible (minims)">Visible (minims)</span><input type="range" id="zoom" min="16" max="160" step="4" value="48"></label>
+        <label class="fld"><span data-t="Sound">Sound</span><select id="timbre"><option value="organ" data-t="Organ (principal)">Organ (principal)</option><option value="voice" data-t="Voices">Voices</option><option value="strings" data-t="Viols">Viols</option><option value="flute" data-t="Flute">Flute</option><option value="regal" data-t="Organ (regal)">Organ (regal)</option></select></label>
+        <label class="fld"><span data-t="Pitch of a′ (Hz)">Pitch of a′ (Hz)</span><input type="number" id="a4" min="380" max="520" step="1" style="width:6rem"></label>
+      </div>
+      <p class="note" data-t="Click the picture to start from there. Keys: space plays and stops, 1 2 3 4 choose the tuning.">Click the picture to start from there. Keys: space plays and stops, 1 2 3 4 choose the tuning.</p>
+    </div>
+  </section>
+
+  <section class="prose">
+    <h2 data-t="What you hear">What you hear</h2>
+    <p data-h="sl1"><b>Pythagorean.</b> Every note comes from a chain of pure fifths, spelled as written: G♯ and A♭ are different notes, a comma apart. Fifths, fourths and octaves are pure; thirds and sixths are a syntonic comma (21.5 c) away from pure, which is why the theory of the 14th and 15th centuries treats them as imperfect consonances that must move on. Listen to the final chords: an open fifth sounds perfectly calm, a full triad rough.</p>
+    <p data-h="sl2"><b>Meantone.</b> The same chain with narrowed fifths. At ¼ comma the major thirds are pure and the minor ones nearly so, the fifths 5.4 c narrow: the sound of the 16th-century keyboard. Sharps are low, flats high; tick “only 12 keys” to hear what happens on an organ with only E♭ and G♯ when a piece asks for D♯ or A♭.</p>
+    <p data-h="sl3"><b>Pure (adaptive).</b> No fixed scale: each consonance is tuned pure the moment it begins, as singers do. The long notes lead: when a brevis or a longa sounds – a cantus firmus, a held bass – every note that begins above it is tuned to it (3:2, 4:3, 5:4, 6:5, 5:3, 8:5). A long note that enters under moving voices chooses, among the pure possibilities, the one nearest a fixed quarter-comma meantone grid, so the pitch cannot sink comma by comma through a long piece; if every pure choice lies further from the grid than the limit you set, the long note returns to the grid (at 0 the long notes are always in meantone and only the other voices are pure); passing dissonances keep the meantone step from the note before. The green strokes in the picture show which note each note was tuned to; the strip underneath shows how far every note lies from equal temperament.</p>
+    <p data-h="sl4">The price of purity is in the melody: the same step can come out a comma larger or smaller (D tuned as the fifth of G is 21.5 c higher than D tuned as the minor third below F). The line above the picture tells you how far the melodic steps of the present piece move away from meantone, and how far the pitch wanders.</p>
+    <p class="note" data-h="slCredit">The pieces come from the library of <a href="../../gym/cantare/" data-keeplang>Cantare super librum</a>; those of the Josquin Research Project (josquin.stanford.edu) are used under its licence, CC BY-NC 4.0. Musica ficta is applied as in the Cantare app.</p>
+  </section>
+
+  <footer>© 2026 Václav Hřebec · <a href="../" data-keeplang data-t="Tuning Lab">Tuning Lab</a> · <a href="../../gym/" data-t="The Counterpoint Gym">The Counterpoint Gym</a></footer>
+</div>
+<script src="../l10n.js"></script>
+<script src="../lab.js"></script>
+<script type="module" src="../superlibrum.js"></script>
+<script src="../../gym/feedback.js" data-topic="Tuning Lab" defer></script>
+<script data-goatcounter="https://vaclavhrebec.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

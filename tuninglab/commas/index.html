@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 Václav Hřebec.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monochord, beats and commas · Tuning Lab</title>
+<meta name="description" content="Divide a string like Boethius, hear and see beats, tune intervals by ear until they are pure, listen to the commas, and slide the fifth through every meantone from 19 to 12 to 53 equal parts.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Václav Hřebec">
+<meta property="og:url" content="https://vaclavhrebec.ch/tuninglab/commas/">
+<meta property="og:title" content="Monochord, beats and commas · Tuning Lab">
+<meta property="og:description" content="The small numbers behind every tuning, to hear and to try.">
+<meta property="og:image" content="https://vaclavhrebec.ch/og/tuning.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 27 16 16 29 5 16Z' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lab.css">
+<style>
+  #bCv { width: 100%; height: 70px; background: var(--soft); border-radius: 8px; margin-top: 10px; }
+  #gSl { width: 100%; }
+  #cont { color: var(--fg); }
+</style>
+</head>
+<body data-room="commas" data-title="Monochord, beats and commas">
+<div class="wrap">
+  <div data-top></div>
+  <header class="site">
+    <p class="kicker" data-t="Tuning Lab · Room III">Tuning Lab · Room III</p>
+    <h1 data-t="Monochord, beats and commas">Monochord, beats and commas</h1>
+    <p class="lede" data-h="cmmLede">The small numbers behind every tuning, to hear and to try: divide a string, listen to two notes beat against each other, tune an interval until it is still, and slide the fifth through the whole family of meantones.</p>
+  </header>
+  <div class="staff" aria-hidden="true"></div>
+
+  <section>
+    <h2 data-t="The monochord">The monochord</h2>
+    <p class="prose" data-h="mono1">One string, one movable bridge: the instrument with which Pythagoras, as the legend goes, Boethius and every medieval music teacher measured the intervals. Half the string sounds the octave (2:1), two thirds the fifth (3:2), three quarters the fourth (4:3). Drag the bridge and the two parts sound together, so that you hear the beats slow down as you reach a simple ratio.</p>
+    <div class="panel">
+      <div id="mono"></div>
+      <p id="monoOut" class="note num"></p>
+      <div class="row" style="align-items:center">
+        <button type="button" class="btn primary" id="monoPlay" data-t="Play: whole string, part, both">Play: whole string, part, both</button>
+        <label class="chk"><input type="checkbox" id="monoDrone" checked> <span data-t="sound while dragging">sound while dragging</span></label>
+        <label class="chk"><input type="checkbox" id="snap" checked> <span data-t="snap to simple ratios">snap to simple ratios</span></label>
+        <label class="fld"><span data-t="Open string">Open string</span><select id="monoF"><option value="98">G2</option><option value="130.81" selected>C3</option><option value="196">G3</option><option value="261.63">C4</option></select></label>
+      </div>
+      <div class="pg" id="monoPre" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="Beats">Beats</h2>
+    <p class="prose" data-h="beats1">When two notes almost form a simple ratio, two of their partials almost coincide and the sound swells and fades: it beats. A fifth whose upper note is <i>x</i> Hz too high beats twice as fast as a unison off by <i>x</i> Hz, because the 3rd partial of the lower note meets the 2nd of the upper. Tuners do not hear cents; they count beats.</p>
+    <div class="panel">
+      <div class="row">
+        <label class="fld"><span data-t="Interval">Interval</span><select id="bIv"></select></label>
+        <label class="fld"><span data-t="Lower note">Lower note</span><select id="bLow"><option value="130.81">C3</option><option value="220" selected>A3</option><option value="261.63">C4</option><option value="392">G4</option></select></label>
+        <label class="fld"><span data-t="Sound">Sound</span><select id="bTim"><option value="organ" data-t="Organ (principal)">Organ (principal)</option><option value="strings" data-t="Viols">Viols</option><option value="regal" data-t="Organ (regal)">Organ (regal)</option><option value="voice" data-t="Voices">Voices</option></select></label>
+        <button type="button" class="btn primary" id="bPlay" data-t="Sound">Sound</button>
+      </div>
+      <label class="fld" style="margin-top:12px"><span data-t="Detune the upper note">Detune the upper note</span><span class="row" style="align-items:center;gap:10px"><input type="range" id="bDet" min="-30" max="30" step="0.1" value="0" style="flex:1"><output id="bDetOut"></output></span></label>
+      <div class="pg" id="bPre" style="margin-top:8px"></div>
+      <p id="bOut" class="note num"></p>
+      <canvas id="bCv" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="Tune it yourself">Tune it yourself</h2>
+    <p class="prose" data-h="game1">An interval sounds out of tune. Move the slider until the beating stops – no numbers, only your ears – then check how close you came.</p>
+    <div class="panel">
+      <div class="row">
+        <label class="fld"><span data-t="Level">Level</span><select id="gLvl"><option value="1" data-t="Octaves, fifths and fourths">Octaves, fifths and fourths</option><option value="2" data-t="Fifths, fourths and thirds">Fifths, fourths and thirds</option><option value="3" data-t="All, with sixths and the harmonic seventh">All, with sixths and the harmonic seventh</option></select></label>
+        <button type="button" class="btn primary" id="gNew" data-t="New interval">New interval</button>
+        <button type="button" class="btn" id="gAgain" data-t="Sound again">Sound again</button>
+        <button type="button" class="btn" id="gCheck" data-t="Check">Check</button>
+      </div>
+      <p id="gTask" style="font:italic 1.1rem var(--serif);margin:.8rem 0 .3rem"></p>
+      <input type="range" id="gSl" min="-40" max="40" step="0.05" value="0" data-ta="Tune">
+      <p id="gFb" class="note" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="The commas">The commas</h2>
+    <p class="prose" data-h="commas1">Each button plays the two notes one after the other and then together. Small as they are, these differences decide every tuning: where the Pythagorean comma goes makes a well-temperament, where the syntonic comma goes makes a meantone, and the diesis is the gap between G♯ and A♭ that Vicentino’s keyboards fill with extra keys.</p>
+    <div class="panel scroll" id="commaT"></div>
+  </section>
+
+  <section>
+    <h2 data-t="All meantones on one line">All meantones on one line</h2>
+    <p class="prose" data-h="cont1">Every meantone is a single number: the size of its fifth. Narrow it from pure (Pythagorean, 701.96 c) and the major thirds come down to pure at ¼ comma, the minor thirds at ⅓ comma; equal temperament (700 c) is one point on the same line, and so are the equal divisions 19, 31, 43, 50, 53 and 55. Drag the dot and listen; watch the diesis change sign where the fifth reaches 700 c.</p>
+    <div class="panel">
+      <div id="cont"></div>
+      <p id="contOut" class="note num"></p>
+      <div class="pg"><button type="button" class="btn" data-cont="cad" data-t="Cadence I–IV–V–I">Cadence I–IV–V–I</button><button type="button" class="btn" data-cont="chrom" data-t="Chromatic scale">Chromatic scale</button><button type="button" class="btn" data-cont="gsab" data-t="C–E–G♯ and C–E–A♭">C–E–G♯ and C–E–A♭</button></div>
+      <div class="scroll" id="contT" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <footer>© 2026 Václav Hřebec · <a href="../" data-keeplang data-t="Tuning Lab">Tuning Lab</a></footer>
+</div>
+<script src="../l10n.js"></script>
+<script src="../lab.js"></script>
+<script src="../commas.js"></script>
+<script src="../../gym/feedback.js" data-topic="Tuning Lab" defer></script>
+<script data-goatcounter="https://vaclavhrebec.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
