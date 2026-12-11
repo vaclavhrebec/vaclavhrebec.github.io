@@ -69,6 +69,22 @@
         ['Kánon pod chorálem', 'Tentýž kánon v unisonu, pod chorálem.'],
         ['Kánon v kvintě kolem chorálu', 'Kánon kolem chorálu: dux nahoře, comes o kvintu níž; nebo dux dole a comes o kvintu výš.'],
         ['Čtyři hlasy', 'Zatímco chorál hraje v přehrávači, ukazuj na každé ruce jeden hlas a zpívej k nim čtvrtý.']
+      ],
+      es: [
+        ["Solmisación", "Cante el canto llano con las sílabas de solmisación (ut re mi fa sol la), mutando donde la melodía sale del hexacordo. Después, una vez más, de memoria en la medida de lo posible."],
+        ["Terceras arriba o abajo", "Siga el canto llano en terceras paralelas, por encima o por debajo. Empiece cada frase al unísono y ciérrela de nuevo al unísono."],
+        ["Sextas arriba o abajo", "Siga el canto llano en sextas paralelas, por encima o por debajo. Empiece cada frase en la octava y ciérrela en la octava."],
+        ["Contrapunto simple arriba", "Nota contra nota (contrapunctus simplex) sobre el canto llano: unísono, tercera, quinta, sexta, octava, décima. Empiece y termine en una consonancia perfecta, prefiera el movimiento contrario, sin quintas ni octavas paralelas; cierre con la sexta que se abre a la octava."],
+        ["Contrapunto simple abajo", "Nota contra nota bajo el canto llano. La cuarta es una disonancia a dos voces; cierre con la tercera que se cierra al unísono, o con la décima a la octava."],
+        ["Dos notas contra una", "Dos notas por cada nota del canto llano, arriba o abajo. La primera es consonante; la segunda solo puede ser disonante si pasa por grados conjuntos entre dos consonancias."],
+        ["Tres o cuatro contra una", "Tres o cuatro notas por cada nota del canto llano (3:1 o 4:1). Las notas en el tiempo son consonantes; entre ellas, las notas de paso y las bordaduras se mueven por grados."],
+        ["Proporciones y disonancias", "Cambie de proporción al cantar (1:1, 2:1, 3:1, 4:1) e introduzca disonancias. El 2:1 puede ser enteramente consonante, o sincopado en ligaduras: la disonancia se prepara con una consonancia y se resuelve descendiendo por grados (7–6 arriba, 2–3 abajo, 4–3)."],
+        ["Un Dezimensatz en la mano", "Mientras suena el canto llano, muestre en sus manos un marco de décimas a su alrededor: una voz superior y otra inferior en décimas paralelas, el canto llano entre ellas, cerrando en la octava y la quinta."],
+        ["Cantar una voz, mostrar otra", "Cante un contrapunto sobre el canto llano y muestre a la vez un segundo contrapunto en la mano: tres voces a un tiempo."],
+        ["Canon sobre el canto llano", "Un canon sencillo al unísono sobre el canto llano: el dux empieza, el comes sigue una breve después, y ambos deben concordar con el canto llano. Cante una voz y deje la otra a la sala o a un compañero."],
+        ["Canon bajo el canto llano", "El mismo canon al unísono, bajo el canto llano."],
+        ["Canon a la quinta alrededor del canto llano", "Un canon alrededor del canto llano: el dux arriba y el comes una quinta más abajo; o el dux abajo y el comes una quinta más arriba."],
+        ["Cuatro voces", "Mientras el canto llano suena en el reproductor, muestre una voz con cada mano y cante una cuarta voz sobre ellas."]
       ]
     },
     /* ---------------------------------------------------------------- canons */
@@ -124,6 +140,19 @@
         ['Tři hlasy: kvinta nahoru, oktáva dolů', 'Druhý hlas odpovídá o kvintu výš, třetí o oktávu níž než dux.'],
         ['Diminuovaný kánon v kvintě, 2:1', 'Zpívej dux po dvou notách na dobu; comes odpovídá v horní, potom v dolní kvintě.'],
         ['Diminuovaný kánon v kvintě, 4:1', 'Totéž po čtyřech notách na dobu, v horní i dolní kvintě.']
+      ],
+      es: [
+        ["Unísono, nota contra nota", "Empiece con un canon sencillo (1:1) al unísono: el comes repite el dux una breve después. Elija melodías que sigan siendo consonantes consigo mismas."],
+        ["Quinta superior", "El comes responde una quinta más arriba, nota contra nota."],
+        ["Quinta inferior", "El comes responde una quinta más abajo, nota contra nota."],
+        ["Cuarta superior", "El comes responde una cuarta más arriba. Atención a la cuarta entre las voces: necesita una tercera voz o debe pasar deprisa."],
+        ["Cuarta inferior", "El comes responde una cuarta más abajo."],
+        ["Octava superior", "El comes responde una octava más arriba."],
+        ["Octava inferior", "El comes responde una octava más abajo."],
+        ["Tres voces: quinta abajo, octava arriba", "Un canon a tres voces: la segunda voz responde una quinta más abajo y la tercera una octava más arriba del dux."],
+        ["Tres voces: quinta arriba, octava abajo", "La segunda voz responde una quinta más arriba y la tercera una octava más abajo del dux."],
+        ["Canon disminuido a la quinta, 2:1", "Cante el dux con dos notas por pulso; el comes responde a la quinta superior y luego a la quinta inferior."],
+        ["Canon disminuido a la quinta, 4:1", "Lo mismo con cuatro notas por pulso, a la quinta superior e inferior."]
       ]
     },
     /* ---------------------------------------------------------------- the Guidonian hand */
@@ -171,10 +200,21 @@
         ['Dvě ruce v sextách', 'Totéž s rukama v paralelních sextách: druhá ruka začne, když první dosáhne E.'],
         ['Zpívat kánon, ukazovat comes', 'Zpívej dux kánonu a ukazuj comes na levé nebo pravé ruce.'],
         ['Improvizovat kánon na rukou', 'Improvizuj kánon beze zpěvu: na jedné ruce ukazuj dux, na druhé comes.']
+      ],
+      es: [
+        ["Grados, mano izquierda", "Recorra todos los lugares de la mano izquierda por grados, de Γ ut a ee la, y vuelva a bajar. Lo que sube también debe bajar: esto vale para todos los ejercicios de aquí."],
+        ["Grados, mano derecha", "Lo mismo con la mano derecha."],
+        ["Terceras", "Suba por la mano en terceras: Γ B, A C, B D, C E, D F … hasta arriba, y vuelva a bajar. Primero la mano izquierda, luego la derecha."],
+        ["Cuartas", "Suba en cuartas: Γ C, A D, B E, C F … hasta arriba, y vuelva a bajar. Mano izquierda, luego derecha."],
+        ["Quintas", "Suba en quintas: Γ D, A E, B F (b mi contra F fa: la quinta disminuida), C G … Al bajar, empiece desde lo más alto y descienda por quintas: ee, aa, d, G, C, F … Mano izquierda, luego derecha."],
+        ["Dos manos en terceras", "La mano izquierda sube por grados desde Γ; cuando llega a B, la mano derecha empieza en Γ y la sigue, de modo que las dos manos avanzan en terceras hasta arriba y vuelven. Después, que dirija la derecha."],
+        ["Dos manos en sextas", "Lo mismo, con las manos en sextas paralelas: la segunda mano empieza cuando la primera llega a E."],
+        ["Cantar un canon, mostrar el comes", "Cante el dux de un canon y muestre el comes en su mano izquierda o derecha."],
+        ["Improvisar un canon con las manos", "Improvise un canon en silencio: muestre el dux con una mano y el comes con la otra."]
       ]
     }
   };
-  var HEAD = { en: 'Exercises', de: 'Übungen', fr: 'Exercices', cs: 'Cvičení' };
+  var HEAD = { en: 'Exercises', de: 'Übungen', fr: 'Exercices', cs: 'Cvičení', es: 'Ejercicios' };
   window.GYM_EX = EX;
   window.GYM_EX_HEAD = HEAD;
 

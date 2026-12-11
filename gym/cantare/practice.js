@@ -1,7 +1,7 @@
 /* Practice view: only the music, play, tempo and the voices. */
 (function () {
   'use strict';
-  var T = { en: ['Practice view', 'All tools'], de: ['Übungsansicht', 'Alle Werkzeuge'], fr: ['Vue d’étude', 'Tous les outils'], cs: ['Cvičný režim', 'Všechny nástroje'] };
+  var T = { en: ['Practice view', 'All tools'], de: ['Übungsansicht', 'Alle Werkzeuge'], fr: ['Vue d’étude', 'Tous les outils'], cs: ['Cvičný režim', 'Všechny nástroje'], es: ['Vista de estudio', 'Todas las herramientas'] };
   var root = document.documentElement, bar = document.querySelector('header.bar');
   if (!bar || root.classList.contains('embed') || /[?&]embed/.test(location.search)) return;
   var b = document.createElement('button'); b.type = 'button'; b.className = 'practice-b';
