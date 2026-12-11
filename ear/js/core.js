@@ -274,13 +274,13 @@ window.E = (function () {
   };
 
   /* ---------- language ---------- */
-  E.LANGS = ['en', 'de', 'fr', 'cs'];
+  E.LANGS = ['en', 'de', 'fr', 'cs', 'es'];
   E.lang = (function () {
     let l = new URL(location.href).searchParams.get('lang');
     if (!l) { try { l = localStorage.getItem('lang'); } catch (e) {} }
     if (!l) {
       const pref = (navigator.languages || [navigator.language || 'en']).map(x => x.slice(0, 2).toLowerCase());
-      l = pref.find(x => ['de', 'fr', 'cs', 'sk', 'en'].includes(x)) || 'en';
+      l = pref.find(x => ['de', 'fr', 'cs', 'es', 'sk', 'en'].includes(x)) || 'en';
       if (l === 'sk') l = 'cs';
     }
     l = E.LANGS.includes(l) ? l : 'en';
@@ -293,7 +293,7 @@ window.E = (function () {
     return r;
   };
   E.colon = () => E.lang === 'fr' ? '\u202f: ' : ': ';
-  E.tn = o => (o && (o[E.lang] || o.en)) || '';   // names given as {en,de,fr,cs}
+  E.tn = o => (o && (o[E.lang] || (E.lang === 'es' && window.EAR_T && EAR_T.es && EAR_T.es[o.en]) || o.en)) || '';   // names given as {en,de,fr,cs}
   E.setLang = function (l) {
     E.lang = E.LANGS.includes(l) ? l : 'en';
     document.documentElement.lang = E.lang;
@@ -461,7 +461,7 @@ window.E = (function () {
     document.body.classList.toggle('in-room', !!room);
     document.querySelectorAll('[data-t]').forEach(n => n.textContent = E.t(n.dataset.t));
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === E.lang));
-    document.querySelectorAll('.lang').forEach(g => g.setAttribute('aria-label', ({de: 'Sprache', fr: 'Langue', cs: 'Jazyk'})[E.lang] || 'Language'));
+    document.querySelectorAll('.lang').forEach(g => g.setAttribute('aria-label', ({de: 'Sprache', fr: 'Langue', cs: 'Jazyk', es: 'Idioma'})[E.lang] || 'Language'));
     const main = document.getElementById('main');
     main.innerHTML = '';
     document.title = room ? E.t(room.title) + ' · The Ear Trainer' : 'The Ear Trainer · Václav Hřebec';
