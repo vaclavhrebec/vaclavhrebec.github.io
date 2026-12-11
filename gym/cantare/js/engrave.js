@@ -211,7 +211,8 @@ export function buildColumns(piece, vidx) {
 const CHANT_POOL = ['c1', 'c2', 'c3', 'c4', 'baritone', 'bass'];
 export function clefPlan(piece, vi, opts = {}) {
   const style = voiceStyle(piece, vi);
-  if (style === 'white') return null;
+  /* the voices made by Contrapunto change clef too, rather than run into ledger lines */
+  if (style === 'white' && !piece.contra) return null;
   const voice = piece.voices[vi], notes = voice.notes, lines = piece.lines, shift = opts.shift || 0, top = 2 * (lines - 1);
   const main = clefFor(opts.clefs?.[vi] || voice.clef);
   const pool = [main, ...[...CHANT_POOL, ...(lines >= 5 ? ['c5', 'f5'] : [])].map(clefFor).filter(c => c.id !== main.id && c.line <= lines)];

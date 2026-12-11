@@ -6,6 +6,8 @@ import { syllablesOf } from './latin.js';
 import { createMic, describe, spellMidi, median } from './mic.js';
 import { createTake } from './take.js';
 import { openSingIn, gabcOf } from './singin.js';
+import { contrapunto } from './contrapunto.js';
+import { buildContra, contraLabel, packContra, unpackContra, say } from './contra-ui.js';
 import { tr, setLang, getLang, guessLang, LANGS, translatePage } from './i18n.js';
 
 const $ = s => document.querySelector(s);
@@ -58,6 +60,7 @@ const S = {
   tempus: null,          /* null = as written */
   talea: -1, taleaLook: 'chant',
   voice: [],             /* per voice: on | mute | hide */
+  contra: null,          /* the contrapunto setting: voices added by rule to one voice of the piece */
   leaf: 0, leaves: [],
   playing: false, startAt: 0, sel: null, index: [], systems: null, edit: false,
 };
@@ -281,7 +284,7 @@ function buildVoiceFilter() {
 function openItem(item, trail, opts = {}) {
   stopPlayback();
   S.base = pieceFrom(item, trail.length ? trail : S.flat.find(f => f.item === item)?.trail || []);
-  S.addVi = 0; S.adding = null;
+  S.addVi = 0; S.adding = null; S.contra = null; $('#contraPop').hidden = true; $('#contraBtn').setAttribute('aria-pressed', 'false');
   S.shift = 0; S.clefs = []; S.lines = 0; S.tempus = null; S.cut = null; S.talea = -1; S.taleaLook = 'chant'; S.leaf = 0; S.startAt = 0; S.sel = null;
   S.base.mine = !!item.mine; S.base.sung = !!item.sung;
   /* chant (plainchant and cantus fractus) always opens at 60 */
@@ -333,7 +336,11 @@ function rebuildPiece() {
   p.end = Math.max(...p.voices.map(v => v.end));
   if (S.lines) p.lines = S.lines;
   else if (S.talea >= 0 && S.taleaLook === 'mensural') p.lines = 5;
-  S.piece = p;
+  /* the other singers: made anew from the voice as it stands now (transposed, in its talea …) */
+  S.piece = S.contra ? contrapunto(p, S.contra, S.shift) : p;
+  if (S.contra && S.lines) S.piece.lines = S.lines;
+  while (S.voice.length < S.piece.voices.length) S.voice.push('on');
+  S.voice.length = S.piece.voices.length;
   if ($('#tempo')) showTempo();
 }
 
@@ -346,7 +353,7 @@ function render(resetLeaf) {
   const p = S.piece;
   $('#trail').textContent = (p.trail || []).map(x => tr(x)).join('  ›  ');
   $('#title').textContent = p.title;
-  $('#note').textContent = p.note + (p.talea ? ' Talea: ' + TALEAE[S.talea][0] + '.' : '');
+  $('#note').textContent = p.note + (p.talea ? ' Talea: ' + TALEAE[S.talea][0] + '.' : '') + (S.contra ? ' Contrapunto: ' + contraLabel(S.contra) + '.' : '');
   /* the description waits behind the háček next to the title */
   $('#noteToggle').hidden = !$('#note').textContent.trim();
   $('#note').hidden = !S.noteOpen;
@@ -660,17 +667,17 @@ function buildTransform() {
   const redo = () => { rebuildPiece(); render(); buildTransform(); buildVoiceChips(); };
 
   /* clefs */
-  const multi = b.voices.length > 1;
+  const shown = S.piece.voices, multi = shown.length > 1;
   const clefCard = card(tr('Clef and staff'));
-  b.voices.forEach((v, i) => {
+  shown.forEach((v, i) => {
     const cur = S.clefs[i] || v.clef;
     clefCard.append(el('div', { class: 'row' }, el('label', {}, multi ? (v.name ? vname(v.name) : tr('Voice') + ' ' + (i + 1)) : tr('Clef')),
       el('select', { 'aria-label': tr('Clef'), onchange: e => { S.clefs[i] = e.target.value; render(); } }, ...CLEF_PALETTE.map(k => el('option', { value: k, selected: k === cur }, CLEFS[k].short)))));
   });
   clefCard.append(chipRow(tr('Lines'), [[0, tr('Auto')], [4, '4'], [5, '5'], [6, '6']].map(([n, t]) => chip(t, S.lines === n, () => { S.lines = n; redo(); }))));
-  if (S.base.voices.length > 1) card(tr('Layout'),
+  if (multi) card(tr('Layout'),
     chipRow('', [['score', tr('Score')], ['book', tr('Choir book')]].map(([v, n]) => chip(n, prefs.view === v, () => setView(v)))),
-    prefs.view === 'book' && S.base.voices.length >= 4 ? chipRow(tr('Choir book'), [['it', tr('Italian')], ['de', tr('German')]].map(([v, n]) => chip(n, prefs.bookKind === v, () => setBookKind(v)))) : '',
+    prefs.view === 'book' && shown.length >= 4 ? chipRow(tr('Choir book'), [['it', tr('Italian')], ['de', tr('German')]].map(([v, n]) => chip(n, prefs.bookKind === v, () => setBookKind(v)))) : '',
     el('p', { class: 'hint' }, tr('Italian choir book: Cantus and Tenor on the left page, Altus and Bassus on the right. German: Bassus on the left, Tenor on the right.')));
   clefCard.append(el('p', { class: 'hint' }, tr('Plainchant stands on four lines, everything mensural on five; Auto follows that rule.')));
 
@@ -798,7 +805,7 @@ function askProposeTalea(i) {
 
 function buildSection(which, c) {
   const b = S.base;
-  const multi = b.voices.length > 1;
+  const multi = S.piece.voices.length > 1;
   const card = (title, ...kids) => { const d = el('section', { class: 'card' }, el('h3', {}, title), ...kids); c.append(d); return d; };
 
   /* sound */
@@ -907,7 +914,7 @@ function soundButton() {
   return b;
 }
 function buildStudio() {
-  const bar = $('#optbar'), b = S.base, multi = b.voices.length > 1;
+  const bar = $('#optbar'), b = S.base, multi = S.piece.voices.length > 1;
   const btn = (label, pressed, fn, title) => el('button', { type: 'button', class: 'chip opt', ...(pressed == null ? {} : { 'aria-pressed': String(!!pressed) }), onclick: fn, title: title || '' }, label);
   const more = k => () => (optOpen === k ? closeOpt() : openOpt(k));
   const THEMES = [['dark', 'Dark'], ['light', 'Light']];
@@ -915,7 +922,7 @@ function buildStudio() {
   bar.replaceChildren(...[
     soundButton(),
     tactusButton(),
-    b.voices.length === 1 ? btn(tr('Organum purum'), OP.on, () => opToggle(), tr('The chant is not measured: each note is held until you give the sign to go on, as the cantor did in Notre-Dame organum purum')) : '',
+    !multi ? btn(tr('Organum purum'), OP.on, () => opToggle(), tr('The chant is not measured: each note is held until you give the sign to go on, as the cantor did in Notre-Dame organum purum')) : '',
     btn(tr('Hear notes while editing'), prefs.audition, () => { prefs.audition = !prefs.audition; savePrefs(); buildStudio(); }),
     multi ? btn(tr('Choir book'), prefs.view === 'book', () => setView(prefs.view === 'book' ? 'score' : 'book')) : '',
     btn(tr('One line'), !!prefs.roll, () => { prefs.roll = !prefs.roll; if (prefs.roll && prefs.view === 'book') prefs.view = 'score'; savePrefs(); render(true); buildStudio(); try { buildTransform(); } catch (e) {} }, tr('The whole piece on one long line that rolls by while it plays; the clefs stay at the left')),
@@ -925,7 +932,7 @@ function buildStudio() {
     btn(tr('Copy link'), null, async () => { const url = shareUrl(); try { await navigator.clipboard.writeText(url); toast(tr('Link copied')); } catch (e) { toast(url); } }, tr('Copy a link that opens this exact melody')),
     b.mine
       ? btn(tr('Delete this melody'), null, async () => { mine = mine.filter(x => x.id !== b.id); saveMineList(); mineGroup(); renderTree($('#search').value); const pick = await randomPick(); openItem(pick.item, pick.trail); })
-      : btn(tr('Keep as my melody'), null, () => { const it = itemOf(b); it.title = b.title; adoptMine(it); toast(tr('Kept under Your melodies.')); }, tr('Keep this melody, as it is now, among your own, to change and send')),
+      : btn(tr('Keep as my melody'), null, () => { const it = itemOf(S.contra ? S.piece : b); it.title = b.title; adoptMine(it); toast(tr('Kept under Your melodies.')); }, tr('Keep this melody, as it is now, among your own, to change and send')),
   ].filter(Boolean));
   if (optOpen) {
     { const box = $('#optPop .cards'); if (box) { box.textContent = ''; buildSection(optOpen, box); } }
@@ -940,8 +947,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && optOpen) c
 function buildVoiceChips() {
   const box = $('#voiceChips');
   box.textContent = '';
-  if (S.base.voices.length < 2) return;
-  S.base.voices.forEach((v, i) => {
+  if (S.piece.voices.length < 2) return;
+  S.piece.voices.forEach((v, i) => {
     const set = st => () => { S.voice[i] = S.voice[i] === st ? 'on' : st; render(); buildVoiceChips(); if (S.playing) { /* sound follows at once */ } };
     /* compact: the voice's initial, then Mute (a silenced speaker) and Hide (a closed eye); the full words are in the tooltips */
     const name = v.name || tr('Voice') + ' ' + (i + 1);
@@ -979,7 +986,7 @@ function markSel() {
   paper.querySelectorAll('.note.sel').forEach(x => x.classList.remove('sel'));
   if (S.sel && S.edit) paper.querySelector(`.note[data-v="${S.sel.vi}"][data-i="${S.sel.i}"]`)?.classList.add('sel');
 }
-function select(vi, i) { S.sel = { vi, i }; markSel(); buildEditTools(); }
+function select(vi, i) { if (S.contra) return; S.sel = { vi, i }; markSel(); buildEditTools(); }
 /* the notes the organ has sounded lately, so the microphone can tell the organ from the singer */
 const SOUNDED = [];
 function playNote(o) {
@@ -1131,6 +1138,8 @@ function buildEditTools() {
 
 $('#clearBtn').addEventListener('click', () => askNewMelody());
 $('#editBtn').addEventListener('click', () => {
+  /* only your own melody is edited: the added voices step aside */
+  if (S.contra && !S.edit) { setContra(null); toast(say('edit')); }
   S.edit = !S.edit;
   if (!S.edit) S.sel = null;
   buildEditTools(); render(); markSel();
@@ -1996,7 +2005,7 @@ $('#noteToggle').addEventListener('click', () => {
 /* a click on a clef (with or without Edit) opens the palette of all the clefs for that voice */
 function openClefPop(vi) {
   const pop = $('#clefPop'), v = S.piece.voices[vi], cur = S.clefs[vi] || v.clef, st = styleOf(S.piece);
-  const pick = k => { S.clefs[vi] = k === S.base.voices[vi]?.clef ? undefined : k; pop.hidden = true; render(true); buildStudio?.(); };
+  const pick = k => { S.clefs[vi] = k === (S.contra ? S.piece : S.base).voices[vi]?.clef ? undefined : k; pop.hidden = true; render(true); buildStudio?.(); };
   pop.replaceChildren(
     el('div', { class: 'clefpop-head' }, el('h3', {}, tr('Clef') + (S.piece.voices.length > 1 && v.name ? ' · ' + v.name : '')), el('button', { type: 'button', 'aria-label': tr('Close'), onclick: () => { pop.hidden = true; } }, '×')),
     el('div', { class: 'clefgrid' }, ...CLEF_PALETTE.map(k => {
@@ -2472,6 +2481,13 @@ $('#saveBtn').addEventListener('click', e => {
 /* ------------------------------------------------------------------ your own score, and voices added to a piece */
 /* a piece from the library is not changed: a voice added to it goes into a copy among Your melodies */
 function ensureMine(suffix) {
+  if (S.contra) { /* the added voices become real ones, in a copy among Your melodies */
+    const it = itemOf({ ...S.piece, title: S.base.title + ' – ' + suffix });
+    const state = S.voice.slice();
+    adoptMine(it);
+    S.voice = state.slice(0, S.base.voices.length);
+    return;
+  }
   if (S.base.mine) return;
   const it = itemOf(S.base);
   it.title = S.base.title + ' – ' + suffix;
@@ -2562,6 +2578,37 @@ function askAddVoice() {
 }
 $('#addVoiceBtn')?.addEventListener('click', e => { e.stopPropagation(); askAddVoice(); });
 
+/* ---------- Contrapunto: the other singers ---------- */
+const yourPart = () => { S.voice = S.piece.voices.map(v => (S.contra && v.name === S.contra.me ? S.contra.how : 'on')); };
+function setContra(cfg) {
+  stopPlayback();
+  if (OP.on) opToggle(false);
+  S.edit = false; S.sel = null; S.clefs = []; S.nofollow = []; S.leaf = 0; S.startAt = 0;
+  S.contra = cfg;
+  rebuildPiece();
+  yourPart();
+  $('#contraBtn').setAttribute('aria-pressed', String(!!cfg));
+  render(true); buildVoiceChips(); buildStudio(); buildTransform(); buildEditTools(); voiceReady();
+}
+const contraApi = {
+  el, pop: $('#contraPop'),
+  current: () => S.contra,
+  baseVoices: () => S.base.voices,
+  outVoices: () => S.piece.voices,
+  set: setContra,
+  keep: () => { ensureMine('Contrapunto'); toast(tr('Kept under Your melodies.')); },
+  sing: () => { if (!S.playing) { S.startAt = 0; $('#play').click(); } },
+};
+$('#contraBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  const pop = $('#contraPop');
+  if (!pop.hidden) { pop.hidden = true; return; }
+  if (!S.base || !S.base.voices.some(v => v.notes.some(n => !n.rest))) { toast(tr('Tap the staff to put a note there, or type A to G.')); return; }
+  buildContra(contraApi); pop.hidden = false;
+});
+document.addEventListener('click', e => { const pop = $('#contraPop'); if (!pop.hidden && e.target.isConnected && !pop.contains(e.target)) pop.hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#contraPop').hidden = true; });
+
 /* Open: a score from the computer (MuseScore, MusicXML, MIDI) becomes a piece among Your melodies */
 function sendUpload(file, b) {
   try { if (localStorage.getItem(SENDPREF) !== 'yes') return; } catch (e) { /* ignore */ }
@@ -2637,14 +2684,15 @@ function setupParams() {
   if (prefs.tempo !== 60) p.push('t=' + prefs.tempo);
   if (prefs.unit !== 'B') p.push('u=' + prefs.unit);
   if (S.shift) p.push('s=' + S.shift);
-  if (S.clefs.some(Boolean)) p.push('c=' + S.base.voices.map((_, i) => S.clefs[i] || '-').join('.'));
+  if (S.contra) p.push('cp=' + packContra(S.contra));
+  if (S.clefs.some(Boolean)) p.push('c=' + S.piece.voices.map((_, i) => S.clefs[i] || '-').join('.'));
   if (S.lines) p.push('l=' + S.lines);
   if (S.tempus) p.push('m=' + S.tempus);
   if (S.cut != null) p.push('k=' + (S.cut ? 1 : 0));
   const tal = S.talea >= 0 ? TALEAE[S.talea] : null;
   if (tal && tal[2] !== 'mine') { p.push('ta=' + tal[1].replace(/ /g, '_')); if (S.taleaLook !== 'chant') p.push('tl=' + S.taleaLook); }
   if (S.voice.some(v => v !== 'on')) p.push('v=' + S.voice.map(v => VOICE_CODE[v] || 'o').join(''));
-  if (S.base.voices.length > 1) {
+  if (S.piece.voices.length > 1) {
     if (prefs.view === 'book') p.push('vw=book');
     if (prefs.view === 'book' && prefs.bookKind === 'de') p.push('bk=de');
   }
@@ -2657,14 +2705,15 @@ function applySetup(parts) {
   const kv = {};
   parts.forEach(q => { const i = q.indexOf('='); if (i > 0) kv[q.slice(0, i)] = q.slice(i + 1); });
   const int = (k, lo, hi) => { const v = parseInt(kv[k], 10); return Number.isFinite(v) && v >= lo && v <= hi ? v : null; };
-  const nv = S.base.voices.length;
+  if (kv.cp) { const cfg = unpackContra(kv.cp); if (cfg) { S.contra = cfg; $('#contraBtn').setAttribute('aria-pressed', 'true'); rebuildPiece(); yourPart(); } }
+  const nv = S.piece.voices.length;
   let v;
   if ((v = int('s', -28, 28)) != null) S.shift = v;
   if (kv.c) kv.c.split('.').forEach((id, i) => { if (CLEFS[id] && i < nv) S.clefs[i] = id; });
   if ((v = int('l', 0, 6)) != null && (v === 0 || v >= 4)) S.lines = v;
   if (kv.m === 'C' || kv.m === 'O') { S.tempus = kv.m; S.cut = kv.k === '1'; }
   if (kv.ta) { const pat = kv.ta.replace(/_/g, ' '), i = TALEAE.findIndex(t => t[2] !== 'mine' && t[1] === pat); if (i >= 0 && S.base.kind === 'chant') { S.talea = i; if (kv.tl === 'mensural') S.taleaLook = 'mensural'; } }
-  if (kv.v && /^[omh]+$/.test(kv.v)) S.voice = S.base.voices.map((_, i) => ({ o: 'on', m: 'mute', h: 'hide' }[kv.v[i]] || 'on'));
+  if (kv.v && /^[omh]+$/.test(kv.v)) S.voice = S.piece.voices.map((_, i) => ({ o: 'on', m: 'mute', h: 'hide' }[kv.v[i]] || 'on'));
   if (nv > 1 && (kv.vw === 'book' || kv.vw === 'score')) prefs.view = kv.vw;
   if (kv.bk === 'de' || kv.bk === 'it') prefs.bookKind = kv.bk;
   if (kv.ro === '1') prefs.roll = true;
@@ -2688,6 +2737,7 @@ function applyLang() {
   if (S.tagline) $('#tagline').textContent = tr(S.tagline);
   if (S.base) { renderTree($('#search').value); buildStudio(); buildTransform(); buildEditTools(); buildVoiceChips(); render(); }
   $('#play').setAttribute('aria-label', tr(S.playing ? 'Pause' : 'Play'));
+  if (S.base && !$('#contraPop').hidden) buildContra(contraApi);
 }
 (function langPicker() {
   const sel = $('#lang');
