@@ -2617,6 +2617,16 @@ new ResizeObserver(() => {
       openItem(it, ['Polyphonic models', comp]); opened = true;
     } catch (e) { /* not there or offline: a random piece instead */ }
   }
+  /* a chant from GregoBase, which is fetched only when needed: #chant:<kind>:<slug> (used by Today's exercise in the Gym) */
+  if (!opened && /^chant:[a-z]{2}:[\w-]+$/.test(want)) {
+    const [, u, s] = want.split(':');
+    const here = S.flat.find(f => slug(f.item.title) === s);
+    if (here) { openItem(here.item, here.trail); opened = true; }
+    else try {
+      const data = await jrpGet('chant/' + u + '.json'), it = data.items.find(x => slug(x.title) === s);
+      if (it) { it.id ??= ++uid; it.hash = want; openItem(it, ['Cantus planus', CHANT_KINDS[u]]); opened = true; }
+    } catch (e) { /* offline: a random piece instead */ }
+  }
   if (!opened) {
     const hit = want && S.flat.find(f => slug(f.item.title) === want);
     const pick = hit || await randomPick();

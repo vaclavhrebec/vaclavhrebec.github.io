@@ -57,6 +57,6 @@ nav.sitenav > .lang { margin-left: auto !important; }
 /* --- Cantare practice view --- */
 .practice-b { flex: none; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--accent); background: transparent; color: inherit; font: 500 .8rem system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
 .practice-b[aria-pressed="true"] { background: var(--accent); color: #fff; }
-html.practice .toolbar, html.practice .dock .optbar, html.practice .dock #tap, html.practice .dock #unitSeg, html.practice .dock .pitchrow, html.practice .dock #hlBtn, html.practice .brand .crumbs, html.practice .brand p, html.practice #bookBtn, html.practice .pagefoot .credit { display: none !important; }
+html.practice .dock .optbar, html.practice .dock #tap, html.practice .dock #unitSeg, html.practice .dock .pitchrow, html.practice .dock #hlBtn, html.practice .brand .crumbs, html.practice .brand p, html.practice #bookBtn, html.practice .pagefoot .credit { display: none !important; }
 html.practice .dock .tactus, html.practice .dock .tempo.pitch { display: none !important; }
 @media (max-width: 640px) { #work .piece-head .note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } }

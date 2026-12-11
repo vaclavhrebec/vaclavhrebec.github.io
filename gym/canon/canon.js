@@ -673,13 +673,13 @@ function exSVG(P) {
   for (const w of [60, 80, 100, 130, 170, 210, 260, 330, 420]) { const all = engraveSystems(p, vs.map((_, i) => i), w, { names: false, fullLast: true }); sys = all[0]; if (all.length === 1) break; }
   return systemSVG(sys, 12);
 }
-const VOICES_N = { 2: 'Two voices', 3: 'Three voices', 4: 'Four voices', 5: 'Five voices' };
+const VOICES_N = { 2: 'Two voices', 3: 'Three voices', 4: 'Four voices', 5: 'Five voices', 6: 'Six voices', 7: 'Seven voices', 8: 'Eight voices', 12: 'Twelve voices' };
 const exItem = (gi, si, ii) => { const b = LIB[gi].sub[si]; return { ts: b.ts, dux: b.items[ii].dux }; };
 const exMotions = dux => [...new Set(dux.slice(1).map((x, k) => x - dux[k]))].sort((a, b) => Math.abs(a) - Math.abs(b) || a - b);
 function exCard(gi, si, ii) {
   const it = exItem(gi, si, ii), P = { voices: exVoices(it) };
   return `<div class="cn"><h4>Example ${ii + 1}</h4><div class="mv">Dux: ${exMotions(it.dux).map(m => `<span>${MOTION_NAME[m] || m}</span>`).join(', ')}</div>` +
-    `<div class="scroll">${exSVG(P)}</div><div class="acts"><button class="b" type="button" data-ex="${gi}:${si}:${ii}">Hear it</button><button class="b" type="button" data-pracx="${gi}:${si}:${ii}" title="Set this page to this canon">Practise</button></div></div>`;
+    `<div class="scroll">${exSVG(P)}</div><div class="acts"><button class="b" type="button" data-ex="${gi}:${si}:${ii}">Hear it</button>${it.ts.every(t => Math.abs(t) <= 11) ? `<button class="b" type="button" data-pracx="${gi}:${si}:${ii}" title="Set this page to this canon">Practise</button>` : ''}</div></div>`;
 }
 const exTypeName = ts => ts.map(t => INTERVAL_NAME(t)).map(n => `<span>${n}</span>`).join(', ');
 function renderPatterns() {
@@ -697,9 +697,18 @@ function renderPatterns() {
 let LIB = null;
 const EX_AT = { 7: 'at the upper octave', '-7': 'at the lower octave', 4: 'at the upper fifth', '-4': 'at the lower fifth', 3: 'at the upper fourth', '-3': 'at the lower fourth', 2: 'at the upper third', '-2': 'at the lower third', 5: 'at the upper sixth', '-5': 'at the lower sixth' };
 const PRE_T = { u: 0, '5u': 4, '5d': -4, '4u': 3, '4d': -3, '8u': 7, '8d': -7 };
+const nVoices = it => parseInt(it.v, 10) || 99;
+/* "At the lower ninth" -> -8 (steps of the scale); null for groups that are not one interval */
+function groupStep(name) {
+  if (/^At the unison/i.test(name)) return 0;
+  const m = /^At the (upper|lower) (\w+)/i.exec(name); if (!m) return null;
+  const n = ['second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'octave', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth'].indexOf(m[2].toLowerCase());
+  return n < 0 ? null : (m[1].toLowerCase() === 'upper' ? 1 : -1) * (n + 1);
+}
 function renderLib() {
   const q = $('libSearch').value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), body = $('libBody');
   if (!LIB) { body.innerHTML = '<p class="note">Loading…</p>'; return; }
+  const compI = LIB.findIndex(g => g.sub), comp = LIB[compI] || { sub: [] };
   body.innerHTML = LIB.map((g, gi) => {
     if (g.sub) {
       const subs = g.sub.map((b, si) => [b, si]).filter(([b]) => words.every(w => ('composed examples ' + VOICES_N[b.v] + ' ' + b.ts.map(t => INTERVAL_NAME(t)).join(' ')).toLowerCase().includes(w)));
@@ -711,15 +720,26 @@ function renderLib() {
         return head + `<details class="sub" data-lazy="${gi}:${si}"${q ? ' open' : ''}><summary><span>${exTypeName(b.ts)}</span><small>${b.items.length}</small></summary><div class="exbody"></div></details>`;
       }).join('') + '</details>';
     }
-    const items = g.items.map((it, ii) => [it, ii]).filter(([it]) => { const h = (it.t + ' ' + it.w + ' ' + it.f.join(' ') + ' ' + it.e).toLowerCase(); return words.every(w => h.includes(w)); });
-    if (!items.length) return '';
-    return `<details${q ? ' open' : ''}><summary>${escH(g.g)}<small>${items.length}</small></summary>` + items.map(([it, ii]) => {
+    const items = g.items.map((it, ii) => [it, ii]).filter(([it]) => { const h = (it.t + ' ' + it.w + ' ' + it.f.join(' ') + ' ' + it.e).toLowerCase(); return words.every(w => h.includes(w)); })
+      .sort((a, b) => nVoices(a[0]) - nVoices(b[0]) || a[1] - b[1]);
+    /* the composed two-voice examples at the same interval come first, so you see how to improvise it with two voices */
+    const t = groupStep(g.g), cs = t === null ? -1 : comp.sub.findIndex(b => b.v === 2 && b.ts.length === 1 && b.ts[0] === t);
+    const showC = cs >= 0 && words.every(w => ('composed two voices ' + g.g).toLowerCase().includes(w));
+    if (!items.length && !showC) return '';
+    let lastN = 0;
+    return `<details${q ? ' open' : ''}><summary>${escH(g.g)}<small>${items.length + (showC ? comp.sub[cs].items.length : 0)}</small></summary>` +
+      (showC ? `<h3 class="vh">Two voices</h3><details class="sub" data-lazy="${compI}:${cs}"${q ? ' open' : ''}><summary><span>Composed for practice</span><small>${comp.sub[cs].items.length}</small></summary><div class="exbody"></div></details>` : '') +
+      items.map(([it, ii]) => {
+      const nv = nVoices(it), head = nv !== lastN ? `<h3 class="vh">${escH(VOICES_N[nv] || (nv ? nv + ' voices' : 'Other'))}${showC && nv === 2 ? ': from the sources' : ''}</h3>` : ''; lastN = nv;
+      return head + cnCard(it, ii);
+    }).join('') + '</details>';
+    function cnCard(it, ii) {
       const lines = it.f.length ? it.f : (it.e ? [it.e] : []);
       return `<div class="cn"><h4>${escH(it.t)}</h4><div class="w">${escH(it.w)}${it.v ? ' · ' + escH(it.v) : ''}</div>` +
         (lines.length ? `<ul>${lines.map(l => `<li>${escH(l)}</li>`).join('')}</ul>` : '') +
         `<div class="acts">${g.p in PRE_T ? `<button class="b" type="button" data-prac="${gi}:${ii}" title="Set this page to the interval and the entry of this canon">Practise</button>` : ''}` +
         `<a href="../cantare/#jrp:${encodeURIComponent(it.id)}" target="_blank" rel="noopener">See the score</a></div></div>`;
-    }).join('') + '</details>';
+    }
   }).join('') || '<p class="note">Nothing found.</p>';
   const fill = d => { const box = d.querySelector('.exbody'); if (!box || box.dataset.done) return; box.dataset.done = 1; const [gi, si] = d.dataset.lazy.split(':').map(Number);
     box.innerHTML = LIB[gi].sub[si].items.map((_, ii) => exCard(gi, si, ii)).join('');
