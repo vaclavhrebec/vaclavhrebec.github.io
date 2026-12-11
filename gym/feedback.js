@@ -44,7 +44,7 @@
   .fb-open:hover{background:var(--accent,#c8102e);color:var(--accent-ink,#fff);border-color:var(--accent,#c8102e)}
   .fb-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
   dialog.fb{position:fixed;inset:0;margin:auto;height:fit-content;border:1px solid var(--line,#e4ddd1);border-radius:14px;padding:0;width:min(520px,calc(100vw - 32px));
-    max-height:calc(100vh - 32px);background:var(--card,var(--surface,#fff));color:var(--fg,var(--text,#1c1a17));
+    max-height:calc(100vh - 32px);background:var(--card,var(--surface,#fff));color:var(--fg,var(--text,var(--ink,#1c1a17)));
     box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:"EB Garamond",Georgia,serif;font-size:17px}
   dialog.fb::backdrop{background:rgba(20,16,12,.55)}
   .fb form{display:grid;gap:.8rem;padding:1.4rem 1.4rem 1.2rem}
@@ -197,11 +197,11 @@
   const fcss = `
   .ft-row{margin:2.6rem auto 1.4rem;max-width:720px;padding:1.6rem 16px 0;border-top:1px solid var(--line,#e4ddd1);text-align:center;
     font-family:"EB Garamond",Georgia,serif;color:var(--muted,var(--leaf-muted,#6b655c));clear:both}
-  .ft-row .q{font-size:1.25rem;color:var(--fg,var(--text,#1c1a17));margin:0 0 .25rem}
+  .ft-row .q{font-size:1.25rem;color:var(--fg,var(--text,var(--ink,#1c1a17)));margin:0 0 .25rem}
   .ft-row .s{font-size:1.05rem;margin:0 0 1.1rem;line-height:1.45}
   .ft-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
   .ft-btns button,.ft-btns a{display:inline-flex;align-items:center;gap:.45rem;font:500 .9rem/1.2 "Inter",system-ui,sans-serif;cursor:pointer;
-    text-decoration:none;border:1px solid var(--line,#d8d0c2);background:transparent;color:var(--fg,var(--text,#1c1a17));border-radius:999px;padding:.5rem 1.05rem}
+    text-decoration:none;border:1px solid var(--line,#d8d0c2);background:transparent;color:var(--fg,var(--text,var(--ink,#1c1a17)));border-radius:999px;padding:.5rem 1.05rem}
   .ft-btns button:hover,.ft-btns a:hover{border-color:var(--accent,#c8102e);color:var(--accent,#c8102e)}
   .ft-btns svg{width:15px;height:15px;fill:currentColor;opacity:.85}
   dialog.fb.sh form{gap:.7rem}
