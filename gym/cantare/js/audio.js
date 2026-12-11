@@ -132,6 +132,32 @@ function seamLoop(d, sr, a, len, fp, hi) {
   const zc = i => i - 1 + (0 - d[i - 1]) / (d[i] - d[i - 1]);
   return [zc(s) / sr, zc(best) / sr];
 }
+/* Even a well-matched seam leaves a small step where Chimera's natural shimmer and jitter differ between the two ends,
+   and the held voice of the Guidonian hand still looped on the nominal pitch, so it cracked about 2.5 times a second.
+   Now every held vowel (notes, melismas and the hand) takes its loop from loopOf(), and the last few periods before the
+   seam are crossfaded, in the buffer itself, into the periods just before the loop's start. The waveform then arrives
+   at the seam already being the waveform that follows the start: no step, at any playback rate, in any browser. */
+function crossfadeSeam(d, sr, [a, b], fp) {
+  const s = a * sr, e = b * sr, L = e - s, X = Math.round(Math.min(.04 * sr, Math.max(.015 * sr, 4 * sr / fp)));
+  const e0 = Math.floor(e);
+  if (s - X < 2 || e0 + 3 >= d.length) return;
+  const at = p => { const i = Math.floor(p), f = p - i; return d[i] * (1 - f) + d[i + 1] * f; };
+  for (let j = e0 - X + 1; j <= e0 + 2; j++) {
+    const w = Math.min(1, (j - (e0 - X)) / X);   /* 0 → 1 over the crossfade, 1 at the seam and just past it */
+    d[j] = d[j] * (1 - w) + at(j - L) * w;
+  }
+}
+/* the loop [start, end] (seconds in the buffer) of the held vowel of bank slot k, found and smoothed once */
+function loopOf(buf, file, k, fp) {
+  const m = BANK.map, slot = k * m.cv.slot, a = slot + m.cv.pre + m.cv.loop[0], len = m.cv.loop[1] - m.cv.loop[0];
+  const LK = `${file}:${k}`;
+  if (!(LK in BANK.loops)) {
+    const d = buf.getChannelData(0), lp = seamLoop(d, buf.sampleRate, a, len, fp, slot + m.cv.slot);
+    if (lp) crossfadeSeam(d, buf.sampleRate, lp, fp);
+    BANK.loops[LK] = lp;
+  }
+  return BANK.loops[LK] || [a, a + Math.max(1, Math.round(len * fp)) / fp];
+}
 /* LOOPSEAM-END */
 /* One sung note from the bank. tied: it continues its syllable on the vowel (no onset, no accent);
    last: the syllable ends with this note, so its coda (or glide) closes it, finishing at `close`. Returns when the coda's sound ends, or 0 for an open syllable. */
@@ -147,11 +173,8 @@ function bankNote({ midi, f0, at, end, env, sources, tied, u, last, close }) {
     const vg = ctx.createGain(); vg.gain.setValueAtTime(tied ? 14 : 0, at); vg.gain.linearRampToValueAtTime(14, at + (tied ? .01 : .5));
     v.connect(vg); vg.connect(src.detune); v.start(Math.max(ctx.currentTime, at - lead)); v.stop(end + 1); };
   /* the vowel: the attack (its onset consonants before the beat), then the held vowel looped a whole number of periods */
+  const lp = loopOf(buf, `${b}_cv${cvE[0]}`, k, fp);   /* before the buffer is given to a source */
   const src = ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = rate;
-  const n = Math.max(1, Math.round((m.cv.loop[1] - m.cv.loop[0]) * fp));
-  const LK = `${b}_cv${cvE[0]}:${k}`;
-  if (!(LK in BANK.loops)) BANK.loops[LK] = seamLoop(buf.getChannelData(0), buf.sampleRate, beat + m.cv.loop[0], m.cv.loop[1] - m.cv.loop[0], fp, slot + m.cv.slot);
-  const lp = BANK.loops[LK] || [beat + m.cv.loop[0], beat + m.cv.loop[0] + n / fp];
   src.loop = true; src.loopStart = lp[0]; src.loopEnd = lp[1];
   const vg = ctx.createGain(); src.connect(vg); vg.connect(env); vib(src);
   let t1 = at, off = lp[0];
@@ -616,9 +639,9 @@ export function hold({ a4 = 440, level = .2 } = {}) {
     const body = bodyOf(midi), k = nearest(m[body], midi), b = body[0];
     const cvE = m.cv.units[u.cv], buf = cvE && BANK.buf[`${b}_cv${cvE[0]}`]; if (!buf) return null;
     const fp = fpOf(body, k), f0 = hz(midi, a4), rate = f0 / fp;
-    const beat = k * m.cv.slot + m.cv.pre, n = Math.max(1, Math.round((m.cv.loop[1] - m.cv.loop[0]) * fp));
+    const beat = k * m.cv.slot + m.cv.pre, lp = loopOf(buf, `${b}_cv${cvE[0]}`, k, fp);
     const src = ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = rate;
-    src.loop = true; src.loopStart = beat + m.cv.loop[0]; src.loopEnd = beat + m.cv.loop[0] + n / fp;
+    src.loop = true; src.loopStart = lp[0]; src.loopEnd = lp[1];
     const g = ctx.createGain(); g.gain.setValueAtTime(onset ? 1 : 0, t); if (!onset) g.gain.linearRampToValueAtTime(1, t + .06);
     const v = ctx.createOscillator(); v.frequency.value = 5.2;
     const vg = ctx.createGain(); vg.gain.setValueAtTime(onset ? 0 : 14, t); vg.gain.linearRampToValueAtTime(14, t + (onset ? .5 : .02));
