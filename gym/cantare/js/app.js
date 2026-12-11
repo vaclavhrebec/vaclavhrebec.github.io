@@ -199,13 +199,14 @@ async function randomPick() {
     k -= jrp.length;
     const [u, i] = chant[k];
     const data = await jrpGet('chant/' + u + '.json'), it = data.items[i]; it.id ??= ++uid;
-    return { item: it, trail: ['Cantus planus', CHANT_KINDS[u]] };
+    return { item: it, trail: u.startsWith('gb/') ? ['Cantus planus', 'Complete GregoBase collection', GB_KINDS[u.slice(3, 5)] || 'Other chants'] : ['Cantus planus', CHANT_KINDS[u]] };
   } catch (e) { return here[Math.floor(Math.random() * here.length)]; }
 }
 
 const countIn = g => g.lazy && g.count ? g.count : (g.items || []).length + (g.subs || []).reduce((a, s) => a + countIn(s), 0);
 const openGroups = new Set();
 let jrpTitles = null, chantTitles = null;
+const GB_KINDS = { an: 'Antiphons', hy: 'Hymns', re: 'Responsories', rb: 'Short responsories', in: 'Introits', gr: 'Graduals', al: 'Alleluias', tr: 'Tracts', of: 'Offertories', co: 'Communions', ky: 'Kyriale: Mass Ordinary', se: 'Sequences', ca: 'Canticles', ps: 'Psalms', va: 'Varia', or: 'Tones and prayers', pr: 'Prefaces', su: 'Litanies', pa: 'Paraliturgical chants', tp: 'Tropes', im: 'Improperia', rh: 'Rhythmic offices', xx: 'Other chants' };
 const CHANT_KINDS = { in: 'Introits', gr: 'Graduals', al: 'Alleluias', of: 'Offertories', co: 'Communions', tr: 'Tracts', se: 'Sequences', hy: 'Hymns', ky: 'Kyriale: Mass Ordinary', an: 'Antiphons', re: 'Responsories', ca: 'Canticles' };
 
 function renderTree(filter = '') {
