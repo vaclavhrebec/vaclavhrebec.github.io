@@ -48,6 +48,7 @@
       '<nav class="sitenav"><a href="' + home + '" data-keeplang>← Václav Hřebec</a><span aria-hidden="true">·</span>' +
       '<a href="https://vaclavhrebec.ch/#projects" data-t="Projects">Projects</a>' +
       (inRoom ? '<span aria-hidden="true">·</span><a href="../" data-keeplang data-t="Tuning Lab">Tuning Lab</a>' : '') +
+      '<span aria-hidden="true">·</span><a href="' + (inRoom ? '../dictionary/' : 'dictionary/') + '" data-keeplang data-t="Dictionary">Dictionary</a>' +
       '<span aria-hidden="true">·</span><a href="' + home + 'ear/" data-keeplang data-t="The Ear Trainer">The Ear Trainer</a>' +
       '<span aria-hidden="true">·</span><a href="' + home + 'gym/" data-t="The Counterpoint Gym">The Counterpoint Gym</a></nav>' +
       '<div class="tools"><div class="lang" role="group" data-ta="Language">' +
@@ -171,6 +172,7 @@
     },
     svg(tag, attrs) { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs || {})) if (v != null) e.setAttribute(k, v); return e; },
   };
+
   /* lab.js stands at the end of <body>: the top bar can be built at once (the help link of lang/help.js goes into it) */
   topbar();
   document.addEventListener('DOMContentLoaded', apply);

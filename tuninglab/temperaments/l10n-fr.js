@@ -1,6 +1,7 @@
 /* Systèmes d’accord — textes français. Noms de notes en solfège (do, ré, mi…), octaves à la française (la₃ = a′). */
 (window.TUNING_L = window.TUNING_L || {}).fr = {
   ui: {
+    'Dictionary': 'Dictionnaire',
     'Circle of fifths': 'Cycle des quintes', 'Keyboard': 'Clavier', 'Language': 'Langue', 'Dimensions': 'Dimensions',
     'Organ': 'Orgue', 'Strings': 'Cordes', 'Flute': 'Flûte',
     'Pythagorean comma': 'Comma pythagoricien', 'Syntonic comma': 'Comma syntonique', 'Schisma': 'Schisma', 'Diesis': 'Diésis',

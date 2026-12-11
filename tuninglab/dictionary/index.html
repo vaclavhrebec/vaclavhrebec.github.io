@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 Václav Hřebec.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictionary · Tuning Lab</title>
+<meta name="description" content="A dictionary of tuning and temperament: cent, comma, beat, wolf fifth, meantone, well temperament, just intonation, tetrachord and more, in English, German, French and Czech, each with a link to the room where you can hear it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Václav Hřebec">
+<meta property="og:url" content="https://vaclavhrebec.ch/tuninglab/dictionary/">
+<meta property="og:title" content="Dictionary · Tuning Lab">
+<meta property="og:description" content="Cents, commas, beats, wolf fifths, meantone and well temperaments explained briefly, with a link to the room where you can hear each.">
+<meta property="og:image" content="https://vaclavhrebec.ch/og/tuning.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 27 16 16 29 5 16Z' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lab.css">
+</head>
+<body data-room="dictionary" data-title="Dictionary">
+<div class="wrap">
+  <div data-top></div>
+  <header class="site">
+    <p class="kicker" data-t="Tuning Lab · Dictionary">Tuning Lab · Dictionary</p>
+    <h1 data-t="Dictionary">Dictionary</h1>
+    <p class="lede nofold" data-t="The words of tuning – cents, commas, beats, wolf fifths, temperaments – explained briefly. Click a term to open it.">The words of tuning – cents, commas, beats, wolf fifths, temperaments – explained briefly. Click a term to open it.</p>
+  </header>
+  <div class="staff" aria-hidden="true"></div>
+  <div class="dsearch">
+    <input type="search" id="q" data-ta="Search a term" placeholder="Search a term" autocomplete="off">
+    <span class="seg" id="cats" role="group"></span>
+    <button type="button" class="btn ghost" id="openAll" data-t="Open all">Open all</button>
+    <span class="dcount" id="count" aria-live="polite"></span>
+  </div>
+  <div id="list"></div>
+  <footer>© 2026 Václav Hřebec · <a href="../" data-keeplang data-t="Tuning Lab">Tuning Lab</a></footer>
+</div>
+<script src="../l10n.js"></script>
+<script src="../lab.js"></script>
+<script src="glossary.js"></script>
+<script src="dictionary.js"></script>
+<script src="../../gym/feedback.js" data-topic="Tuning Lab" defer></script>
+<script src="../../lang/help.js" data-help="tuning" defer></script>
+<script src="../fold.js" defer></script>
+<script data-goatcounter="https://vaclavhrebec.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

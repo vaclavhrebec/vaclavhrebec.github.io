@@ -1,6 +1,7 @@
 /* Ladicí systémy — české texty. Názvy tónů podle českého úzu: Cis, Es, B, H; tóniny „C dur“, „a moll“. */
 (window.TUNING_L = window.TUNING_L || {}).cs = {
   ui: {
+    'Dictionary': 'Slovník',
     'Circle of fifths': 'Kvintový kruh', 'Keyboard': 'Klaviatura', 'Language': 'Jazyk', 'Dimensions': 'Rozměry',
     'Organ': 'Varhany', 'Strings': 'Smyčce', 'Flute': 'Flétna',
     'Pythagorean comma': 'Pythagorejské koma', 'Syntonic comma': 'Syntonické koma', 'Schisma': 'Schisma', 'Diesis': 'Diesis',

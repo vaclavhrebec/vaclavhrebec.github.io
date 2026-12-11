@@ -2,6 +2,7 @@
    und die data-h-Abschnitte der Seite (html). Tonnamen nach deutschem Gebrauch: Cis, Es, B, H. */
 (window.TUNING_L = window.TUNING_L || {}).de = {
   ui: {
+    'Dictionary': 'Wörterbuch',
     'Circle of fifths': 'Quintenzirkel', 'Keyboard': 'Klaviatur', 'Language': 'Sprache', 'Dimensions': 'Dimensionen',
     'Organ': 'Orgel', 'Strings': 'Streicher', 'Flute': 'Flöte',
     'Pythagorean comma': 'Pythagoreisches Komma', 'Syntonic comma': 'Syntonisches Komma', 'Schisma': 'Schisma', 'Diesis': 'Diesis',
