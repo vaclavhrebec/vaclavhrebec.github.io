@@ -358,7 +358,13 @@ function place(idx){
 function next(){
   if(!S.free&&S.lives<=0) return finish(false);
   deal();
-  window.scrollTo({top:0,behavior:'smooth'}); // bring the new card's panel into view
+  toTop(); // bring the new card's panel into view
+}
+// Jump (no animation) to the top. A smooth scroll gets cancelled when the page is rebuilt or
+// when the reveal's own smooth scroll is still running, so scroll instantly and re-assert after layout.
+function toTop(){
+  const go=()=>{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;};
+  go(); requestAnimationFrame(()=>{go();requestAnimationFrame(go);}); setTimeout(go,150);
 }
 function finish(won){
   clearInterval(tmr); stopAudio();
