@@ -8,3 +8,515 @@ Object.assign(window.LANG_DICT, {"fifth down":["Quinte abwärts","quinte vers le
 
 Object.assign(window.LANG_DICT, {"Catalogue of diminutions": ["Katalog der Diminutionen", "Catalogue des diminutions", "Katalog diminucí"], "Search": ["Suche", "Recherche", "Hledat"], "Figure": ["Figur", "Figure", "Figura"], "Author": ["Autor", "Auteur", "Autor"], "Period": ["Epoche", "Époque", "Období"], "Number": ["Nummer", "Numéro", "Číslo"], "every figure": ["jede Figur", "toutes les figures", "každá figura"], "every author": ["jeder Autor", "tous les auteurs", "každý autor"], "all periods": ["alle Epochen", "toutes les époques", "všechna období"], "Middle Ages (to 1450)": ["Mittelalter (bis 1450)", "Moyen Âge (jusqu’à 1450)", "Středověk (do 1450)"], "Around 1600": ["Um 1600", "Vers 1600", "Kolem 1600"], "Around 1600, all manners mixed": ["Um 1600, alle Manieren gemischt", "Vers 1600, toutes manières mêlées", "Kolem 1600, všechny manýry smíšené"], "Diminute in this manner": ["In dieser Manier diminuieren", "Diminuer dans cette manière", "Diminuovat v této manýře"], "Go to the Workshop with this manner chosen": ["Zur Werkstatt, mit dieser Manier gewählt", "Aller à l’atelier avec cette manière choisie", "Do dílny s touto manýrou"], "Printed figures shown below": ["Gedruckte Figuren unten", "Figures imprimées ci-dessous", "Tištěné figury níže"], "A piece plays in the Workshop": ["Ein Stück erklingt in der Werkstatt", "Une pièce se joue dans l’atelier", "Skladba hraje v dílně"], "Figures not yet in Fiorire": ["Figuren noch nicht in Fiorire", "Figures pas encore dans Fiorire", "Figury zatím nejsou ve Fiorire"], "Seconds (a step up or down)": ["Sekunden (ein Schritt auf oder ab)", "Secondes (un degré vers le haut ou le bas)", "Sekundy (krok nahoru či dolů)"], "Thirds": ["Terzen", "Tierces", "Tercie"], "Fourths": ["Quarten", "Quartes", "Kvarty"], "Fifths and larger leaps": ["Quinten und größere Sprünge", "Quintes et sauts plus grands", "Kvinty a větší skoky"], "Runs up and down the scale": ["Läufe auf- und abwärts", "Traits montants et descendants", "Běhy nahoru a dolů"], "Cadences (clausulae)": ["Kadenzen (Klauseln)", "Cadences (clausules)", "Kadence (klauzule)"], "Groppo / gruppo": ["Groppo / Gruppo", "Groppo / gruppo", "Groppo / gruppo"], "Tremolo, trill, redoble": ["Tremolo, Triller, Redoble", "Tremolo, trille, redoble", "Tremolo, trylek, redoble"], "Trillo (repeated note)": ["Trillo (wiederholter Ton)", "Trillo (note répétée)", "Trillo (opakovaný tón)"], "Accenti and esclamazioni": ["Accenti und Esclamazioni", "Accenti et esclamazioni", "Accenti a esclamazioni"], "Short plain motifs and their passaggio": ["Kurze schlichte Motive und ihr Passaggio", "Courts motifs simples et leur passaggio", "Krátké prosté motivy a jejich passaggio"], "Dividing a note into smaller values": ["Eine Note in kleinere Werte teilen", "Diviser une note en valeurs plus brèves", "Dělení noty na menší hodnoty"], "Florid voice over a chant or tenor": ["Blühende Stimme über Choral oder Tenor", "Voix fleurie sur un plain-chant ou un ténor", "Zdobný hlas nad chorálem či tenorem"], "Keyboard figures over a tenor": ["Tastenfiguren über einem Tenor", "Figures de clavier sur un ténor", "Klávesové figury nad tenorem"], "Whole pieces diminished": ["Ganze Stücke diminuiert", "Pièces entières diminuées", "Celé skladby diminuované"], "Divisions on a ground or tenor": ["Diminutionen über Ostinato oder Tenor", "Diminutions sur une basse obstinée ou un ténor", "Diminuce nad ostinatem či tenorem"], "Ricercars and preludes": ["Ricercare und Präludien", "Ricercars et préludes", "Ricercary a preludia"], "Rules and advice (no table)": ["Regeln und Ratschläge (keine Tabelle)", "Règles et conseils (sans table)", "Pravidla a rady (bez tabulky)"], "Notre-Dame organum (Anonymous IV), c. 1200–80": ["Notre-Dame-Organum (Anonymus IV), um 1200–80", "Organum de Notre-Dame (Anonyme IV), vers 1200–80", "Organum Notre-Dame (Anonymus IV), kolem 1200–80"], "Trecento divisions (Marchetto, Berkeley), 1318–75": ["Trecento-Divisionen (Marchetto, Berkeley), 1318–75", "Divisions du Trecento (Marchetto, Berkeley), 1318–75", "Divisiones Trecenta (Marchetto, Berkeley), 1318–75"], "Nothing found. Try another figure, author or period.": ["Nichts gefunden. Versuche eine andere Figur, einen anderen Autor oder eine andere Epoche.", "Rien trouvé. Essayez une autre figure, un autre auteur ou une autre époque.", "Nic nenalezeno. Zkuste jinou figuru, autora nebo období."]});
 Object.assign(window.LANG_DICT, {"Genres & forms": ["Gattungen und Formen", "Genres et formes", "Žánry a formy"], "Rhetoric, affect & taste": ["Rhetorik, Affekt und Geschmack", "Rhétorique, affect et goût", "Rétorika, afekt a vkus"], "Musicians, institutions & trade": ["Musiker, Institutionen und Beruf", "Musiciens, institutions et métier", "Hudebníci, instituce a řemeslo"], "Church music & the Reformations": ["Kirchenmusik und Reformationen", "Musique d’église et Réformes", "Církevní hudba a reformace"]});
+
+/* December 2026: more strings of the Canon, the Guidonian hand and the Atlas */
+Object.assign(window.LANG_DICT, {
+"At the lower third": [
+"In der unteren Terz",
+"À la tierce inférieure",
+"V dolní tercii"
+],
+"Scale steps": [
+"Skalenstufen",
+"Degrés de la gamme",
+"Stupně stupnice"
+],
+"At the upper sixth": [
+"In der oberen Sexte",
+"À la sixte supérieure",
+"V horní sextě"
+],
+"Real intervals": [
+"Reale Intervalle",
+"Intervalles réels",
+"Skutečné intervaly"
+],
+"At the upper octave": [
+"In der oberen Oktave",
+"À l’octave supérieure",
+"V horní oktávě"
+],
+"At the lower octave": [
+"In der unteren Oktave",
+"À l’octave inférieure",
+"V dolní oktávě"
+],
+"At the upper third": [
+"In der oberen Terz",
+"À la tierce supérieure",
+"V horní tercii"
+],
+"At the lower sixth": [
+"In der unteren Sexte",
+"À la sixte inférieure",
+"V dolní sextě"
+],
+"At the lower fifth": [
+"In der unteren Quinte",
+"À la quinte inférieure",
+"V dolní kvintě"
+],
+"At the upper fourth": [
+"In der oberen Quarte",
+"À la quarte supérieure",
+"V horní kvartě"
+],
+"At the upper fifth": [
+"In der oberen Quinte",
+"À la quinte supérieure",
+"V horní kvintě"
+],
+"At the upper second": [
+"In der oberen Sekunde",
+"À la seconde supérieure",
+"V horní sekundě"
+],
+"At the lower seventh": [
+"In der unteren Septime",
+"À la septième inférieure",
+"V dolní septimě"
+],
+"At the lower fourth": [
+"In der unteren Quarte",
+"À la quarte inférieure",
+"V dolní kvartě"
+],
+"At the lower second": [
+"In der unteren Sekunde",
+"À la seconde inférieure",
+"V dolní sekundě"
+],
+"At the upper seventh": [
+"In der oberen Septime",
+"À la septième supérieure",
+"V horní septimě"
+],
+"At the upper fifth.": [
+"In der oberen Quinte.",
+"À la quinte supérieure.",
+"V horní kvintě."
+],
+"The list shows the freest canons. Here you can make any other, with two to five voices: a fifth up, and then an octave down from that voice; or a comes that sings the same melody twice as fast, or twice as slow (a mensural canon, as in Ockeghem’s": [
+"Die Liste zeigt die freiesten Kanons. Hier können Sie jeden anderen bilden, mit zwei bis fünf Stimmen: eine Quinte aufwärts und von dieser Stimme aus eine Oktave abwärts; oder einen Comes, der dieselbe Melodie doppelt so schnell oder doppelt so langsam singt (ein Mensurkanon wie in Ockeghems",
+"La liste montre les canons les plus libres. Ici, vous pouvez en construire n’importe quel autre, de deux à cinq voix : une quinte vers le haut, puis une octave vers le bas à partir de cette voix ; ou un comes qui chante la même mélodie deux fois plus vite ou deux fois plus lentement (un canon mensural, comme chez Ockeghem, dans la",
+"Seznam ukazuje nejsvobodnější kánony. Zde si můžete vytvořit jakýkoli jiný, o dvou až pěti hlasech: kvintu nahoru a od tohoto hlasu pak oktávu dolů; nebo comes, který zpívá tutéž melodii dvakrát rychleji nebo dvakrát pomaleji (mensurální kánon jako v Ockeghemově"
+],
+"enters after": [
+"setzt ein nach",
+"entre après",
+"vstupuje po"
+],
+"This canon can be sung on for ever; freedom of the dux": [
+"Dieser Kanon kann endlos weitergesungen werden; Freiheit des Dux",
+"Ce canon peut être chanté à l’infini ; liberté du dux",
+"Tento kánon lze zpívat donekonečna; svoboda dux"
+],
+"Each note of the chant lasts": [
+"Jede Note des Chorals dauert",
+"Chaque note du chant dure",
+"Každá nota chorálu trvá"
+],
+"(the unit is the note value chosen above: the dux sings one note for each unit)": [
+"(die Einheit ist der oben gewählte Notenwert: der Dux singt für jede Einheit eine Note)",
+"(l’unité est la valeur de note choisie plus haut : le dux chante une note par unité)",
+"(jednotkou je výše zvolená hodnota noty: dux zpívá jednu notu na každou jednotku)"
+],
+"No chant chosen yet.": [
+"Noch kein Choral gewählt.",
+"Aucun chant choisi pour l’instant.",
+"Zatím nebyl vybrán žádný chorál."
+],
+"A comes at the second, third, sixth or seventh copies your melody step by step along the scale, as in the Renaissance: if you sing E, a canon at the upper second answers F; if you sing F, it answers G. Such voices are played by the organ. If you tell the app your starting note, it follows the pitch you really sing, even a little flat or sharp.": [
+"Ein Comes in der Sekunde, Terz, Sexte oder Septime kopiert Ihre Melodie Schritt für Schritt auf der Skala, wie in der Renaissance: Singen Sie E, antwortet ein Kanon in der oberen Sekunde mit F; singen Sie F, antwortet er mit G. Solche Stimmen spielt die Orgel. Wenn Sie der App Ihren Anfangston mitteilen, folgt sie der Tonhöhe, die Sie wirklich singen, auch wenn sie etwas zu tief oder zu hoch ist.",
+"Un comes à la seconde, à la tierce, à la sixte ou à la septième copie votre mélodie degré par degré le long de la gamme, comme à la Renaissance : si vous chantez mi, un canon à la seconde supérieure répond fa ; si vous chantez fa, il répond sol. Ces voix sont jouées par l’orgue. Si vous indiquez à l’application votre note de départ, elle suit la hauteur que vous chantez réellement, même un peu trop basse ou trop haute.",
+"Comes v sekundě, tercii, sextě nebo septimě kopíruje vaši melodii krok za krokem po stupnici, jako v renesanci: zazpíváte-li E, kánon v horní sekundě odpoví F; zazpíváte-li F, odpoví G. Takové hlasy hrají varhany. Sdělíte-li aplikaci svůj počáteční tón, bude sledovat výšku, kterou skutečně zpíváte, i když je trochu níž nebo výš."
+],
+"Every device needs a little time between the sound leaving it and your voice coming back in. Raise this until the comes enters exactly with the metronome, or press Clap test and clap with the eight clicks.": [
+"Jedes Gerät braucht etwas Zeit zwischen dem Ausgeben des Klangs und der Rückkehr Ihrer Stimme. Erhöhen Sie den Wert, bis der Comes genau mit dem Metronom einsetzt, oder drücken Sie Klatschtest und klatschen Sie zu den acht Klicks.",
+"Chaque appareil a besoin d’un peu de temps entre le moment où le son sort et celui où votre voix revient. Augmentez cette valeur jusqu’à ce que le comes entre exactement avec le métronome, ou appuyez sur Test de claquements et frappez dans les mains sur les huit clics.",
+"Každé zařízení potřebuje trochu času mezi vysláním zvuku a návratem vašeho hlasu. Zvyšujte hodnotu, až comes vstoupí přesně s metronomem, nebo stiskněte Test tlesknutí a tleskejte na osm kliknutí."
+],
+": every canon in the masses, motets and songs of Josquin, Ockeghem, La Rue, Busnoys, Compère and their contemporaries, sorted by the interval of the answer, each saying which voice follows which.": [
+": jeder Kanon in den Messen, Motetten und Liedern von Josquin, Ockeghem, La Rue, Busnoys, Compère und ihren Zeitgenossen, nach dem Intervall der Antwort geordnet, jeweils mit Angabe, welche Stimme welcher folgt.",
+": tous les canons des messes, motets et chansons de Josquin, Ockeghem, La Rue, Busnoys, Compère et de leurs contemporains, classés selon l’intervalle de la réponse, chacun indiquant quelle voix suit laquelle.",
+": každý kánon z mší, motet a písní Josquina, Ockeghema, La Rue, Busnoise, Compèra a jejich současníků, seřazený podle intervalu odpovědi, s udáním, který hlas následuje který."
+],
+"sets this page to that interval and entry;": [
+"stellt diese Seite auf dieses Intervall und diesen Einsatz ein;",
+"règle cette page sur cet intervalle et cette entrée ;",
+"nastaví tuto stránku na daný interval a vstup;"
+],
+"See the score": [
+"Partitur ansehen",
+"Voir la partition",
+"Zobrazit noty"
+],
+"opens the piece in Cantare super librum, where you can hide the following voice and improvise it yourself.": [
+"öffnet das Stück in Cantare super librum, wo Sie die folgende Stimme ausblenden und selbst improvisieren können.",
+"ouvre la pièce dans Cantare super librum, où vous pouvez masquer la voix qui suit et l’improviser vous-même.",
+"otevře skladbu v Cantare super librum, kde můžete následující hlas skrýt a sami ho improvizovat."
+],
+"Choose the number of voices, then the canon: each card shows when every voice enters (left to right) and how high it sings (up and down); your voice, the dux, is red.": [
+"Wählen Sie die Stimmenzahl, dann den Kanon: Jede Karte zeigt, wann jede Stimme einsetzt (von links nach rechts) und wie hoch sie singt (auf und ab); Ihre Stimme, der Dux, ist rot.",
+"Choisissez le nombre de voix, puis le canon : chaque carte montre quand chaque voix entre (de gauche à droite) et à quelle hauteur elle chante (vers le haut et le bas) ; votre voix, le dux, est en rouge.",
+"Zvolte počet hlasů a potom kánon: každá karta ukazuje, kdy který hlas vstupuje (zleva doprava) a jak vysoko zpívá (nahoru a dolů); váš hlas, dux, je červený."
+],
+"Choose after which note value the comes enters, and the tempo of the minim. The hand beats the tactus: down on the first minim of every semibrevis, up on the second.": [
+"Wählen Sie, nach welchem Notenwert der Comes einsetzt, und das Tempo der Minima. Die Hand schlägt den Tactus: abwärts auf der ersten Minima jeder Semibrevis, aufwärts auf der zweiten.",
+"Choisissez après quelle valeur de note le comes entre, et le tempo de la minime. La main bat le tactus : vers le bas sur la première minime de chaque semibrève, vers le haut sur la seconde.",
+"Zvolte, po které notové hodnotě comes vstoupí, a tempo minimy. Ruka tluče tactus: dolů na první minimu každé semibreve, nahoru na druhou."
+],
+"Put on headphones and press Start. Sing one note for every value you chose; each comes repeats what you sang, after its entry and at its interval, and everything is written on the staves as you sing.": [
+"Setzen Sie Kopfhörer auf und drücken Sie Start. Singen Sie für jeden gewählten Wert eine Note; jeder Comes wiederholt, was Sie sangen, nach seinem Einsatz und in seinem Intervall, und alles wird beim Singen auf den Systemen notiert.",
+"Mettez un casque et appuyez sur Début. Chantez une note pour chaque valeur choisie ; chaque comes répète ce que vous avez chanté, après son entrée et à son intervalle, et tout s’écrit sur les portées pendant que vous chantez.",
+"Nasaďte si sluchátka a stiskněte Start. Zpívejte jednu notu na každou zvolenou hodnotu; každý comes zopakuje, co jste zazpívali, po svém vstupu a ve svém intervalu, a vše se při zpěvu zapisuje do osnov."
+],
+"lists the steps your melody may take in this canon, and the steps never to take one after another. While you sing, it lights up the steps that are possible from where you are.": [
+"listet die Schritte auf, die Ihre Melodie in diesem Kanon machen darf, und die Schritte, die nie aufeinander folgen dürfen. Beim Singen leuchten die Schritte auf, die von Ihrer Stelle aus möglich sind.",
+"énumère les pas que votre mélodie peut faire dans ce canon, et ceux à ne jamais enchaîner. Pendant que vous chantez, il éclaire les pas possibles depuis l’endroit où vous êtes.",
+"uvádí kroky, které může vaše melodie v tomto kánonu udělat, a kroky, které nikdy nesmějí následovat po sobě. Při zpěvu rozsvěcuje kroky možné z místa, kde se právě nacházíte."
+],
+"The canons offered are the dispositions that leave the dux the most freedom: for each, all melodies were checked so that every voice sounds only consonances against the lowest one (a fourth only between upper voices) with no parallel fifths, octaves or unisons. The bars on each card show how much freedom it leaves. The rules count steps of the scale; take care of mi contra fa (B against F).": [
+"Die angebotenen Kanons sind die Anordnungen, die dem Dux die meiste Freiheit lassen: Für jeden wurden alle Melodien geprüft, sodass jede Stimme gegen die tiefste nur Konsonanzen bildet (eine Quarte nur zwischen Oberstimmen), ohne Quint-, Oktav- oder Primparallelen. Die Balken auf jeder Karte zeigen, wie viel Freiheit sie lässt. Die Regeln zählen Skalenstufen; achten Sie auf mi contra fa (H gegen F).",
+"Les canons proposés sont les dispositions qui laissent le plus de liberté au dux : pour chacun, toutes les mélodies ont été vérifiées de sorte que chaque voix ne forme que des consonances avec la plus grave (une quarte seulement entre voix supérieures), sans quintes, octaves ni unissons parallèles. Les barres de chaque carte montrent la liberté laissée. Les règles comptent des degrés de la gamme ; attention au mi contra fa (si contre fa).",
+"Nabízené kánony jsou uspořádání, která nechávají duxu nejvíce svobody: u každého byly zkontrolovány všechny melodie tak, aby každý hlas vůči nejnižšímu tvořil jen konsonance (kvartu jen mezi horními hlasy), bez paralelních kvint, oktáv či prim. Sloupce na každé kartě ukazují, kolik svobody zbývá. Pravidla počítají stupně stupnice; pozor na mi contra fa (H proti F)."
+],
+"shifts the recording of your singing to the new pitch.": [
+"verschiebt die Aufnahme Ihres Gesangs auf die neue Tonhöhe.",
+"décale l’enregistrement de votre chant vers la nouvelle hauteur.",
+"posune nahrávku vašeho zpěvu do nové výšky."
+],
+"follows the pitch you sing with a soft organ stop.": [
+"folgt der Tonhöhe, die Sie singen, mit einem sanften Orgelregister.",
+"suit la hauteur que vous chantez avec un jeu d’orgue doux.",
+"sleduje výšku, kterou zpíváte, jemným varhanním rejstříkem."
+],
+"The idea of a canon player for this page was inspired by Pablo Palau Cano’s": [
+"Die Idee eines Kanon-Players für diese Seite wurde von Pablo Palau Canos",
+"L’idée d’un lecteur de canons pour cette page a été inspirée par le logiciel de Pablo Palau Cano,",
+"Myšlenka přehrávače kánonů pro tuto stránku byla inspirována programem Pabla Palaua Cana"
+],
+"(València).": [
+"(València) angeregt.",
+"(València).",
+"(València)."
+],
+"good continuations per note.": [
+"gute Fortsetzungen pro Note.",
+"bonnes continuations par note.",
+"dobrých pokračování na notu."
+],
+", and hold that hand up with the palm towards the camera. Touch a joint of a finger with the tip of your thumb: the base of each finger, its two middle joints, its tip.": [
+", und halten Sie diese Hand mit der Handfläche zur Kamera hoch. Berühren Sie mit der Daumenspitze ein Fingergelenk: den Ansatz jedes Fingers, seine beiden mittleren Gelenke, seine Spitze.",
+", et levez cette main, paume tournée vers la caméra. Touchez une articulation d’un doigt avec le bout du pouce : la base de chaque doigt, ses deux articulations médianes, son extrémité.",
+", a zvedněte tuto ruku dlaní ke kameře. Špičkou palce se dotkněte kloubu prstu: kořene každého prstu, jeho dvou prostředních kloubů, jeho špičky."
+],
+"The three notes on the thumb itself (Γ ut, A re, B mi) you show the other way round: touch the thumb with the tip of your curled index finger.": [
+"Die drei Töne auf dem Daumen selbst (Γ ut, A re, B mi) zeigen Sie umgekehrt: Berühren Sie den Daumen mit der Spitze Ihres gekrümmten Zeigefingers.",
+"Les trois notes du pouce lui-même (Γ ut, A ré, B mi) se montrent à l’inverse : touchez le pouce avec le bout de votre index recourbé.",
+"Tři tóny na samotném palci (Γ ut, A re, B mi) ukazujete obráceně: dotkněte se palce špičkou ohnutého ukazováku."
+],
+"both bring the index tip and the thumb tip together. For Γ ut keep the thumb straight and press the index fingertip down onto the tip of the thumb. For e la mi bend the thumb and press it up into the pad of the index fingertip. When the hand leaves room for doubt, the app follows the melody and takes the smaller leap: after d la sol re it hears e, after A re it hears Γ ut. For": [
+"bringen beide Zeigefingerspitze und Daumenspitze zusammen. Für Γ ut halten Sie den Daumen gestreckt und drücken die Zeigefingerspitze von oben auf die Daumenspitze. Für e la mi beugen Sie den Daumen und drücken ihn von unten in den Ballen der Zeigefingerspitze. Lässt die Hand Zweifel offen, folgt die App der Melodie und nimmt den kleineren Sprung: nach d la sol re hört sie e, nach A re hört sie Γ ut. Für",
+"réunissent toutes deux le bout de l’index et le bout du pouce. Pour Γ ut, gardez le pouce tendu et appuyez le bout de l’index sur le bout du pouce. Pour e la mi, pliez le pouce et appuyez-le vers le haut dans la pulpe du bout de l’index. Quand la main laisse place au doute, l’application suit la mélodie et retient le plus petit saut : après d la sol ré elle entend e, après A ré elle entend Γ ut. Pour",
+"spojují špičku ukazováku a špičku palce. U Γ ut držte palec nataženě a přitiskněte špičku ukazováku shora na špičku palce. U e la mi palec ohněte a přitiskněte ho zespodu do bříška špičky ukazováku. Když ruka ponechává pochybnost, aplikace sleduje melodii a volí menší skok: po d la sol re slyší e, po A re slyší Γ ut. U"
+],
+"keep the index finger straight and touch its base.": [
+"halten Sie den Zeigefinger gestreckt und berühren seinen Ansatz.",
+"gardez l’index tendu et touchez sa base.",
+"držte ukazovák nataženě a dotkněte se jeho kořene."
+],
+"ee la sits on the back of the middle finger: curl it and touch its nail with the thumb.": [
+"ee la sitzt auf dem Rücken des Mittelfingers: Krümmen Sie ihn und berühren Sie seinen Nagel mit dem Daumen.",
+"ee la se trouve sur le dos du majeur : recourbez-le et touchez son ongle avec le pouce.",
+"ee la leží na hřbetu prostředníku: ohněte ho a dotkněte se palcem jeho nehtu."
+],
+"Turn the phone sideways, choose": [
+"Drehen Sie das Telefon quer, wählen Sie",
+"Tournez le téléphone sur le côté, choisissez",
+"Otočte telefon na šířku, zvolte"
+],
+", and show both palms. Each hand is a voice of its own. The right hand carries the same gamut as a mirror image: the left-hand spiral turns anticlockwise, the right-hand spiral clockwise.": [
+", und zeigen Sie beide Handflächen. Jede Hand ist eine eigene Stimme. Die rechte Hand trägt dieselbe Gamut als Spiegelbild: Die Spirale der linken Hand dreht sich gegen den Uhrzeigersinn, die der rechten im Uhrzeigersinn.",
+", et montrez les deux paumes. Chaque main est une voix à part. La main droite porte la même gamme en image miroir : la spirale de la main gauche tourne dans le sens inverse des aiguilles d’une montre, celle de la main droite dans le sens des aiguilles.",
+", a ukažte obě dlaně. Každá ruka je samostatný hlas. Pravá ruka nese stejnou gamu jako zrcadlový obraz: spirála levé ruky se otáčí proti směru hodinových ručiček, spirála pravé po směru."
+],
+"If the app mixes up two places, press": [
+"Verwechselt die App zwei Stellen, drücken Sie",
+"Si l’application confond deux endroits, appuyez sur",
+"Pokud aplikace zamění dvě místa, stiskněte"
+],
+"and show each position once, or": [
+"und zeigen Sie jede Position einmal, oder",
+"et montrez chaque position une fois, ou sur",
+"a ukažte každou polohu jednou, nebo"
+],
+"to practise the look-alikes. When a single note is read wrongly while you play, turn on": [
+"um die verwechselbaren Stellen zu üben. Wird beim Spielen eine einzelne Note falsch gelesen, schalten Sie",
+"pour vous exercer sur les endroits qui se ressemblent. Quand une seule note est mal lue pendant que vous jouez, activez",
+"pro procvičení podobných míst. Když se při hře špatně přečte jediná nota, zapněte"
+],
+", keep your hand where it is and tap the right place on the painted hand. The app then knows your hand instead of an average one and remembers it on this device.": [
+" ein, halten Sie die Hand still und tippen Sie auf der gemalten Hand die richtige Stelle an. Die App kennt dann Ihre Hand statt einer Durchschnittshand und merkt sie sich auf diesem Gerät.",
+", gardez la main où elle est et touchez le bon endroit sur la main dessinée. L’application connaît alors votre main plutôt qu’une main moyenne, et s’en souvient sur cet appareil.",
+", nechte ruku, kde je, a klepněte na správné místo na namalované ruce. Aplikace pak zná vaši ruku místo průměrné a pamatuje si ji na tomto zařízení."
+],
+", the camera picture is cut into three bands. Raise your palm into the top band and C, F and G sound as C♯, F♯ and G♯; lower it into the bottom band and E, B and A sound as E♭, B♭ and A♭. D never changes: the twelve keys of a meantone keyboard allow one alteration per note.": [
+", wird das Kamerabild in drei Bänder geteilt. Heben Sie die Handfläche ins obere Band, erklingen C, F und G als Cis, Fis und Gis; senken Sie sie ins untere Band, erklingen E, H und A als Es, B und As. D ändert sich nie: Die zwölf Tasten eines mitteltönigen Manuals erlauben eine Alteration pro Ton.",
+", l’image de la caméra est découpée en trois bandes. Levez la paume dans la bande du haut et do, fa et sol sonnent do♯, fa♯ et sol♯ ; baissez-la dans la bande du bas et mi, si et la sonnent mi♭, si♭ et la♭. Ré ne change jamais : les douze touches d’un clavier mésotonique n’admettent qu’une altération par note.",
+", rozdělí se obraz z kamery na tři pásma. Zvedněte dlaň do horního pásma a C, F a G zazní jako Cis, Fis a Gis; spusťte ji do dolního pásma a E, H a A zazní jako Es, B a As. D se nikdy nemění: dvanáct kláves středotónové klaviatury připouští jednu alteraci na tón."
+],
+"(here or on the camera picture) and every note you show, on either hand, is written here, one staff for each hand, until you press it again. The clef changes by itself so that no note needs a ledger line.": [
+"(hier oder auf dem Kamerabild), und jede Note, die Sie mit einer der beiden Hände zeigen, wird hier notiert, ein System pro Hand, bis Sie erneut drücken. Der Schlüssel wechselt von selbst, damit keine Note Hilfslinien braucht.",
+"(ici ou sur l’image de la caméra), et chaque note que vous montrez, de l’une ou l’autre main, s’écrit ici, une portée par main, jusqu’à ce que vous appuyiez de nouveau. La clé change d’elle-même pour qu’aucune note n’ait besoin de ligne supplémentaire.",
+"(zde nebo na obraze z kamery) a každá nota, kterou ukážete kteroukoli rukou, se zde zapisuje, jedna osnova pro každou ruku, dokud znovu nestisknete. Klíč se mění sám, aby žádná nota nepotřebovala pomocné linky."
+],
+"Choose a sentence and sing it while your hands show two more voices: the voice sings each new note on the next syllable. Without a sentence it sings every note on one open vowel, with no syllables.": [
+"Wählen Sie einen Satz und singen Sie ihn, während Ihre Hände zwei weitere Stimmen zeigen: Die Stimme singt jede neue Note auf der nächsten Silbe. Ohne Satz singt sie jede Note auf einem offenen Vokal, ohne Silben.",
+"Choisissez une phrase et chantez-la pendant que vos mains montrent deux autres voix : la voix chante chaque nouvelle note sur la syllabe suivante. Sans phrase, elle chante chaque note sur une voyelle ouverte, sans syllabes.",
+"Vyberte větu a zpívejte ji, zatímco vaše ruce ukazují další dva hlasy: hlas zpívá každou novou notu na další slabiku. Bez věty zpívá každou notu na jednu otevřenou samohlásku, bez slabik."
+],
+"Musica ficta: By height": [
+"Musica ficta: nach Höhe",
+"Musica ficta : selon la hauteur",
+"Musica ficta: podle výšky"
+],
+"Texture & voices": [
+"Satz & Stimmen",
+"Texture et voix",
+"Faktura a hlasy"
+],
+"Harmony & tonality": [
+"Harmonik & Tonalität",
+"Harmonie et tonalité",
+"Harmonie a tonalita"
+],
+"Cadence & sonority": [
+"Kadenz & Klang",
+"Cadence et sonorité",
+"Kadence a zvuk"
+],
+"Counterpoint & dissonance": [
+"Kontrapunkt & Dissonanz",
+"Contrepoint et dissonance",
+"Kontrapunkt a disonance"
+],
+"Rhythm, metre & notation": [
+"Rhythmus, Metrum & Notation",
+"Rythme, mesure et notation",
+"Rytmus, metrum a notace"
+],
+"Form & structure": [
+"Form & Struktur",
+"Forme et structure",
+"Forma a stavba"
+],
+"Pitch, scale & tuning": [
+"Tonhöhe, Skala & Stimmung",
+"Hauteur, gamme et accord",
+"Výška, stupnice a ladění"
+],
+"Instruments, timbre & technology": [
+"Instrumente, Klangfarbe & Technik",
+"Instruments, timbre et technologie",
+"Nástroje, barva zvuku a technika"
+],
+"Performance practice": [
+"Aufführungspraxis",
+"Pratique d’exécution",
+"Interpretační praxe"
+],
+"Jazz & popular idioms": [
+"Jazz & populäre Idiome",
+"Jazz et idiomes populaires",
+"Jazz a populární idiomy"
+],
+"Forces & ensembles": [
+"Besetzungen & Ensembles",
+"Effectifs et ensembles",
+"Obsazení a soubory"
+],
+"A style is not a thing but a": [
+"Ein Stil ist kein Ding, sondern eine",
+"Un style n’est pas une chose, mais une",
+"Styl není věc, ale"
+],
+". This atlas breaks the history of composed music – from the lyre songs of Sumer and Greece and plainchant to spectralism, from the troubadours to hip hop – into": [
+". Dieser Atlas zerlegt die Geschichte der komponierten Musik – von den Lyralidern Sumers und Griechenlands und dem Choral bis zum Spektralismus, von den Troubadours bis zum Hip-Hop – in",
+". Cet atlas décompose l’histoire de la musique composée – des chants à la lyre de Sumer et de Grèce et du plain-chant jusqu’au spectralisme, des troubadours au hip-hop – en",
+". Tento atlas rozkládá dějiny komponované hudby – od písní s lyrou v Sumeru a Řecku a chorálu po spektralismus, od trubadúrů po hip hop – na"
+],
+"– a kind of cadence, a texture, a notation, a tuning – and dates each one: when it": [
+"– eine Art Kadenz, ein Satztyp, eine Notation, eine Stimmung – und datiert jedes einzelne: wann es",
+"– une sorte de cadence, une texture, une notation, un accord – et date chacun : quand il",
+"– druh kadence, faktura, notace, ladění – a každý z nich datuje: kdy"
+],
+"appears in the sources, when it becomes": [
+"in den Quellen erscheint, wann es",
+"apparaît dans les sources, quand il devient",
+"se objevuje v pramenech, kdy se stává"
+],
+"is then simply the set of elements that coexist in a place and time.": [
+"ist dann einfach die Menge der Elemente, die an einem Ort und zu einer Zeit nebeneinander bestehen.",
+"est alors simplement l’ensemble des éléments qui coexistent en un lieu et à une époque.",
+"je pak prostě souhrn prvků, které spolu existují na určitém místě a v určité době."
+],
+"major third in the final chord": [
+"Dur-Terz im Schlussakkord",
+"tierce majeure dans l’accord final",
+"velká tercie v závěrečném akordu"
+],
+": it needs a texture of four or more voices and a tuning in which the third is sweet. So it cannot belong to the": [
+": Sie braucht einen Satz mit vier oder mehr Stimmen und eine Stimmung, in der die Terz süß klingt. Sie kann also nicht zur",
+": elle demande une texture à quatre voix ou plus et un accord où la tierce est douce. Elle ne peut donc pas appartenir à l’",
+": vyžaduje fakturu o čtyřech či více hlasech a ladění, v němž je tercie sladká. Nemůže proto patřit do"
+],
+"Notre Dame school": [
+"Notre-Dame-Schule",
+"école de Notre-Dame",
+"notredamské školy"
+],
+", it appears rarely in the": [
+"gehören; sie erscheint selten in der",
+", elle apparaît rarement dans la",
+", zřídka se objevuje v"
+],
+"Ockeghem generation": [
+"Ockeghem-Generation",
+"génération d’Ockeghem",
+"Ockeghemově generaci"
+],
+"and becomes the rule with": [
+"und wird zur Regel bei",
+"et devient la règle avec",
+"a pravidlem se stává u"
+],
+"Every style also has a number of": [
+"Jeder Stil hat außerdem eine Anzahl",
+"Chaque style a aussi un nombre de",
+"Každý styl má také určitý počet"
+],
+"real voices": [
+"realer Stimmen",
+"voix réelles",
+"skutečných hlasů"
+],
+"– independent contrapuntal lines, not performers – so that a piece in four voices stays a four-voice piece however many instruments play it. The": [
+"– selbständiger kontrapunktischer Linien, nicht Ausführender –, sodass ein vierstimmiges Stück vierstimmig bleibt, wie viele Instrumente es auch spielen. Die",
+"– des lignes contrapuntiques indépendantes, et non des interprètes – de sorte qu’une pièce à quatre voix reste une pièce à quatre voix, quel que soit le nombre d’instruments qui la jouent. La",
+"– nezávislých kontrapunktických linií, nikoli interpretů – takže čtyřhlasá skladba zůstává čtyřhlasá, ať ji hraje kolik chce nástrojů."
+],
+"voices view": [
+"Stimmenansicht",
+"vue des voix",
+"Zobrazení hlasů"
+],
+"follows the number from the single line of plainchant, through the two voices that carry most of the Magnus liber organi, to the 40-part works of the 16th century; the": [
+"verfolgt die Zahl von der einzelnen Linie des Chorals über die zwei Stimmen, die den größten Teil des Magnus liber organi tragen, bis zu den vierzigstimmigen Werken des 16. Jahrhunderts; der",
+"suit ce nombre depuis la ligne unique du plain-chant, en passant par les deux voix qui portent l’essentiel du Magnus liber organi, jusqu’aux œuvres à quarante voix du XVIe siècle ; le",
+"sleduje počet od jediné linie chorálu přes dva hlasy, které nesou většinu Magnus liber organi, až po čtyřicetihlasá díla 16. století;"
+],
+"style finder": [
+"Stilfinder",
+"chercheur de styles",
+"hledač stylů"
+],
+"Every style also has a": [
+"Jeder Stil hat außerdem ein",
+"Chaque style a aussi un",
+"Každý styl má také"
+],
+"– vocal, instrumental, voices with instruments, or electronic – and a note on the ensemble that performed it; every element says whether it belongs to voices, to instruments or to both. A vocal style therefore never contains a lute technique, and the instrumental music of an age has its own entry beside its vocal polyphony. The ensembles themselves – the chant choir, the chapel, the minstrels, the consort, the orchestra, the wind band, the choral society and the band – are in the folder": [
+"– vokal, instrumental, Stimmen mit Instrumenten oder elektronisch – und einen Hinweis auf das ausführende Ensemble; jedes Element gibt an, ob es zu Stimmen, zu Instrumenten oder zu beiden gehört. Ein vokaler Stil enthält daher nie eine Lautentechnik, und die Instrumentalmusik einer Epoche hat neben ihrer vokalen Polyphonie einen eigenen Eintrag. Die Ensembles selbst – Choralschola, Kapelle, Spielleute, Consort, Orchester, Blasorchester, Chorgesellschaft und Band – stehen im Ordner",
+"– vocal, instrumental, voix avec instruments ou électronique – et une note sur l’ensemble qui l’a joué ; chaque élément indique s’il relève des voix, des instruments ou des deux. Un style vocal ne contient donc jamais de technique de luth, et la musique instrumentale d’une époque a sa propre entrée à côté de sa polyphonie vocale. Les ensembles eux-mêmes – la schola, la chapelle, les ménestrels, le consort, l’orchestre, l’harmonie, la chorale et le groupe – se trouvent dans le dossier",
+"– vokální, instrumentální, hlasy s nástroji nebo elektronické – a poznámku o souboru, který ji provozoval; každý prvek říká, zda patří hlasům, nástrojům, nebo obojím. Vokální styl tedy nikdy neobsahuje loutnovou techniku a instrumentální hudba určité doby má vedle vokální polyfonie vlastní heslo. Samotné soubory – chorální schola, kaple, hudci, konsort, orchestr, dechový orchestr, pěvecký spolek a kapela – jsou ve složce"
+],
+", with a definition of when an orchestra is an orchestra.": [
+", mit einer Definition, wann ein Orchester ein Orchester ist.",
+", avec une définition de ce qu’est un orchestre.",
+", s definicí toho, kdy je orchestr orchestrem."
+],
+"graph view": [
+"Graphansicht",
+"vue en graphe",
+"zobrazení grafu"
+],
+"and move the year slider – or press Play – to watch elements appear and the styles form around them; switch on": [
+"und bewegen Sie den Jahresregler – oder drücken Sie Play –, um zu sehen, wie Elemente erscheinen und sich die Stile um sie bilden; schalten Sie",
+"et déplacez le curseur d’année – ou appuyez sur Lecture – pour voir apparaître les éléments et les styles se former autour d’eux ; activez",
+"a posuňte posuvník roku – nebo stiskněte Přehrát – a sledujte, jak se prvky objevují a styly se kolem nich tvoří; zapněte"
+],
+"to line everything up chronologically, and click a colour in the legend to follow one family of elements (harmony, rhythm, timbre…) through the centuries. The": [
+"ein, um alles chronologisch auszurichten, und klicken Sie in der Legende auf eine Farbe, um einer Elementfamilie (Harmonik, Rhythmus, Klangfarbe …) durch die Jahrhunderte zu folgen. Die",
+"para alinear todo cronológicamente, y haga clic en un color de la leyenda para seguir una familia de elementos (armonía, ritmo, timbre…) a lo largo de los siglos. La",
+"pro seřazení všeho chronologicky a klepněte na barvu v legendě, abyste sledovali jednu rodinu prvků (harmonii, rytmus, barvu zvuku…) napříč staletími."
+],
+"shows every element as a bar, era by era. The": [
+"zeigt jedes Element als Balken, Epoche für Epoche. Der",
+"montre chaque élément sous forme de barre, époque par époque. Le",
+"ukazuje každý prvek jako sloupec, epochu po epoše."
+],
+"works backwards: pick the elements you hear in a piece and it tells you when they could have coexisted and which styles share them.": [
+"arbeitet rückwärts: Wählen Sie die Elemente, die Sie in einem Stück hören, und er sagt Ihnen, wann sie nebeneinander bestanden haben könnten und welche Stile sie teilen.",
+"fonctionne à l’envers : choisissez les éléments que vous entendez dans une pièce et il vous dit quand ils ont pu coexister et quels styles les partagent.",
+"pracuje obráceně: vyberte prvky, které ve skladbě slyšíte, a řekne vám, kdy mohly koexistovat a které styly je sdílejí."
+],
+"Some elements return after centuries in a new guise –": [
+"Manche Elemente kehren nach Jahrhunderten in neuer Gestalt zurück –",
+"Certains éléments reviennent après des siècles sous une forme nouvelle –",
+"Některé prvky se po staletích vracejí v nové podobě –"
+],
+"Debussy’s parallel chords": [
+"Debussys Parallelakkorde",
+"les accords parallèles de Debussy",
+"Debussyho paralelní akordy"
+],
+"parallel organum": [
+"dem Parallelorganum",
+"l’organum parallèle",
+"paralelním organu"
+],
+"notes inégales": [
+"den notes inégales",
+"les notes inégales",
+"notách inégales"
+],
+"total serialism": [
+"der totale Serialismus",
+"le sérialisme intégral",
+"totální serialismus"
+],
+". The links between such notes are the morphology: forms that grow, die back and sprout again.": [
+". Die Verbindungen zwischen solchen Notizen sind die Morphologie: Formen, die wachsen, absterben und wieder austreiben.",
+". Les liens entre ces notes constituent la morphologie : des formes qui croissent, se flétrissent et repoussent.",
+". Vazby mezi takovými poznámkami tvoří morfologii: formy, které rostou, odumírají a znovu raší."
+],
+"are approximate, drawn from the standard literature and primary theory, and refer to surviving written sources: improvised practice (": [
+"sind ungefähr, aus der Standardliteratur und der Primärtheorie gewonnen und beziehen sich auf erhaltene schriftliche Quellen: Die improvisierte Praxis (",
+"sont approximatives, tirées de la littérature de référence et de la théorie primaire, et se rapportent aux sources écrites conservées : la pratique improvisée (",
+"jsou přibližná, čerpaná ze standardní literatury a primární teorie, a vztahují se k dochovaným písemným pramenům: improvizovaná praxe ("
+],
+"cantare super librum": [
+"cantare super librum",
+"cantare super librum",
+"cantare super librum"
+],
+", ficta) often reaches further back. The vault is a working tool and grows over time – corrections and suggestions are welcome through the": [
+", Ficta) reicht oft weiter zurück. Der Bestand ist ein Arbeitswerkzeug und wächst mit der Zeit – Korrekturen und Anregungen sind willkommen über die Schaltfläche",
+", ficta) remonte souvent plus loin. Le fonds est un outil de travail et s’enrichit avec le temps – corrections et suggestions sont les bienvenues via le bouton",
+", ficta) často sahá hlouběji do minulosti. Trezor je pracovní nástroj a časem roste – opravy a návrhy jsou vítány přes tlačítko"
+],
+"button below.": [
+"unten.",
+"ci-dessous.",
+"níže."
+],
+"can filter by it.": [
+"kann danach filtern.",
+"peut filtrer selon ce nombre.",
+"podle něj umí filtrovat."
+]
+});
+window.LANG_PATTERNS.push(["^(\\d+) elements \u00b7 (\\d+) styles \u00b7 (\\d+) links \u00b7 last updated December 2026 \u00b7 \u00a9 2026 V\u00e1clav H\u0159ebec$", ["$1 Elemente · $2 Stile · $3 Verknüpfungen · zuletzt aktualisiert im Dezember 2026 · © 2026 Václav Hřebec", "$1 éléments · $2 styles · $3 liens · dernière mise à jour : décembre 2026 · © 2026 Václav Hřebec", "$1 prvků · $2 stylů · $3 vazeb · naposledy aktualizováno v prosinci 2026 · © 2026 Václav Hřebec"]]);
+window.LANG_PATTERNS.push(["^Comes (\\d+) enters (\\d+) semibrevis after you, at the upper fifth\\.$", ["Der Comes $1 setzt $2 Semibrevis nach Ihnen ein, in der oberen Quinte.", "Le comes $1 entre $2 semibrève après vous, à la quinte supérieure.", "Comes $1 vstupuje $2 semibrevis po vás, v horní kvintě."]]);
+window.LANG_PATTERNS.push(["^This canon can be sung on for ever; freedom of the dux ([\\d.]+) good continuations per note\\.$", ["Dieser Kanon lässt sich endlos weitersingen; Freiheit des Dux $1 gute Fortsetzungen pro Note.", "Ce canon peut se chanter indéfiniment ; liberté du dux $1 bonnes continuations par note.", "Tento kánon lze zpívat donekonečna; volnost duxe $1 dobrých pokračování na notu."]]);
