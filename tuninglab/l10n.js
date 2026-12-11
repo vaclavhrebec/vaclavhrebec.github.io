@@ -792,6 +792,8 @@ Object.assign(window.LAB_L.de, {
  "Commas and small intervals": "Kommata und kleine Intervalle",
  "Tuning systems": "Stimmungssysteme",
  "Theory and history": "Theorie und Geschichte",
+ "Greek theory": "Griechische Theorie",
+ "Proposals and treatises": "Vorschläge und Traktate",
  "Instruments": "Instrumente",
  "Hear it": "Anhören",
  "Related terms": "Siehe auch",
@@ -799,7 +801,7 @@ Object.assign(window.LAB_L.de, {
  "Read more": "Weiterlesen",
  "Show less": "Weniger anzeigen",
  "The words of tuning explained briefly: cent, comma, beat, wolf fifth, meantone, well temperament, tetrachord and more. Click a term to open it; each links to the room where you can hear it.": "Die Wörter der Stimmung kurz erklärt: Cent, Komma, Schwebung, Wolfsquinte, Mitteltönigkeit, wohltemperierte Stimmung, Tetrachord und mehr. Ein Klick öffnet den Begriff; jeder verweist auf den Raum, in dem man ihn hören kann.",
- "over thirty terms · search · four languages": "über dreißig Begriffe · Suche · vier Sprachen"
+ "almost sixty terms · search · four languages": "fast sechzig Begriffe · Suche · vier Sprachen"
 });
 Object.assign(window.LAB_L.fr, {
  "Dictionary": "Dictionnaire",
@@ -813,6 +815,8 @@ Object.assign(window.LAB_L.fr, {
  "Commas and small intervals": "Commas et petits intervalles",
  "Tuning systems": "Systèmes d’accord",
  "Theory and history": "Théorie et histoire",
+ "Greek theory": "Théorie grecque",
+ "Proposals and treatises": "Propositions et traités",
  "Instruments": "Instruments",
  "Hear it": "Écouter",
  "Related terms": "Voir aussi",
@@ -820,7 +824,7 @@ Object.assign(window.LAB_L.fr, {
  "Read more": "Lire la suite",
  "Show less": "Réduire",
  "The words of tuning explained briefly: cent, comma, beat, wolf fifth, meantone, well temperament, tetrachord and more. Click a term to open it; each links to the room where you can hear it.": "Les mots de l’accord expliqués brièvement : cent, comma, battement, quinte du loup, mésotonique, tempérament inégal, tétracorde et bien d’autres. Un clic ouvre le terme ; chacun renvoie à la salle où l’on peut l’entendre.",
- "over thirty terms · search · four languages": "plus de trente termes · recherche · quatre langues"
+ "almost sixty terms · search · four languages": "près de soixante termes · recherche · quatre langues"
 });
 Object.assign(window.LAB_L.cs, {
  "Dictionary": "Slovník",
@@ -834,6 +838,8 @@ Object.assign(window.LAB_L.cs, {
  "Commas and small intervals": "Komata a malé intervaly",
  "Tuning systems": "Ladicí soustavy",
  "Theory and history": "Teorie a dějiny",
+ "Greek theory": "Řecká teorie",
+ "Proposals and treatises": "Návrhy a spisy",
  "Instruments": "Nástroje",
  "Hear it": "Poslechnout",
  "Related terms": "Viz také",
@@ -841,5 +847,5 @@ Object.assign(window.LAB_L.cs, {
  "Read more": "Číst dál",
  "Show less": "Zobrazit méně",
  "The words of tuning explained briefly: cent, comma, beat, wolf fifth, meantone, well temperament, tetrachord and more. Click a term to open it; each links to the room where you can hear it.": "Slova ladění stručně vysvětlená: cent, koma, zázněj, vlčí kvinta, středotónové ladění, dobře temperované ladění, tetrachord a další. Kliknutím pojem otevřete; každý odkazuje do místnosti, kde ho lze slyšet.",
- "over thirty terms · search · four languages": "přes třicet pojmů · vyhledávání · čtyři jazyky"
+ "almost sixty terms · search · four languages": "téměř šedesát pojmů · vyhledávání · čtyři jazyky"
 });

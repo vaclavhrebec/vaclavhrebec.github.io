@@ -1045,5 +1045,592 @@ window.GLOSSARY = [
     "Dvojice strun naladěných v unisonu nebo v oktávě a hraných jako jedna, jako u loutny a barokní kytary. Renesanční loutny mají většinou jednu strunu pro nejvyšší sbor a dvojité sbory pro ostatní. Loutna s „osmi sbory“ má osm různých výšek, ne šestnáct různých strun."
    ]
   }
+ },
+ {
+  "id": "greek-notes",
+  "cat": "greek",
+  "room": "genera/",
+  "see": [
+   "tetrachord",
+   "perfect-system",
+   "octave-species"
+  ],
+  "l": {
+   "en": [
+    "Greek note names",
+    "The Greek names of the notes are the names of lyre strings: proslambanomenos (“the added one”, lowest), hypate (“highest”, i.e. the string farthest up the instrument, lowest in sound), parhypate (“next to hypate”), lichanos (“index finger”), mese (“middle”), paramese (“next to mese”), trite (“third”), paranete (“next to nete”) and nete (“lowest”, highest in sound). A second word names the tetrachord: hypaton, meson, diezeugmenon, hyperbolaion. Medieval writers kept the names alongside the letters."
+   ],
+   "de": [
+    "Griechische Tonnamen",
+    "Die griechischen Tonnamen sind Namen von Leierseiten: Proslambanomenos („der Hinzugefügte“, tiefster Ton), Hypate („die höchste“, also die am Instrument am weitesten oben liegende Saite, klingend die tiefste), Parhypate („neben der Hypate“), Lichanos („Zeigefinger“), Mese („die mittlere“), Paramese („neben der Mese“), Trite („die dritte“), Paranete („neben der Nete“) und Nete („die unterste“, klingend die höchste). Ein zweites Wort nennt das Tetrachord: hypaton, meson, diezeugmenon, hyperbolaion. Das Mittelalter behielt die Namen neben den Buchstaben bei."
+   ],
+   "fr": [
+    "Noms grecs des notes",
+    "Les noms grecs des notes sont des noms de cordes de lyre : proslambanomène (« l’ajoutée », la plus grave), hypate (« la plus haute », c’est-à-dire la corde la plus haute sur l’instrument, la plus grave au son), parhypate (« voisine de l’hypate »), lichanos (« index »), mèse (« la médiane »), paramèse (« voisine de la mèse »), trite (« la troisième »), paranète (« voisine de la nète ») et nète (« la dernière », la plus aiguë au son). Un second mot désigne le tétracorde : hypaton, méson, diézeugménon, hyperbolaion. Le Moyen Âge a gardé ces noms à côté des lettres."
+   ],
+   "cs": [
+    "Řecká jména tónů",
+    "Řecká jména tónů jsou jména strun lyry: proslambanomenos („přidaný“, nejnižší), hypate („nejvyšší“, tedy struna nejvýš na nástroji, znějící nejníže), parhypate („vedle hypate“), lichanos („ukazovák“), mese („střední“), paramese („vedle mese“), trite („třetí“), paranete („vedle nete“) a nete („nejspodnější“, znějící nejvýš). Druhé slovo označuje tetrachord: hypaton, meson, diezeugmenon, hyperbolaion. Středověk jména podržel vedle písmen."
+   ]
+  }
+ },
+ {
+  "id": "perfect-system",
+  "cat": "greek",
+  "room": "genera/",
+  "see": [
+   "greek-notes",
+   "tetrachord",
+   "pyknon"
+  ],
+  "l": {
+   "en": [
+    "Perfect systems",
+    "The Greater Perfect System (systema teleion) is the full Greek scale of two octaves, from proslambanomenos (A) up to nete hyperbolaion (a′), built from four tetrachords: hypaton, meson, diezeugmenon and hyperbolaion. The tetrachord synemmenon, joined to the meson instead of separated by a whole tone, gives the Lesser Perfect System and allows a B♭. The difference between “disjunct” and “conjunct” tetrachords is the root of later talk about mutation."
+   ],
+   "de": [
+    "Vollkommene Systeme",
+    "Das große vollkommene System (systema teleion) ist die vollständige griechische Skala über zwei Oktaven, von der Proslambanomenos (A) bis zur Nete hyperbolaion (a′), aus vier Tetrachorden gebaut: hypaton, meson, diezeugmenon und hyperbolaion. Das Tetrachord synemmenon, an das meson angeschlossen statt durch einen Ganzton getrennt, ergibt das kleine vollkommene System und ermöglicht ein B. Der Unterschied zwischen getrennten und verbundenen Tetrachorden ist die Wurzel der späteren Rede von der Mutation."
+   ],
+   "fr": [
+    "Systèmes parfaits",
+    "Le grand système parfait (systema teleion) est l’échelle grecque complète sur deux octaves, de la proslambanomène (la) à la nète hyperbolaion (la′), bâtie sur quatre tétracordes : hypaton, méson, diézeugménon et hyperbolaion. Le tétracorde synemménon, joint au méson au lieu d’en être séparé par un ton, donne le petit système parfait et permet un si♭. La distinction entre tétracordes disjoints et conjoints est à l’origine de ce qu’on dira plus tard de la mutation."
+   ],
+   "cs": [
+    "Dokonalé soustavy",
+    "Velká dokonalá soustava (systema teleion) je úplná řecká stupnice o dvou oktávách, od proslambanomena (A) po netu hyperbolaion (a′), složená ze čtyř tetrachordů: hypaton, meson, diezeugmenon a hyperbolaion. Tetrachord synemmenon, připojený k mesonu místo oddělení celým tónem, dává malou dokonalou soustavu a umožňuje b. Rozdíl mezi oddělenými a spojenými tetrachordy je kořenem pozdější nauky o mutaci."
+   ]
+  }
+ },
+ {
+  "id": "octave-species",
+  "cat": "greek",
+  "room": "genera/",
+  "see": [
+   "perfect-system",
+   "greek-notes"
+  ],
+  "l": {
+   "en": [
+    "Octave species and tonoi",
+    "An octave species is the pattern of tones and semitones of an octave taken from the Greek system; the seven species were named Mixolydian, Lydian, Phrygian, Dorian, Hypolydian, Hypophrygian and Hypodorian. A tonos (plural tonoi) is something else: the same system moved to a higher or lower pitch, a key. Aristoxenus counted thirteen tonoi and Ptolemy reduced them to seven. The medieval church modes borrowed the Greek names, but not their meaning."
+   ],
+   "de": [
+    "Oktavgattungen und Tonoi",
+    "Eine Oktavgattung ist das Muster von Ganz- und Halbtönen einer Oktave aus dem griechischen System; die sieben Gattungen hießen mixolydisch, lydisch, phrygisch, dorisch, hypolydisch, hypophrygisch und hypodorisch. Ein Tonos (Mehrzahl Tonoi) ist etwas anderes: dasselbe System höher oder tiefer gelegt, eine Tonart. Aristoxenos zählte dreizehn Tonoi, Ptolemaios beschränkte sie auf sieben. Die mittelalterlichen Kirchentöne übernahmen die griechischen Namen, aber nicht deren Bedeutung."
+   ],
+   "fr": [
+    "Espèces d’octave et tonoi",
+    "Une espèce d’octave est le schéma de tons et de demi-tons d’une octave prise dans le système grec ; les sept espèces s’appelaient mixolydien, lydien, phrygien, dorien, hypolydien, hypophrygien et hypodorien. Un tonos (pluriel tonoi) est autre chose : le même système transposé plus haut ou plus bas, un ton. Aristoxène comptait treize tonoi, Ptolémée les a réduits à sept. Les modes ecclésiastiques médiévaux ont emprunté les noms grecs, mais non leur sens."
+   ],
+   "cs": [
+    "Oktávové druhy a tonoi",
+    "Oktávový druh je vzorec tónů a půltónů oktávy vzatý z řecké soustavy; sedm druhů se jmenovalo mixolydský, lydský, frygický, dórský, hypolydský, hypofrygický a hypodórský. Tonos (množ. tonoi) je něco jiného: tatáž soustava posunutá výš nebo níž, tedy tónina. Aristoxenos napočítal třináct tonoi, Ptolemaios je omezil na sedm. Středověké církevní mody převzaly řecká jména, ale ne jejich význam."
+   ]
+  }
+ },
+ {
+  "id": "pyknon",
+  "cat": "greek",
+  "room": "genera/",
+  "see": [
+   "genus",
+   "enharmonic",
+   "tetrachord"
+  ],
+  "l": {
+   "en": [
+    "Pyknon",
+    "The Greek word means “dense”: in the chromatic and enharmonic tetrachords the two lowest intervals together are smaller than the remaining one, and this crowded pair is the pyknon. In the enharmonic genus the tetrachord runs quarter tone, quarter tone, major third; the pyknon is the first two together, a semitone. It is why those genera sound so unlike the diatonic one, and why Vicentino needed extra keys."
+   ],
+   "de": [
+    "Pyknon",
+    "Das griechische Wort bedeutet „dicht“: im chromatischen und enharmonischen Tetrachord sind die beiden untersten Intervalle zusammen kleiner als das übrige, und dieses gedrängte Paar heißt Pyknon. Im enharmonischen Geschlecht verläuft das Tetrachord Viertelton, Viertelton, große Terz; das Pyknon sind die ersten beiden zusammen, ein Halbton. Es unterscheidet diese Geschlechter vom diatonischen und erklärt, warum Vicentino zusätzliche Tasten brauchte."
+   ],
+   "fr": [
+    "Pycnon",
+    "Le mot grec signifie « dense » : dans les tétracordes chromatique et enharmonique, les deux intervalles les plus graves réunis sont plus petits que le troisième, et ce couple serré est le pycnon. Dans le genre enharmonique, le tétracorde va quart de ton, quart de ton, tierce majeure ; le pycnon réunit les deux premiers, soit un demi-ton. C’est ce qui distingue ces genres du diatonique, et pourquoi Vicentino eut besoin de touches supplémentaires."
+   ],
+   "cs": [
+    "Pyknon",
+    "Řecké slovo znamená „hustý“: v chromatickém a enharmonickém tetrachordu jsou dva nejnižší intervaly dohromady menší než zbývající a tato stísněná dvojice je pyknon. V enharmonickém rodu jde tetrachord čtvrttón, čtvrttón, velká tercie; pyknon tvoří první dva dohromady, půltón. Proto tyto rody znějí tak jinak než diatonický a proto Vicentino potřeboval další klávesy."
+   ]
+  }
+ },
+ {
+  "id": "greek-intervals",
+  "cat": "greek",
+  "room": "commas/",
+  "see": [
+   "ratio",
+   "superparticular",
+   "monochord"
+  ],
+  "l": {
+   "en": [
+    "Diatessaron, diapente, diapason",
+    "The Greek names of the consonances mean “through four”, “through five” and “through all”: the fourth (4:3), the fifth (3:2) and the octave (2:1). The tonos, the whole tone, is the difference between fifth and fourth (9:8). The hemitonion, the half tone, was in Pythagorean theory the limma (256:243); the ditonos is two tones (81:64) and the hemiditonos the minor third. Medieval Latin kept diatessaron and diapente for centuries."
+   ],
+   "de": [
+    "Diatessaron, Diapente, Diapason",
+    "Die griechischen Namen der Konsonanzen bedeuten „durch vier“, „durch fünf“ und „durch alle“: Quarte (4:3), Quinte (3:2) und Oktave (2:1). Der Tonos, der Ganzton, ist der Unterschied von Quinte und Quarte (9:8). Das Hemitonion, der Halbton, war in der pythagoreischen Lehre das Limma (256:243); der Ditonos sind zwei Töne (81:64), der Hemiditonos die kleine Terz. Das mittelalterliche Latein behielt Diatessaron und Diapente jahrhundertelang bei."
+   ],
+   "fr": [
+    "Diatessaron, diapente, diapason",
+    "Les noms grecs des consonances signifient « par quatre », « par cinq » et « par tous » : la quarte (4:3), la quinte (3:2) et l’octave (2:1). Le tonos, le ton entier, est la différence entre quinte et quarte (9:8). L’hémitonion, le demi-ton, était dans la théorie pythagoricienne le limma (256:243) ; le ditonos vaut deux tons (81:64) et l’hémiditonos est la tierce mineure. Le latin médiéval a gardé diatessaron et diapente pendant des siècles."
+   ],
+   "cs": [
+    "Diatessaron, diapente, diapason",
+    "Řecká jména konsonancí znamenají „skrze čtyři“, „skrze pět“ a „skrze všechny“: kvarta (4:3), kvinta (3:2) a oktáva (2:1). Tonos, celý tón, je rozdíl kvinty a kvarty (9:8). Hemitonion, půltón, byl v pýthagorejské nauce limma (256:243); ditonos jsou dva tóny (81:64) a hemiditonos malá tercie. Středověká latina podržela diatessaron a diapente po celá staletí."
+   ]
+  }
+ },
+ {
+  "id": "superparticular",
+  "cat": "greek",
+  "room": "commas/",
+  "see": [
+   "ratio",
+   "greek-intervals",
+   "monochord"
+  ],
+  "l": {
+   "en": [
+    "Superparticular ratio",
+    "A ratio of the form (n+1):n: the larger number exceeds the smaller by exactly one part of it. The Greeks and Boethius gave them names: duple (2:1), hemiolia or sesquialtera (3:2), epitrite or sesquitertia (4:3), epogdoon or sesquioctava (9:8). Every simple consonance is superparticular, and Greek and medieval theory held that only these ratios make a pleasing interval. Ptolemy’s and Zarlino’s pure thirds and semitones (5:4, 6:5, 10:9, 16:15) belong here too."
+   ],
+   "de": [
+    "Superpartikulares Verhältnis",
+    "Ein Verhältnis der Form (n+1):n: die größere Zahl übertrifft die kleinere um genau einen Teil von ihr. Die Griechen und Boethius gaben ihnen Namen: duplum (2:1), hemiolia oder sesquialtera (3:2), epitritos oder sesquitertia (4:3), epogdoon oder sesquioctava (9:8). Jede einfache Konsonanz ist superpartikular, und die antike wie mittelalterliche Lehre hielt nur diese Verhältnisse für wohlklingend. Auch die reinen Terzen und Halbtöne bei Ptolemaios und Zarlino (5:4, 6:5, 10:9, 16:15) gehören dazu."
+   ],
+   "fr": [
+    "Rapport superparticulier",
+    "Un rapport de la forme (n+1):n : le plus grand nombre dépasse le plus petit d’exactement une de ses parties. Les Grecs et Boèce leur ont donné des noms : double (2:1), hémiole ou sesquialtère (3:2), épitrite ou sesquitierce (4:3), épogdoon ou sesquioctave (9:8). Toute consonance simple est superparticulière, et les théories antique et médiévale tenaient que seuls ces rapports font un intervalle agréable. Les tierces et demi-tons purs de Ptolémée et de Zarlino (5:4, 6:5, 10:9, 16:15) en font partie."
+   ],
+   "cs": [
+    "Superpartikulární poměr",
+    "Poměr tvaru (n+1):n: větší číslo převyšuje menší přesně o jeden jeho díl. Řekové a Boethius jim dali jména: duplum (2:1), hemiolia čili sesquialtera (3:2), epitritos čili sesquitertia (4:3), epogdoon čili sesquioctava (9:8). Každá jednoduchá konsonance je superpartikulární a antická i středověká nauka soudila, že libozvučný interval dávají jen tyto poměry. Patří sem i čisté tercie a půltóny u Ptolemaia a Zarlina (5:4, 6:5, 10:9, 16:15)."
+   ]
+  }
+ },
+ {
+  "id": "aristoxenus",
+  "cat": "greek",
+  "room": "genera/",
+  "see": [
+   "genus",
+   "tetrachord",
+   "monochord"
+  ],
+  "l": {
+   "en": [
+    "Aristoxenus and the ear",
+    "Aristoxenus (4th century BC), a pupil of Aristotle, set the judgement of the ear against the Pythagorean ratios. He measured intervals as parts of a continuous space: the tone is 12 parts, the fourth 30 parts (two and a half tones), and a genus is a way of dividing those 30 parts. His Elementa harmonica became the main ancient source for the notes, genera and tonoi. The quarrel between “canonics” (numbers) and “harmonics” (the ear) runs through the history of tuning."
+   ],
+   "de": [
+    "Aristoxenos und das Gehör",
+    "Aristoxenos (4. Jh. v. Chr.), ein Schüler des Aristoteles, stellte das Urteil des Ohrs den pythagoreischen Zahlenverhältnissen entgegen. Er maß Intervalle als Teile eines stetigen Raums: der Ganzton hat 12 Teile, die Quarte 30 Teile (zweieinhalb Töne), und ein Geschlecht ist eine Art, diese 30 Teile zu teilen. Seine Elementa harmonica wurden zur wichtigsten antiken Quelle für Töne, Geschlechter und Tonoi. Der Streit zwischen „Kanonikern“ (Zahlen) und „Harmonikern“ (Gehör) zieht sich durch die ganze Geschichte der Stimmung."
+   ],
+   "fr": [
+    "Aristoxène et l’oreille",
+    "Aristoxène (IVe siècle av. J.-C.), élève d’Aristote, opposa le jugement de l’oreille aux rapports pythagoriciens. Il mesurait les intervalles comme des parties d’un espace continu : le ton vaut 12 parties, la quarte 30 (deux tons et demi), et un genre est une manière de diviser ces 30 parties. Ses Éléments harmoniques sont devenus la principale source antique sur les notes, les genres et les tonoi. La querelle entre « canoniciens » (les nombres) et « harmoniciens » (l’oreille) traverse toute l’histoire de l’accord."
+   ],
+   "cs": [
+    "Aristoxenos a ucho",
+    "Aristoxenos (4. st. př. n. l.), žák Aristotelův, postavil soud ucha proti pýthagorejským poměrům. Intervaly měřil jako části souvislého prostoru: tón má 12 dílů, kvarta 30 dílů (dva a půl tónu) a rod je způsob, jak těch 30 dílů rozdělit. Jeho Základy harmoniky se staly hlavním antickým pramenem o tónech, rodech a tonoi. Spor „kanoniků“ (čísla) s „harmoniky“ (ucho) prochází celými dějinami ladění."
+   ]
+  }
+ },
+ {
+  "id": "ptolemy",
+  "cat": "greek",
+  "room": "temperaments/",
+  "see": [
+   "just-intonation",
+   "tetrachord",
+   "genus"
+  ],
+  "l": {
+   "en": [
+    "Ptolemy’s divisions",
+    "In his Harmonics (2nd century AD) Ptolemy tested the tetrachord divisions of earlier writers against both ratios and ear, and kept those built from superparticular ratios. His syntonic diatonic, 10:9, 9:8, 16:15, is the one he judged most natural; it contains the pure major third 5:4 and, set on the monochord, is the scale of just intonation that Zarlino and others defended in the 16th century. It differs from the Pythagorean diatonic (9:8, 9:8, 256:243) by the syntonic comma."
+   ],
+   "de": [
+    "Die Teilungen des Ptolemaios",
+    "In seiner Harmonielehre (2. Jh. n. Chr.) prüfte Ptolemaios die Tetrachordteilungen früherer Autoren an Zahlen und Gehör und behielt jene aus superpartikularen Verhältnissen. Sein syntonisches Diatonon, 10:9, 9:8, 16:15, hielt er für das natürlichste; es enthält die reine große Terz 5:4 und ist, auf dem Monochord aufgetragen, die Skala der reinen Stimmung, die Zarlino und andere im 16. Jahrhundert verteidigten. Vom pythagoreischen Diatonon (9:8, 9:8, 256:243) unterscheidet es sich um das syntonische Komma."
+   ],
+   "fr": [
+    "Les divisions de Ptolémée",
+    "Dans ses Harmoniques (IIe siècle apr. J.-C.), Ptolémée a éprouvé les divisions du tétracorde de ses prédécesseurs à la fois par les rapports et par l’oreille, et retenu celles faites de rapports superparticuliers. Son diatonique syntonique, 10:9, 9:8, 16:15, est celui qu’il jugeait le plus naturel ; il contient la tierce majeure pure 5:4 et, porté sur le monocorde, c’est l’échelle de l’intonation juste que Zarlino et d’autres défendirent au XVIe siècle. Il diffère du diatonique pythagoricien (9:8, 9:8, 256:243) du comma syntonique."
+   ],
+   "cs": [
+    "Ptolemaiovy dělení",
+    "Ve svých Harmonikách (2. st. n. l.) Ptolemaios zkoušel dělení tetrachordu u dřívějších autorů čísly i uchem a ponechal ta, která se skládají ze superpartikulárních poměrů. Jeho syntonický diatonický rod, 10:9, 9:8, 16:15, pokládal za nejpřirozenější; obsahuje čistou velkou tercii 5:4 a naneseno na monochord je to stupnice čistého ladění, kterou v 16. století hájili Zarlino a jiní. Od pýthagorejského diatonického rodu (9:8, 9:8, 256:243) se liší o syntonické koma."
+   ]
+  }
+ },
+ {
+  "id": "roughness",
+  "cat": "measure",
+  "room": "tuner/",
+  "see": [
+   "beat",
+   "partial",
+   "combination-tone"
+  ],
+  "l": {
+   "en": [
+    "Roughness (bumping)",
+    "When the beats of two partials come faster than about 15–20 per second, they no longer sound as separate swells but fuse into a buzzing, rattling roughness. Helmholtz (1863) made this the base of a theory of consonance: a chord is smooth when few of its partials fall in the rough zone, which depends on the register. It explains why the same interval can sound clear high up and muddy low down, and why a beating third on a low organ pipe “bumps” while a pure one is still."
+   ],
+   "de": [
+    "Rauigkeit (Holpern)",
+    "Wenn die Schwebungen zweier Teiltöne schneller als etwa 15–20 pro Sekunde werden, hört man sie nicht mehr als einzelne An- und Abschwellungen, sondern als schnarrende Rauigkeit. Helmholtz (1863) machte dies zur Grundlage einer Konsonanztheorie: Ein Akkord klingt glatt, wenn wenige seiner Teiltöne in den rauen Bereich fallen, der von der Lage abhängt. So klingt dasselbe Intervall hoch klar, tief trüb, und eine schwebende Terz auf einer tiefen Orgelpfeife „holpert“, eine reine steht ruhig."
+   ],
+   "fr": [
+    "Rugosité (bourdonnement)",
+    "Quand les battements de deux partiels dépassent environ 15 à 20 par seconde, on ne les entend plus comme des gonflements séparés mais comme une rugosité vrombissante. Helmholtz (1863) en a fait la base d’une théorie de la consonance : un accord est lisse quand peu de ses partiels tombent dans la zone rugueuse, qui dépend du registre. Cela explique qu’un même intervalle soit clair dans l’aigu et sourd dans le grave, et qu’une tierce battante sur un tuyau d’orgue grave « cahote » alors qu’une tierce pure reste calme."
+   ],
+   "cs": [
+    "Drsnost (drnčení)",
+    "Když jsou zázněje dvou složek rychlejší než asi 15–20 za sekundu, neslyšíme je už jako jednotlivá zesilování, ale jako drnčivou drsnost. Helmholtz (1863) na tom založil teorii konsonance: souzvuk je hladký, když jen málo jeho složek padá do drsné oblasti, která závisí na poloze. Proto tentýž interval zní vysoko čistě a hluboko kalně a proto zázněje tercie na hluboké varhanní píšťale „drnčí“, kdežto čistá tercie stojí klidně."
+   ]
+  }
+ },
+ {
+  "id": "combination-tone",
+  "cat": "measure",
+  "room": "tuner/",
+  "see": [
+   "beat",
+   "roughness",
+   "partial"
+  ],
+  "l": {
+   "en": [
+    "Combination tone",
+    "When two loud notes sound together, the ear (and the instrument) adds a third, lower note: the difference tone, whose frequency is the difference of the two. A pure fifth 3:2 gives a difference tone one octave below the lower note; a pure major third 5:4 gives one two octaves below. Tartini and Sorge described it in the 18th century and organists used it to hear whether an interval is pure. Some builders replaced a 32′ pipe with two pipes a fifth apart."
+   ],
+   "de": [
+    "Kombinationston",
+    "Wenn zwei laute Töne zusammen erklingen, fügt das Ohr (und das Instrument) einen dritten, tieferen hinzu: den Differenzton, dessen Frequenz die Differenz der beiden ist. Eine reine Quinte 3:2 ergibt einen Differenzton eine Oktave unter dem tieferen Ton, eine reine große Terz 5:4 einen zwei Oktaven darunter. Tartini und Sorge beschrieben ihn im 18. Jahrhundert, und Organisten nutzten ihn, um die Reinheit eines Intervalls zu hören. Manche Orgelbauer ersetzten eine 32′-Pfeife durch zwei Pfeifen im Quintabstand."
+   ],
+   "fr": [
+    "Son résultant",
+    "Quand deux sons forts retentissent ensemble, l’oreille (et l’instrument) en ajoute un troisième, plus grave : le son différentiel, dont la fréquence est la différence des deux. Une quinte pure 3:2 donne un son différentiel une octave sous le son grave, une tierce majeure pure 5:4 un son deux octaves plus bas. Tartini et Sorge l’ont décrit au XVIIIe siècle, et les organistes s’en servaient pour entendre si un intervalle est pur. Certains facteurs ont remplacé un tuyau de 32′ par deux tuyaux à la quinte."
+   ],
+   "cs": [
+    "Kombinační tón",
+    "Když spolu znějí dva silné tóny, ucho (i nástroj) přidá třetí, hlubší: rozdílový tón, jehož frekvence je rozdílem obou. Čistá kvinta 3:2 dává rozdílový tón o oktávu pod nižším tónem, čistá velká tercie 5:4 o dvě oktávy pod ním. Popsali ho v 18. století Tartini a Sorge a varhaníci ho používali, aby slyšeli, zda je interval čistý. Někteří stavitelé nahradili píšťalu 32′ dvěma píšťalami v kvintě."
+   ]
+  }
+ },
+ {
+  "id": "inharmonicity",
+  "cat": "measure",
+  "room": "tuner/",
+  "see": [
+   "partial",
+   "stretch",
+   "beat"
+  ],
+  "l": {
+   "en": [
+    "Inharmonicity",
+    "The partials of a stiff string, such as a piano string or a thick lute bass, are not exact whole-number multiples: they lie slightly sharp, and more so the higher they are. A piano tuner therefore stretches the octaves so that the partials of neighbouring notes agree. Gut and plain organ pipes are much closer to a true harmonic series, which is one reason a pure temperament sounds better on them."
+   ],
+   "de": [
+    "Inharmonizität",
+    "Die Teiltöne einer steifen Saite, etwa einer Klaviersaite oder einer dicken Lautenbasssaite, sind keine exakten ganzzahligen Vielfachen: Sie liegen etwas zu hoch, und umso mehr, je höher sie sind. Der Klavierstimmer dehnt deshalb die Oktaven, damit die Teiltöne benachbarter Töne übereinstimmen. Darmsaiten und einfache Orgelpfeifen kommen einer echten Obertonreihe viel näher, ein Grund, warum eine reine Stimmung auf ihnen besser klingt."
+   ],
+   "fr": [
+    "Inharmonicité",
+    "Les partiels d’une corde raide, comme une corde de piano ou un gros bourdon de luth, ne sont pas des multiples entiers exacts : ils sont un peu trop hauts, d’autant plus qu’ils sont élevés. L’accordeur de piano étire donc les octaves pour que les partiels des notes voisines s’accordent. Les cordes de boyau et les tuyaux d’orgue simples sont bien plus proches d’une vraie série harmonique, ce qui explique qu’un tempérament pur y sonne mieux."
+   ],
+   "cs": [
+    "Neharmoničnost",
+    "Složky tuhé struny, například klavírní nebo silné loutnové basové, nejsou přesnými celočíselnými násobky: leží trochu výš, a tím více, čím jsou vyšší. Ladič klavíru proto roztahuje oktávy, aby se složky sousedních tónů shodovaly. Střevové struny a jednoduché varhanní píšťaly jsou skutečné řadě alikvotních tónů mnohem blíž, což je jeden z důvodů, proč na nich čisté ladění zní lépe."
+   ]
+  }
+ },
+ {
+  "id": "diaschisma",
+  "cat": "ivl",
+  "room": "commas/",
+  "see": [
+   "comma",
+   "schisma",
+   "syntonic-comma"
+  ],
+  "l": {
+   "en": [
+    "Diaschisma and septimal comma",
+    "The diaschisma is 2048:2025, 19.55 cents: the difference between the Pythagorean limma (256:243) and the just chromatic semitone (25:24). The septimal comma is 64:63, 27.26 cents: the difference between the whole tone 9:8 and the larger septimal tone 8:7, which appears as soon as the number 7 is admitted. Both are tiny intervals that a tuning has to spread or hide."
+   ],
+   "de": [
+    "Diaschisma und Septimenkomma",
+    "Das Diaschisma ist 2048:2025, 19,55 Cent: der Unterschied zwischen dem pythagoreischen Limma (256:243) und dem reinen chromatischen Halbton (25:24). Das Septimenkomma ist 64:63, 27,26 Cent: der Unterschied zwischen dem Ganzton 9:8 und dem größeren Septimenganzton 8:7, der auftritt, sobald die Zahl 7 zugelassen wird. Beides sind winzige Intervalle, die eine Stimmung verteilen oder verbergen muss."
+   ],
+   "fr": [
+    "Diaschisma et comma septimal",
+    "Le diaschisma vaut 2048:2025, 19,55 cents : la différence entre le limma pythagoricien (256:243) et le demi-ton chromatique juste (25:24). Le comma septimal vaut 64:63, 27,26 cents : la différence entre le ton 9:8 et le grand ton septimal 8:7, qui apparaît dès qu’on admet le nombre 7. Ce sont deux intervalles minuscules qu’un accord doit répartir ou cacher."
+   ],
+   "cs": [
+    "Diaschisma a septimové koma",
+    "Diaschisma je 2048:2025, 19,55 centu: rozdíl mezi pýthagorejským limmatem (256:243) a čistým chromatickým půltónem (25:24). Septimové koma je 64:63, 27,26 centu: rozdíl mezi celým tónem 9:8 a větším septimovým tónem 8:7, který se objeví, jakmile se připustí číslo 7. Obojí jsou nepatrné intervaly, které musí ladění rozdělit nebo ukrýt."
+   ]
+  }
+ },
+ {
+  "id": "mercator-comma",
+  "cat": "ivl",
+  "room": "edo/",
+  "see": [
+   "comma",
+   "edo",
+   "pythagorean-comma"
+  ],
+  "l": {
+   "en": [
+    "Mercator’s comma",
+    "The very small difference between 53 pure fifths and 31 octaves: 3.62 cents (3⁵³ : 2⁸⁴). Because it is so small, a chain of 53 pure fifths almost closes into a circle, and the octave can be divided into 53 almost equal steps in which the fifth is 701.89 c and the major third 384.91 c. Nicolaus Mercator seems to have found it in the 17th century; William Holder described the division in 1694."
+   ],
+   "de": [
+    "Mercator-Komma",
+    "Der winzige Unterschied zwischen 53 reinen Quinten und 31 Oktaven: 3,62 Cent (3⁵³ : 2⁸⁴). Weil er so klein ist, schließt sich eine Kette aus 53 reinen Quinten fast zum Kreis, und die Oktave lässt sich in 53 fast gleiche Stufen teilen, in denen die Quinte 701,89 c und die große Terz 384,91 c misst. Nicolaus Mercator fand es offenbar im 17. Jahrhundert; William Holder beschrieb die Teilung 1694."
+   ],
+   "fr": [
+    "Comma de Mercator",
+    "L’écart minuscule entre 53 quintes pures et 31 octaves : 3,62 cents (3⁵³ : 2⁸⁴). Il est si petit qu’une chaîne de 53 quintes pures se referme presque en cercle, et l’octave peut se diviser en 53 degrés presque égaux, où la quinte vaut 701,89 c et la tierce majeure 384,91 c. Nicolaus Mercator semble l’avoir trouvé au XVIIe siècle ; William Holder a décrit cette division en 1694."
+   ],
+   "cs": [
+    "Mercatorovo koma",
+    "Nepatrný rozdíl mezi 53 čistými kvintami a 31 oktávami: 3,62 centu (3⁵³ : 2⁸⁴). Protože je tak malý, řetěz 53 čistých kvint se téměř uzavře do kruhu a oktávu lze rozdělit na 53 téměř stejných stupňů, v nichž má kvinta 701,89 c a velká tercie 384,91 c. Nicolaus Mercator je objevil zřejmě v 17. století; William Holder dělení popsal roku 1694."
+   ]
+  }
+ },
+ {
+  "id": "senario",
+  "cat": "proposal",
+  "room": "temperaments/",
+  "see": [
+   "just-intonation",
+   "ptolemy",
+   "limit"
+  ],
+  "l": {
+   "en": [
+    "Senario (Zarlino)",
+    "Gioseffo Zarlino (1558) took the numbers one to six as the source of every consonance: octave 2:1, fifth 3:2, fourth 4:3, major third 5:4 and minor third 6:5 all lie within it. He called this the senario, and it let him defend the pure thirds of Ptolemy’s syntonic diatonic with the authority of number. Zarlino also described a meantone temperament, so he knew that pure thirds on a keyboard cost something."
+   ],
+   "de": [
+    "Senario (Zarlino)",
+    "Gioseffo Zarlino (1558) erklärte die Zahlen eins bis sechs zur Quelle aller Konsonanzen: Oktave 2:1, Quinte 3:2, Quarte 4:3, große Terz 5:4 und kleine Terz 6:5 liegen alle darin. Er nannte das den Senario, und mit ihm konnte er die reinen Terzen des ptolemäischen syntonischen Diatonons mit der Autorität der Zahl verteidigen. Zarlino beschrieb auch eine mitteltönige Temperatur, wusste also, dass reine Terzen auf der Tastatur etwas kosten."
+   ],
+   "fr": [
+    "Senario (Zarlino)",
+    "Gioseffo Zarlino (1558) fit des nombres un à six la source de toutes les consonances : octave 2:1, quinte 3:2, quarte 4:3, tierce majeure 5:4 et tierce mineure 6:5 y sont toutes contenues. Il l’appela senario et put ainsi défendre les tierces pures du diatonique syntonique de Ptolémée avec l’autorité du nombre. Zarlino décrivit aussi un tempérament mésotonique : il savait donc que les tierces pures coûtent quelque chose au clavier."
+   ],
+   "cs": [
+    "Senario (Zarlino)",
+    "Gioseffo Zarlino (1558) prohlásil čísla jedna až šest za zdroj všech konsonancí: oktáva 2:1, kvinta 3:2, kvarta 4:3, velká tercie 5:4 a malá tercie 6:5 v nich všechny leží. Nazval to senario a mohl tak hájit čisté tercie Ptolemaiova syntonického diatonického rodu autoritou čísla. Zarlino také popsal středotónovou temperaturu, věděl tedy, že čisté tercie na klávesách něco stojí."
+   ]
+  }
+ },
+ {
+  "id": "means",
+  "cat": "proposal",
+  "room": "commas/",
+  "see": [
+   "monochord",
+   "ratio",
+   "superparticular"
+  ],
+  "l": {
+   "en": [
+    "Arithmetic and harmonic division",
+    "Between the notes of an octave 1:2 one can place two means. The arithmetic mean 3/2 gives the fifth below and the fourth above (2:3:4); the harmonic mean 4/3 gives the fourth below and the fifth above (3:4:6). Greek and medieval writers used this to derive the fifth and fourth from the octave, to explain the shape of the Greek tetrachords, and to explain why the authentic and plagal church modes divide the octave in different ways."
+   ],
+   "de": [
+    "Arithmetische und harmonische Teilung",
+    "Zwischen den Tönen einer Oktave 1:2 lassen sich zwei Mittel einsetzen. Das arithmetische Mittel 3/2 ergibt unten die Quinte und oben die Quarte (2:3:4); das harmonische Mittel 4/3 unten die Quarte und oben die Quinte (3:4:6). Griechische und mittelalterliche Autoren leiteten daraus Quinte und Quarte aus der Oktave ab, erklärten damit die Form der griechischen Tetrachorde und die unterschiedliche Teilung der Oktave in authentischen und plagalen Kirchentönen."
+   ],
+   "fr": [
+    "Division arithmétique et harmonique",
+    "Entre les notes d’une octave 1:2 on peut placer deux moyennes. La moyenne arithmétique 3/2 donne la quinte en bas et la quarte en haut (2:3:4) ; la moyenne harmonique 4/3 donne la quarte en bas et la quinte en haut (3:4:6). Les auteurs grecs et médiévaux s’en servaient pour tirer la quinte et la quarte de l’octave, expliquer la forme des tétracordes grecs et la division différente de l’octave dans les modes authentiques et plagaux."
+   ],
+   "cs": [
+    "Aritmetické a harmonické dělení",
+    "Mezi tóny oktávy 1:2 lze vložit dva průměry. Aritmetický průměr 3/2 dává dole kvintu a nahoře kvartu (2:3:4); harmonický průměr 4/3 dole kvartu a nahoře kvintu (3:4:6). Řečtí i středověcí autoři z toho odvozovali kvintu a kvartu z oktávy, vysvětlovali tvar řeckých tetrachordů i odlišné dělení oktávy v autentických a plagálních církevních modech."
+   ]
+  }
+ },
+ {
+  "id": "descartes-compendium",
+  "cat": "proposal",
+  "room": "temperaments/",
+  "see": [
+   "just-intonation",
+   "ratio",
+   "superparticular"
+  ],
+  "l": {
+   "en": [
+    "Descartes’ Compendium musicae",
+    "Written in 1618 for Isaac Beeckman and printed after Descartes’ death (Utrecht 1650), the Compendium begins from the claim that sound pleases when it is easy for the mind to perceive its proportions. Descartes ranks consonances by how simply the string is divided: the octave first, then the fifth, and so on, and he works out the division of the octave into a scale with pure thirds. The first English version (1653) is by William Brouncker."
+   ],
+   "de": [
+    "Descartes’ Compendium musicae",
+    "Das Compendium, 1618 für Isaac Beeckman geschrieben und nach Descartes’ Tod gedruckt (Utrecht 1650), geht von der Behauptung aus, ein Klang gefalle, wenn der Geist seine Proportionen leicht erfassen kann. Descartes ordnet die Konsonanzen danach, wie einfach die Saite geteilt wird: zuerst die Oktave, dann die Quinte und so fort, und er leitet die Teilung der Oktave in eine Skala mit reinen Terzen ab. Die erste englische Fassung (1653) stammt von William Brouncker."
+   ],
+   "fr": [
+    "Compendium musicae de Descartes",
+    "Rédigé en 1618 pour Isaac Beeckman et imprimé après la mort de Descartes (Utrecht, 1650), le Compendium part de l’idée qu’un son plaît quand l’esprit en saisit aisément les proportions. Descartes classe les consonances selon la simplicité de la division de la corde : l’octave d’abord, puis la quinte, etc., et il déduit la division de l’octave en une échelle à tierces pures. La première version anglaise (1653) est de William Brouncker."
+   ],
+   "cs": [
+    "Descartův Compendium musicae",
+    "Spis napsaný roku 1618 pro Isaaca Beeckmana a vytištěný po Descartově smrti (Utrecht 1650) vychází z tvrzení, že zvuk se líbí, když mysl snadno postihne jeho poměry. Descartes řadí konsonance podle toho, jak jednoduše se struna dělí: nejdřív oktáva, potom kvinta a tak dále, a odvozuje rozdělení oktávy na stupnici s čistými tercemi. První anglický překlad (1653) pochází od Williama Brounckera."
+   ]
+  }
+ },
+ {
+  "id": "gradus-suavitatis",
+  "cat": "proposal",
+  "room": "temperaments/#euler",
+  "see": [
+   "euler-lattice",
+   "euler-genus",
+   "limit"
+  ],
+  "l": {
+   "en": [
+    "Degree of agreeableness (Euler)",
+    "In the Tentamen novae theoriae musicae (1739) Euler gave every interval a number, the gradus suavitatis. Write the ratio in lowest terms, take the least common multiple of its two numbers, factor it into primes, and add 1 plus the sum of (p − 1) for each prime factor p counted with its multiplicity. The octave 2:1 gets 2, the fifth 3:2 gets 4, the fourth 4:3 gets 5, the major third 5:4 gets 7 and the minor third 6:5 gets 8. The lower the degree, the more agreeable. The rule orders the consonances as musicians hear them."
+   ],
+   "de": [
+    "Grad der Annehmlichkeit (Euler)",
+    "Im Tentamen novae theoriae musicae (1739) gab Euler jedem Intervall eine Zahl, den gradus suavitatis. Man schreibt das Verhältnis in kleinsten Zahlen, nimmt das kleinste gemeinsame Vielfache beider Zahlen, zerlegt es in Primfaktoren und addiert 1 plus die Summe aller (p − 1) je Primfaktor p, mit Vielfachheit. Die Oktave 2:1 erhält 2, die Quinte 3:2 erhält 4, die Quarte 4:3 erhält 5, die große Terz 5:4 erhält 7, die kleine Terz 6:5 erhält 8. Je niedriger der Grad, desto angenehmer. Die Regel ordnet die Konsonanzen so, wie Musiker sie hören."
+   ],
+   "fr": [
+    "Degré de suavité (Euler)",
+    "Dans le Tentamen novae theoriae musicae (1739), Euler attribua à chaque intervalle un nombre, le gradus suavitatis. On écrit le rapport en termes minimaux, on prend le plus petit commun multiple des deux nombres, on le décompose en facteurs premiers et on additionne 1 plus la somme des (p − 1) pour chaque facteur premier p, avec multiplicité. L’octave 2:1 reçoit 2, la quinte 3:2 reçoit 4, la quarte 4:3 reçoit 5, la tierce majeure 5:4 reçoit 7, la tierce mineure 6:5 reçoit 8. Plus le degré est bas, plus l’intervalle est agréable. La règle range les consonances comme les musiciens les entendent."
+   ],
+   "cs": [
+    "Stupeň libosti (Euler)",
+    "V Tentamen novae theoriae musicae (1739) přiřadil Euler každému intervalu číslo, gradus suavitatis. Poměr se napíše v základním tvaru, vezme se nejmenší společný násobek obou čísel, rozloží se na prvočinitele a sečte se 1 plus součet všech (p − 1) pro každý prvočinitel p včetně násobnosti. Oktáva 2:1 dostane 2, kvinta 3:2 dostane 4, kvarta 4:3 dostane 5, velká tercie 5:4 dostane 7 a malá tercie 6:5 dostane 8. Čím nižší stupeň, tím příjemnější interval. Pravidlo řadí konsonance tak, jak je slyší hudebníci."
+   ]
+  }
+ },
+ {
+  "id": "euler-genus",
+  "cat": "proposal",
+  "room": "temperaments/#euler",
+  "see": [
+   "gradus-suavitatis",
+   "euler-lattice",
+   "just-intonation"
+  ],
+  "l": {
+   "en": [
+    "Euler’s genus musicum",
+    "Euler called a genus musicum the set of all notes whose ratios to one another are divisors of a single number, the exponent of the genus. If the exponent is 2ᵐ·3ⁿ·5ᵖ, the notes are the points of a three-dimensional lattice of octaves, fifths and thirds. The ordinary diatonic-chromatic keyboard is a part of such a genus, and the exponent’s size tells how hard the music is for the ear to grasp. Euler’s lattice picture of this is the “speculum musicum”, the musical mirror."
+   ],
+   "de": [
+    "Eulers genus musicum",
+    "Euler nannte genus musicum die Menge aller Töne, deren Verhältnisse zueinander Teiler einer einzigen Zahl sind, des Exponenten des Genus. Ist der Exponent 2ᵐ·3ⁿ·5ᵖ, so sind die Töne die Punkte eines dreidimensionalen Gitters aus Oktaven, Quinten und Terzen. Die gewöhnliche diatonisch-chromatische Klaviatur ist ein Teil eines solchen Genus, und die Größe des Exponenten sagt, wie schwer die Musik für das Ohr zu fassen ist. Eulers Gitterbild davon ist der „speculum musicum“, der musikalische Spiegel."
+   ],
+   "fr": [
+    "Le genus musicum d’Euler",
+    "Euler appelait genus musicum l’ensemble des notes dont les rapports mutuels sont des diviseurs d’un même nombre, l’exposant du genre. Si l’exposant est 2ᵐ·3ⁿ·5ᵖ, les notes sont les points d’un réseau à trois dimensions d’octaves, de quintes et de tierces. Le clavier diatonique-chromatique ordinaire est une partie d’un tel genre, et la taille de l’exposant dit combien la musique est difficile à saisir pour l’oreille. L’image en réseau qu’en donne Euler est le « speculum musicum », le miroir musical."
+   ],
+   "cs": [
+    "Eulerův genus musicum",
+    "Euler nazval genus musicum množinu všech tónů, jejichž poměry k sobě jsou děliteli jediného čísla, exponentu rodu. Je-li exponent 2ᵐ·3ⁿ·5ᵖ, jsou tóny body trojrozměrné mříže oktáv, kvint a tercií. Běžná diatonicko-chromatická klaviatura je částí takového rodu a velikost exponentu říká, jak těžko ucho hudbu postihuje. Eulerův mřížový obraz toho je „speculum musicum“, hudební zrcadlo."
+   ]
+  }
+ },
+ {
+  "id": "euler-seventh",
+  "cat": "proposal",
+  "room": "temperaments/#euler",
+  "see": [
+   "harmonic-seventh",
+   "gradus-suavitatis",
+   "limit"
+  ],
+  "l": {
+   "en": [
+    "Euler and the number seven",
+    "In the Conjecture sur la raison de quelques dissonances (1764) Euler asked why dissonances such as the seventh sound acceptable in practice, and suggested that the ear hears them as ratios containing 7: the dominant seventh chord as 4:5:6:7. In Du véritable caractère de la musique moderne (1766) he turned to the tuning systems of modern music and the place of the number 7 in them. The paper was almost unknown to musicians until Blaine and Ferré translated it in 2021."
+   ],
+   "de": [
+    "Euler und die Zahl Sieben",
+    "In der Conjecture sur la raison de quelques dissonances (1764) fragte Euler, warum Dissonanzen wie die Septime in der Praxis erträglich klingen, und vermutete, das Ohr höre sie als Verhältnisse mit der Zahl 7: den Dominantseptakkord als 4:5:6:7. In Du véritable caractère de la musique moderne (1766) wandte er sich den Stimmungssystemen der modernen Musik und dem Platz der Zahl 7 darin zu. Die Schrift war Musikern kaum bekannt, bis Blaine und Ferré sie 2021 übersetzten."
+   ],
+   "fr": [
+    "Euler et le nombre sept",
+    "Dans la Conjecture sur la raison de quelques dissonances (1764), Euler se demande pourquoi des dissonances comme la septième sont acceptables en pratique, et suggère que l’oreille les entend comme des rapports contenant 7 : l’accord de septième de dominante comme 4:5:6:7. Dans Du véritable caractère de la musique moderne (1766), il examine les systèmes d’accord de la musique moderne et la place qu’y tient le nombre 7. Cet écrit était presque inconnu des musiciens jusqu’à sa traduction par Blaine et Ferré en 2021."
+   ],
+   "cs": [
+    "Euler a číslo sedm",
+    "V Conjecture sur la raison de quelques dissonances (1764) se Euler ptá, proč v praxi snášíme disonance jako septima, a domnívá se, že je ucho slyší jako poměry obsahující 7: dominantní septakord jako 4:5:6:7. V Du véritable caractère de la musique moderne (1766) se věnuje ladicím soustavám moderní hudby a místu čísla 7 v nich. Spis byl hudebníkům téměř neznámý, dokud jej Blaine a Ferré roku 2021 nepřeložili."
+   ]
+  }
+ },
+ {
+  "id": "cycle-31",
+  "cat": "proposal",
+  "room": "edo/",
+  "see": [
+   "edo",
+   "quarter-comma",
+   "mercator-comma"
+  ],
+  "l": {
+   "en": [
+    "Huygens’ cycle of 31",
+    "In the Novus cyclus harmonicus (1691) Christiaan Huygens divided the octave into 31 equal steps and showed, with logarithms, that this is almost exactly quarter-comma meantone: the fifth is 696.77 c, the major third 387.10 c. The system gives a different note for G♯ and A♭, so it has the enharmonic distinctions the 12-note keyboard hides. Fokker and others revived it in the 20th century, and organs with 31 keys per octave were built."
+   ],
+   "de": [
+    "Huygens’ 31er-Zyklus",
+    "Im Novus cyclus harmonicus (1691) teilte Christiaan Huygens die Oktave in 31 gleiche Stufen und zeigte mit Logarithmen, dass dies fast genau die Viertelkomma-Mitteltönigkeit ist: Die Quinte misst 696,77 c, die große Terz 387,10 c. Das System unterscheidet gis und as, hat also die enharmonischen Unterschiede, die die 12-tönige Klaviatur verbirgt. Fokker und andere belebten es im 20. Jahrhundert wieder, und es wurden Orgeln mit 31 Tasten je Oktave gebaut."
+   ],
+   "fr": [
+    "Le cycle de 31 de Huygens",
+    "Dans le Novus cyclus harmonicus (1691), Christiaan Huygens divisa l’octave en 31 degrés égaux et montra, par les logarithmes, qu’on obtient presque exactement le tempérament mésotonique au quart de comma : la quinte vaut 696,77 c, la tierce majeure 387,10 c. Le système distingue sol♯ et la♭, il a donc les distinctions enharmoniques que le clavier à 12 notes cache. Fokker et d’autres l’ont ressuscité au XXe siècle, et des orgues à 31 touches par octave ont été construits."
+   ],
+   "cs": [
+    "Huygensův cyklus 31",
+    "V Novus cyclus harmonicus (1691) rozdělil Christiaan Huygens oktávu na 31 stejných stupňů a pomocí logaritmů ukázal, že jde téměř přesně o čtvrtkomovou středotónovou temperaturu: kvinta má 696,77 c, velká tercie 387,10 c. Soustava rozlišuje gis a as, má tedy enharmonické rozdíly, které dvanáctitónová klaviatura skrývá. Fokker a jiní ji ve 20. století oživili a vznikly varhany s 31 klávesami na oktávu."
+   ]
+  }
+ },
+ {
+  "id": "merides",
+  "cat": "proposal",
+  "room": "edo/",
+  "see": [
+   "cent",
+   "edo",
+   "cycle-31"
+  ],
+  "l": {
+   "en": [
+    "Sauveur’s mérides",
+    "Before the cent, Joseph Sauveur (1701) proposed a unit for comparing intervals: the octave is divided into 43 mérides, each into 7 éptamérides, each into 10 décamérides, so the octave has 3010 decimal units (log₁₀2 = 0.30103). This made it possible to compare any two tunings by simple subtraction of whole numbers. The cent (Ellis, 1885) replaced it with 1200 units, which fit the twelve-tone division better."
+   ],
+   "de": [
+    "Sauveurs Mérides",
+    "Vor dem Cent schlug Joseph Sauveur (1701) eine Einheit zum Vergleich der Intervalle vor: Die Oktave wird in 43 Mérides geteilt, jede in 7 Éptamérides, jede in 10 Décamérides, so dass die Oktave 3010 Dezimaleinheiten hat (log₁₀2 = 0,30103). So ließen sich zwei beliebige Stimmungen durch einfaches Subtrahieren ganzer Zahlen vergleichen. Das Cent (Ellis, 1885) ersetzte es mit 1200 Einheiten, die zur Zwölfteilung besser passen."
+   ],
+   "fr": [
+    "Les mérides de Sauveur",
+    "Avant le cent, Joseph Sauveur (1701) proposa une unité pour comparer les intervalles : l’octave est divisée en 43 mérides, chacune en 7 éptamérides, chacune en 10 décamérides, soit 3010 unités décimales à l’octave (log₁₀2 = 0,30103). On pouvait ainsi comparer deux accords quelconques par simple soustraction d’entiers. Le cent (Ellis, 1885) l’a remplacé avec 1200 unités, mieux adaptées à la division en douze."
+   ],
+   "cs": [
+    "Sauveurovy mérides",
+    "Před centem navrhl Joseph Sauveur (1701) jednotku pro srovnávání intervalů: oktáva se dělí na 43 mérides, každá na 7 éptamérides, každá na 10 décamérides, takže oktáva má 3010 desetinných jednotek (log₁₀2 = 0,30103). Dvě libovolná ladění se tak daly srovnat prostým odčítáním celých čísel. Cent (Ellis, 1885) jej nahradil 1200 jednotkami, které lépe sedí k dělení na dvanáct."
+   ]
+  }
  }
 ];

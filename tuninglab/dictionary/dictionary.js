@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const {t, h, $} = window.LAB;
-  const G = window.GLOSSARY, CATS = [['measure', 'Measuring and sound'], ['ivl', 'Commas and small intervals'], ['sys', 'Tuning systems'], ['theory', 'Theory and history'], ['instr', 'Instruments']];
+  const G = window.GLOSSARY, CATS = [['measure', 'Measuring and sound'], ['ivl', 'Commas and small intervals'], ['sys', 'Tuning systems'], ['theory', 'Theory and history'], ['greek', 'Greek theory'], ['proposal', 'Proposals and treatises'], ['instr', 'Instruments']];
   let cat = 'all', q = '';
   const open = new Set();
   const L = () => (window.LAB.lang in G[0].l ? window.LAB.lang : 'en');
