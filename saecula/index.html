@@ -182,7 +182,7 @@ function loadTR(l,cb){
   if(l==='en'){TR={};done();return;}
   const reg=(window.SAECULA_I18N=window.SAECULA_I18N||{});
   if(reg[l]){TR=reg[l];done();return;}
-  const sc=document.createElement('script'); sc.src='i18n/'+l+'.js?v=6';
+  const sc=document.createElement('script'); sc.src='i18n/'+l+'.js?v=7';
   sc.onload=()=>{if(tok===trTok)TR=reg[l]||{};done();}; sc.onerror=()=>{if(tok===trTok)TR={};done();};
   document.head.appendChild(sc);
 }
