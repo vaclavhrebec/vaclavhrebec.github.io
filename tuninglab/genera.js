@@ -194,22 +194,23 @@
   const hz = c => 110 * Math.pow(2, c / 1200);
   function sysDraw() {
     const cs = sysCents(), nm = sysNames(), dia = classify(S.c) === 'dia' && Math.abs(S.c[2] - lg(9 / 8)) < 40;
-    const SW = 1000, L = 40, R = 900, Yl = 60, top = SYS === 'lps' ? 1700 : 2400, x = c => L + (R - L) * c / 2400;
-    const s = svg('svg', { viewBox: `0 0 ${SW} 250`, role: 'group', 'aria-label': t('The Greater Perfect System') });
+    /* vertical: the proslambanomenos at the bottom, the highest note at the top; bands on the left, note names on the right */
+    const SW = 520, AX = 150, K = .36, top = SYS === 'lps' ? 1700 : 2400, PAD = 28, H = Math.round(2 * PAD + K * top), y = c => PAD + K * (top - c);
+    const s = svg('svg', { viewBox: `0 0 ${SW} ${H}`, role: 'group', 'aria-label': t('The Greater Perfect System') });
     /* brackets for the tetrachords */
     const tets = SYS === 'lps' ? [[1, 4, 'hypaton'], [4, 7, 'meson'], [7, 10, 'synemmenon']] : [[1, 4, 'hypaton'], [4, 7, 'meson'], [8, 11, 'diezeugmenon'], [11, 14, 'hyperbolaion']];
     tets.forEach(([a, b, n], i) => {
-      const xa = x(cs[a]), xb = x(cs[b]);
-      s.append(svg('rect', { x: xa, y: Yl - 34, width: xb - xa, height: 22, rx: 4, fill: i % 2 ? 'var(--blue)' : 'var(--accent)', 'fill-opacity': .16 }));
-      const tx = svg('text', { x: (xa + xb) / 2, y: Yl - 18, 'text-anchor': 'middle', 'font-size': 14, 'font-style': 'italic', fill: 'var(--fg)' }); tx.textContent = n; s.append(tx);
+      const ya = y(cs[b]), yb = y(cs[a]), bx = AX - 64, bw = 40, cy = (ya + yb) / 2, cx = bx + bw / 2 + 5;
+      s.append(svg('rect', { x: bx, y: ya, width: bw, height: yb - ya, rx: 4, fill: i % 2 ? 'var(--blue)' : 'var(--accent)', 'fill-opacity': .16 }));
+      const tx = svg('text', { x: cx, y: cy, 'text-anchor': 'middle', 'font-size': 14, 'font-style': 'italic', fill: 'var(--fg)', transform: `rotate(-90 ${cx} ${cy})` }); tx.textContent = n; s.append(tx);
     });
-    s.append(svg('line', { x1: L, x2: x(top), y1: Yl, y2: Yl, stroke: 'var(--line-strong)', 'stroke-width': 2 }));
+    s.append(svg('line', { x1: AX, x2: AX, y1: y(0), y2: y(top), stroke: 'var(--line-strong)', 'stroke-width': 2 }));
     cs.forEach((c, i) => {
-      const fixed = SYS === 'lps' ? [0, 1, 4, 7, 10].includes(i) : [0, 1, 4, 7, 8, 11, 14].includes(i);
+      const fixed = SYS === 'lps' ? [0, 1, 4, 7, 10].includes(i) : [0, 1, 4, 7, 8, 11, 14].includes(i), yc = y(c);
       const g = svg('g', { 'data-i': i, style: 'cursor:pointer', role: 'button', tabindex: 0, 'aria-label': nm[i] });
-      g.append(svg('rect', { x: x(c) - 9, y: Yl - 12, width: 18, height: 260, fill: 'transparent' }));
-      g.append(svg('circle', { cx: x(c), cy: Yl, r: fixed ? 7 : 5.5, fill: fixed ? 'var(--fg)' : 'var(--accent)' }));
-      const tx = svg('text', { x: x(c) + 4, y: Yl + 18, 'font-size': 13, fill: 'var(--fg)', transform: `rotate(62 ${x(c) + 4} ${Yl + 18})` });
+      g.append(svg('rect', { x: AX - 9, y: yc - 9, width: SW - AX + 9, height: 18, fill: 'transparent' }));
+      g.append(svg('circle', { cx: AX, cy: yc, r: fixed ? 7 : 5.5, fill: fixed ? 'var(--fg)' : 'var(--accent)' }));
+      const tx = svg('text', { x: AX + 16, y: yc + 4.5, 'font-size': 13, fill: 'var(--fg)' });
       tx.textContent = (dia ? (SYS === 'lps' ? DIAL : DIA)[i] + ' · ' : '') + nm[i]; g.append(tx);
       const play = () => { stop(); tone(hz(c), { dur: 1.3, timbre: tim(), vol: vol() }); hiSys(i); timers.push(setTimeout(() => hiSys(-1), 900)); $('#sysOut').textContent = nm[i] + ' · ' + c.toFixed(1) + ' c · ' + hz(c).toFixed(2) + ' Hz'; };
       g.addEventListener('click', play); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
