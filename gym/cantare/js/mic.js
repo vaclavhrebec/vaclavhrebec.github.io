@@ -25,7 +25,7 @@ export function createMic(getCtx) {
   const m = {
     on: false, busy: false, stream: null, nodes: [], notch: [], raf: 0,
     /* set by the app */
-    opt: { flex: true, phones: false, a4: 440 },
+    opt: { flex: true, phones: false, a4: 440, dipMs: 30 }, /* dipMs: how long a dip in loudness must last to mark a fresh attack */
     organ: null,        /* () => { cur: [Hz], prev: [Hz], prevAge } — the organ notes the microphone may be hearing */
     onFrame: null,      /* (hit|null, rms) for the tuner and the dot */
     onRaw: null,        /* (now, midi|null, q, rms, onset) every frame, for writing out the singing */
@@ -130,7 +130,7 @@ export function createMic(getCtx) {
     m.peak = Math.max(rms, m.peak * Math.pow(.5, Math.max(0, dt) / 700));
     /* a fresh attack: the voice dips under a quarter of its loudness for 30 ms or more, then comes back */
     if (rms < .25 * m.peak) { if (m.lowT === null) m.lowT = t; }
-    else if (rms > .5 * m.peak) { if (m.lowT !== null && t - m.lowT >= 30) m.onset = true; m.lowT = null; }
+    else if (rms > .5 * m.peak) { if (m.lowT !== null && t - m.lowT >= (m.opt.dipMs || 30)) m.onset = true; m.lowT = null; }
     if (mm !== null && rms < .15 * m.peak) mm = null;
     const H = m.hist;
     H.push({ t, m: mm, q });

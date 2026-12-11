@@ -1795,7 +1795,7 @@ function askNewMelody() {
         el('button', { type: 'button', class: 'chip primary', onclick: go }, tr('Start writing')))));
   pop.hidden = false; setTimeout(() => name.focus(), 30);
 }
-/* Sing a chant: the microphone writes it down as plainchant (singin.js); it is kept among your melodies */
+/* Sing a melody: the microphone writes it down as plainchant, or measured to a tactus (singin.js); it is kept among your melodies */
 function singIn(title = '') {
   if (S.playing) stopPlayback();
   if (mic.on) micToggle();
@@ -1805,9 +1805,28 @@ function singIn(title = '') {
       const p = pieceFrom(it, []), w = Math.max(20, ($('#clefPop').clientWidth - 40) / 12);
       return engraveSystems(p, [0], w, { names: false, count: false }).map(s => systemSVG(s, 12)).join('');
     },
-    play: it => {
+    click: (at, strong) => snd.click(at, strong),
+    cal: () => prefs.micCal,
+    play: (it, o = {}) => {
       const p = pieceFrom(it, []), ctx = snd.ensure(); let at = ctx.currentTime + .1;
       let syl = '';
+      if (it.n != null) { /* measured: the notes at their written lengths, the tempo being the one sung to */
+        const sm = 60 / (o.tempo || prefs.tempo) / 2; /* seconds per minim */
+        const ev = [];
+        p.voices[0].notes.forEach(n => {
+          if (!n.rest && n.tie && ev.length && !ev.at(-1).rest) { ev.at(-1).len += n.len; return; }
+          ev.push({ n, len: n.len, rest: !!n.rest });
+        });
+        ev.forEach(e => {
+          const dur = e.len * sm;
+          if (!e.rest) {
+            const tied = !e.n.text && !!syl; if (e.n.text) syl = e.n.text;
+            playNote({ timbre: prefs.timbre, midi: midiOf(e.n, p.bflat, 0), a4: prefs.a4, at, dur: dur * .96, text: syl || 'a', tied, legato: true, value: e.len });
+          }
+          at += dur;
+        });
+        return;
+      }
       p.voices[0].notes.forEach(n => {
         if (n.rest) return;
         const tied = !n.text && !!syl; if (n.text) syl = n.text;
