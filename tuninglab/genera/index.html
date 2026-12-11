@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 Václav Hřebec.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greek genera and tetrachords · Tuning Lab</title>
+<meta name="description" content="Hear the diatonic, chromatic and enharmonic genera of Greek music theory: the tetrachords of Archytas, Aristoxenus, Eratosthenes, Didymus and Ptolemy, the Greater Perfect System and the octave species, to play and to change.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Václav Hřebec">
+<meta property="og:url" content="https://vaclavhrebec.ch/tuninglab/genera/">
+<meta property="og:title" content="Greek genera and tetrachords · Tuning Lab">
+<meta property="og:description" content="The tetrachords of Archytas, Aristoxenus and Ptolemy, to hear and to change.">
+<meta property="og:image" content="https://vaclavhrebec.ch/og/tuning.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 27 16 16 29 5 16Z' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lab.css">
+<style>
+  #tc svg, #sys svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #sys { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #sys svg { min-width: 760px; touch-action: pan-x; }
+  #genT tbody tr { cursor: pointer; }
+  #genT tbody tr.sel { background: var(--soft); }
+  #genT td.g { text-align: left; font-style: italic; }
+  .quiz { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .score { font: 600 .9rem var(--sans); color: var(--muted); }
+  .cur { font: italic 1.08rem var(--serif); margin: .2rem 0 .6rem; }
+</style>
+</head>
+<body data-room="genera" data-title="Greek genera and tetrachords">
+<div class="wrap">
+  <div data-top></div>
+  <header class="site">
+    <p class="kicker" data-t="Tuning Lab · Room VII">Tuning Lab · Room VII</p>
+    <h1 data-t="Greek genera and tetrachords">Greek genera and tetrachords</h1>
+    <p class="lede" data-h="grLede">Greek theory built its scales from fourths. Two notes of each fourth stood fixed; the two inside could move, and where they stood made the genus: diatonic, chromatic or enharmonic. Hear the divisions of Archytas, Aristoxenus, Eratosthenes, Didymus and Ptolemy, move the notes yourself, and walk through the Greater Perfect System.</p>
+  </header>
+  <div class="staff" aria-hidden="true"></div>
+
+  <section>
+    <h2 data-t="The tetrachord">The tetrachord</h2>
+    <p class="prose" data-h="gr1">A tetrachord spans a pure fourth (4:3). Its outer notes, <i>hypate</i> below and <i>mese</i> above, are fixed; the inner ones, <i>parhypate</i> and <i>lichanos</i>, move. With the lichanos high, the fourth falls into two tones and a semitone: the diatonic. Lower it, and the two small steps at the bottom crowd together into a <i>pyknon</i>, a dense cluster: the chromatic, with a minor third on top, and the enharmonic, with two quarter tones under a major third. Drag the two red notes; while you drag, the moving note sounds against the hypate.</p>
+    <div class="panel">
+      <p class="cur" id="tcName"></p>
+      <div id="tc"></div>
+      <p id="tcOut" class="note num" aria-live="polite"></p>
+      <div class="row" style="align-items:center">
+        <button type="button" class="btn primary" id="tcDown" data-t="Play down">Play down</button>
+        <button type="button" class="btn" id="tcUp" data-t="Play up">Play up</button>
+        <button type="button" class="btn" id="tcBoth" data-t="Down, then up">Down, then up</button>
+        <label class="fld"><span data-t="Sound">Sound</span><select id="tim"><option value="harpsichord" data-t="Kithara (plucked)">Kithara (plucked)</option><option value="regal" data-t="Aulos (reed)">Aulos (reed)</option><option value="voice" data-t="Voice">Voice</option><option value="organ" data-t="Organ">Organ</option></select></label>
+        <label class="fld"><span data-t="Speed">Speed</span><select id="spd"><option value="0.9" data-t="slow">slow</option><option value="0.6" selected data-t="medium">medium</option><option value="0.4" data-t="quick">quick</option></select></label>
+      </div>
+      <div class="pg" id="tcPre" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="The divisions of the theorists">The divisions of the theorists</h2>
+    <p class="prose" data-h="gr2">Ptolemy’s <i>Harmonics</i> (c. 150) preserves the divisions of Archytas, Eratosthenes and Didymus next to his own; all of them are ratios of whole numbers. Aristoxenus (c. 330 BC) refused ratios: he measured by ear in twelfths of a tone, so that his fourth has 30 parts (here they are scaled to the pure fourth; the difference is 2 cents). Boethius passed these tables on to the Middle Ages. Tap a row to load it into the tetrachord above and the system below.</p>
+    <div class="panel scroll"><table id="genT"></table></div>
+  </section>
+
+  <section>
+    <h2 data-t="The Greater Perfect System">The Greater Perfect System</h2>
+    <p class="prose" data-h="gr3">Two octaves made of four tetrachords: <i>hypaton</i> and <i>meson</i> joined at a shared note, a tone of disjunction at the mese, then <i>diezeugmenon</i> and <i>hyperbolaion</i>, and an added note at the bottom, the <i>proslambanomenos</i>. The Lesser Perfect System instead joins a fifth tetrachord, <i>synemmenon</i>, straight onto the mese, which gives the B♭ of later theory. Tap any note to hear it; every tetrachord takes the genus chosen above.</p>
+    <div class="panel">
+      <div class="row" style="align-items:center;margin-bottom:10px">
+        <div class="seg" role="group" data-ta="System"><button type="button" data-sys="gps" aria-pressed="true" data-t="Greater (two octaves)">Greater (two octaves)</button><button type="button" data-sys="lps" aria-pressed="false" data-t="Lesser (with synemmenon)">Lesser (with synemmenon)</button></div>
+        <button type="button" class="btn primary" id="sysUp" data-t="Play up">Play up</button>
+        <button type="button" class="btn" id="sysDown" data-t="Play down">Play down</button>
+      </div>
+      <div id="sys"></div>
+      <p class="note" id="sysOut" aria-live="polite"></p>
+      <h3 data-t="The octave species">The octave species</h3>
+      <p class="note" data-h="gr4">Seven octaves can be cut out of the system, each starting on a different note and so placing its semitones (or its pyknon) differently. Later theorists named them after the harmoniai; the names were reused, with other meanings, for the medieval church modes.</p>
+      <div class="pg" id="species"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="Which genus?">Which genus?</h2>
+    <p class="prose" data-h="gr5">A tetrachord sounds, down and then up. Is it diatonic, chromatic or enharmonic? Listen for the top step: a whole tone, a minor third or a major third.</p>
+    <div class="panel">
+      <div class="row" style="align-items:center">
+        <button type="button" class="btn primary" id="qNew" data-t="New tetrachord">New tetrachord</button>
+        <button type="button" class="btn" id="qAgain" data-t="Sound again">Sound again</button>
+        <span class="score num" id="qScore"></span>
+      </div>
+      <div class="quiz" id="qBtns"></div>
+      <p id="qFb" class="note" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="prose">
+    <h2 data-t="From Greece to Vicentino">From Greece to Vicentino</h2>
+    <p data-h="gr6">The Middle Ages kept the diatonic and read about the other two genera in Boethius. In 1555 Nicola Vicentino set out to revive the chromatic and the enharmonic in <i>L’antica musica ridotta alla moderna prattica</i>, and had keyboards built for them with 31 keys to the octave: play them in <a href="../clavemusicum/" data-keeplang>Room V</a> and <a href="../arciorgano/" data-keeplang>Room VI</a>. His tuning is almost the same as an equal division of the octave into 31 parts, the subject of <a href="../edo/" data-keeplang>Room VIII</a>. The treatises themselves are gathered in <a href="../../concordantia/">Concordantia</a>.</p>
+  </section>
+
+  <footer>© 2026 Václav Hřebec · <a href="../" data-keeplang data-t="Tuning Lab">Tuning Lab</a></footer>
+</div>
+<script src="../l10n.js"></script>
+<script src="../lab.js"></script>
+<script src="../genera.js"></script>
+<script src="../../gym/feedback.js" data-topic="Tuning Lab" defer></script>
+<script src="../../lang/help.js" data-help="tuning" defer></script>
+<script data-goatcounter="https://vaclavhrebec.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

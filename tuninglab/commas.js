@@ -28,17 +28,17 @@
     s.append(svg('path', { d: `M${L1 - 8} ${y + 14} L${L1} ${y - 4} L${L1 + 8} ${y + 14}Z`, fill: 'var(--fg)' }));
     s.append(svg('path', { d: `M${bx - 12} ${y + 14} L${bx} ${y - 6} L${bx + 12} ${y + 14}Z`, fill: 'var(--accent)' }));
     const lab = svg('text', { x: bx, y: y - 16, 'text-anchor': 'middle', 'font-size': 15, fill: 'var(--fg)' });
-    const fr = frac(MC.ratio); lab.textContent = fr ? fr[0] + ':' + fr[1] : MC.ratio.toFixed(4); s.append(lab);
+    const fr = MC.exact && Math.abs(MC.exact[1] / MC.exact[0] - MC.ratio) < 1e-12 && Number.isInteger(MC.exact[0]) && Number.isInteger(MC.exact[1]) ? [MC.exact[1], MC.exact[0]] : frac(MC.ratio); lab.textContent = fr ? fr[0] + ':' + fr[1] : MC.ratio.toFixed(4); s.append(lab);
     mono.replaceChildren(s);
     const c = -lg(MC.ratio), r = nearestRatio(c);
     $('#monoOut').innerHTML = t('The red part sounds {c} c above the whole string', { c: '<b>' + c.toFixed(2) + '</b>' }) + (fr ? ' (' + t('lengths') + ' ' + fr[0] + ':' + fr[1] + ', ' + t('frequencies') + ' ' + fr[1] + ':' + fr[0] + ')' : '') + ' · ≈ ' + r.a + ':' + r.b + ' ' + fmt(r.dev, 2) + ' c · ' + MC.f0.toFixed(2) + ' Hz → ' + (MC.f0 / MC.ratio).toFixed(2) + ' Hz';
     let dragging = false;
-    const setX = e => { const rc = s.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width * W; MC.ratio = Math.max(.25, Math.min(.98, (x - L0) / (L1 - L0))); };
+    const setX = e => { const rc = s.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width * W; MC.ratio = Math.max(.25, Math.min(.995, (x - L0) / (L1 - L0))); };
     s.addEventListener('pointerdown', e => { dragging = true; s.setPointerCapture(e.pointerId); setX(e); start(); update(); });
     s.addEventListener('pointermove', e => { if (!dragging) return; setX(e); update(); });
     const end = () => { if (!dragging) return; dragging = false; snap(); stopHold(); drawMono(); };
     s.addEventListener('pointerup', end); s.addEventListener('pointercancel', end);
-    s.addEventListener('keydown', e => { const d = e.shiftKey ? .0005 : .005; if (e.key === 'ArrowLeft') { MC.ratio = Math.max(.25, MC.ratio - d); drawMono(); } if (e.key === 'ArrowRight') { MC.ratio = Math.min(.98, MC.ratio + d); drawMono(); } });
+    s.addEventListener('keydown', e => { const d = e.shiftKey ? .0005 : .005; if (e.key === 'ArrowLeft') { MC.ratio = Math.max(.25, MC.ratio - d); drawMono(); } if (e.key === 'ArrowRight') { MC.ratio = Math.min(.995, MC.ratio + d); drawMono(); } });
     function update() { const nb = L0 + (L1 - L0) * MC.ratio; s.querySelector('path:last-of-type').setAttribute('d', `M${nb - 12} ${y + 14} L${nb} ${y - 6} L${nb + 12} ${y + 14}Z`); s.querySelectorAll('line')[s.querySelectorAll('line').length - 2].setAttribute('x2', nb); s.querySelectorAll('line')[s.querySelectorAll('line').length - 1].setAttribute('x1', nb); const f = frac(MC.ratio); lab.setAttribute('x', nb); lab.textContent = f ? f[0] + ':' + f[1] : MC.ratio.toFixed(3); if (MC.hold) MC.hold[1].set(MC.f0 / MC.ratio); }
   }
   /* the bridge snaps to a simple ratio when it is let go within 3 cents of one */
@@ -70,6 +70,20 @@
   function monoPresets() {
     $('#monoPre').replaceChildren(...MONO_PRE.map(([l, r, n]) => h('button', { type: 'button', class: 'btn ghost', style: 'padding:.3rem .6rem;font-size:.84rem', title: t(n), onclick: () => { MC.ratio = r; drawMono(); monoPlay(); } }, l + ' ', h('i', { style: 'font-family:var(--serif)' }, t(n)))));
   }
+
+  /* a ratio typed by hand: 5:4, 5/4, 4:5 (either order), 1.25 */
+  function typedRatio() {
+    const raw = $('#monoRat').value.trim().replace(/\s+/g, ''), out = $('#monoRatOut');
+    let m = raw.match(/^(\d+(?:[.,]\d+)?)[:/](\d+(?:[.,]\d+)?)$/), r = null;
+    if (m) { const a = +m[1].replace(',', '.'), b = +m[2].replace(',', '.'); if (a > 0 && b > 0) r = Math.max(a, b) / Math.min(a, b); }
+    else if (/^\d+(?:[.,]\d+)?$/.test(raw)) { const x = +raw.replace(',', '.'); if (x > 0) r = x >= 1 ? x : 1 / x; }
+    if (!r) { out.textContent = t('Type a ratio such as 5:4 or 81/80.'); out.className = 'note warn'; return; }
+    if (r > 4 || r < 1 / .995) { out.textContent = t('The monochord shows ratios from 1.005 (about 9 cents) up to 4:1 (two octaves).'); out.className = 'note warn'; return; }
+    out.textContent = ''; out.className = 'note';
+    MC.ratio = 1 / r; MC.exact = m ? [Math.max(+m[1].replace(',', '.'), +m[2].replace(',', '.')), Math.min(+m[1].replace(',', '.'), +m[2].replace(',', '.'))] : null; drawMono(); monoPlay();
+  }
+  $('#monoRatGo').onclick = typedRatio;
+  $('#monoRat').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); typedRatio(); } });
 
   /* ================= 2. beats ================= */
   const IVS = [['5th', 'fifth', 3, 2], ['4th', 'fourth', 4, 3], ['M3', 'major third', 5, 4], ['m3', 'minor third', 6, 5], ['M6', 'major sixth', 5, 3], ['m6', 'minor sixth', 8, 5], ['8ve', 'octave', 2, 1], ['h7', 'harmonic seventh', 7, 4]];

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 Václav Hřebec.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equal divisions of the octave · Tuning Lab</title>
+<meta name="description" content="Divide the octave into 5 to 72 equal parts and hear how close each division comes to the pure intervals: 12, 19, 31, 53 and more, with their history from Aristoxenus and Jing Fang to Zhu Zaiyu, Costeley, Huygens, Holder, Bosanquet and Fokker.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Václav Hřebec">
+<meta property="og:url" content="https://vaclavhrebec.ch/tuninglab/edo/">
+<meta property="og:title" content="Equal divisions of the octave · Tuning Lab">
+<meta property="og:description" content="12, 19, 31, 53 and more equal steps to the octave, to play, compare and trace through history.">
+<meta property="og:image" content="https://vaclavhrebec.ch/og/tuning.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 27 16 16 29 5 16Z' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lab.css">
+<style>
+  #plot { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #plot svg { display: block; width: 100%; height: auto; min-width: 680px; }
+  #kb svg { display: block; height: 150px; }
+  #nSl { flex: 1; min-width: 180px; }
+  .big { font: 600 2.4rem/1 var(--serif); }
+  .hist { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .hist article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: .35rem; }
+  .hist .yr { font: 600 .74rem var(--sans); letter-spacing: .1em; color: var(--accent); }
+  .hist h3 { margin: 0; }
+  .hist p { margin: 0; font-size: .92rem; flex: 1; }
+  .hist button { align-self: flex-start; }
+  #ivT td.l { text-align: left; }
+</style>
+</head>
+<body data-room="edo" data-title="Equal divisions of the octave">
+<div class="wrap">
+  <div data-top></div>
+  <header class="site">
+    <p class="kicker" data-t="Tuning Lab · Room VIII">Tuning Lab · Room VIII</p>
+    <h1 data-t="Equal divisions of the octave">Equal divisions of the octave</h1>
+    <p class="lede" data-h="edLede">Cut the octave into equal steps and every key becomes alike – but no number of steps gives pure fifths and pure thirds at once. Choose the number yourself, from 5 to 72, play it, see what it gets right and wrong, and follow the divisions through two and a half thousand years.</p>
+  </header>
+  <div class="staff" aria-hidden="true"></div>
+
+  <section>
+    <h2 data-t="Choose a division">Choose a division</h2>
+    <div class="panel">
+      <div class="row" style="align-items:center">
+        <span class="big num" id="nBig">12</span>
+        <label class="fld" style="flex:1"><span data-t="Steps to the octave">Steps to the octave</span><input type="range" id="nSl" min="5" max="72" step="1" value="12"></label>
+        <label class="fld"><span data-t="or type">or type</span><input type="number" id="nIn" min="2" max="96" value="12" style="width:5.5rem"></label>
+      </div>
+      <div class="pg" id="nPre" style="margin-top:10px"></div>
+      <p class="note num" id="nInfo" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="Play it">Play it</h2>
+    <p class="prose" data-h="ed1">One octave of the division, from C. The keys named with letters are those reached by the division’s own fifth (F C G D A E B, then the sharps and flats on either side); the rest are numbered by step. Tap a key to hear it.</p>
+    <div class="panel">
+      <div class="kbwrap" id="kb"></div>
+      <div class="row" style="align-items:center;margin-top:12px">
+        <button type="button" class="btn" data-play="steps" data-t="All the steps">All the steps</button>
+        <button type="button" class="btn" data-play="major" data-t="Major scale">Major scale</button>
+        <button type="button" class="btn primary" data-play="triad" data-t="Major triad: divided, then pure">Major triad: divided, then pure</button>
+        <button type="button" class="btn" data-play="cad" data-t="Cadence I–IV–V–I">Cadence I–IV–V–I</button>
+        <label class="fld"><span data-t="Sound">Sound</span><select id="tim"><option value="organ" data-t="Organ">Organ</option><option value="harpsichord" data-t="Harpsichord">Harpsichord</option><option value="strings" data-t="Viols">Viols</option><option value="voice" data-t="Voices">Voices</option></select></label>
+      </div>
+      <p class="note" id="playOut" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="How close to pure?">How close to pure?</h2>
+    <p class="prose" data-h="ed2">For each pure interval, the nearest step of the division and how far it lies from pure, in cents. Under 3 cents the difference is hard to hear in a chord; above 15 it beats clearly. Each row plays the divided interval, then the pure one.</p>
+    <div class="panel scroll"><table id="ivT"></table></div>
+    <h3 data-t="Which commas vanish">Which commas vanish</h3>
+    <p class="prose" data-h="ed3">A division “tempers out” a comma when the notes that the comma separates fall on the same step. Where the syntonic comma vanishes, four fifths make a major third, and the division behaves like a meantone; where the diesis vanishes, three major thirds close the octave and G♯ is A♭.</p>
+    <div class="panel scroll"><table id="cmT"></table></div>
+  </section>
+
+  <section>
+    <h2 data-t="All divisions from 5 to 72">All divisions from 5 to 72</h2>
+    <p class="prose" data-h="ed4">The error of the fifth, the major third and the harmonic seventh in every division. The good ones stand out as points where several lines come close to zero at once: 12, 19, 22, 31, 41, 53, 72. Tap a column to choose it.</p>
+    <div class="panel">
+      <div class="pg" id="plotKey"></div>
+      <div id="plot"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="A history of equal division">A history of equal division</h2>
+    <div class="hist" id="hist"></div>
+  </section>
+
+  <section class="prose">
+    <p data-h="ed5">The meantones on the line of <a href="../commas/" data-keeplang>Room III</a> include 19, 31, 43, 50 and 55 equal parts; Vicentino’s 31 keys are in <a href="../clavemusicum/" data-keeplang>Room V</a>; the Greek divisions of the fourth, where the idea of equal parts first appears with Aristoxenus, in <a href="../genera/" data-keeplang>Room VII</a>.</p>
+  </section>
+
+  <footer>© 2026 Václav Hřebec · <a href="../" data-keeplang data-t="Tuning Lab">Tuning Lab</a></footer>
+</div>
+<script src="../l10n.js"></script>
+<script src="../lab.js"></script>
+<script src="../edo.js"></script>
+<script src="../../gym/feedback.js" data-topic="Tuning Lab" defer></script>
+<script src="../../lang/help.js" data-help="tuning" defer></script>
+<script data-goatcounter="https://vaclavhrebec.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
