@@ -1,6 +1,6 @@
 /* Improvising canons: sing the dux, the comites follow; everything is written on staves as you sing. */
 import { pieceFrom, fitClef, clefFor, CLEF_ORDER, readTokens } from '../cantare/js/music.js';
-import { readScoreFile, ACCEPT } from '../cantare/js/scorefile.js';
+import { readAnyFile, ACCEPT_ALL } from '../cantare/js/formats.js';
 import { engraveSystems, systemSVG, glyphIcon } from '../cantare/js/engrave.js';
 import { analyse, rules, nextSteps, MOTION_NAME, INTERVAL_NAME, consonant } from './rules.js';
 import { findPatterns, realise } from './patterns.js';
@@ -694,7 +694,8 @@ function renderPatterns() {
 }
 
 /* ---------- the library of canons (from the Josquin Research Project) ---------- */
-let LIB = null;
+let LIB = null, libV = 0;
+const vOk = n => !libV || (libV === 7 ? n >= 7 && n < 99 : n === libV);
 const EX_AT = { 7: 'at the upper octave', '-7': 'at the lower octave', 4: 'at the upper fifth', '-4': 'at the lower fifth', 3: 'at the upper fourth', '-3': 'at the lower fourth', 2: 'at the upper third', '-2': 'at the lower third', 5: 'at the upper sixth', '-5': 'at the lower sixth' };
 const PRE_T = { u: 0, '5u': 4, '5d': -4, '4u': 3, '4d': -3, '8u': 7, '8d': -7 };
 const nVoices = it => parseInt(it.v, 10) || 99;
@@ -711,20 +712,20 @@ function renderLib() {
   const compI = LIB.findIndex(g => g.sub), comp = LIB[compI] || { sub: [] };
   body.innerHTML = LIB.map((g, gi) => {
     if (g.sub) {
-      const subs = g.sub.map((b, si) => [b, si]).filter(([b]) => words.every(w => ('composed examples ' + VOICES_N[b.v] + ' ' + b.ts.map(t => INTERVAL_NAME(t)).join(' ')).toLowerCase().includes(w)));
+      const subs = g.sub.map((b, si) => [b, si]).filter(([b]) => vOk(b.v) && words.every(w => ('composed examples ' + VOICES_N[b.v] + ' ' + b.ts.map(t => INTERVAL_NAME(t)).join(' ')).toLowerCase().includes(w)));
       if (!subs.length) return '';
       const nt = '<p class="note">Written for practice and not taken from a source. Every note has been checked against the rules of this page: consonances, no parallel fifths or octaves, no tritone leaps. The examples of one canon show different movements of the dux. Written without ledger lines; the playback is set so that the lowest note sounds at 100 Hz.</p>';
       let lastV = 0;
-      return `<details${q ? ' open' : ''}><summary>${escH(g.g)}<small>${subs.length}</small></summary>` + nt + subs.map(([b, si]) => {
+      return `<details${q || libV ? ' open' : ''}><summary>${escH(g.g)}<small>${subs.length}</small></summary>` + nt + subs.map(([b, si]) => {
         const head = b.v !== lastV ? `<h3 class="vh">${VOICES_N[b.v]}</h3>` : ''; lastV = b.v;
         return head + `<details class="sub" data-lazy="${gi}:${si}"${q ? ' open' : ''}><summary><span>${exTypeName(b.ts)}</span><small>${b.items.length}</small></summary><div class="exbody"></div></details>`;
       }).join('') + '</details>';
     }
-    const items = g.items.map((it, ii) => [it, ii]).filter(([it]) => { const h = (it.t + ' ' + it.w + ' ' + it.f.join(' ') + ' ' + it.e).toLowerCase(); return words.every(w => h.includes(w)); })
+    const items = g.items.map((it, ii) => [it, ii]).filter(([it]) => { if (!vOk(nVoices(it))) return false; const h = (it.t + ' ' + it.w + ' ' + it.f.join(' ') + ' ' + it.e).toLowerCase(); return words.every(w => h.includes(w)); })
       .sort((a, b) => nVoices(a[0]) - nVoices(b[0]) || a[1] - b[1]);
     /* the composed two-voice examples at the same interval come first, so you see how to improvise it with two voices */
     const t = groupStep(g.g), cs = t === null ? -1 : comp.sub.findIndex(b => b.v === 2 && b.ts.length === 1 && b.ts[0] === t);
-    const showC = cs >= 0 && words.every(w => ('composed two voices ' + g.g).toLowerCase().includes(w));
+    const showC = cs >= 0 && vOk(2) && words.every(w => ('composed two voices ' + g.g).toLowerCase().includes(w));
     if (!items.length && !showC) return '';
     let lastN = 0;
     return `<details${q ? ' open' : ''}><summary>${escH(g.g)}<small>${items.length + (showC ? comp.sub[cs].items.length : 0)}</small></summary>` +
@@ -773,6 +774,12 @@ $('openLib').onclick = openLib; $('openLib2').onclick = openLib;
 $('libClose').onclick = () => $('lib').close();
 $('lib').addEventListener('click', e => { if (e.target === $('lib')) $('lib').close(); });
 $('libSearch').addEventListener('input', renderLib);
+$('libVoices').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  libV = +b.dataset.v;
+  $('libVoices').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  renderLib(); $('libBody').scrollTop = 0;
+});
 
 /* ---------- the cantus firmus: a chant that plays under (or over, or between) the canon ---------- */
 const cfOn = () => !!(S.cf.on && S.cf.steps.length);
@@ -897,7 +904,9 @@ async function cfImport(file) {
   try {
     if (ext === 'gabc') return setCF(stepsFromGabc(await file.text()), title, false);
     if (ext === 'txt') return setCF(stepsFromNames(await file.text()), title, false);
-    const it = await readScoreFile(file), voices = (it.poly ? it.poly : [{ n: it.n, nm: '' }]).map((v, i) => ({ steps: readTokens(v.n).filter(n => !n.rest).map(n => n.step), name: v.nm || `Voice ${i + 1}` })).filter(v => v.steps.length > 1);
+    const items = await readAnyFile(file), it = items[0];
+    const parts = items.flatMap(x => x.poly ? x.poly : [{ n: x.n, s: x.s, nm: items.length > 1 ? x.title : '' }]);
+    const voices = parts.map((v, i) => ({ steps: v.s || readTokens(v.n).filter(n => !n.rest).map(n => n.step), name: v.nm || `Voice ${i + 1}` })).filter(v => v.steps.length > 1);
     if (!voices.length) throw new Error('empty');
     CFIMPORT = { title: it.title || title, voices };
     $('cfVoice').innerHTML = voices.map((v, i) => `<option value="${i}">${escH(v.name)} (${v.steps.length} notes)</option>`).join('');
@@ -911,7 +920,7 @@ $('cfVol').oninput = e => { S.cf.vol = +e.target.value; $('cfVolN').textContent 
 $('cfUp').onclick = () => { S.cf.oct = Math.min(2, S.cf.oct + 1); save(); syncCF(); render(true); };
 $('cfDown').onclick = () => { S.cf.oct = Math.max(-2, S.cf.oct - 1); save(); syncCF(); render(true); };
 $('cfSearch').oninput = cfSearch;
-$('cfFile').accept = ACCEPT + ',.gabc,.txt';
+$('cfFile').accept = ACCEPT_ALL;
 $('cfFile').onchange = e => { if (e.target.files[0]) cfImport(e.target.files[0]); e.target.value = ''; };
 $('cfVoice').onchange = () => {};
 $('cfUseVoice').onclick = () => { if (CFIMPORT) { const v = CFIMPORT.voices[+$('cfVoice').value]; setCF(v.steps, CFIMPORT.title + ' (' + v.name + ')', false); $('cfVoiceRow').hidden = true; } };

@@ -1,4 +1,4 @@
-import { readScoreFile, toMusicXML, ACCEPT } from './scorefile.js';
+import * as fmt from './formats.js';
 import { readTokens, pieceFrom, stamp, lengthOf, gridOf, regionAt, CLEFS, CLEF_ORDER, CLEF_PALETTE, clefFor, fitClef, midiOf, hz, slug, stepName, VALUE_NAME } from './music.js';
 import { engraveSystems, buildColumns, systemSVG, styleOf, glyphIcon, setFont, headWidth, clefAt, setSpacing } from './engrave.js';
 import * as snd from './audio.js';
@@ -139,7 +139,7 @@ function applyTheme() {
 /* ------------------------------------------------------------------ library */
 let uid = 100000;
 const jrpCache = {};
-const jrpGet = path => (jrpCache[path] ||= fetch(path.startsWith('chant/') ? path : 'jrp/' + path).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete jrpCache[path]; throw e; }));
+const jrpGet = path => (jrpCache[path] ||= fetch(/^(chant|data)\//.test(path) ? path : 'jrp/' + path).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete jrpCache[path]; throw e; }));
 const dispTitle = it => it.title;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -154,6 +154,7 @@ async function loadLibrary() {
     { group: 'Canons', note: 'Every piece here that contains a canon, sorted by the interval of the answer. Each entry says which voice follows which: use Hide on the following voice and improvise it yourself.', lazy: 'canons.json', count: 216 });
   S.library = lib;
   (function walk(list, trail) { list.forEach(g => { const t = [...trail, g.group]; (g.items || []).forEach(it => { it.id ??= ++uid; S.flat.push({ item: it, trail: t }); }); if (g.subs) walk(g.subs, t); }); })(lib.filter(g => !g.lazy), []);
+  S.local = S.flat.slice(); /* what the search holds from the start; the rest it reads from data/search-all.json */
   S.tagline = tags[Math.floor(Math.random() * tags.length)]; $('#tagline').textContent = tr(S.tagline);
 }
 
@@ -205,57 +206,75 @@ let jrpTitles = null, chantTitles = null;
 const CHANT_KINDS = { in: 'Introits', gr: 'Graduals', al: 'Alleluias', of: 'Offertories', co: 'Communions', tr: 'Tracts', se: 'Sequences', hy: 'Hymns', ky: 'Kyriale: Mass Ordinary', an: 'Antiphons', re: 'Responsories', ca: 'Canticles' };
 
 function renderTree(filter = '') {
-  const q = filter.trim().toLowerCase();
+  const q = plain(filter.trim());
   const tree = $('#tree');
   tree.textContent = '';
+  if (q || vFilter) { renderHits(q); return; }
   const make = (g, trail, first) => {
     const key = [...trail, g.group].join('/');
-    const items = (g.items || []).filter(it => !q || (it.title + ' ' + (it.desc || '')).toLowerCase().includes(q));
+    const items = g.items || [];
     const subs = (g.subs || []).map(s => make(s, [...trail, g.group])).filter(Boolean);
-    if (!items.length && !subs.length && !(g.lazy && !q)) return null;
+    if (!items.length && !subs.length && !g.lazy) return null;
     const d = el('details', { class: trail.length ? 'sub' : '' }, el('summary', {}, tr(g.group), el('small', {}, String(g.count || countIn(g) || ''))));
-    if (first || q || openGroups.has(key)) d.open = true;
+    if (first || openGroups.has(key)) d.open = true;
     d.addEventListener('toggle', () => { if (d.open) { openGroups.add(key); if (g.lazy && !g.loaded) fillLazy(g, trail); } else openGroups.delete(key); });
-    if (g.note && !q) d.append(el('p', { class: 'gnote' }, tr(g.note)));
-    items.forEach(it => d.append(el('button', { class: 'item', 'data-id': it.id, 'aria-current': S.base && S.base.id === it.id ? 'true' : 'false', onclick: async () => { let x = it; if (it.jrp && !it.poly) { try { x = Object.assign(await jrpGet('p/' + it.jrp + '.json'), { id: it.id }); } catch (e) { toast(tr('Could not load that piece (offline?).')); return; } } openItem(x, [...trail, g.group]); if (innerWidth < 1100) closeDrawer('library'); } }, el('b', {}, it.title))));
+    if (g.note) d.append(el('p', { class: 'gnote' }, tr(g.note)));
+    items.forEach(it => d.append(el('button', { class: 'item', 'data-id': it.id, 'aria-current': S.base && S.base.id === it.id ? 'true' : 'false', onclick: () => openEntry(it, [...trail, g.group]) }, el('b', {}, it.title))));
     subs.forEach(x => d.append(x));
     if (g.lazy && !g.loaded) d.append(el('p', { class: 'more' }, g.failed ? tr('Could not load this part of the collection (offline?).') : g.loading || d.open ? tr('Loading…') : tr('Open to load.')));
     return d;
   };
   S.library.forEach((g, i) => { const d = make(g, [], i === 0); if (d) tree.append(d); });
-  /* searching the whole Josquin collection by title and composer */
-  if (q.length >= 3) {
-    if (!jrpTitles) jrpGet('search.json').then(d => { jrpTitles = d; if ($('#search').value.trim().toLowerCase() === q) renderTree(filter); }).catch(() => {});
-    else {
-      const words = q.split(/\s+/);
-      const hits = jrpTitles.filter(([, t, c]) => { const h = (t + ' ' + c).toLowerCase(); return words.every(w => h.includes(w)); }).slice(0, 60);
-      if (hits.length) {
-        const d = el('details', {}, el('summary', {}, tr('Masses, motets and songs, 1420–1540'), el('small', {}, String(hits.length) + (hits.length === 60 ? '+' : ''))));
-        d.open = true;
-        hits.forEach(([id, t, c]) => d.append(el('button', { class: 'item', onclick: async () => {
-          try { const it = await jrpGet('p/' + id + '.json'); it.id ??= ++uid; openItem(it, ['Polyphonic models', c]); if (innerWidth < 1100) closeDrawer('library'); } catch (e) { toast(tr('Could not load that piece (offline?).')); }
-        } }, el('b', {}, t))));
-        tree.append(d);
-      }
-    }
+}
+async function openEntry(it, trail) {
+  let x = it;
+  if (it.jrp && !it.poly) { try { x = Object.assign(await jrpGet('p/' + it.jrp + '.json'), { id: it.id }); } catch (e) { toast(tr('Could not load that piece (offline?).')); return; } }
+  openItem(x, trail); if (innerWidth < 1100) closeDrawer('library');
+}
+
+/* ---------- searching: by words (title, composer, genre; accents do not matter) and by the number of voices,
+   through the whole library: what is carried here, your own melodies, the Josquin collection and the GregoBase chants */
+const plain = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+let vFilter = 0, hitLimit = 100, allIndex = null, indexFailed = false;
+const voicesOf = it => it.poly ? it.poly.length : 1 + (it.st && it.v ? it.st.length : 0);
+const vMatch = n => !vFilter || (vFilter === 7 ? n >= 7 : n === vFilter);
+const trailText = trail => trail.join(' ') + ' ' + trail.map(x => tr(x)).join(' ');
+function renderHits(q) {
+  const tree = $('#tree'), words = q.split(/\s+/).filter(Boolean);
+  if (!allIndex && !indexFailed) jrpGet('data/search-all.json').then(d => { allIndex = d; renderTree($('#search').value); }).catch(() => { indexFailed = true; renderTree($('#search').value); });
+  const hit = (n, h) => vMatch(n) && (!words.length || (h = plain(h), words.every(w => h.includes(w))));
+  const hits = [];
+  mine.forEach(it => { if (hit(voicesOf(it), it.title + ' ' + tr('Your melodies'))) hits.push({ title: it.title, n: voicesOf(it), trail: [tr('Your melodies')], open: () => openEntry(it, [tr('Your melodies')]) }); });
+  (S.local || []).forEach(({ item: it, trail }) => { if (hit(voicesOf(it), it.title + ' ' + trailText(trail) + ' ' + (it.desc || ''))) hits.push({ title: it.title, n: voicesOf(it), trail, open: () => openEntry(it, trail) }); });
+  if (allIndex) {
+    const texts = allIndex.texts || (allIndex.texts = {});
+    const trails = (texts[getLang()] ||= allIndex.groups.map(trailText));
+    allIndex.items.forEach(row => {
+      const [title, n, g, ref, k] = row;
+      if (hit(n, title + ' ' + trails[g])) hits.push({ title, n, trail: allIndex.groups[g], open: () => openIndexed(ref, k, allIndex.groups[g]) });
+    });
   }
-  /* and the Gregorian chants of GregoBase, by title */
-  if (q.length >= 3) {
-    if (!chantTitles) jrpGet('chant/search.json').then(d => { chantTitles = d; if ($('#search').value.trim().toLowerCase() === q) renderTree(filter); }).catch(() => {});
-    else {
-      const words = q.split(/\s+/);
-      const hits = chantTitles.filter(([u, , t]) => { const h = (t + ' ' + CHANT_KINDS[u]).toLowerCase(); return words.every(w => h.includes(w)); }).slice(0, 80);
-      if (hits.length) {
-        const d = el('details', {}, el('summary', {}, tr('Gregorian chant from GregoBase'), el('small', {}, String(hits.length) + (hits.length === 80 ? '+' : ''))));
-        d.open = true;
-        hits.forEach(([u, k, t]) => d.append(el('button', { class: 'item', onclick: async () => {
-          try { const it = (await jrpGet('chant/' + u + '.json')).items[k]; it.id ??= ++uid; openItem(it, ['Cantus planus', CHANT_KINDS[u]]); if (innerWidth < 1100) closeDrawer('library'); } catch (e) { toast(tr('Could not load that piece (offline?).')); }
-        } }, el('b', {}, t), el('small', { class: 'hitkind' }, CHANT_KINDS[u]))));
-        tree.append(d);
-      }
-    }
-  }
-  if (!tree.children.length) tree.append(el('p', { class: 'more' }, tr('Nothing found.')));
+  tree.append(el('p', { class: 'more hitcount' }, !allIndex && !indexFailed ? tr('Loading…') : hits.length + ' ' + tr('found')));
+  if (indexFailed) tree.append(el('p', { class: 'more' }, tr('Could not load this part of the collection (offline?).')));
+  hits.slice(0, hitLimit).forEach(h => tree.append(el('button', { class: 'item', onclick: h.open }, el('b', {}, h.title),
+    el('small', { class: 'hitkind' }, h.n + ' ' + tr(h.n === 1 ? 'voice' : 'voices') + ' · ' + tr(h.trail.at(-1) || '')))));
+  if (hits.length > hitLimit) tree.append(el('button', { class: 'chip showmore', onclick: () => { const y = tree.scrollTop; hitLimit += 200; renderTree($('#search').value); tree.scrollTop = y; } }, tr('Show more')));
+  if (allIndex && !hits.length) tree.append(el('p', { class: 'more' }, tr('Nothing found.')));
+}
+/* a piece named by the index: by its number in the Josquin collection, or by its place in one of the lists */
+const itemsOf = node => [...(node.items || []), ...(node.subs || []).flatMap(itemsOf)];
+async function openIndexed(ref, k, trail) {
+  try {
+    let it = k === undefined ? await jrpGet('p/' + ref + '.json') : itemsOf(await jrpGet(ref))[k];
+    if (it.jrp && !it.poly) it = await jrpGet('p/' + it.jrp + '.json');
+    it.id ??= ++uid;
+    openItem(it, trail); if (innerWidth < 1100) closeDrawer('library');
+  } catch (e) { toast(tr('Could not load that piece (offline?).')); }
+}
+function buildVoiceFilter() {
+  const box = $('#vfilter');
+  box.replaceChildren(el('span', {}, tr('Voices')), ...[0, 1, 2, 3, 4, 5, 6, 7].map(n => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(vFilter === n),
+    onclick: () => { vFilter = vFilter === n ? 0 : n; hitLimit = 100; buildVoiceFilter(); renderTree($('#search').value); $('#tree').scrollTop = 0; } }, n === 0 ? tr('All') : n === 7 ? '7+' : String(n))));
 }
 
 /* ------------------------------------------------------------------ opening a piece */
@@ -2063,7 +2082,7 @@ $('#openLib').addEventListener('click', () => toggleDrawer('library'));
 
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeDrawer(b.dataset.close)));
 $('#toggleTheme').addEventListener('click', () => { prefs.theme = prefs.theme === 'dark' ? 'light' : 'dark'; savePrefs(); applyTheme(); if (S.base) buildStudio(); });
-$('#search').addEventListener('input', e => renderTree(e.target.value));
+$('#search').addEventListener('input', e => { hitLimit = 100; renderTree(e.target.value); });
 
 /* ------------------------------------------------------------------ microphone, singing and recording */
 const mic = createMic(() => snd.ensure());
@@ -2335,24 +2354,118 @@ function exportPDF() {
   addEventListener('afterprint', done);
   setTimeout(() => { window.print(); if (!('onafterprint' in window)) setTimeout(done, 1000); }, 60);
 }
-/* Save: a PDF of the score, or MusicXML for MuseScore and the other notation programs */
-function exportXML() {
+/* ---------------------------------------------------------------- export, in every format */
+function download(name, data, type = 'application/octet-stream') {
+  const a = el('a', { href: URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type })), download: name });
+  document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+/* the score as one picture, black on white with the red lines, whatever the theme of the page */
+function scoreSVG(only, page = 0, pages = 1) {
+  const p = S.piece, zoom = 12, pageW = 900, pad = 32;
+  const systems = engraveSystems(p, p.voices.map((_, i) => i), pageW / zoom, { clefs: S.clefs, state: S.voice, shift: S.shift, names: prefs.names, t: T });
+  let y = page ? 24 : 74, w = pageW;
+  const body = (only ? only.map(i => systems[i]) : systems).map(sys => {
+    const g = systemSVG(sys, zoom).replace('<svg ', `<svg x="${pad}" y="${Math.round(y)}" overflow="visible" `);
+    y += sys.h * zoom + (sys.staves.length > 1 ? 4.8 * zoom : 14); w = Math.max(w, sys.w * zoom);
+    return g;
+  }).join('');
+  const last = page === pages - 1;
+  const W = Math.ceil(w + 2 * pad), H = Math.ceil(y + (last && p.credit ? 56 : 36));
+  const css = '.staffline{stroke:#ef4b59;stroke-width:.085;fill:none}.staffline.dim{opacity:.35}.fill{fill:currentColor}.hollow{fill:none;stroke:currentColor;stroke-width:.17}.stroke{fill:none;stroke:currentColor;stroke-width:.14}.stroke.thick{stroke-width:.28}.lyric{font:1.12px Georgia,serif;fill:currentColor}.lyric-line{stroke:currentColor;stroke-width:.075;fill:none}.vname{font:italic 1.1px Georgia,serif;fill:#666}.vinit{font:4.2px Georgia,serif;fill:#ff5160}.clefnum{font:.9px Georgia,serif;fill:currentColor}.brevenum{font:italic 1.05px Georgia,serif;fill:currentColor;opacity:.7}.msign-num{font-family:Georgia,serif;font-weight:600}.hidden-note{font:italic 1.2px Georgia,serif;fill:#666}.hit{fill:transparent;stroke:none}';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" color="#1a120b"><style>${css}</style><rect width="100%" height="100%" fill="#fff"/>` +
+    (page ? '' : `<text x="${pad}" y="44" font-family="Georgia,serif" font-size="26" fill="#1a120b">${esc(p.title)}</text>`) + body +
+    (last && p.credit ? `<text x="${pad}" y="${H - 34}" font-family="Georgia,serif" font-size="9" fill="#555">${esc(p.credit.slice(0, 220))}</text>` : '') +
+    `<text x="${pad}" y="${H - 16}" font-family="sans-serif" font-size="9" fill="#888">Cantare super librum · vaclavhrebec.ch/gym/cantare</text></svg>`;
+  return { svg, W, H, heights: systems.map(sys => sys.h * zoom + (sys.staves.length > 1 ? 4.8 * zoom : 14)) };
+}
+/* a long piece gives several pictures, so that each stays sharp: returns [blob, …] */
+async function scorePNGs() {
+  const { heights } = scoreSVG();
+  const pages = [[]]; let h = 74;
+  heights.forEach((x, i) => { if (h + x > 1300 && pages.at(-1).length) { pages.push([]); h = 24; } pages.at(-1).push(i); h += x; });
+  const out = [];
+  for (let k = 0; k < pages.length; k++) out.push(await rasterise(scoreSVG(pages[k], k, pages.length)));
+  return out;
+}
+function rasterise({ svg, W, H }) {
+  return new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    img.onload = () => {
+      const k = Math.min(2, Math.sqrt(16e6 / (W * H)));
+      const c = el('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => (b ? ok(b) : no(new Error('png'))), 'image/png');
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error('png')); };
+    img.src = url;
+  });
+}
+const soundOpts = () => ({ tempo: prefs.tempo, a4: prefs.a4, state: S.voice });
+/* [extension, label, what it is for, maker, only for one voice] */
+const FORMATS = [
+  ['Scores and pictures', [
+    ['pdf', 'PDF', 'A4 pages'],
+    ['svg', 'SVG', 'vector picture', () => scoreSVG().svg],
+    ['png', 'PNG', 'pictures, page by page', () => scorePNGs()]]],
+  ['Notation programs and research', [
+    ['musicxml', 'MusicXML', 'MuseScore, Sibelius, Finale, Dorico', m => fmt.toMusicXML(m)],
+    ['mxl', 'MXL', 'compressed MusicXML', m => fmt.toMXL(m)],
+    ['mei', 'MEI', 'Music Encoding Initiative', m => fmt.toMEI(m)],
+    ['ly', 'LilyPond', 'engraving', m => fmt.toLilyPond(m)],
+    ['abc', 'ABC', 'plain text notation', m => fmt.toABC(m)],
+    ['krn', 'Humdrum **kern', 'analysis', m => fmt.toKern(m)]]],
+  ['Chant', [
+    ['gabc', 'GABC', 'Gregorio', m => fmt.toGABC(m), true],
+    ['volpiano', 'Volpiano', 'chant databases', m => fmt.toVolpiano(m), true]]],
+  ['Sound', [
+    ['mid', 'MIDI', 'sequencers', m => fmt.toMIDI(m, prefs.tempo)],
+    ['wav', 'WAV', 'audio, organ tone; muted voices left out', m => fmt.toWAV(m, soundOpts())]]],
+  ['Data', [
+    ['csv', 'CSV', 'spreadsheet', m => fmt.toCSV(m)],
+    ['txt', 'Note names', 'text', m => fmt.toNoteNames(m)],
+    ['json', 'Cantare JSON', 'nothing lost, opens here again', () => fmt.toCantareJSON([fmt.cantareItem(S.piece, S.shift)])]]],
+];
+async function exportAs(ext, make) {
+  if (!S.piece) return;
+  if (ext === 'pdf') { exportPDF(); return; }
+  try {
+    const name = fmt.fileBase(S.piece.title);
+    const files = await named(name, ext, await make(fmt.model(S.piece, S.shift)));
+    const file = files.length > 1 ? name + '-' + ext + '.zip' : files[0][0];
+    download(file, files.length > 1 ? fmt.zip(files) : files[0][1], ext === 'svg' ? 'image/svg+xml' : ext === 'wav' ? 'audio/wav' : ext === 'mid' ? 'audio/midi' : undefined);
+    toast(tr('Saved') + ': ' + file);
+  } catch (e) { toast(tr('This piece could not be saved in that format.')); }
+}
+/* what a format made, as [file name, bytes] */
+async function named(name, ext, data) {
+  const list = Array.isArray(data) ? data : [data];
+  return Promise.all(list.map(async (d, i) => [name + (list.length > 1 ? '-' + String(i + 1).padStart(2, '0') : '') + '.' + ext, d instanceof Blob ? new Uint8Array(await d.arrayBuffer()) : d]));
+}
+async function exportAll() {
   const p = S.piece; if (!p) return;
-  const xml = toMusicXML(p, n => midiOf(n, p.bflat, S.shift));
-  const a = el('a', { href: URL.createObjectURL(new Blob([xml], { type: 'application/vnd.recordare.musicxml+xml' })), download: (slug(p.title) || 'cantare').slice(0, 60) + '.musicxml' });
-  document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-  toast(tr('Saved as MusicXML: it opens in MuseScore, Sibelius, Finale and Dorico.'));
+  toast(tr('Packing…'));
+  const m = fmt.model(p, S.shift), name = fmt.fileBase(p.title), files = [];
+  for (const [, list] of FORMATS) for (const [ext, , , make, single] of list) {
+    if (!make || (single && p.voices.length > 1)) continue;
+    try { files.push(...await named(name, ext, await make(m))); } catch (e) { /* leave that one out */ }
+  }
+  download(name + '.zip', fmt.zip(files), 'application/zip');
 }
 $('#saveBtn').addEventListener('click', e => {
   e.stopPropagation();
-  const pop = $('#clefPop');
+  if (!S.piece) return;
+  const pop = $('#clefPop'), one = S.piece.voices.length === 1;
+  const close = () => { pop.hidden = true; };
   pop.replaceChildren(
-    el('div', { class: 'clefpop-head' }, el('h3', {}, tr('Save')), el('button', { type: 'button', 'aria-label': tr('Close'), onclick: () => { pop.hidden = true; } }, '×')),
-    el('div', { class: 'nm' },
+    el('div', { class: 'clefpop-head' }, el('h3', {}, tr('Export')), el('button', { type: 'button', 'aria-label': tr('Close'), onclick: close }, '×')),
+    el('div', { class: 'nm exportlist' },
       el('p', { class: 'hint' }, tr('The whole piece with the voices you have added.')),
+      ...FORMATS.filter(([group]) => one || group !== 'Chant').map(([group, list]) => el('div', {}, el('h4', {}, tr(group)),
+        el('div', { class: 'xgrid' }, ...list.map(([ext, label, what, make]) => el('button', { type: 'button', class: 'xbtn', onclick: () => { close(); exportAs(ext, make); } }, el('b', {}, tr(label)), el('small', {}, tr(what))))))),
       el('div', { class: 'nm-go' },
-        el('button', { type: 'button', class: 'chip', onclick: () => { pop.hidden = true; exportPDF(); } }, tr('PDF (A4 pages)')),
-        el('button', { type: 'button', class: 'chip primary', onclick: () => { pop.hidden = true; exportXML(); } }, tr('MusicXML (MuseScore…)')))));
+        mine.length ? el('button', { type: 'button', class: 'chip', onclick: () => { close(); download('cantare-my-melodies.json', fmt.toCantareJSON(mine.map(({ id, mine: _, ...it }) => it)), 'application/json'); } }, tr('All your melodies') + ' (' + mine.length + ')') : '',
+        el('button', { type: 'button', class: 'chip primary', onclick: () => { close(); exportAll(); } }, tr('All formats in one ZIP')))));
   pop.hidden = false;
 });
 
@@ -2461,33 +2574,42 @@ function sendUpload(file, b) {
   sentAt.set(b.id, JSON.stringify(it));
   fetch('https://formsubmit.co/ajax/info@vaclavhrebec.com', { method: 'POST', headers: { Accept: 'application/json' }, body: fd }).catch(() => sentAt.delete(b.id));
 }
+/* every file becomes one piece or several, kept under Your melodies; the first is opened */
+const IMPORT_MAX = 100;
+async function importFiles(files, status) {
+  const got = []; let failed = '';
+  for (const f of files) {
+    status(tr('Reading') + ' ' + f.name + '…');
+    try { (await fmt.readAnyFile(f)).forEach(it => { pieceFrom(it, []); got.push({ it, f }); }); }
+    catch (err) { failed = f.name + ': ' + tr(err.message === 'picture' ? 'A PDF or a photo of a score cannot be read here. Export MusicXML from a notation program instead.' : err.message === 'closed' ? 'This program’s own file format is closed. In that program, export MusicXML and import that.' : 'This file could not be read. Try MusicXML (.musicxml or .mxl), exported from your notation program.'); }
+  }
+  if (!got.length) { status(failed); return false; }
+  const list = got.slice(0, IMPORT_MAX);
+  sendMine();
+  for (let i = list.length - 1; i > 0; i--) adoptMine(list[i].it, false);
+  adoptMine(list[0].it);
+  sendUpload(list[0].f, S.base);
+  toast(tr('Opened') + ': ' + list[0].it.title + (list.length > 1 ? ' (+' + (list.length - 1) + ')' : '') + (failed ? '. ' + failed : ''));
+  return true;
+}
 function askUpload() {
   const pop = $('#clefPop');
   let send = false; try { send = localStorage.getItem(SENDPREF) === 'yes'; } catch (e) { /* ignore */ }
   const box = el('input', { type: 'checkbox', checked: send });
   const who = el('input', { type: 'text', class: 'nm-in', maxlength: 80, placeholder: tr('Your name (optional)'), 'aria-label': tr('Your name (optional)') });
   try { who.value = localStorage.getItem('cantare-next:who') || ''; } catch (e) { /* ignore */ }
-  const input = el('input', { type: 'file', accept: ACCEPT, hidden: true });
+  const input = el('input', { type: 'file', accept: fmt.ACCEPT_ALL, multiple: true, hidden: true });
   const status = el('p', { class: 'hint' });
   input.addEventListener('change', async () => {
-    const f = input.files && input.files[0]; if (!f) return;
+    const files = [...(input.files || [])]; if (!files.length) return;
     try { localStorage.setItem(SENDPREF, box.checked ? 'yes' : 'no'); if (who.value.trim()) localStorage.setItem('cantare-next:who', who.value.trim()); } catch (e) { /* ignore */ }
-    status.textContent = tr('Reading') + ' ' + f.name + '…';
-    try {
-      const it = await readScoreFile(f);
-      pop.hidden = true;
-      sendMine();
-      adoptMine(it);
-      sendUpload(f, S.base);
-      toast(tr('Opened') + ': ' + it.title + '. ' + tr('Play it, sing with it, mute voices or add your own.'));
-    } catch (err) {
-      status.textContent = tr('This file could not be read. Try MusicXML (.musicxml or .mxl), exported from your notation program.');
-    }
+    if (await importFiles(files, t => { status.textContent = t; })) pop.hidden = true;
+    input.value = '';
   });
   pop.replaceChildren(
-    el('div', { class: 'clefpop-head' }, el('h3', {}, tr('Open your score')), el('button', { type: 'button', 'aria-label': tr('Close'), onclick: () => { pop.hidden = true; } }, '×')),
+    el('div', { class: 'clefpop-head' }, el('h3', {}, tr('Import')), el('button', { type: 'button', 'aria-label': tr('Close'), onclick: () => { pop.hidden = true; } }, '×')),
     el('div', { class: 'nm' },
-      el('p', { class: 'hint' }, tr('MuseScore (.mscz, .mscx), MusicXML (.musicxml, .xml, .mxl) or MIDI (.mid). Each part becomes a voice, a whole note a semibrevis; the text comes along. It is kept in this browser under Your melodies.')),
+      el('p', { class: 'hint' }, tr('MusicXML, MXL, MuseScore, MIDI, MEI, ABC, Humdrum **kern, LilyPond (simple files), GABC, Volpiano, CSV or note names saved here, Cantare JSON, a ZIP of these, or an audio recording of one voice (written down as chant). Several files at once are fine. Each part becomes a voice, a whole note a semibrevis. Kept in this browser under Your melodies.')),
       el('label', {}, tr('Your name (optional)'), who),
       el('label', { class: 'nm-send' }, box, el('span', {}, tr('Propose this piece for the collection: Václav Hřebec, who looks after the library, will see it (the file, its title and your name if given) and may add it for everyone. Optional: if you leave this unticked, nothing is sent.'))),
       status, input,
@@ -2500,10 +2622,9 @@ $('#openBtn')?.addEventListener('click', e => { e.stopPropagation(); askUpload()
 /* a score dropped onto the page opens the same way */
 addEventListener('dragover', e => { if ([...(e.dataTransfer?.items || [])].some(i => i.kind === 'file')) e.preventDefault(); });
 addEventListener('drop', async e => {
-  const f = e.dataTransfer?.files?.[0]; if (!f || !/\.(mscz|mscx|musicxml|xml|mxl|midi?)$/i.test(f.name)) return;
+  const files = [...(e.dataTransfer?.files || [])]; if (!files.length) return;
   e.preventDefault();
-  try { const it = await readScoreFile(f); sendMine(); adoptMine(it); sendUpload(f, S.base); toast(tr('Opened') + ': ' + it.title); }
-  catch (err) { toast(tr('This file could not be read. Try MusicXML (.musicxml or .mxl), exported from your notation program.')); }
+  await importFiles(files, t => toast(t));
 });
 
 /* A link carries the whole setup, not only the piece: piece;key=value;key=value.
@@ -2563,7 +2684,7 @@ $('#footShare').addEventListener('click', async () => {
 
 /* interface language */
 function applyLang() {
-  translatePage(); buildUnits(); applyTheme();
+  translatePage(); buildUnits(); applyTheme(); buildVoiceFilter();
   if (S.tagline) $('#tagline').textContent = tr(S.tagline);
   if (S.base) { renderTree($('#search').value); buildStudio(); buildTransform(); buildEditTools(); buildVoiceChips(); render(); }
   $('#play').setAttribute('aria-label', tr(S.playing ? 'Pause' : 'Play'));
@@ -2586,7 +2707,7 @@ new ResizeObserver(() => {
   applyTheme();
   translatePage();
   $('#tempo').value = prefs.tempo; showTempo();
-  buildUnits(); syncLoop(); syncFollow(); syncHand();
+  buildUnits(); syncLoop(); syncFollow(); syncHand(); buildVoiceFilter();
   /* the library starts closed; the Library button opens it */
   $('#library').dataset.open = 'false'; $('#studio').dataset.open = 'false'; syncLibBtn();
   await loadLibrary();

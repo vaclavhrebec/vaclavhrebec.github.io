@@ -1,13 +1,12 @@
 /* Scores from other programs, and back. A file from the visitor's computer – MuseScore (.mscz, .mscx), MusicXML
    (.musicxml, .xml, .mxl) or MIDI (.mid) – becomes a Cantare piece: one voice per part (and per voice inside a part),
    the notes in mensural values (a whole note is a semibrevis), the text under the notes. Ties become ~ (the second
-   note goes on sounding). Going the other way, the piece is written out as MusicXML, which MuseScore, Sibelius,
-   Finale and Dorico all open. */
+   note goes on sounding). The other formats, and everything written out, are in formats.js. */
 import { spellMidi } from './mic.js';
 import { fitClef, CLEF_ORDER } from './music.js';
 
 /* ---------------------------------------------------------------- reading ZIP archives (.mscz, .mxl) */
-async function unzip(buf) {
+export async function unzip(buf) {
   const dv = new DataView(buf), files = {};
   let eocd = -1;
   for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
@@ -77,7 +76,7 @@ function toVoice(evs, scale, bflat, name) {
   const clef = steps.length ? fitClef(steps, 5, 'c4', CLEF_ORDER).id : 'c4';
   return { c: clef, nm: name || '', n: toks.join(' '), lyr: texted ? syl.join(' ') : undefined };
 }
-function itemFrom(title, voices, bflat) {
+export function itemFrom(title, voices, bflat) {
   voices = voices.filter(v => v.evs.some(e => e.midi != null || e.letter));
   if (!voices.length) throw new Error('empty');
   const short = Math.min(...voices.flatMap(v => v.evs.filter(e => e.len > 1e-6).map(e => e.len)));
@@ -288,66 +287,4 @@ export async function readScoreFile(file) {
   const text = new TextDecoder().decode(buf);
   if (ext === 'mscx' || /<museScore\b/.test(text.slice(0, 500))) return fromMSCX(text, name);
   return fromMusicXML(text, name);
-}
-
-/* ---------------------------------------------------------------- writing MusicXML */
-const XCLEF = { c1: ['C', 1], c2: ['C', 2], c3: ['C', 3], c4: ['C', 4], c5: ['C', 5], baritone: ['F', 3], bass: ['F', 4], f5: ['F', 5], g1: ['G', 1], treble: ['G', 2], treble8: ['G', 2, -1], gamma3: ['F', 3], gamma4: ['F', 4], gamma5: ['F', 5] };
-const TYPES = [[8, 'breve'], [4, 'whole'], [2, 'half'], [1, 'quarter'], [.5, 'eighth'], [.25, '16th'], [.125, '32nd']];
-function typeOf(q) { /* a length in quarters as a written type with dots, or null */
-  for (const [v, t] of TYPES) { if (Math.abs(q - v) < 1e-6) return [t, 0]; if (Math.abs(q - v * 1.5) < 1e-6) return [t, 1]; if (Math.abs(q - v * 1.75) < 1e-6) return [t, 2]; }
-  return null;
-}
-function split(q) { const out = []; let left = q; while (left > 1e-6) { const [v] = TYPES.find(([x]) => x <= left + 1e-6) || [.125]; const d = typeOf(left) ? left : v; out.push(d); left -= d; } return out; }
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-/* piece: as the app keeps it (voices with notes stamped in minims, step 28 = c′); a semibrevis is written as a whole note */
-export function toMusicXML(piece, midiOf) {
-  const DIV = 8, meas = 8 * DIV; /* one bar per brevis (4/2) */
-  const parts = piece.voices.map((v, i) => {
-    const xc = XCLEF[v.clef] || XCLEF.c4;
-    const bars = []; let cur = '', inBar = 0;
-    const head = `<attributes><divisions>${DIV}</divisions><key><fifths>${piece.bflat ? -1 : 0}</fifths></key><time><beats>4</beats><beat-type>2</beat-type></time><clef><sign>${xc[0]}</sign><line>${xc[1]}</line>${xc[2] ? `<clef-octave-change>${xc[2]}</clef-octave-change>` : ''}</clef></attributes>`;
-    const put = (q, n, tieStart, tieStop, lyric) => {
-      const ty = typeOf(q);
-      let x = '<note>';
-      if (!n) x += '<rest/>';
-      else {
-        const m = midiOf(n), L = ((n.step % 7) + 7) % 7, oct = Math.floor(n.step / 7);
-        const alter = m - ([0, 2, 4, 5, 7, 9, 11][L] + 12 * (oct + 1));
-        x += `<pitch><step>${'CDEFGAB'[L]}</step>${alter ? `<alter>${alter}</alter>` : ''}<octave>${oct}</octave></pitch>`;
-      }
-      x += `<duration>${Math.round(q * DIV)}</duration>`;
-      if (tieStop) x += '<tie type="stop"/>';
-      if (tieStart) x += '<tie type="start"/>';
-      if (ty) x += `<type>${ty[0]}</type>` + '<dot/>'.repeat(ty[1]);
-      if (n && n.acc && !tieStop) x += `<accidental>${n.acc === 'b' ? 'flat' : n.acc === '#' ? 'sharp' : 'natural'}</accidental>`;
-      if (tieStart || tieStop) x += `<notations>${tieStop ? '<tied type="stop"/>' : ''}${tieStart ? '<tied type="start"/>' : ''}</notations>`;
-      if (lyric) x += `<lyric number="1"><syllabic>${lyric[1]}</syllabic><text>${esc(lyric[0])}</text></lyric>`;
-      return x + '</note>';
-    };
-    let open = false;
-    const ns = v.notes;
-    ns.forEach((n, k) => {
-      let q = n.len * 2, first = true;
-      const tiedIn = !n.rest && !!n.tie && k > 0 && !ns[k - 1].rest;
-      const tiedOut = !n.rest && !!ns[k + 1] && !!ns[k + 1].tie && !ns[k + 1].rest;
-      let lyric = null;
-      if (n.text && !n.rest) { lyric = [n.text, open ? (n.hyphen ? 'middle' : 'end') : (n.hyphen ? 'begin' : 'single')]; open = !!n.hyphen; }
-      while (q > 1e-6) {
-        const take = Math.min(q, (meas - inBar) / DIV);
-        split(take).forEach(d => {
-          q -= d;
-          cur += put(d, n.rest ? null : n, !n.rest && (q > 1e-6 || tiedOut), !n.rest && (!first || tiedIn), first ? lyric : null);
-          first = false; inBar += Math.round(d * DIV);
-        });
-        if (inBar >= meas) { bars.push(cur); cur = ''; inBar = 0; }
-      }
-    });
-    if (inBar) { split((meas - inBar) / DIV).forEach(d => { cur += put(d, null); }); bars.push(cur); }
-    if (!bars.length) bars.push(put(8, null));
-    return `<part id="P${i + 1}">` + bars.map((x, j) => `<measure number="${j + 1}">${j ? '' : head}${x}</measure>`).join('') + '</part>';
-  });
-  const list = piece.voices.map((v, i) => `<score-part id="P${i + 1}"><part-name>${esc(v.name || 'Voice ' + (i + 1))}</part-name></score-part>`).join('');
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
-<score-partwise version="4.0"><work><work-title>${esc(piece.title)}</work-title></work><identification><encoding><software>Cantare super librum</software></encoding></identification><part-list>${list}</part-list>${parts.join('')}</score-partwise>`;
 }

@@ -50,6 +50,10 @@
   .libhead h2 { margin: 0; font: 400 1.7rem "Fondamento", "Palatino Linotype", Palatino, Georgia, serif; }
   .lib .x { background: none; border: 0; font-size: 1.7rem; line-height: 1; cursor: pointer; color: var(--muted); }
   #libSearch { margin: 4px 16px 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); color: var(--fg); font: inherit; }
+  .libvoices { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 16px 8px; font-size: .85rem; }
+  .libvoices span { margin-right: 4px; color: var(--muted); }
+  .libvoices button { min-width: 2.2em; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--fg); font: inherit; cursor: pointer; }
+  .libvoices button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
   .libbody { overflow: auto; padding: 0 16px 12px; flex: 1; }
   .libbody details { border-top: 1px solid var(--line); }
   .libbody summary { cursor: pointer; padding: 10px 2px; font: 400 1.15rem "Fondamento", "Palatino Linotype", Palatino, Georgia, serif; display: flex; justify-content: space-between; }
@@ -328,7 +332,7 @@
     <div class="row"><label class="check"><input type="checkbox" id="cfOn"> Play a cantus firmus with the canon</label></div>
     <div class="row"><label for="cfSearch" class="lbl">Choose a chant</label><input type="search" id="cfSearch" placeholder="Name of a chant: Salve regina, Veni creator, Kyrie…" aria-label="Search the chants"></div>
     <div class="cfres" id="cfResults"></div>
-    <div class="row"><span class="lbl">Or import</span><label class="b filebtn">A file<input type="file" id="cfFile" hidden></label><span class="note">GABC, MusicXML, MIDI, MuseScore, or a text file of note names</span></div>
+    <div class="row"><span class="lbl">Or import</span><label class="b filebtn">A file<input type="file" id="cfFile" hidden></label><span class="note">GABC, MusicXML, MIDI, MuseScore, MEI, ABC, Humdrum, LilyPond, Volpiano, audio, or a text file of note names</span></div>
     <div class="row" id="cfVoiceRow" hidden><label for="cfVoice" class="lbl">Voice</label><select id="cfVoice"></select><button class="b" type="button" id="cfUseVoice">Use this voice</button></div>
     <div class="row"><label for="cfText" class="lbl">Or type the notes</label><input type="text" id="cfText" placeholder="D F E D C D  (or G4 A4 B4 C5)" aria-label="Notes of the chant"><button class="b" type="button" id="cfUseText">Use these notes</button></div>
     <div class="row"><label for="cfLen" class="lbl">Each note of the chant lasts</label><select id="cfLen"><option value="1">1 unit</option><option value="2">2 units</option><option value="3">3 units</option><option value="4">4 units</option><option value="6">6 units</option><option value="8">8 units</option></select>
@@ -390,6 +394,7 @@
   <dialog class="lib" id="lib" aria-labelledby="libTitle">
     <div class="libhead"><h2 id="libTitle">Library of canons</h2><button class="x" id="libClose" type="button" aria-label="Close">×</button></div>
     <input type="search" id="libSearch" placeholder="Search: composer, mass, motet, voice…" aria-label="Search the canons">
+    <div class="libvoices" id="libVoices" role="group" aria-label="Number of voices"><span>Voices</span><button type="button" data-v="0" aria-pressed="true">All</button><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="4" aria-pressed="false">4</button><button type="button" data-v="5" aria-pressed="false">5</button><button type="button" data-v="6" aria-pressed="false">6</button><button type="button" data-v="7" aria-pressed="false">7+</button></div>
     <div class="libbody" id="libBody"><p class="note">Loading…</p></div>
     <p class="libcredit" id="libCredit" hidden></p>
   </dialog>

@@ -580,3 +580,16 @@ html.embed .embed-open:hover { color: var(--accent); border-color: var(--accent)
 
 /* the palette dots open beside their button, inside the header, never down over the toolbar */
 header.bar .pal-m { top: 50%; right: calc(100% + 6px); transform: translateY(-50%); padding: 6px 8px; }
+
+/* the number of voices under the search box; the export list */
+.vfilter { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.vfilter span { font-size: 12px; color: var(--soft); margin-right: 4px; width: 100%; }
+.vfilter .chip { min-width: 30px; padding: 4px 8px; }
+.tree .showmore { display: block; margin: 10px auto; }
+.exportlist { max-height: min(70vh, 640px); overflow: auto; }
+.exportlist h4 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--soft); }
+.xgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+.xbtn { display: block; text-align: left; padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--raised); color: var(--ink); cursor: pointer; }
+.xbtn:hover { border-color: var(--accent); }
+.xbtn b { display: block; font-size: 14px; }
+.xbtn small { display: block; font-size: 11px; color: var(--soft); line-height: 1.3; }
