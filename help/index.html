@@ -20,7 +20,7 @@ h1{font-weight:400;font-size:2.1rem;margin:1.6rem 0 .2rem}.sub{color:var(--muted
 section{scroll-margin-top:4.5rem;margin:2rem 0}h2{font-weight:400;font-size:1.5rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}h4{margin:1.2rem 0 .3rem;color:var(--acc);font-size:1rem;letter-spacing:.02em}
 a{color:var(--acc)}code{font:.88em ui-monospace,Menlo,monospace;background:color-mix(in srgb,var(--fg) 8%,transparent);padding:.05em .35em;border-radius:4px}
 li{margin:.35rem 0}
-.only .toc,.only .sub,.only section{display:none}.only section.cur{display:block}.whole{display:none;margin:0 0 1rem;font:.9rem system-ui,sans-serif}.only .whole{display:none}.whole .m{display:none}html[lang=en] .whole .m.en,html[lang=de] .whole .m.de,html[lang=fr] .whole .m.fr,html[lang=cs] .whole .m.en{display:inline}.m{display:none}h1 .m{display:none}html[lang=en] .m.en,html[lang=de] .m.de,html[lang=fr] .m.fr,html[lang=cs] .m.en{display:block}h1 .m{display:none!important}html[lang=en] h1 .m.en,html[lang=de] h1 .m.de,html[lang=fr] h1 .m.fr,html[lang=cs] h1 .m.en{display:inline!important}
+.only .toc,.only .sub,.only section{display:none}.only section.cur{display:block}.whole{display:none;margin:0 0 1rem;font:.9rem system-ui,sans-serif}.only .whole{display:none}.whole .m{display:none}html[lang=en] .whole .m.en,html[lang=de] .whole .m.de,html[lang=fr] .whole .m.fr,html[lang=cs] .whole .m.en,html[lang=es] .whole .m.en{display:inline}.m{display:none}h1 .m{display:none}html[lang=en] .m.en,html[lang=de] .m.de,html[lang=fr] .m.fr,html[lang=cs] .m.en,html[lang=es] .m.en{display:block}h1 .m{display:none!important}html[lang=en] h1 .m.en,html[lang=de] h1 .m.de,html[lang=fr] h1 .m.fr,html[lang=cs] h1 .m.en,html[lang=es] h1 .m.en{display:inline!important}
 </style>
 <script src="/palette.js"></script>
 <link rel="stylesheet" href="/site.css">
@@ -437,7 +437,7 @@ li{margin:.35rem 0}
 <p class="sub" style="margin-top:3rem">© 2026 Václav Hřebec</p>
 </div>
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="../lang/dict.js"></script><script src="../lang/lang.js"></script>
+<script src="../lang/dict.js"></script><script src="../lang/es.js"></script><script src="../lang/lang.js"></script>
 <script>(function(){var P={cantare:'../gym/cantare/',canon:'../gym/canon/',hand:'../gym/hand/',gym:'../gym/',ear:'../ear/',atlas:'../atlas/',conc:'../concordantia/',fiorire:'../fiorire/',saecula:'../saecula/'},B={en:'← Back to ',de:'← Zurück zu ',fr:'← Retour à ',cs:'← Back to '},nav=document.querySelector('.sitenav'),orig=nav.innerHTML;
 window.backlink=function(h){if(!h||!P[h]){nav.innerHTML=orig;return}var l=(document.documentElement.lang||'en').slice(0,2),sec=[].slice.call(document.querySelectorAll('section#'+h)).filter(function(x){return x.offsetParent})[0]||document.querySelector('section#'+h),t=sec?sec.querySelector('h2').textContent:'';nav.innerHTML='<a href="'+P[h]+'">'+(B[l]||B.en)+t+'</a>'};})();</script>
 <script>(function(){function apply(){var h=location.hash.slice(1),secs=[].slice.call(document.querySelectorAll('section')),ok=h&&h!=='start'&&secs.some(function(x){return x.id===h});document.body.classList.toggle('only',!!ok);backlink(ok?h:'');secs.forEach(function(x){x.classList.toggle('cur',x.id===h)});if(ok)window.scrollTo(0,0);else if(h){var v=secs.filter(function(x){return x.id===h&&x.offsetParent})[0];v?v.scrollIntoView():window.scrollTo(0,0)}else window.scrollTo(0,0)}
