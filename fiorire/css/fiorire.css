@@ -166,3 +166,18 @@ a.scan:hover, a.scan:focus-visible { background: var(--accent); color: var(--acc
 .mainbtns { margin: 10px 0 4px; }
 .mainbtns #btnDim { font-size: 1.15rem; padding: 12px 34px; min-height: 48px; }
 .setup > summary { cursor: pointer; padding: 8px 0 2px; color: var(--soft); }
+
+/* catalogue of diminutions */
+#srcList { margin-bottom: 12px; }
+.src .badge { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); margin: 4px 0 2px; }
+.src .badge.on { border-color: var(--accent); color: var(--accent); }
+.src ul.secs { list-style: none; margin: 6px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.src ul.secs li { font-size: 15px; line-height: 1.4; }
+.src ul.secs b { font-weight: 600; }
+.src .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.src .tag { font: 12px var(--sans); padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--soft); cursor: pointer; min-height: 0; }
+.src .tag.hit { border-color: var(--accent); color: var(--accent); }
+.src .acts { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 6px; font-size: 13px; color: var(--soft); }
+.src .acts button { font: 13px var(--sans); }
+.banh { margin: 0 0 6px; font-size: 18px; }
+#banch[hidden] { display: none; }

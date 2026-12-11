@@ -90,8 +90,20 @@
 
 <section id="cat" class="pane">
   <div class="card">
-    <h2>Catalogue of figures</h2>
-    <p class="lead">The figures as the sources print them, under the sources’ own headings. Nothing here is generated, and no figure has been given a name of ours. For now the catalogue holds one source, Adriano Banchieri’s <em>Cento variati passaggi</em> in the <em>Cartella musicale</em> (Venice, 1614, pp. 216–229): a hundred pairs in which a plain <em>Memoria</em> (before the bar line) is followed by its <em>Pasaggio</em> (after it). Other treatises will follow, one at a time.</p>
+    <h2>Catalogue of diminutions</h2>
+    <p class="lead">Every treatise of the Treatises tab, with what it holds by way of diminution, section by section, under the sources’ own headings. Look for a kind of figure (a third, a cadence, a groppo, a whole piece diminished…), for an author, or for a period. Where Fiorire has the printed figures themselves they are shown: all hundred of Banchieri’s <em>Cento variati passaggi</em> (1614), cut from the scan, and Bassano’s diminished <em>Oncques amour</em> (1591), which plays in the Workshop. For the other books the catalogue says which figures each one has; their figures will follow, book by book, as each facsimile is read. Nothing here is generated.</p>
+    <div class="row filt">
+      <label class="fld grow">Search<input id="cQ" type="search" placeholder="A word: cadence, groppo, Ortiz, viol…"></label>
+      <label class="fld">Figure<select id="cKind"></select></label>
+      <label class="fld">Author<select id="cAuth"></select></label>
+      <label class="fld">Period<select id="cPer"></select></label>
+    </div>
+    <p id="cCount" class="info"></p>
+  </div>
+  <div id="srcList" class="trelist"></div>
+  <div id="banch">
+  <div class="card">
+    <h3 class="banh">Banchieri, <em>Cento variati passaggi</em> (1614): the hundred figures</h3>
     <div class="row filt">
       <label class="fld">Voice<select id="cVoice"><option value="">all (1–100)</option><option value="soprano">Soprano (1–25)</option><option value="alto">Alto (26–50)</option><option value="tenor">Tenor (51–75)</option><option value="bass">Bass (76–100)</option></select></label>
       <label class="fld">Number<input id="cNum" type="number" min="1" max="100" inputmode="numeric" placeholder="1–100"></label>
@@ -109,6 +121,7 @@
     </details>
   </div>
   <div id="cards" class="cards wide"></div>
+  </div>
 </section>
 
 <section id="tre" class="pane">

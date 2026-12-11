@@ -5,6 +5,7 @@ import { bookPlan, bookOrder } from './book.js';
 import { SCHOOLS, RHYTHMS, DEFAULTS, makeRng, fromPiece, expand, engravable, context, rankVoices, candidates, applyFigure, diminuteVoice, stripAll, reduceVoice, snapshot, restore, countDims, smallest, violations, dropParallels } from './engine.js';
 import { underlay } from './sing.js';
 import { TREATISES } from './treatises.js';
+import { CATALOGUE, KINDS, PERIODS } from './catalogue.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -30,14 +31,15 @@ applyTheme();
 $('#toggleTheme').onclick = () => { P.theme = P.theme === 'dark' ? 'light' : 'dark'; applyTheme(); savePrefs(); };
 
 /* ---------- the style the figures are made in ---------- */
-const GROUPS = { medieval: 'Middle Ages', renaissance: 'Renaissance' };
+const GROUPS = { medieval: 'Middle Ages', renaissance: 'Renaissance', seicento: 'Around 1600' };
 function styleList() {
-  const o = ['<option value="@ren">Renaissance, all manners mixed</option>', '<option value="@med">Middle Ages, all manners mixed</option>'];
+  const o = ['<option value="@ren">Renaissance, all manners mixed</option>', '<option value="@sei">Around 1600, all manners mixed</option>', '<option value="@med">Middle Ages, all manners mixed</option>'];
   Object.entries(GROUPS).forEach(([g, gn]) => o.push(`<optgroup label="${gn}">` + Object.entries(SCHOOLS).filter(([, s]) => s.era === g).map(([k, s]) => `<option value="${k}">${esc(s.name)}</option>`).join('') + '</optgroup>'));
   $('#style').innerHTML = o.join('');
 }
 function setStyle(v) {
-  const set = v === '@ren' ? Object.keys(SCHOOLS).filter(k => SCHOOLS[k].era === 'renaissance') : v === '@med' ? Object.keys(SCHOOLS).filter(k => SCHOOLS[k].era === 'medieval') : [v];
+  const ERA = { '@ren': 'renaissance', '@med': 'medieval', '@sei': 'seicento' };
+  const set = ERA[v] ? Object.keys(SCHOOLS).filter(k => SCHOOLS[k].era === ERA[v]) : SCHOOLS[v] ? [v] : Object.keys(SCHOOLS).filter(k => SCHOOLS[k].era === 'renaissance');
   $$('#schools input').forEach(x => { x.checked = set.includes(x.value); });
   P.style = v; savePrefs();
 }
@@ -370,18 +372,60 @@ $('#rules').addEventListener('change', () => { if (S.st) render(); });
 $('#density').oninput = e => $('#densityOut').textContent = e.target.value;
 $('#together').oninput = e => $('#togetherOut').textContent = e.target.value;
 
-/* ---------- catalogue: the figures as the sources print them ---------- */
+/* ---------- catalogue: every treatise, what it holds, and the printed figures where Fiorire has them ---------- */
 const CAT = { data: null };
 const VOICE_NAMES = { soprano: 'Soprano', alto: 'Alto', tenor: 'Tenor', bass: 'Bass' };
-async function catalogue() {
+const yearOf = t => +(String(t.y).match(/\d{3,4}/) || [0])[0];
+const SOURCES = CATALOGUE.map(c => { const t = TREATISES.find(x => x.t.startsWith(c.t)); return t ? { ...c, tre: t, yr: yearOf(t) } : null; }).filter(Boolean);
+function catControls() {
+  $('#cKind').innerHTML = '<option value="">every figure</option>' + Object.entries(KINDS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+  const authors = [...new Set(SOURCES.map(x => x.tre.a))];
+  $('#cAuth').innerHTML = '<option value="">every author</option>' + authors.map(a => `<option>${esc(a)}</option>`).join('');
+  $('#cPer').innerHTML = PERIODS.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('');
+  ['cKind', 'cAuth', 'cPer'].forEach(id => $('#' + id).onchange = catalogue); $('#cQ').oninput = catalogue;
+}
+async function banchieri(show) {
+  $('#banch').hidden = !show; if (!show) return;
   if (!CAT.data) {
     try { CAT.data = await (await fetch('data/banchieri.json')).json(); }
-    catch (e) { $('#cards').innerHTML = '<div class="card">The catalogue could not be loaded. Please try again.</div>'; return; }
+    catch (e) { $('#cards').innerHTML = '<div class="card">The figures could not be loaded. Please try again.</div>'; return; }
   }
   const v = $('#cVoice').value, q = $('#cNum').value.trim();
   const list = CAT.data.items.filter(x => (!v || x.voice === v) && (!q || String(x.n) === q));
   $('#cards').innerHTML = list.length ? list.map(x => `<figure class="fig shot"><figcaption><strong>No. ${x.n}</strong><span>${VOICE_NAMES[x.voice]} · p. ${x.page}${x.printed ? ' · printed “' + x.printed + '”' : ''} <a class="scan" href="${CAT.data.scanUrl}?sp=${x.scan}" target="_blank" rel="noopener" title="Open this page in the Library of Congress scan" aria-label="Open this page in the scan">${SCAN}</a></span></figcaption><img src="data/banchieri/${x.img}" loading="lazy" alt="Banchieri, Cartella musicale, no. ${x.n}: the plain Memoria before the bar, the Pasaggio after it"></figure>`).join('') : '<div class="card">No such number. The figures run from 1 to 100.</div>';
 }
+function catalogue() {
+  const q = $('#cQ').value.toLowerCase().trim(), kind = $('#cKind').value, au = $('#cAuth').value, per = $('#cPer').value;
+  const [lo, hi] = per ? per.split('-').map(Number) : [0, 9999];
+  const words = q.split(/\s+/).filter(Boolean);
+  const hay = (src, sec) => [src.tre.a, src.tre.t, src.tre.p, src.tre.k, src.tre.y, sec.h, sec.d, ...sec.k.map(k => KINDS[k])].join(' ').toLowerCase();
+  const shown = [];
+  for (const src of SOURCES) {
+    if (au && src.tre.a !== au) continue;
+    if (src.yr < lo || src.yr > hi) continue;
+    const secs = src.s.filter(sec => (!kind || sec.k.includes(kind)) && words.every(w => hay(src, sec).includes(w)));
+    if (secs.length) shown.push({ src, secs });
+  }
+  const nsec = shown.reduce((a, x) => a + x.secs.length, 0);
+  $('#cCount').textContent = shown.length ? `${shown.length} ${shown.length === 1 ? 'treatise' : 'treatises'}, ${nsec} ${nsec === 1 ? 'section' : 'sections'}` : 'Nothing found. Try another figure, author or period.';
+  $('#srcList').innerHTML = shown.map(({ src, secs }) => {
+    const t = src.tre, link = `<a class="scan" href="${t.u}" target="_blank" rel="noopener" title="${esc(t.ul || 'Search on IMSLP')}" aria-label="Open the treatise">${SCAN}</a>`;
+    const badge = src.fig === 'strips' ? '<span class="badge on">Printed figures shown below</span>' : src.fig === 'play' ? '<span class="badge on">A piece plays in the Workshop</span>' : '<span class="badge">Figures not yet in Fiorire</span>';
+    const acts = [src.m && SCHOOLS[src.m] ? `<button class="btn small" data-manner="${src.m}" title="Go to the Workshop with this manner chosen">Diminute in this manner</button>` : '',
+      src.play ? `<button class="btn small" data-play="${esc(src.play)}">Play ${esc(src.play)}</button>` : '',
+      `<a href="${t.u}" target="_blank" rel="noopener">${esc(t.ul || 'Search on IMSLP')}</a>`].filter(Boolean).join('');
+    return `<article class="tre src"><div class="yr">${esc(t.y)}</div><div><h3>${esc(t.t)} ${link}</h3><div class="who">${esc(t.a)} · ${esc(t.p)}</div>${badge}
+      <ul class="secs">${secs.map(sec => `<li><b>${esc(sec.h)}.</b> ${esc(sec.d)}<div class="tags">${sec.k.map(k => `<button class="tag${k === kind ? ' hit' : ''}" data-kind="${k}">${esc(KINDS[k])}</button>`).join('')}</div></li>`).join('')}</ul>
+      <div class="acts">${acts}</div></div></article>`;
+  }).join('');
+  banchieri(shown.some(x => x.src.fig === 'strips'));
+}
+$('#srcList').addEventListener('click', e => {
+  const k = e.target.closest('[data-kind]'), m = e.target.closest('[data-manner]'), pl = e.target.closest('[data-play]');
+  if (k) { $('#cKind').value = k.dataset.kind; catalogue(); $('#cat .card').scrollIntoView({ behavior: 'smooth' }); }
+  if (m) { $('#style').value = m.dataset.manner; setStyle(m.dataset.manner); tab('work'); toast('Manner: ' + SCHOOLS[m.dataset.manner].name); }
+  if (pl) { const i = S.models.findIndex(x => x.title === pl.dataset.play); if (i < 0) return; $('#selComp').value = '@models'; fillPieces(); $('#selPiece').value = 'm' + i; openChoice('m' + i); tab('work'); }
+});
 
 /* ---------- treatises ---------- */
 function treatises() {
@@ -397,7 +441,9 @@ $('#aboutBody').innerHTML = `
 <h2>How the engine works</h2>
 <p>When you ask Fiorire to diminute, the engine works with a modern model, not with a printed table. A figure always begins on the original pitch, fills exactly the length of the note it replaces and runs toward the next note of the voice. It is built from a pattern of pitches and a pattern of rhythms (even notes, a long note and then quick ones, dotted, snapped), and each “manner” prefers different mixes: how many notes, how quick, how much leaping, how much dotting. A figure is kept only if it passes every rule you switched on: leaps, the quickest note, consonance on the beat, dissonance off the beat only by step, no sevenths, no crossing of voices, and a stay within the voice’s range. Two rules are always on: no figure makes parallel fifths or octaves, and a figure that closes a phrase (before a rest or at the end) comes to rest on a minim or longer. These generated figures are not named, because the treatises do not agree on names: what one author calls a <em>passaggio</em> or a <em>tirata</em> another describes differently.</p>
 <h2>The catalogue</h2>
-<p>The catalogue is the other way round: it shows only what a source prints, under the source’s own headings. At present it holds the hundred <em>Cento variati passaggi</em> of Banchieri’s <em>Cartella musicale</em> (1614), each a plain Memoria followed by its Pasaggio, for soprano, alto, tenor and bass, as strips cut from the Library of Congress scan. They are pictures, not yet playable notes; Banchieri himself says they may be moved between voices by octave and sung by pupil and teacher together. Coclico’s <em>De modo ornate canendi</em>, Ortiz’s glosas on cadences, Dalla Casa’s passaggi by interval and the other tutors can be added in the same way, once each facsimile has been read carefully.</p>
+<p>The catalogue is the other way round: it shows only what the sources hold, under their own headings. It lists every treatise of the Treatises tab, from <em>Ad organum faciendum</em> to Francesco Rognoni’s <em>Selva</em> (1620), section by section, with the kinds of figure each section teaches: seconds, thirds, fourths and fifths, runs, cadences, groppi, tremoli and trilli, whole pieces diminished, divisions on a ground. You can search it by a kind of figure, by author, by period or by any word. Two sources are there in their own notes: the hundred <em>Cento variati passaggi</em> of Banchieri’s <em>Cartella musicale</em> (1614), as strips cut from the Library of Congress scan, and Bassano’s diminished <em>Oncques amour</em> (1591), which plays in the Workshop. The printed figures of the other books (Ganassi’s interval tables, Ortiz’s glosas, Dalla Casa’s passaggi and the rest) will be added in the same way, one book at a time, once each facsimile has been read carefully. Each entry also leads to the matching manner of the engine and to the facsimile.</p>
+<h2>The manners</h2>
+<p>Every treatise that teaches diminution has a manner of its own, in three groups: the Middle Ages (to Paumann, 1452), the Renaissance (Ganassi to Bovicelli) and the years around 1600 (Virgiliano to Francesco Rognoni). Tinctoris’s <em>Diffinitorium</em> has none: it defines the word and gives no figures. Bassano’s two books share one manner, and the Berkeley treatise shares the Trecento manner with Marchetto.</p>
 <h2>What it is not (yet)</h2>
 <p>The manners that drive the engine are modern descriptions of what the tutors teach, as the scholarship on them describes it. They are <strong>not</strong> transcriptions of the printed tables of any one book, and the generated figures are not quotations. Choosing “this figure from this page” in the workshop needs the printed figures encoded note by note, which has not been done.</p>
 <p>The rules are a practical model of Renaissance counterpoint, not a complete one: they do not yet know about suspensions in the model, musica ficta in the figures, or the text underlay a singer would have to fit.</p>
@@ -407,14 +453,14 @@ $('#aboutBody').innerHTML = `
 
 /* ---------- catalogue controls and schools ---------- */
 /* each manner with a small book icon that opens its treatise */
-const SRC = { adorg: 'Ad organum faciendum', notredame: 'De mensuris et discantu', trecento: 'Pomerium', coclico: 'Compendium musices', finck: 'Practica musica', ganassi: 'Opera intitulata Fontegara', ortiz: 'Trattado de glosas', dallacasa: 'Ricercate, passaggi et cadentie', bovicelli: 'Regole, passaggi di musica', caccini: 'Le nuove musiche' };
+const SRC = Object.fromEntries(CATALOGUE.filter(c => c.m).reverse().map(c => [c.m, c.t]));
 const treOf = k => TREATISES.find(t => SRC[k] && t.t.startsWith(SRC[k]));
 $('#schools').innerHTML = Object.entries(SCHOOLS).map(([k, s]) => { const t = treOf(k); return `<label><input type="checkbox" value="${k}" ${DEFAULTS.schools.includes(k) ? 'checked' : ''}> ${esc(s.name)}${t ? `&nbsp;<a class="scan" href="${t.u}" target="_blank" rel="noopener" title="${esc(t.a + ', ' + t.t + ': ' + (t.ul || 'Search on IMSLP'))}" aria-label="Open the treatise">${SCAN}</a>` : ''}</label>`; }).join('');
 styleList(); $('#style').value = P.style || '@ren'; setStyle($('#style').value); $('#style').onchange = e => setStyle(e.target.value);
-$('#cVoice').onchange = catalogue; $('#cNum').oninput = catalogue;
+catControls(); $('#cVoice').onchange = () => banchieri(true); $('#cNum').oninput = () => banchieri(true);
 
 /* ---------- tabs ---------- */
-function tab(name) { document.body.dataset.tab = name; $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === name)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === name)); if (name === 'cat' && !$('#cards').children.length) catalogue(); if (name === 'work') render(); scrollTo(0, 0); }
+function tab(name) { document.body.dataset.tab = name; $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === name)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === name)); if (name === 'cat' && !$('#srcList').children.length) catalogue(); if (name === 'work') render(); scrollTo(0, 0); }
 $$('.tab').forEach(t => t.onclick = () => { closeSheet(); tab(t.dataset.tab); });
 document.addEventListener('click', e => { const a = e.target.closest('[data-goto]'); if (a) { e.preventDefault(); tab(a.dataset.goto); } });
 $('#selComp').onchange = () => { fillPieces(); openChoice($('#selPiece').value); };
