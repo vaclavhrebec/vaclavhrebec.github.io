@@ -162,8 +162,17 @@
     el.addEventListener('click', e => { e.preventDefault(); open(el.dataset.topic || pageTopic); }));
 
   /* ---------- closing row: feedback · share · support ---------- */
-  const EAR = /\/ear\//.test(location.pathname), MORPH = /\/atlas\//.test(location.pathname), SAEC = /\/saecula\//.test(location.pathname);
-  const SITE = SAEC ? 'Saecula' : MORPH ? 'Atlas of Musical Style' : EAR ? 'The Ear Trainer' : 'The Counterpoint Gym';
+  /* which project this page belongs to: its name in the closing row and its one-line description for sharing.
+     cs: a feminine name needs 'užitečná' (default 'užitečný'). Pages not listed here count as the Counterpoint Gym. */
+  const PROJECTS = [
+    { re: /\/saecula\//, name: 'Saecula', desc: 'a chronology game: place music, treatises, events and artworks in time, 800–1900' },
+    { re: /\/atlas\//, name: 'Atlas of Musical Style', desc: 'musical elements and styles from plainchant to today, as linked notes, a graph and a timeline' },
+    { re: /\/ear\//, name: 'The Ear Trainer', desc: 'ear training in the browser: intervals, intonation, key signatures, rhythm, chords and scales' },
+    { re: /\/tuninglab\//, name: 'The Tuning Lab', desc: 'historical tunings and temperaments to hear and compare in the browser' },
+    { re: /\/concordantia\//, name: 'Concordantia', desc: 'a topical concordance of music treatises, with their sources and their world', fem: true }
+  ];
+  const PROJ = PROJECTS.find(p => p.re.test(location.pathname)) || { name: 'The Counterpoint Gym', desc: 'counterpoint and improvisation exercises in the browser' };
+  const SITE = PROJ.name;
   const F = {
     de: { 'Do you find {s} useful?': 'Ist {s} für Sie nützlich?',
       'Tell me what to improve, share it with friends and colleagues, or support its development.': 'Sagen Sie mir, was ich verbessern kann, teilen Sie es mit Freunden und Kollegen oder unterstützen Sie die Weiterentwicklung.',
@@ -171,6 +180,8 @@
       'Copy link': 'Link kopieren', 'Link copied.': 'Link kopiert.', 'Email': 'E-Mail', 'More…': 'Mehr …',
       'counterpoint and improvisation exercises in the browser': 'Übungen zu Kontrapunkt und Improvisation im Browser',
       'musical elements and styles from plainchant to today, as linked notes, a graph and a timeline': 'Musikalische Elemente und Stile vom gregorianischen Choral bis heute – als verknüpfte Notizen, Graph und Zeitleiste',
+      'historical tunings and temperaments to hear and compare in the browser': 'Historische Stimmungen und Temperaturen zum Hören und Vergleichen im Browser',
+      'a topical concordance of music treatises, with their sources and their world': 'eine thematische Konkordanz musiktheoretischer Traktate, mit ihren Quellen und ihrer Welt',
       'ear training in the browser: intervals, intonation, key signatures, rhythm, chords and scales': 'Gehörbildung im Browser: Intervalle, Intonation, Vorzeichen, Rhythmus, Akkorde und Skalen' },
     fr: { 'Do you find {s} useful?': '{s} vous est utile ?',
       'Tell me what to improve, share it with friends and colleagues, or support its development.': 'Dites-moi ce qu’il faudrait améliorer, partagez-le avec vos amis et collègues, ou soutenez son développement.',
@@ -178,6 +189,8 @@
       'Copy link': 'Copier le lien', 'Link copied.': 'Lien copié.', 'Email': 'E-mail', 'More…': 'Plus…',
       'counterpoint and improvisation exercises in the browser': 'exercices de contrepoint et d’improvisation dans le navigateur',
       'musical elements and styles from plainchant to today, as linked notes, a graph and a timeline': 'éléments et styles musicaux du plain-chant à nos jours, en notes reliées, graphe et frise chronologique',
+      'historical tunings and temperaments to hear and compare in the browser': 'accords et tempéraments historiques à écouter et comparer dans le navigateur',
+      'a topical concordance of music treatises, with their sources and their world': 'une concordance thématique des traités de musique, avec leurs sources et leur monde',
       'ear training in the browser: intervals, intonation, key signatures, rhythm, chords and scales': 'formation de l’oreille dans le navigateur : intervalles, justesse, armures, rythme, accords et gammes' },
     cs: { 'Do you find {s} useful?': 'Je pro vás {s} užitečný?',
       'Tell me what to improve, share it with friends and colleagues, or support its development.': 'Napište mi, co zlepšit, sdílejte ho s přáteli a kolegy, nebo podpořte jeho další rozvoj.',
@@ -185,9 +198,14 @@
       'Copy link': 'Kopírovat odkaz', 'Link copied.': 'Odkaz zkopírován.', 'Email': 'E-mail', 'More…': 'Další…',
       'counterpoint and improvisation exercises in the browser': 'cvičení kontrapunktu a improvizace v prohlížeči',
       'musical elements and styles from plainchant to today, as linked notes, a graph and a timeline': 'hudební prvky a styly od gregoriánského chorálu po současnost jako propojené poznámky, graf a časová osa',
+      'historical tunings and temperaments to hear and compare in the browser': 'historická ladění a temperatury k poslechu a srovnání v prohlížeči',
+      'a topical concordance of music treatises, with their sources and their world': 'tematická konkordance hudebních traktátů s jejich prameny a jejich světem',
       'ear training in the browser: intervals, intonation, key signatures, rhythm, chords and scales': 'sluchová výchova v prohlížeči: intervaly, intonace, předznamenání, rytmus, akordy a stupnice' }
   };
-  const tf = s => { const l = (document.documentElement.lang || 'en').slice(0, 2); return ((F[l] && F[l][s]) || s).replace('{s}', SITE); };
+  const tf = s => { const l = (document.documentElement.lang || 'en').slice(0, 2);
+    let t = (F[l] && F[l][s]) || s;
+    if (l === 'cs' && PROJ.fem) t = t.replace('užitečný', 'užitečná');
+    return t.replace('{s}', l === 'en' ? (t.startsWith('{s}') ? SITE : SITE.replace(/^The /, 'the ')) : SITE.replace(/^The /, '')); };
   const ICON = {
     pen: '<path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>',
     share: '<path d="M18 16.1c-.76 0-1.44.3-1.96.77L8.9 12.7c.05-.23.1-.46.1-.7s-.05-.47-.1-.7l7.05-4.11A2.99 2.99 0 1 0 15 5c0 .24.04.47.09.7L8.04 9.81a3 3 0 1 0 0 4.38l7.12 4.16c-.05.21-.08.43-.08.65A2.92 2.92 0 1 0 18 16.1z"/>',
@@ -213,7 +231,7 @@
   const st2 = document.createElement('style'); st2.textContent = fcss; document.head.appendChild(st2);
 
   const shareUrl = () => location.origin + location.pathname;
-  const shareText = () => SITE + ' – ' + tf(SAEC ? 'a chronology game: place music, treatises, events and artworks in time, 800–1900' : MORPH ? 'musical elements and styles from plainchant to today, as linked notes, a graph and a timeline' : EAR ? 'ear training in the browser: intervals, intonation, key signatures, rhythm, chords and scales' : 'counterpoint and improvisation exercises in the browser');
+  const shareText = () => SITE + ' – ' + tf(PROJ.desc);
   const sh = document.createElement('dialog'); sh.className = 'fb sh';
   document.body.appendChild(sh);
   function openShare() {
