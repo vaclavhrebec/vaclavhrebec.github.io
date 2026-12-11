@@ -43,7 +43,9 @@
         <button type="button" class="btn primary" id="monoPlay" data-t="Play: whole string, part, both">Play: whole string, part, both</button>
         <label class="chk"><input type="checkbox" id="monoDrone" checked> <span data-t="sound while dragging">sound while dragging</span></label>
         <label class="chk"><input type="checkbox" id="snap" checked> <span data-t="snap to simple ratios">snap to simple ratios</span></label>
-        <label class="fld"><span data-t="Open string">Open string</span><select id="monoF"><option value="98">G2</option><option value="130.81" selected>C3</option><option value="196">G3</option><option value="261.63">C4</option></select></label>
+        <label class="fld"><span data-t="Open string">Open string</span><select id="monoF"></select></label>
+        <label class="fld"><span data-t="Open string (Hz)">Open string (Hz)</span><span class="row" style="gap:6px;align-items:center"><input type="number" id="monoHz" min="30" max="1000" step="0.01" style="width:7rem"><button type="button" class="btn ghost" style="padding:.25rem .5rem;font-size:.8rem" id="monoDn" data-tt="10 cents lower">−10 c</button><button type="button" class="btn ghost" style="padding:.25rem .5rem;font-size:.8rem" id="monoUp" data-tt="10 cents higher">+10 c</button></span></label>
+        <span class="note num" id="monoFOut"></span>
       </div>
       <div class="pg" id="monoPre" style="margin-top:12px"></div>
     </div>

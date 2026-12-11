@@ -176,10 +176,5 @@
     ex2h: 'Cvičení: čistý, nebo temperovaný?',
     ex2note: 'Tentýž interval dvakrát: jednou čistý, jednou rovnoměrně temperovaný.',
     first: 'Čistý byl první', second: 'Čistý byl druhý',
-    mar1: 'Dávno před temperaturami popsal Marchetto z Padovy pozoruhodný způsob, jak umístit tóny s křížkem. Ve svém <em>Lucidarium in arte musicae planae</em> (1317–18) a v <em>Pomerium in arte musicae mensuratae</em> (1318–19) dělí celý tón na pět dílů, které nazývá <em>dieses</em>. Půltón může být <em>enharmonický</em> (dvě diesis), <em>diatonický</em> (tři) nebo <em>chromatický</em> (čtyři).',
-    mar2: 'Když je hlas zvýšen, aby vedl do dokonalé konsonance – sexta, která se otevírá do oktávy (A–Fis → G–G), nebo tercie, která se otevírá do kvinty (A–Cis → G–D) –, bere Marchetto velký chromatický půltón. Tón s křížkem pak stojí jen jednu diesis (asi pětinu celého tónu, zhruba 40–50 centů) pod tónem, do něhož se rozvádí. Nedokonalá konsonance je velmi široká a velmi napjatá a její rozvedení o to uspokojivější: přesný opak středotónového ladění, kde jsou tóny s křížkem nízko.',
-    mar3: 'Jak doslova Marchetto svá čísla myslel, je předmětem sporů. John Rahn (<a href="https://mtosmt.org/issues/mto.98.4.6/mto.98.4.6.rahn.html" target="_blank" rel="noopener">Music Theory Online, 1998</a>) ukazuje, jak je lze uskutečnit na monochordu, a zjišťuje, že posluchači rozdíl snadno slyší. Zde je diesis brána přesně jako pětina pythagorejského celého tónu (40,8 centu). Poslechněte si obě kadence s tónem s křížkem umístěným třemi způsoby:',
-    marM: 'Marchetto (⁴⁄₅ tónu, 163 centů)', marP: 'Pythagorejsky (apotomé, 114 centů)', marQ: 'Středotónově ¼ komatu (76 centů)',
-    marNote: 'Každé tlačítko zahraje A–Fis → G–g (sexta do oktávy), pak A–Cis → G–d (tercie do kvinty). Čísla udávají vzdálenost tónu s křížkem nad jeho základním tónem.'
   }
 };

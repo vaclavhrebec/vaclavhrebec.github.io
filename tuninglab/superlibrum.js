@@ -1,4 +1,4 @@
-/* Tuning Lab — Super librum in tune.
+/* Tuning Lab — Polyphony in tune.
    The polyphony of the Counterpoint Gym's Cantare super librum (its polyphonic models and the 2,200 pieces of the
    Josquin Research Project) played in four tunings:
      Pythagorean   every note from a chain of pure fifths, as written (G♯ and A♭ are different notes)
@@ -343,5 +343,18 @@ async function init() {
   });
   window.addEventListener('resize', draw);
 }
+/* Marchetto of Padua: a 6–8 and a 3–5 cadence with the sharp at four fifths of a whole tone above its natural,
+   against the Pythagorean apotome and the ¼-comma meantone chromatic semitone */
+function marchetto(kind) {
+  if (playing) stop(); else stopAll();
+  const c = ac(), t0 = c.currentTime + .05, a = S.a4 / 2;
+  const up = (f, ct) => f * Math.pow(2, ct / 1200), g = up(a, -203.91);
+  const sharp = { pyth: 113.69, mean: 76.05, march: 203.91 * 4 / 5 }[kind];
+  const Fs = up(up(a, 792.18), sharp), G2 = up(g, 1200), Cs = up(up(a, 294.13), sharp), D = up(g, 701.96);
+  [[a, Fs, 0, 1.4], [g, G2, 1.4, 1.6], [a, Cs, 3.4, 1.4], [g, D, 4.8, 1.8]].forEach(([lo, hi, at, d]) => {
+    tone(lo, { at: t0 + at, dur: d, timbre: S.timbre, vol: .13 }); tone(hi, { at: t0 + at, dur: d, timbre: S.timbre, vol: .13 });
+  });
+}
+document.querySelectorAll('[data-mar]').forEach(b => b.addEventListener('click', () => marchetto(b.dataset.mar)));
 window.LAB.onLang(() => { if (COMPOSERS.length) controls(); stats(); $('#play').textContent = t(playing ? 'Stop' : 'Play'); if ($('#now')) $('#now').dataset.k = ''; draw(); });
 init();

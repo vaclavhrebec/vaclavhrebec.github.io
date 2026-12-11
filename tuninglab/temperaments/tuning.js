@@ -170,8 +170,8 @@
       'Fifths': 'Quinten', 'Major thirds': 'Große Terzen', 'Minor thirds': 'Kleine Terzen', 'size': 'Größe', 'from pure': 'von rein', 'beats/s': 'Schweb./s', 'How it works': 'Wie sie funktioniert', 'How to tune it': 'Wie man sie stimmt',
       'All temperaments compared': 'Alle Stimmungen im Vergleich', 'Deviation of each note from equal temperament, in cents (A = 0).': 'Abweichung jedes Tons von der gleichstufigen Stimmung, in Cent (A = 0).',
       'Major thirds on every note': 'Große Terzen auf jedem Ton', 'Each cell shows how much the major third above that note is wider than pure (in cents). White = pure; the darker, the wider.': 'Jede Zelle zeigt, um wie viel die große Terz über diesem Ton größer als rein ist (in Cent). Weiß = rein; je dunkler, desto größer.',
-      'The commas': 'Die Kommata', 'Marchetto of Padua: the whole tone in five parts': 'Marchetto von Padua: der Ganzton in fünf Teilen',
-      'Hear Marchetto’s sharp': 'Marchettos Kreuz hören', 'Light / dark': 'Hell / dunkel', 'Beat rates in the octave f–e′ with a′ as chosen above.': 'Schwebungen in der Oktave f–e′ mit dem oben gewählten a′.',
+      'The commas': 'Die Kommata',
+      'Light / dark': 'Hell / dunkel', 'Beat rates in the octave f–e′ with a′ as chosen above.': 'Schwebungen in der Oktave f–e′ mit dem oben gewählten a′.',
       'Tap a key to hear the note in this temperament.': 'Tippen Sie auf eine Taste, um den Ton in dieser Stimmung zu hören.', 'Pythagorean': 'Pythagoreisch', 'Equal temperament': 'Gleichstufige Stimmung',
       'Pure tunings': 'Reine Stimmungen', 'Meantone': 'Mitteltönig', 'Well temperaments': 'Wohltemperierte Stimmungen', 'The explanations are in English for now.': 'Die Erläuterungen sind vorerst auf Englisch.',
       'wolf': 'Wolf', 'pure': 'rein', 'narrow': 'eng', 'wide': 'weit', 'A/B: play the same with the comparison': 'A/B: dasselbe mit der Vergleichsstimmung spielen', 'Hold': 'Halten'},
@@ -182,8 +182,8 @@
       'Fifths': 'Quintes', 'Major thirds': 'Tierces majeures', 'Minor thirds': 'Tierces mineures', 'size': 'grandeur', 'from pure': 'écart au pur', 'beats/s': 'batt./s', 'How it works': 'Principe', 'How to tune it': 'Comment l’accorder',
       'All temperaments compared': 'Tous les tempéraments comparés', 'Deviation of each note from equal temperament, in cents (A = 0).': 'Écart de chaque note par rapport au tempérament égal, en cents (la = 0).',
       'Major thirds on every note': 'Tierces majeures sur chaque note', 'Each cell shows how much the major third above that note is wider than pure (in cents). White = pure; the darker, the wider.': 'Chaque case montre de combien la tierce majeure au-dessus de cette note est plus large que pure (en cents). Blanc = pure ; plus c’est foncé, plus elle est large.',
-      'The commas': 'Les commas', 'Marchetto of Padua: the whole tone in five parts': 'Marchetto de Padoue : le ton divisé en cinq parties',
-      'Hear Marchetto’s sharp': 'Entendre le dièse de Marchetto', 'Light / dark': 'Clair / sombre', 'Beat rates in the octave f–e′ with a′ as chosen above.': 'Battements dans l’octave fa₂–mi₃ avec le la₃ choisi ci-dessus.',
+      'The commas': 'Les commas',
+      'Light / dark': 'Clair / sombre', 'Beat rates in the octave f–e′ with a′ as chosen above.': 'Battements dans l’octave fa₂–mi₃ avec le la₃ choisi ci-dessus.',
       'Tap a key to hear the note in this temperament.': 'Touchez une touche pour entendre la note dans ce tempérament.', 'Pythagorean': 'Pythagoricien', 'Equal temperament': 'Tempérament égal',
       'Pure tunings': 'Accords purs', 'Meantone': 'Mésotonique', 'Well temperaments': 'Tempéraments inégaux', 'The explanations are in English for now.': 'Les explications sont pour l’instant en anglais.',
       'wolf': 'loup', 'pure': 'pure', 'narrow': 'étroite', 'wide': 'large', 'A/B: play the same with the comparison': 'A/B : jouer la même chose avec la comparaison', 'Hold': 'Tenir'},
@@ -194,8 +194,8 @@
       'Fifths': 'Kvinty', 'Major thirds': 'Velké tercie', 'Minor thirds': 'Malé tercie', 'size': 'velikost', 'from pure': 'od čisté', 'beats/s': 'záznějů/s', 'How it works': 'Jak funguje', 'How to tune it': 'Jak ho naladit',
       'All temperaments compared': 'Všechna ladění v porovnání', 'Deviation of each note from equal temperament, in cents (A = 0).': 'Odchylka každého tónu od rovnoměrně temperovaného ladění v centech (A = 0).',
       'Major thirds on every note': 'Velké tercie na každém tónu', 'Each cell shows how much the major third above that note is wider than pure (in cents). White = pure; the darker, the wider.': 'Každé pole ukazuje, o kolik je velká tercie nad tímto tónem širší než čistá (v centech). Bílá = čistá; čím tmavší, tím širší.',
-      'The commas': 'Komata', 'Marchetto of Padua: the whole tone in five parts': 'Marchetto z Padovy: celý tón v pěti dílech',
-      'Hear Marchetto’s sharp': 'Poslechnout Marchettův křížek', 'Light / dark': 'Světlý / tmavý', 'Beat rates in the octave f–e′ with a′ as chosen above.': 'Zázněje v oktávě f–e¹ s výše zvoleným a¹.',
+      'The commas': 'Komata',
+      'Light / dark': 'Světlý / tmavý', 'Beat rates in the octave f–e′ with a′ as chosen above.': 'Zázněje v oktávě f–e¹ s výše zvoleným a¹.',
       'Tap a key to hear the note in this temperament.': 'Klepněte na klávesu a uslyšíte tón v tomto ladění.', 'Pythagorean': 'Pythagorejské', 'Equal temperament': 'Rovnoměrně temperované ladění',
       'Pure tunings': 'Čistá ladění', 'Meantone': 'Středotónové', 'Well temperaments': 'Dobře temperovaná ladění', 'The explanations are in English for now.': 'Vysvětlení jsou zatím v angličtině.',
       'wolf': 'vlk', 'pure': 'čistá', 'narrow': 'úzká', 'wide': 'široká', 'A/B: play the same with the comparison': 'A/B: zahrát totéž ve srovnávacím ladění', 'Hold': 'Držet'}
@@ -499,19 +499,6 @@
     document.querySelectorAll('.pick').forEach(b => b.onclick = () => { S.id = b.dataset.id; save(); stopAll(); render(); $('#player').scrollIntoView({behavior: 'smooth', block: 'start'}); });
   }
 
-  /* Marchetto: a 6–8 and a 3–5 progression with the sharp at four fifths of a whole tone above its natural */
-  function marchetto(kind) {
-    stopAll();
-    const c = ac(), t0 = c.currentTime + .05, a = S.a4 / 2;           /* A = a (220 Hz at a′ 440) */
-    const g = a * Math.pow(2, -203.91 / 1200), up = (f, ct) => f * Math.pow(2, ct / 1200);
-    const sharpCents = {pyth: 113.69, mean: 76.05, march: 203.91 * 4 / 5}[kind];
-    /* 6–8: A–F♯ to G–G (F♯ = F + chromatic semitone); 3–5: A–C♯ to G–D */
-    const F = up(a, 792.18);                                        /* f′, a Pythagorean minor sixth above A */
-    const Fs = up(F, sharpCents), G2 = up(g, 1200);
-    const C = up(a, 294.13), Cs = up(C, sharpCents), D = up(g, 701.96);
-    [[a, Fs, 0, 1.4], [g, G2, 1.4, 1.6], [a, Cs, 3.4, 1.4], [g, D, 4.8, 1.8]].forEach(([lo, hi, at, d]) => { tone(lo, t0 + at, d, .15); tone(hi, t0 + at, d, .15); });
-  }
-
   /* ---------- page ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     render();
@@ -520,7 +507,6 @@
       const u = new URL(location.href); if (lang === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
       history.replaceState(null, '', u); render();
     }));
-    document.querySelectorAll('[data-mar]').forEach(b => b.addEventListener('click', () => marchetto(b.dataset.mar)));
     const root = document.documentElement;
     try { const th = localStorage.getItem('theme'); if (th) root.dataset.theme = th; } catch (e) {}
     $('#theme').addEventListener('click', () => {

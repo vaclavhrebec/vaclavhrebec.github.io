@@ -177,10 +177,5 @@
     ex2h: 'Übung: rein oder temperiert?',
     ex2note: 'Dasselbe Intervall zweimal: einmal rein, einmal gleichstufig.',
     first: 'Das erste war rein', second: 'Das zweite war rein',
-    mar1: 'Lange vor den Temperaturen beschrieb Marchetto von Padua eine außergewöhnliche Art, die Kreuztöne zu setzen. In seinem <em>Lucidarium in arte musicae planae</em> (1317–18) und im <em>Pomerium in arte musicae mensuratae</em> (1318–19) teilt er den Ganzton in fünf Teile, die er <em>Dieses</em> nennt. Ein Halbton kann <em>enharmonisch</em> (zwei Dieses), <em>diatonisch</em> (drei) oder <em>chromatisch</em> (vier) sein.',
-    mar2: 'Wird eine Stimme erhöht, um in eine vollkommene Konsonanz zu führen – die Sexte, die sich zur Oktave öffnet (A–Fis → G–G), oder die Terz, die sich zur Quinte öffnet (A–Cis → G–D) –, nimmt Marchetto den großen chromatischen Halbton. Der Kreuzton steht dann nur eine Diesis (etwa ein Fünftel eines Ganztons, rund 40–50 Cent) unter dem Ton, in den er sich auflöst. Die unvollkommene Konsonanz wird sehr weit und sehr gespannt und ihre Auflösung umso befriedigender: das Gegenteil der Mitteltönigkeit, in der die Kreuztöne tief liegen.',
-    mar3: 'Wie wörtlich Marchetto seine Zahlen meinte, ist umstritten. John Rahn (<a href="https://mtosmt.org/issues/mto.98.4.6/mto.98.4.6.rahn.html" target="_blank" rel="noopener">Music Theory Online, 1998</a>) zeigt, wie sie sich am Monochord verwirklichen lassen, und stellt fest, dass Hörer den Unterschied leicht wahrnehmen. Hier wird die Diesis als genau ein Fünftel eines pythagoreischen Ganztons angenommen (40,8 Cent). Hören Sie die beiden Kadenzen mit dem Kreuzton auf drei Arten gesetzt:',
-    marM: 'Marchetto (⁴⁄₅ Ton, 163 Cent)', marP: 'Pythagoreisch (Apotome, 114 Cent)', marQ: '¼-Komma-mitteltönig (76 Cent)',
-    marNote: 'Jede Taste spielt A–Fis → G–g (Sexte zur Oktave), dann A–Cis → G–d (Terz zur Quinte). Die Zahlen geben den Abstand des Kreuztons über seinem Stammton an.'
   }
 };

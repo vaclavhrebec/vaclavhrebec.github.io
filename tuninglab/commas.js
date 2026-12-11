@@ -31,7 +31,7 @@
     const fr = frac(MC.ratio); lab.textContent = fr ? fr[0] + ':' + fr[1] : MC.ratio.toFixed(4); s.append(lab);
     mono.replaceChildren(s);
     const c = -lg(MC.ratio), r = nearestRatio(c);
-    $('#monoOut').innerHTML = t('The red part sounds {c} c above the whole string', { c: '<b>' + c.toFixed(2) + '</b>' }) + (fr ? ' (' + t('lengths') + ' ' + fr[0] + ':' + fr[1] + ', ' + t('frequencies') + ' ' + fr[1] + ':' + fr[0] + ')' : '') + ' · ≈ ' + r.a + ':' + r.b + ' ' + fmt(r.dev, 2) + ' c';
+    $('#monoOut').innerHTML = t('The red part sounds {c} c above the whole string', { c: '<b>' + c.toFixed(2) + '</b>' }) + (fr ? ' (' + t('lengths') + ' ' + fr[0] + ':' + fr[1] + ', ' + t('frequencies') + ' ' + fr[1] + ':' + fr[0] + ')' : '') + ' · ≈ ' + r.a + ':' + r.b + ' ' + fmt(r.dev, 2) + ' c · ' + MC.f0.toFixed(2) + ' Hz → ' + (MC.f0 / MC.ratio).toFixed(2) + ' Hz';
     let dragging = false;
     const setX = e => { const rc = s.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width * W; MC.ratio = Math.max(.25, Math.min(.98, (x - L0) / (L1 - L0))); };
     s.addEventListener('pointerdown', e => { dragging = true; s.setPointerCapture(e.pointerId); setX(e); start(); update(); });
@@ -46,6 +46,26 @@
   function start() { stopHold(); if (!$('#monoDrone').checked) return; MC.hold = [tone(MC.f0, { timbre: 'strings', vol: .12 }), tone(MC.f0 / MC.ratio, { timbre: 'strings', vol: .12 })]; }
   function stopHold() { if (MC.hold) { MC.hold.forEach(n => n.off()); MC.hold = null; } }
   function monoPlay() { stopAll(); const c = ac().currentTime + .05; tone(MC.f0, { at: c, dur: .9, timbre: 'strings' }); tone(MC.f0 / MC.ratio, { at: c + 1, dur: .9, timbre: 'strings' }); tone(MC.f0, { at: c + 2.1, dur: 2.2, timbre: 'strings', vol: .1 }); tone(MC.f0 / MC.ratio, { at: c + 2.1, dur: 2.2, timbre: 'strings', vol: .1 }); }
+  /* the open string: chosen as a note (equal temperament, a′ = 440 Hz) or set freely in hertz */
+  const NN = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+  const etHz = m => 440 * Math.pow(2, (m - 69) / 12);            /* MIDI number → Hz */
+  const noteName = m => NN[m % 12] + (Math.floor(m / 12) - 1);
+  function monoOpen() {
+    const sel = $('#monoF'), cur = sel.value;
+    sel.replaceChildren(h('option', { value: '' }, t('other (Hz)')));
+    for (let m = 31; m <= 72; m++) sel.append(h('option', { value: m }, noteName(m)));
+    sel.value = cur; showF0();
+  }
+  function showF0() {
+    const m = 69 + 12 * Math.log2(MC.f0 / 440), r = Math.round(m), dev = (m - r) * 100;
+    $('#monoF').value = Math.abs(dev) < .05 && r >= 31 && r <= 72 ? r : '';
+    if (document.activeElement !== $('#monoHz')) $('#monoHz').value = MC.f0.toFixed(2);
+    $('#monoFOut').textContent = '≈ ' + noteName(r) + ' ' + fmt(dev, 1) + ' c (a′ = 440 Hz)';
+  }
+  function setF0(f) {
+    MC.f0 = Math.max(30, Math.min(1000, f)); showF0(); drawMono();
+    if (MC.hold) { MC.hold[0].set(MC.f0); MC.hold[1].set(MC.f0 / MC.ratio); }
+  }
   const MONO_PRE = [['2:1', 1 / 2, 'diapason'], ['3:2', 2 / 3, 'diapente'], ['4:3', 3 / 4, 'diatessaron'], ['9:8', 8 / 9, 'tonus'], ['256:243', 243 / 256, 'limma'], ['2187:2048', 2048 / 2187, 'apotome'], ['81:64', 64 / 81, 'ditonus'], ['5:4', 4 / 5, 'pure major third'], ['6:5', 5 / 6, 'pure minor third'], ['5:3', 3 / 5, 'major sixth'], ['10:9', 9 / 10, 'minor whole tone'], ['16:15', 15 / 16, 'diatonic semitone'], ['7:4', 4 / 7, 'harmonic seventh']];
   function monoPresets() {
     $('#monoPre').replaceChildren(...MONO_PRE.map(([l, r, n]) => h('button', { type: 'button', class: 'btn ghost', style: 'padding:.3rem .6rem;font-size:.84rem', title: t(n), onclick: () => { MC.ratio = r; drawMono(); monoPlay(); } }, l + ' ', h('i', { style: 'font-family:var(--serif)' }, t(n)))));
@@ -187,7 +207,11 @@
   function init() {
     drawMono(); monoPresets();
     $('#monoPlay').addEventListener('click', monoPlay);
-    $('#monoF').addEventListener('change', e => { MC.f0 = +e.target.value; });
+    monoOpen();
+    $('#monoF').addEventListener('change', e => { if (e.target.value !== '') setF0(etHz(+e.target.value)); });
+    $('#monoHz').addEventListener('change', e => setF0(+e.target.value || MC.f0));
+    $('#monoDn').addEventListener('click', () => setF0(MC.f0 * Math.pow(2, -10 / 1200)));
+    $('#monoUp').addEventListener('click', () => setF0(MC.f0 * Math.pow(2, 10 / 1200)));
     beatUI();
     $('#bIv').addEventListener('change', e => { B.iv = +e.target.value; B.det = 0; beatInfo(); });
     $('#bDet').addEventListener('input', e => { B.det = +e.target.value; beatInfo(); });
@@ -199,6 +223,6 @@
     document.querySelectorAll('[data-cont]').forEach(b => b.addEventListener('click', () => contPlay(b.dataset.cont)));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { stopAll(); stopHold(); stopTask(); if (B.hold) beatToggle(); } });
   }
-  window.LAB.onLang(() => { drawMono(); monoPresets(); beatUI(); commaTable(); contDraw(); if (G.cur && !G.cur.done) $('#gTask').textContent = t('Tune the {n} ({a}:{b}) until it stops beating.', { n: t(G.cur.n), a: G.cur.a, b: G.cur.b }); $('#bPlay').textContent = t(B.hold ? 'Silence' : 'Sound'); });
+  window.LAB.onLang(() => { monoOpen(); drawMono(); monoPresets(); beatUI(); commaTable(); contDraw(); if (G.cur && !G.cur.done) $('#gTask').textContent = t('Tune the {n} ({a}:{b}) until it stops beating.', { n: t(G.cur.n), a: G.cur.a, b: G.cur.b }); $('#bPlay').textContent = t(B.hold ? 'Silence' : 'Sound'); });
   init();
 })();

@@ -176,10 +176,5 @@
     ex2h: 'Exercice : pur ou tempéré ?',
     ex2note: 'Le même intervalle deux fois : une fois pur, une fois en tempérament égal.',
     first: 'Le premier était pur', second: 'Le second était pur',
-    mar1: 'Bien avant les tempéraments, Marchetto de Padoue décrivit une manière extraordinaire de placer les dièses. Dans son <em>Lucidarium in arte musicae planae</em> (1317–18) et son <em>Pomerium in arte musicae mensuratae</em> (1318–19), il divise le ton en cinq parties, qu’il appelle <em>dieses</em> (diésis). Un demi-ton peut être <em>enharmonique</em> (deux diésis), <em>diatonique</em> (trois) ou <em>chromatique</em> (quatre).',
-    mar2: 'Lorsqu’une voix est haussée pour mener à une consonance parfaite – la sixte qui s’ouvre sur l’octave (la–fa♯ → sol–sol) ou la tierce qui s’ouvre sur la quinte (la–do♯ → sol–ré) –, Marchetto prend le grand demi-ton chromatique. La note diésée ne se trouve alors qu’à une diésis (environ un cinquième de ton, soit 40 à 50 cents) sous la note où elle se résout. La consonance imparfaite devient très large et très tendue, et sa résolution d’autant plus satisfaisante : tout le contraire du mésotonique, où les dièses sont bas.',
-    mar3: 'La question de savoir jusqu’à quel point Marchetto entendait ses nombres à la lettre est débattue. John Rahn (<a href="https://mtosmt.org/issues/mto.98.4.6/mto.98.4.6.rahn.html" target="_blank" rel="noopener">Music Theory Online, 1998</a>) montre comment les réaliser au monocorde et constate que les auditeurs entendent facilement la différence. Ici, la diésis vaut exactement un cinquième de ton pythagoricien (40,8 cents). Écoutez les deux cadences avec la note diésée placée de trois façons :',
-    marM: 'Marchetto (⁴⁄₅ de ton, 163 cents)', marP: 'Pythagoricien (apotome, 114 cents)', marQ: 'Mésotonique ¼ de comma (76 cents)',
-    marNote: 'Chaque bouton joue la–fa♯ → sol–sol (sixte vers octave), puis la–do♯ → sol–ré (tierce vers quinte). Les nombres indiquent l’écart de la note diésée au-dessus de la note naturelle.'
   }
 };
