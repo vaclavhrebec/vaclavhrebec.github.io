@@ -51,6 +51,37 @@
     if ((L === 'de' || L === 'cs') && k.l === 'B') { if (k.acc === -1) { base = 'B'; acc = ''; } else base = 'H'; }
     return base + (k.dot ? '̇' : '') + acc + (k.comma ? '′' : '');
   }
+  /* write a key name into an SVG text, drawing Vicentino's dot as a real circle (2.2 × the font's dot) so it can be seen */
+  function dotted(el, k, txt) {
+    if (el._dot) { el._dot.remove(); el._dot = null; }
+    if (el._x0 == null) el._x0 = +el.getAttribute('x');
+    el.setAttribute('x', el._x0);
+    const fr = window.LAB.lang === 'fr';
+    if (!k.dot || txt == null) { el.textContent = txt == null ? '' : txt; return; }
+    el.textContent = txt.replace('̇', '').replace('·', '');
+    const fs = parseFloat(getComputedStyle(el).fontSize) || +el.getAttribute('font-size') || 10;
+    const r = fs * .15, by = +el.getAttribute('y');
+    const c = svg('circle', { r, class: 'kdot' });
+    let cx, cy;
+    try {
+      if (fr) {
+        const len = el.getComputedTextLength(), gap = fs * .12;
+        el.setAttribute('x', el._x0 - (gap + 2 * r) / 2);
+        cx = el._x0 - (gap + 2 * r) / 2 + len / 2 + gap + r; cy = by - fs * .36;
+      } else {
+        const e = el.getExtentOfChar(0);
+        if (!e.width) throw 0;
+        cx = e.x + e.width / 2; cy = by - fs * .72 - r - fs * .1;
+      }
+    } catch (_) {
+      const len = el.textContent.length * fs * .6;
+      cx = fr ? el._x0 + len / 2 + r : el._x0 - len / 2 + fs * .33; cy = fr ? by - fs * .36 : by - fs * .72 - r - fs * .1;
+    }
+    c.setAttribute('cx', cx); c.setAttribute('cy', cy);
+    if (el.getAttribute('fill')) c.setAttribute('fill', el.getAttribute('fill'));
+    else c.classList.add(el.classList.contains('lt') ? 'lt' : 'dk');
+    el.after(c); el._dot = c;
+  }
 
   /* ---------- the tunings ---------- */
   const S = Object.assign({ sys: INST === 'arciorgano' ? 'first' : 'mean', f: .25, a4: 440, timbre: INST === 'arciorgano' ? 'organ' : 'harpsichord', show: 'name', latch: false, adj: {} },
@@ -154,7 +185,8 @@
   function label() {
     keyEls.forEach(({ tx, tc, k, oct, small }) => {
       const c = rawCents(k);
-      tx.textContent = S.show === 'none' ? '' : S.show === 'cents' ? Math.round(c) : S.show === 'step' ? k.s : (small && name(k).length > 3 ? name(k).replace('′', '') : name(k));
+      if (S.show === 'name') dotted(tx, k, small && name(k).length > 3 ? name(k).replace('′', '') : name(k));
+      else dotted(tx, { dot: false }, S.show === 'none' ? '' : S.show === 'cents' ? Math.round(c) : k.s);
       tc.textContent = S.show === 'name' && !small ? Math.round(c) : '';
       if (S.show === 'cents' || S.show === 'step') tx.setAttribute('font-size', '9');
     });
@@ -231,9 +263,10 @@
     KC.forEach((k, i) => {
       const c = ((rawCents(k) % 1200) + 1200) % 1200, y = k.ord === 1 ? 44 : k.ord <= 3 ? 36 : 52;
       s.append(svg('circle', { cx: x(c), cy: y + (k.ord === 6 ? 8 : 0), r: on.has(k.id) ? 7.5 : 5, fill: on.has(k.id) ? 'var(--accent)' : COL[k.ord], stroke: '#1c1a17', 'stroke-width': 1 }));
-      if (k.ord === 1 || on.has(k.id)) { const tt = svg('text', { x: x(c), y: k.ord <= 3 ? 22 : 82, 'text-anchor': 'middle', 'font-size': 12, fill: 'currentColor' }); tt.textContent = name(k); s.append(tt); }
+      if (k.ord === 1 || on.has(k.id)) { const tt = svg('text', { x: x(c), y: k.ord <= 3 ? 22 : 82, 'text-anchor': 'middle', 'font-size': 12, fill: 'currentColor', 'font-weight': 600 }); s.append(tt); tt._k = k; }
     });
     vz.replaceChildren(s);
+    s.querySelectorAll('text').forEach(tt => tt._k && dotted(tt, tt._k, name(tt._k)));
   }
 
   /* ---------- the table of all keys, with fine adjustment ---------- */
