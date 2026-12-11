@@ -47,7 +47,7 @@
     const n = base.c.length, period = base.period || 1200, twelve = n === 12 && Math.abs(period - 1200) < .01;
     let c = base.c;
     if (twelve) c = Array.from({length: 12}, (_, pc) => { const j = mod(pc - S.root, 12); return base.c[j] + 100 * S.root - (j + S.root >= 12 ? 1200 : 0); });
-    cur = {name: base.name, who: base.who || '', note: base.note || '', c, n, period, twelve};
+    cur = {name: t(base.name), who: t(base.who || ''), note: t(base.note || ''), c, n, period, twelve};
   }
   /* cents of key m (MIDI number) on an arbitrary common scale */
   function abs(m) {
@@ -527,7 +527,7 @@
   function fillSelects() {
     const sel = $('#temp');
     sel.textContent = '';
-    Object.entries(GROUPS).forEach(([g, label]) => sel.append(h('optgroup', {label: t(label)}, T.filter(x => x.group === g).map(x => option(x.id, x.name + (x.id === 'equal' ? '' : ' — ' + x.who))))));
+    Object.entries(GROUPS).forEach(([g, label]) => sel.append(h('optgroup', {label: t(label)}, T.filter(x => x.group === g).map(x => option(x.id, t(x.name) + (x.id === 'equal' ? '' : ' — ' + t(x.who)))))));
     const own = [];
     if (S.custom) own.push(option('custom', t('My temperament')));
     own.push(option('edo', t('{n} equal parts', {n: S.edo})));
