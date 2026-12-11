@@ -801,7 +801,7 @@ Object.assign(window.LAB_L.de, {
  "Read more": "Weiterlesen",
  "Show less": "Weniger anzeigen",
  "The words of tuning explained briefly: cent, comma, beat, wolf fifth, meantone, well temperament, tetrachord and more. Click a term to open it; each links to the room where you can hear it.": "Die Wörter der Stimmung kurz erklärt: Cent, Komma, Schwebung, Wolfsquinte, Mitteltönigkeit, wohltemperierte Stimmung, Tetrachord und mehr. Ein Klick öffnet den Begriff; jeder verweist auf den Raum, in dem man ihn hören kann.",
- "almost sixty terms · search · four languages": "fast sechzig Begriffe · Suche · vier Sprachen"
+ "almost sixty terms · search · five languages": "fast sechzig Begriffe · Suche · fünf Sprachen"
 });
 Object.assign(window.LAB_L.fr, {
  "Dictionary": "Dictionnaire",
@@ -824,7 +824,7 @@ Object.assign(window.LAB_L.fr, {
  "Read more": "Lire la suite",
  "Show less": "Réduire",
  "The words of tuning explained briefly: cent, comma, beat, wolf fifth, meantone, well temperament, tetrachord and more. Click a term to open it; each links to the room where you can hear it.": "Les mots de l’accord expliqués brièvement : cent, comma, battement, quinte du loup, mésotonique, tempérament inégal, tétracorde et bien d’autres. Un clic ouvre le terme ; chacun renvoie à la salle où l’on peut l’entendre.",
- "almost sixty terms · search · four languages": "près de soixante termes · recherche · quatre langues"
+ "almost sixty terms · search · five languages": "près de soixante termes · recherche · cinq langues"
 });
 Object.assign(window.LAB_L.cs, {
  "Dictionary": "Slovník",
@@ -847,5 +847,5 @@ Object.assign(window.LAB_L.cs, {
  "Read more": "Číst dál",
  "Show less": "Zobrazit méně",
  "The words of tuning explained briefly: cent, comma, beat, wolf fifth, meantone, well temperament, tetrachord and more. Click a term to open it; each links to the room where you can hear it.": "Slova ladění stručně vysvětlená: cent, koma, zázněj, vlčí kvinta, středotónové ladění, dobře temperované ladění, tetrachord a další. Kliknutím pojem otevřete; každý odkazuje do místnosti, kde ho lze slyšet.",
- "almost sixty terms · search · four languages": "téměř šedesát pojmů · vyhledávání · čtyři jazyky"
+ "almost sixty terms · search · five languages": "téměř šedesát pojmů · vyhledávání · pět jazyků"
 });

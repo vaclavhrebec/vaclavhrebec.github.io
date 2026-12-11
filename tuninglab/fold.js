@@ -1,7 +1,7 @@
 /* Tuning Lab — long paragraphs fold to three lines; a click opens them. Works on every page of the lab. */
 (function () {
   'use strict';
-  const T = {de: ['Weiterlesen', 'Weniger anzeigen'], fr: ['Lire la suite', 'Réduire'], cs: ['Číst dál', 'Zobrazit méně'], en: ['Read more', 'Show less']};
+  const T = {de: ['Weiterlesen', 'Weniger anzeigen'], fr: ['Lire la suite', 'Réduire'], cs: ['Číst dál', 'Zobrazit méně'], en: ['Read more', 'Show less'], es: ['Leer más', 'Mostrar menos']};
   const LONG = 230;
   const lang = () => { const l = (document.documentElement.lang || 'en').slice(0, 2); return T[l] ? l : 'en'; };
   const st = document.createElement('style');

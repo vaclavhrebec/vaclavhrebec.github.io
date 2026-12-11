@@ -3,9 +3,11 @@
    The language is the same as on the homepage, the gym and the ear trainer: localStorage 'lang', or ?lang=de. */
 (function () {
   'use strict';
-  var LANGS = ['en', 'de', 'fr', 'cs'], IDX = { de: 0, fr: 1, cs: 2 }, D = window.LANG_DICT || {}, PAT = (window.LANG_PATTERNS || []).map(function (p) { return [new RegExp(p[0]), p[1]]; });
+  var LANGS = ['en', 'de', 'fr', 'cs', 'es'], IDX = { de: 0, fr: 1, cs: 2, es: 3 }, D = window.LANG_DICT || {}, ES = window.LANG_ES || {}, PAT = (window.LANG_PATTERNS || []).map(function (p) { return [new RegExp(p[0]), p[1]]; });
+  var MONTHS_ES = { January: 'enero', February: 'febrero', March: 'marzo', April: 'abril', May: 'mayo', June: 'junio', July: 'julio', August: 'agosto', September: 'septiembre', October: 'octubre', November: 'noviembre', December: 'diciembre' };
   var MONTHS = { January: ['Januar', 'janvier', 'ledna'], February: ['Februar', 'février', 'února'], March: ['März', 'mars', 'března'], April: ['April', 'avril', 'dubna'], May: ['Mai', 'mai', 'května'], June: ['Juni', 'juin', 'června'], July: ['Juli', 'juillet', 'července'], August: ['August', 'août', 'srpna'], September: ['September', 'septembre', 'září'], October: ['Oktober', 'octobre', 'října'], November: ['November', 'novembre', 'listopadu'], December: ['Dezember', 'décembre', 'prosince'] };
   function look(key, i) {
+    if (i === 3) { var e = ES[key]; if (e) return e; var pm = (window.LANG_PATTERNS_ES || []); for (var j = 0; j < pm.length; j++) { var mm = key.match(new RegExp(pm[j][0])); if (mm) return pm[j][1].replace(/\$(\d)/g, function (_, d) { var x = mm[+d]; return MONTHS_ES[x] || x; }); } return null; }
     var v = D[key]; if (v && v[i]) return v[i];
     for (var k = 0; k < PAT.length; k++) {
       var m = key.match(PAT[k][0]);
@@ -21,7 +23,7 @@
     if (!l) { try { l = localStorage.getItem('lang'); } catch (e) { /* no storage */ } }
     if (!l) {
       var pref = (navigator.languages || [navigator.language || 'en']).map(function (x) { return x.slice(0, 2).toLowerCase(); });
-      l = pref.filter(function (x) { return ['de', 'fr', 'cs', 'sk', 'en'].indexOf(x) >= 0; })[0] || 'en';
+      l = pref.filter(function (x) { return ['de', 'fr', 'cs', 'es', 'sk', 'en'].indexOf(x) >= 0; })[0] || 'en';
       if (l === 'sk') l = 'cs';
     }
     return LANGS.indexOf(l) >= 0 ? l : 'en';
@@ -75,7 +77,7 @@
       '.lang.float{position:fixed;right:.7rem;bottom:.7rem;z-index:60;background:var(--bg,#fff);color:var(--fg,#111);box-shadow:0 2px 10px rgba(0,0,0,.25)}';
     document.head.appendChild(css);
     var box = document.createElement('span'); box.className = 'lang'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Language'); box.setAttribute('data-no-lang', '');
-    [['en', 'EN'], ['de', 'DE'], ['fr', 'FR'], ['cs', 'CZ']].forEach(function (x) {
+    [['en', 'EN'], ['de', 'DE'], ['fr', 'FR'], ['cs', 'CZ'], ['es', 'ES']].forEach(function (x) {
       var b = document.createElement('button'); b.type = 'button'; b.dataset.lang = x[0]; b.textContent = x[1]; b.addEventListener('click', function () { set(x[0]); }); box.appendChild(b);
     });
     var host = document.querySelector('.sitenav') || document.querySelector('header nav') || document.querySelector('.titlebar nav');

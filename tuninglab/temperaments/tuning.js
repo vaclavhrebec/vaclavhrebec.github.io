@@ -198,11 +198,12 @@
       'Light / dark': 'Světlý / tmavý', 'Beat rates in the octave f–e′ with a′ as chosen above.': 'Zázněje v oktávě f–e¹ s výše zvoleným a¹.',
       'Tap a key to hear the note in this temperament.': 'Klepněte na klávesu a uslyšíte tón v tomto ladění.', 'Pythagorean': 'Pythagorejské', 'Equal temperament': 'Rovnoměrně temperované ladění',
       'Pure tunings': 'Čistá ladění', 'Meantone': 'Středotónové', 'Well temperaments': 'Dobře temperovaná ladění', 'The explanations are in English for now.': 'Vysvětlení jsou zatím v angličtině.',
-      'wolf': 'vlk', 'pure': 'čistá', 'narrow': 'úzká', 'wide': 'široká', 'A/B: play the same with the comparison': 'A/B: zahrát totéž ve srovnávacím ladění', 'Hold': 'Držet'}
+      'wolf': 'vlk', 'pure': 'čistá', 'narrow': 'úzká', 'wide': 'široká', 'A/B: play the same with the comparison': 'A/B: zahrát totéž ve srovnávacím ladění', 'Hold': 'Držet'},
+    es: {"Agenda": "Agenda", "Projects": "Proyectos", "Course Rheinfelden 2027": "Curso Rheinfelden 2027", "Tuning systems": "Sistemas de afinación", "All exercises": "Todos los ejercicios", "Temperament": "Temperamento", "Compare with": "Comparar con", "nothing": "nada", "Root": "Fundamental", "Pitch of a′": "Altura del la′", "Sound": "Sonido", "Speed": "Velocidad", "Major scale": "Escala mayor", "Minor scale": "Escala menor", "Chromatic scale": "Escala cromática", "Major triad": "Tríada mayor", "Minor triad": "Tríada menor", "Cadence I–IV–V–I": "Cadencia I–IV–V–I", "Drone for singing": "Bordón para cantar", "Stop": "Parar", "Play": "Tocar", "Scales": "Escalas", "Chords": "Acordes", "Sing": "Cantar", "Keyboard": "Teclado", "Notes": "Notas", "cents above C": "cents sobre C", "deviation from equal": "desviación respecto al igual", "Fifths": "Quintas", "Major thirds": "Terceras mayores", "Minor thirds": "Terceras menores", "size": "tamaño", "from pure": "respecto a lo justo", "beats/s": "batim./s", "How it works": "Cómo funciona", "How to tune it": "Cómo se afina", "All temperaments compared": "Todos los temperamentos comparados", "Deviation of each note from equal temperament, in cents (A = 0).": "Desviación de cada nota respecto al temperamento igual, en cents (A = 0).", "Major thirds on every note": "Terceras mayores sobre cada nota", "Each cell shows how much the major third above that note is wider than pure (in cents). White = pure; the darker, the wider.": "Cada celda muestra cuánto es más ancha que la justa la tercera mayor sobre esa nota (en cents). Blanco = justa; cuanto más oscuro, más ancha.", "The commas": "Las comas", "Light / dark": "Claro / oscuro", "Beat rates in the octave f–e′ with a′ as chosen above.": "Velocidades de batimiento en la octava f–e′ con el a′ elegido arriba.", "Tap a key to hear the note in this temperament.": "Toque una tecla para oír la nota en este temperamento.", "Pythagorean": "Pitagórica", "Equal temperament": "Temperamento igual", "Pure tunings": "Afinaciones justas", "Meantone": "Mesotónico", "Well temperaments": "Temperamentos buenos", "The explanations are in English for now.": "Las explicaciones están en español.", "wolf": "lobo", "pure": "justa", "narrow": "estrecha", "wide": "ancha", "A/B: play the same with the comparison": "A/B: tocar lo mismo con la comparación", "Hold": "Mantener"}
   };
-  /* the explanations, note names and everything else live in l10n-de.js, l10n-fr.js, l10n-cs.js (window.TUNING_L) */
+  /* the explanations, note names and everything else live in l10n-de.js, l10n-fr.js, l10n-cs.js, l10n-es.js (window.TUNING_L) */
   const TL = window.TUNING_L || {};
-  const LANGS = ['en', 'de', 'fr', 'cs'];
+  const LANGS = ['en', 'de', 'fr', 'cs', 'es'];
   let lang = new URL(location.href).searchParams.get('lang');
   if (!lang) { try { lang = localStorage.getItem('lang'); } catch (e) {} }
   if (!lang) lang = (navigator.language || 'en').slice(0, 2);
@@ -219,7 +220,7 @@
   /* note names: C♯ → Cis, B♭ → B, B → H (German, Czech); C♯ → do♯ (French) */
   const SOL = {C: 'do', D: 'ré', E: 'mi', F: 'fa', G: 'sol', A: 'la', B: 'si'};
   function nn(x) {
-    if (lang === 'en') return x;
+    if (lang === 'en' || lang === 'es') return x;
     return String(x).replace(/([A-G])([♯♭]*)/g, (m, l, acc) => {
       const k = [...acc].reduce((a, c) => a + (c === '♯' ? 1 : -1), 0);
       if (lang === 'fr') return SOL[l] + acc;
@@ -235,6 +236,7 @@
     if (lang === 'de') return minor ? x.toLowerCase() + '-Moll' : x + '-Dur';
     if (lang === 'cs') return minor ? x.toLowerCase() + ' moll' : x + ' dur';
     if (lang === 'fr') return x + (minor ? ' mineur' : ' majeur');
+    if (lang === 'es') return n + (minor ? ' menor' : ' mayor');
     return n + (minor ? ' minor' : ' major');
   }
   const N = i => nn(NAMES[i]);

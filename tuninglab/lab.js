@@ -1,8 +1,8 @@
-/* Tuning Lab — shared code for all rooms: language (EN, DE, FR, CZ), light/dark, the top bar, and the sound.
-   The translations live in l10n.js (window.LAB_L = {de, fr, cs}); the key is always the English text. */
+/* Tuning Lab — shared code for all rooms: language (EN, DE, FR, CZ, ES), light/dark, the top bar, and the sound.
+   The translations live in l10n.js (window.LAB_L = {de, fr, cs, es}); the key is always the English text. */
 (function () {
   'use strict';
-  const LANGS = ['en', 'de', 'fr', 'cs'];
+  const LANGS = ['en', 'de', 'fr', 'cs', 'es'];
   const D = () => window.LAB_L || {};
   let lang = new URL(location.href).searchParams.get('lang');
   if (!lang) { try { lang = localStorage.getItem('lang'); } catch (e) {} }

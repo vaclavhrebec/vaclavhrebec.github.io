@@ -25,6 +25,10 @@ window.GLOSSARY = [
    "cs": [
     "Cent",
     "Jednotka pro měření intervalů: setina rovnoměrného půltónu, takže oktáva má 1200 centů. Protože je stupnice logaritmická, znamená stejný počet centů na celé klaviatuře stejnou hudební vzdálenost. Čistá kvinta má 701,96 c, čistá velká tercie 386,31 c. Vycvičené ucho rozliší několik centů mezi dvěma tóny znějícími po sobě a mnohem méně, když zní společně a zázněje."
+   ],
+   "es": [
+    "Cent",
+    "La unidad para medir intervalos: una centésima parte de un semitono igual temperado, de modo que 1200 cents forman una octava. Como es logarítmica, el mismo número de cents es la misma distancia musical en cualquier lugar del teclado. Una quinta justa mide 701,96 c, una tercera mayor justa 386,31 c. Un oído entrenado percibe una diferencia de pocos cents entre dos notas que suenan una tras otra, y mucho menos cuando suenan juntas y baten."
    ]
   }
  },
@@ -53,6 +57,10 @@ window.GLOSSARY = [
    "cs": [
     "Poměr frekvencí",
     "Interval lze popsat poměrem dvou frekvencí nebo dvou délek struny na monochordu: oktáva 2:1, kvinta 3:2, kvarta 4:3, velká tercie 5:4, malá tercie 6:5. Čím jednodušší poměr, tím více alikvotních tónů obou tónů splývá a tím klidněji interval zní. Při skládání intervalů se poměry násobí, kdežto centy se sčítají; proto se používají obojí."
+   ],
+   "es": [
+    "Razón de frecuencias",
+    "Un intervalo puede describirse por la razón de dos frecuencias, o de dos longitudes de cuerda en el monocordio: la octava es 2:1, la quinta 3:2, la cuarta 4:3, la tercera mayor 5:4, la tercera menor 6:5. Cuanto más simple es la razón, más coinciden los parciales de las dos notas y más sereno suena el intervalo. Las razones se multiplican cuando se suman intervalos, y los cents se suman: por eso se usan ambos."
    ]
   }
  },
@@ -80,6 +88,10 @@ window.GLOSSARY = [
    "cs": [
     "Zázněj",
     "Když dva tóny ladí téměř, ale ne přesně, zvuk se v pravidelném tempu zesiluje a zeslabuje; rychlost záznějů se rovná rozdílu frekvencí. Toto pomalé pulzování je hlavním nástrojem ladiče: čistý interval stojí zcela klidně, temperovaný zázněje, tím rychleji, čím víc se od čistého liší a čím výš leží. Při ladění temperatury podle sluchu se počítají zázněje za sekundu."
+   ],
+   "es": [
+    "Batimiento",
+    "Cuando dos notas están casi, pero no del todo, afinadas, su sonido se hincha y se apaga a una velocidad constante, igual a la diferencia de sus frecuencias. Esta lenta pulsación es la herramienta principal del afinador: un intervalo justo está perfectamente quieto; uno temperado bate a una velocidad que depende de cuánto se aleja de lo justo y de lo agudo que sea. Los afinadores cuentan batimientos por segundo para fijar un temperamento de oído."
    ]
   }
  },
@@ -107,6 +119,10 @@ window.GLOSSARY = [
    "cs": [
     "Alikvotní tón, parciál",
     "Tón se skládá ze sinusových vln: základního tónu a vyšších složek, jejichž frekvence jsou zhruba celými násobky základní. Píšťaly, struny a hlasy se liší tím, jak silná je každá složka, a tomu říkáme barva zvuku. Zázněje mezi dvěma tóny vznikají hlavně tam, kde složky jednoho téměř splývají se složkami druhého."
+   ],
+   "es": [
+    "Parcial, armónico",
+    "Una nota musical es una suma de ondas senoidales: el fundamental y parciales más agudos en frecuencias aproximadamente múltiplos enteros de la suya. Los tubos, las cuerdas y las voces se diferencian en la intensidad de cada parcial, lo que llamamos timbre. Los batimientos entre dos notas surgen sobre todo allí donde parciales de una casi coinciden con parciales de la otra."
    ]
   }
  },
@@ -135,6 +151,10 @@ window.GLOSSARY = [
    "cs": [
     "Řada alikvotních tónů",
     "Řada složek 1, 2, 3, 4, 5 … nad základním tónem, jejichž frekvence jsou v poměrech 1:2:3:4:5. Její první členy dávají oktávu (2:1), kvintu (3:2), kvartu (4:3), velkou tercii (5:4) a malou tercii (6:5), a proto se v ní často vidí přirozený zdroj čistých intervalů. Od sedmé složky už intervaly do obvyklé soustavy dvanácti tónů nezapadají."
+   ],
+   "es": [
+    "Serie armónica",
+    "La serie de parciales 1, 2, 3, 4, 5 … sobre un fundamental, con frecuencias en las razones 1:2:3:4:5. Sus primeros miembros dan la octava (2:1), la quinta (3:2), la cuarta (4:3), la tercera mayor (5:4) y la tercera menor (6:5), por lo que a menudo se toma como fuente natural de los intervalos justos. A partir del séptimo parcial, los intervalos ya no encajan en el sistema habitual de doce notas."
    ]
   }
  },
@@ -162,6 +182,10 @@ window.GLOSSARY = [
    "cs": [
     "Přirozená septima (7:4)",
     "Malá septima odvozená ze sedmé složky: 7:4, 968,8 centů, asi o 31 centů užší než rovnoměrná malá septima. Je to barva, kterou mnozí slyší v čistě zpívaném nebo hraném dominantním septakordu. Žádné běžné ladění kláves ji neobsahuje."
+   ],
+   "es": [
+    "Séptima armónica (7:4)",
+    "La séptima menor tomada del séptimo parcial: 7:4, 968,8 cents, unos 31 cents más estrecha que la séptima menor del temperamento igual. Es el color que muchos oyen en un acorde de séptima de dominante cantado o tocado justo. Ninguna afinación corriente de teclado la contiene."
    ]
   }
  },
@@ -190,6 +214,10 @@ window.GLOSSARY = [
    "cs": [
     "Limit (5-limit, 7-limit …)",
     "Způsob třídění čistých ladění podle největšího prvočísla v jejich poměrech. Pythagorejské ladění je 3-limit (jen prvočísla 2 a 3), běžné čisté ladění 5-limit (přidává čistou tercii 5:4) a ladění s přirozenou septimou 7:4 je 7-limit. Vyšší limit znamená více druhů čistých intervalů, ale také více tónů v oktávě."
+   ],
+   "es": [
+    "Límite (límite 5, límite 7 …)",
+    "Una manera de clasificar las afinaciones justas por el mayor número primo que aparece en sus razones. La afinación pitagórica es de límite 3 (solo los primos 2 y 3), la entonación justa ordinaria de límite 5 (añade la tercera justa 5:4) y las afinaciones con la séptima armónica 7:4 son de límite 7. Un límite más alto significa más clases de intervalos justos, pero también más notas por octava."
    ]
   }
  },
@@ -219,6 +247,10 @@ window.GLOSSARY = [
    "cs": [
     "Koma",
     "Velmi malý interval, který vznikne, když se dvě cesty k „témuž“ tónu neshodnou. Slovo pochází z řečtiny a znamená odříznutý kousek. Dvě nejdůležitější komata pro ladění jsou pythagorejské (asi 23,5 c) a syntonické (asi 21,5 c); schisma a diesis jsou další dvě. Každá temperatura rozhoduje o tom, kam se tato komata ukryjí."
+   ],
+   "es": [
+    "Coma",
+    "Un intervalo muy pequeño que aparece cuando dos maneras de llegar a «la misma» nota no coinciden. La palabra viene del griego, «trozo cortado». Las dos comas que más importan para la afinación son la coma pitagórica (unos 23,5 c) y la coma sintónica (unos 21,5 c); el esquisma y la diesis son otras dos. Todo temperamento es una decisión sobre dónde esconder estas comas."
    ]
   }
  },
@@ -247,6 +279,10 @@ window.GLOSSARY = [
    "cs": [
     "Pythagorejské koma",
     "Míra, o kterou dvanáct čistých kvint přesahuje sedm oktáv: poměr 531441:524288, asi 23,46 centu. Protože mocniny čísel 3 a 2 se nikdy nesejdou, kvintový kruh se z čistých kvint nikdy neuzavře. V pythagorejském ladění nese celé koma jediná kvinta, vlk; v rovnoměrném ladění se rozdělí na všech dvanáct, každá je užší o 1,96 centu."
+   ],
+   "es": [
+    "Coma pitagórica",
+    "La cantidad en que doce quintas justas superan a siete octavas: la razón 531441:524288, unos 23,46 cents. Como 3 y 2 nunca coinciden en sus potencias, el círculo de quintas no puede cerrarse con quintas justas. En la afinación pitagórica toda la coma recae sobre una quinta, el lobo; en el temperamento igual se reparte entre las doce, cada una estrechada 1,96 cents."
    ]
   }
  },
@@ -275,6 +311,10 @@ window.GLOSSARY = [
    "cs": [
     "Syntonické koma",
     "Rozdíl mezi pythagorejskou velkou tercií (81:64) a čistou (5:4): poměr 81:80, asi 21,51 centu. O tolik čtyři čisté kvinty přesahují dvě oktávy a čistou velkou tercii. Středotónová ladění zužují kvinty o zlomek tohoto komatu, aby tercie byly čisté; v čisté intonaci se projevuje jako dvě velikosti celého tónu, 9:8 a 10:9."
+   ],
+   "es": [
+    "Coma sintónica",
+    "La diferencia entre la tercera mayor pitagórica (81:64) y la justa (5:4): la razón 81:80, unos 21,51 cents. Es también la cantidad en que cuatro quintas justas superan a dos octavas más una tercera mayor justa. Los temperamentos mesotónicos estrechan las quintas en una fracción de esta coma para que las terceras sean justas; en la entonación justa aparece como los dos tamaños de tono entero, 9:8 y 10:9."
    ]
   }
  },
@@ -303,6 +343,10 @@ window.GLOSSARY = [
    "cs": [
     "Schisma",
     "Nepatrný rozdíl mezi pythagorejským a syntonickým komatem: 32805:32768, asi 1,95 centu. Je tak malý, že osm čistých kvint a jedna čistá velká tercie dají dohromady téměř přesně pět oktáv. V temperaturách jako Kirnbergerova se kvinta „užší o schisma“ považuje prakticky za čistou."
+   ],
+   "es": [
+    "Esquisma",
+    "La diminuta diferencia entre la coma pitagórica y la sintónica: 32805:32768, unos 1,95 cents. Es tan pequeña que ocho quintas justas y una tercera mayor justa juntas hacen casi exactamente cinco octavas. Temperamentos como el de Kirnberger tratan una quinta «estrecha en un esquisma» como prácticamente justa."
    ]
   }
  },
@@ -330,6 +374,10 @@ window.GLOSSARY = [
    "cs": [
     "Diesis",
     "Původně malý interval menší než půltón. Dnes se obvykle míní velká diesis (128:125, 41,06 centu): o tolik tři čisté velké tercie nedosahují oktávy, a také rozdíl mezi G♯ a A♭ v ladění s čistými tercemi. Vicentinovy klávesové nástroje mají navíc klávesy pro hru diesis."
+   ],
+   "es": [
+    "Diesis",
+    "Originalmente un intervalo pequeño, menor que un semitono. Hoy se entiende la diesis mayor (128:125, 41,06 cents): la cantidad en que tres terceras mayores justas quedan cortas de una octava, y el hueco entre G♯ y A♭ en una afinación con terceras justas. Los teclados de Vicentino tienen teclas adicionales para tocar la diesis."
    ]
   }
  },
@@ -357,6 +405,10 @@ window.GLOSSARY = [
    "cs": [
     "Limma a apotome",
     "Dva pythagorejské půltóny. Limma (256:243, 90,2 centu) je diatonický půltón, to, co zbude z kvarty po dvou celých tónech. Apotome (2187:2048, 113,7 centu) je chromatický půltón, rozdíl mezi celým tónem a limmatem. Jejich rozdíl je pythagorejské koma. Proto jsou v pythagorejském ladění křížky vysoko a béčka nízko."
+   ],
+   "es": [
+    "Limma y apótome",
+    "Los dos semitonos pitagóricos. El limma (256:243, 90,2 cents) es el semitono diatónico, lo que queda de una cuarta tras dos tonos enteros. El apótome (2187:2048, 113,7 cents) es el semitono cromático, la diferencia entre un tono entero y un limma. Su diferencia es la coma pitagórica. Por eso los sostenidos pitagóricos son altos y los bemoles bajos."
    ]
   }
  },
@@ -385,6 +437,10 @@ window.GLOSSARY = [
    "cs": [
     "Vlčí kvinta",
     "Jediná kvinta v kruhu, která musí pojmout to, co ostatní nechají, a proto je silně rozladěná a „vyje“. V pythagorejském ladění je o 23,5 centu užší, ve čtvrtkomatovém středotónovém asi o 35,7 centu širší. Hráči se jí vyhýbali tím, že zůstávali v tóninách, které ji nepoužívají, a některé nástroje měly dělené klávesy. Dobře temperovaná ladění zbytek rozdělí, takže vlk zmizí."
+   ],
+   "es": [
+    "Quinta del lobo",
+    "La única quinta del círculo que tiene que absorber lo que dejan las demás, por lo que desafina mucho y «aúlla». En la afinación pitagórica es 23,5 cents demasiado estrecha; en el mesotónico de cuarto de coma es unos 35,7 cents demasiado ancha. Los intérpretes la evitaban manteniéndose en tonalidades que no la usan, y a veces los instrumentos tenían teclas partidas. Los temperamentos buenos reparten el sobrante de modo que no haya lobo."
    ]
   }
  },
@@ -413,6 +469,10 @@ window.GLOSSARY = [
    "cs": [
     "Kvintový kruh",
     "Dvanáct tónů seřazených po kvintách: C–G–D–A–E–H–F♯–C♯–G♯–E♭–B–F–C. Temperatura se popisuje tím, jak je naladěna každá z těchto dvanácti kvint; v této laboratoři je každá tabulka vypočtena z tohoto řetězce. S čistými kvintami se kruh neuzavře; zbytek je pythagorejské koma."
+   ],
+   "es": [
+    "Círculo de quintas",
+    "Las doce notas ordenadas por quintas: C–G–D–A–E–B–F♯–C♯–G♯–E♭–B♭–F–C. Un temperamento se describe por cómo se afina cada una de estas doce quintas; en este laboratorio todas las tablas se calculan a partir de esa cadena. Con quintas justas el círculo no se cierra; el sobrante es la coma pitagórica."
    ]
   }
  },
@@ -442,6 +502,10 @@ window.GLOSSARY = [
    "cs": [
     "Temperatura",
     "Ladění, v němž jsou některé intervaly záměrně nečisté, aby se tóny vešly na pevnou klaviaturu (slovo pochází z latinského temperare, smísit ve správné míře). Potřebuje ji každá klaviatura s dvanácti tóny v oktávě, protože čisté kvinty a čisté tercie nemohou uzavřít kruh současně. Odtud otázka, která prochází dějinami ladění: které intervaly ušetřit a které obětovat?"
+   ],
+   "es": [
+    "Temperamento",
+    "Una afinación en la que algunos intervalos se hacen impuros a propósito para que las notas quepan en un teclado fijo (la palabra viene del latín temperare, mezclar en la proporción debida). Todo teclado de doce notas por octava necesita uno, porque quintas justas y terceras justas no pueden cerrar a la vez el círculo. De ahí la pregunta que recorre la historia de la afinación: qué intervalos respetar y cuáles sacrificar."
    ]
   }
  },
@@ -470,6 +534,10 @@ window.GLOSSARY = [
    "cs": [
     "Čistý interval",
     "Interval, jehož frekvence jsou v jednoduchém poměru celých čísel, takže složky splývají a nic nezázní: oktáva 2:1, kvinta 3:2, kvarta 4:3, velká tercie 5:4. Čistá kvinta má 701,96 centu, o 2 víc než rovnoměrná; čistá velká tercie 386,3 centu, o 13,7 méně než rovnoměrná."
+   ],
+   "es": [
+    "Intervalo justo",
+    "Un intervalo cuyas frecuencias están en una razón simple de números enteros, de modo que los parciales coinciden y no hay batimiento: la octava 2:1, la quinta 3:2, la cuarta 4:3, la tercera mayor 5:4. Una quinta justa mide 701,96 cents, 2 cents más que la del temperamento igual; una tercera mayor justa 386,3 cents, 13,7 cents menos que la del temperamento igual."
    ]
   }
  },
@@ -498,6 +566,10 @@ window.GLOSSARY = [
    "cs": [
     "Pythagorejské ladění",
     "Ladění postavené jen na čistých kvintách (3:2) a oktávách. Kvinty a kvarty jsou dokonalé a melodické celé tóny velké (9:8, 203,9 centu), ale velká tercie má 407,8 centu, o 21,5 víc než čistá. Bylo to ladění středověké teorie, v níž byly tercie neklidné disonance nebo nedokonalé konsonance, které musely pokračovat dál."
+   ],
+   "es": [
+    "Afinación pitagórica",
+    "Una afinación construida solo con quintas justas (3:2) y octavas. Las quintas y cuartas son perfectas y los tonos melódicos grandes (9:8, 203,9 cents), pero la tercera mayor mide 407,8 cents, 21,5 cents más ancha que la justa. Era la afinación de la teoría medieval, en la que las terceras eran disonancias inestables o consonancias imperfectas que debían resolver."
    ]
   }
  },
@@ -527,6 +599,10 @@ window.GLOSSARY = [
    "cs": [
     "Čistá intonace",
     "Ladění, v němž jsou hlavní intervaly čisté: kvinty 3:2 a velké tercie 5:4, s kvintakordy 4:5:6 (dur) a 10:12:15 (moll). Zarlino z ní roku 1558 udělal základ teorie. Na klaviatuře ji nelze pevně nastavit pro všechny tóniny: při čistých kvintakordech na C, F a G je kvinta D–A o syntonické koma užší. Zpěváci a smyčcoví hráči se k ní sluchem přibližují, když drží akord."
+   ],
+   "es": [
+    "Entonación justa",
+    "Afinación en la que los intervalos principales son justos: quintas 3:2 y terceras mayores 5:4, con las tríadas 4:5:6 (mayor) y 10:12:15 (menor). Zarlino la convirtió en la base de la teoría en 1558. No puede fijarse en un teclado para todas las tonalidades: con sus tríadas justas sobre C, F y G, la quinta D–A queda una coma sintónica estrecha. Cantores e instrumentistas de cuerda se acercan a ella de oído cuando sostienen un acorde."
    ]
   }
  },
@@ -555,6 +631,10 @@ window.GLOSSARY = [
    "cs": [
     "Středotónové ladění",
     "Rodina temperatur, ladění kláves renesance a velké části baroka, v nichž jsou kvinty zúženy o zlomek syntonického komatu, aby velké tercie zněly čistě nebo téměř čistě. Celý tón je „střední“ hodnotou dvou velikostí celého tónu v čisté intonaci. Cenou je vlčí kvinta a několik nepoužitelných tónin, takže povaha hudby závisí na tónině."
+   ],
+   "es": [
+    "Mesotónico",
+    "Una familia de temperamentos, la afinación de teclado del Renacimiento y de buena parte del Barroco, en la que las quintas se estrechan en una fracción de la coma sintónica para que las terceras mayores suenen justas o casi. El tono entero es la «media» de los dos tamaños de tono entero de la entonación justa. El precio es una quinta del lobo y algunas teclas inutilizables, de modo que el carácter de la música depende de la tonalidad."
    ]
   }
  },
@@ -582,6 +662,10 @@ window.GLOSSARY = [
    "cs": [
     "Středotónové ladění ¼ komatu",
     "Klasické středotónové ladění, popsané Pietrem Aronem (1523) a přesně definované Salinasem (1577): každá kvinta je zúžena o čtvrtinu syntonického komatu (na 696,6 centu), takže čtyři kvinty dají čistou velkou tercii. Osm z dvanácti velkých tercií je čistých, ostatní velmi široké. Po dvě století to byla obvyklá temperatura varhan a cembal."
+   ],
+   "es": [
+    "Mesotónico de cuarto de coma",
+    "El mesotónico clásico, descrito por Pietro Aron (1523) y definido con exactitud por Salinas (1577): cada quinta se estrecha en un cuarto de la coma sintónica (hasta 696,6 cents), de modo que cuatro quintas dan una tercera mayor justa. Ocho de las doce terceras mayores son justas, las otras muy anchas. Fue el temperamento habitual de órganos y clavicémbalos durante dos siglos."
    ]
   }
  },
@@ -611,6 +695,10 @@ window.GLOSSARY = [
    "cs": [
     "Dobře temperované ladění",
     "Temperatura, v níž se kvintový kruh uzavře bez vlka a lze hrát ve všech tóninách, přesto však tóniny nejsou stejné: běžné mají čistší tercie, vzdálené jasnější a napjatější. Příklady jsou Werckmeister, Kirnberger, Vallotti a Neidhardt. „Dobře temperovaný“, jako v Bachově Dobře temperovaném klavíru, znamená hratelný ve všech tóninách; neznamená rovnoměrný."
+   ],
+   "es": [
+    "Temperamento bueno",
+    "Un temperamento en el que el círculo de quintas se cierra sin lobo y se puede tocar en todas las tonalidades, aunque estas no son idénticas: las comunes tienen terceras más puras, las lejanas terceras más brillantes y tensas. Werckmeister, Kirnberger, Vallotti y Neidhardt son ejemplos. «Bien temperado», como en el Clave bien temperado de Bach, significa practicable en todas las tonalidades; no significa temperamento igual."
    ]
   }
  },
@@ -639,6 +727,10 @@ window.GLOSSARY = [
    "cs": [
     "Rovnoměrné ladění",
     "Oktáva rozdělená na dvanáct stejných půltónů po 100 centech. Každá kvinta je o 2 centy užší a každá velká tercie o 13,7 centu širší, ale všechny tóniny znějí stejně a lze modulovat kamkoli. Vypočítali je Zhu Zaiyu (1584) a Simon Stevin (kolem 1605); loutny a gamby užívaly téměř stejné půltóny už od 16. století. Normou klávesových nástrojů se stalo v 19. století."
+   ],
+   "es": [
+    "Temperamento igual",
+    "La octava dividida en doce semitonos idénticos de 100 cents. Cada quinta es 2 cents estrecha y cada tercera mayor 13,7 cents demasiado ancha, pero todas las tonalidades suenan igual y el intérprete puede modular a cualquier parte. Lo calcularon Zhu Zaiyu (1584) y Simon Stevin (h. 1605); los laúdes y las violas usaban semitonos casi iguales desde el siglo XVI. Se convirtió en la norma para los teclados en el siglo XIX."
    ]
   }
  },
@@ -666,6 +758,10 @@ window.GLOSSARY = [
    "cs": [
     "Rovné dělení oktávy (EDO)",
     "Oktáva rozdělená na n stejných kroků, píše se n-EDO. 12-EDO je běžné rovnoměrné ladění. Čísla 19, 31 a 53 jsou proslulá, protože velmi dobře napodobují čisté tercie a kvinty: 31-EDO je blízké čtvrtkomatovému středotónovému ladění a je soustavou Vicentinových klávesových nástrojů, 53-EDO téměř uzavírá pythagorejský kruh."
+   ],
+   "es": [
+    "División igual de la octava (EDO)",
+    "La octava cortada en n pasos iguales, escrita n-EDO. 12-EDO es el temperamento igual corriente. 19, 31 y 53 son célebres porque aproximan muy bien las terceras y quintas justas: 31-EDO está cerca del mesotónico de cuarto de coma y es el sistema de los teclados de Vicentino; 53-EDO casi cierra el círculo pitagórico."
    ]
   }
  },
@@ -694,6 +790,10 @@ window.GLOSSARY = [
    "cs": [
     "Enharmonie",
     "Dva tóny s různým názvem, které na rovnoměrně laděné klaviatuře znějí stejně, například G♯ a A♭. V laděních s čistými tercemi jde o různé tóny vzdálené o diesis (41 c ve čtvrtkomatovém středotónovém ladění) a klaviatura má pro oba jen jednu klávesu; proto se G♯ ladí jako křížek a E♭ jako béčko. Problém řeší dělené klávesy a Vicentinovy přidané klávesy. V řecké teorii označuje „enharmonický“ rod (viz rod)."
+   ],
+   "es": [
+    "Enarmónico",
+    "Dos notas que se nombran distinto pero suenan igual en un teclado de temperamento igual, como G♯ y A♭. En las afinaciones con terceras justas son notas distintas, separadas por una diesis (41 c en el mesotónico de cuarto de coma), y un teclado solo tiene una tecla para ambas, por eso el G♯ se afina como sostenido y el E♭ como bemol. Las teclas partidas y las teclas adicionales de Vicentino resuelven el problema. En la teoría griega «enarmónico» nombra un género (véase género)."
    ]
   }
  },
@@ -721,6 +821,10 @@ window.GLOSSARY = [
    "cs": [
     "Charakter tónin",
     "Různá povaha tónin v nerovnoměrné temperatuře: v dobře temperovaném ladění mají tóniny blízké C čistší tercie a znějí klidně a sladce, vzdálené napjatěji a jasněji. Skladatelé a teoretici 17. a 18. století psali o afektech tónin; mnohé pochází z temperatury, a ne jen z výšky tónu."
+   ],
+   "es": [
+    "Color de las tonalidades",
+    "El carácter distinto de las tonalidades en un temperamento desigual: en un temperamento bueno, las tonalidades cercanas a C tienen terceras más puras y suenan calmas y dulces, las lejanas más tensas y brillantes. Compositores y teóricos de los siglos XVII y XVIII escribieron sobre los afectos de las tonalidades; buena parte procede del temperamento y no solo de la altura."
    ]
   }
  },
@@ -748,6 +852,10 @@ window.GLOSSARY = [
    "cs": [
     "Adaptivní čistá intonace",
     "Čisté ladění, které se za hry samo přizpůsobuje: každý akord se laduje čistě a výška tónů smí od akordu k akordu putovat, jako když dobrý sbor zpívá bez nástrojů. Putování může být slyšet: skladba může skončit o koma níž nebo výš, než začala. V místnosti IV to lze slyšet v celých skladbách."
+   ],
+   "es": [
+    "Entonación justa adaptativa",
+    "Afinación justa que se ajusta a sí misma mientras suena la música: cada acorde se afina justo, y la altura de las notas puede derivar de un acorde al siguiente, como cuando un buen coro canta sin instrumentos. La deriva puede ser audible: una pieza puede acabar una coma más baja o más alta de lo que empezó. En la sala IV se oye el efecto en piezas enteras."
    ]
   }
  },
@@ -775,6 +883,10 @@ window.GLOSSARY = [
    "cs": [
     "Roztažení oktáv",
     "Klavíry a některé další nástroje se ladí s oktávami o něco širšími než 2:1, protože tuhé struny mají složky mírně vyšší. Účinek je malý, několik centů na okrajích klaviatury. Cembala, varhany a loutny se obvykle ladí bez roztažení. V ladičce se roztažení nastavuje v centech na oktávu a na začátku je nulové."
+   ],
+   "es": [
+    "Estiramiento de octava",
+    "Los pianos y algunos otros instrumentos se afinan con octavas algo más anchas que 2:1, porque las cuerdas rígidas tienen parciales algo agudos. El efecto es pequeño, unos pocos cents en los extremos del teclado. Clavicémbalos, órganos y laúdes se afinan normalmente sin estiramiento. En el Afinador el estiramiento se fija en cents por octava y por defecto es cero."
    ]
   }
  },
@@ -801,6 +913,10 @@ window.GLOSSARY = [
    "cs": [
     "Ladicí tón",
     "Dohodnutá frekvence tónu a′, z níž se počítají všechny ostatní. Dnes je obvyklých 440 Hz (v mnoha orchestrech 442 nebo 443), ale před rokem asi 1850 žádný standard neexistoval: barokní soubory často hrají na 415 Hz, o půltón níž, francouzská barokní hudba na 392 Hz a severoněmecké varhany a cinky byly často výš než 460 Hz. Stejná temperatura zní při jiné výšce jinak."
+   ],
+   "es": [
+    "Diapasón",
+    "La frecuencia acordada de la nota la′, de la que se calculan todas las demás. Hoy es habitual 440 Hz (442 o 443 en muchas orquestas), pero antes de 1850 no había norma: los conjuntos barrocos suelen usar 415 Hz, un semitono más bajo, la música barroca francesa 392 Hz, y los órganos del norte de Alemania y la altura de las cornetas eran a menudo más altos que 460 Hz. El mismo temperamento suena distinto a otra altura."
    ]
   }
  },
@@ -828,6 +944,10 @@ window.GLOSSARY = [
    "cs": [
     "Monochord",
     "Jedna struna napnutá nad rezonanční skříní s pohyblivým můstkem, od antiky používaná k měření intervalů: rozdělení struny v poměru 2:1 dá oktávu, 3:2 kvintu, 4:3 kvartu. Pythagorejci, středověcí teoretici, Ramos de Pareja i Kepler popisovali ladění dělením monochordu."
+   ],
+   "es": [
+    "Monocordio",
+    "Una sola cuerda tendida sobre una caja de resonancia con un puente móvil, usada desde la Antigüedad para medir intervalos: dividir la cuerda en la razón 2:1 da la octava, 3:2 la quinta, 4:3 la cuarta. Los pitagóricos, los teóricos medievales, Ramos de Pareja y Kepler describieron afinaciones mediante las divisiones de un monocordio."
    ]
   }
  },
@@ -855,6 +975,10 @@ window.GLOSSARY = [
    "cs": [
     "Tetrachord",
     "Skupina čtyř tónů v rozsahu kvarty (4:3), stavební kámen řecké hudební teorie. Dva krajní tóny jsou pevné; dva vnitřní lze umístit různě a každé umístění dává jiný rod. Dva tetrachordy tvoří oktávovou stupnici a Velká dokonalá soustava jich řetězí čtyři přes dvě oktávy."
+   ],
+   "es": [
+    "Tetracordo",
+    "Un grupo de cuatro notas que abarca una cuarta (4:3), el elemento básico de la teoría musical griega. Las dos notas extremas son fijas; las dos interiores pueden colocarse de maneras distintas, y cada una da un género distinto. Dos tetracordos unidos forman una escala de octava, y el Sistema Perfecto Mayor encadena cuatro de ellos en dos octavas."
    ]
   }
  },
@@ -882,6 +1006,10 @@ window.GLOSSARY = [
    "cs": [
     "Rod (diatonický, chromatický, enharmonický)",
     "Tři druhy tetrachordu v řecké teorii. V diatonickém rodu tvoří vnitřní tóny půltón a dva celé tóny, v chromatickém malou tercii a dva půltóny, v enharmonickém velkou tercii a dvě čtvrttóny. Archytas, Aristoxenos, Eratosthenes, Didymos a Ptolemaios uvedli pokaždé jiné poměry. Renesanční teoretici jako Vicentino se pokusili tři rody oživit."
+   ],
+   "es": [
+    "Género (diatónico, cromático, enarmónico)",
+    "Las tres clases de tetracordo de la teoría griega. En el género diatónico las notas interiores forman un semitono y dos tonos enteros; en el cromático, una tercera menor y dos semitonos; en el enarmónico, una tercera mayor y dos cuartos de tono. Arquitas, Aristóxeno, Eratóstenes, Dídimo y Ptolomeo dieron razones distintas para cada uno. Teóricos del Renacimiento como Vicentino intentaron resucitar los tres géneros."
    ]
   }
  },
@@ -909,6 +1037,10 @@ window.GLOSSARY = [
    "cs": [
     "Eulerova mříž (Tonnetz)",
     "Diagram čisté intonace, v němž je každý tón bodem a dvěma osami jsou čistá kvinta (3:2) a čistá velká tercie (5:4); třetí osu lze přidat pro přirozenou septimu (7:4). Euler ji nakreslil roku 1739. Trojúhelníky směřující nahoru jsou čisté durové kvintakordy, trojúhelníky směřující dolů čisté mollové. Procházka mříží ukazuje, proč čisté ladění putuje: návrat k výchozímu tónu jinou cestou skončí o koma vedle."
+   ],
+   "es": [
+    "Red de Euler (Tonnetz)",
+    "Un diagrama de la entonación justa en el que cada nota es un punto y los dos ejes son la quinta justa (3:2) y la tercera mayor justa (5:4); puede añadirse un tercer eje para la séptima armónica (7:4). Euler lo dibujó en 1739. Los triángulos hacia arriba son tríadas mayores justas, los triángulos hacia abajo tríadas menores justas. Un paseo por la red muestra por qué una afinación justa deriva: volver a la nota de partida por otro camino cae a una coma de distancia."
    ]
   }
  },
@@ -935,6 +1067,10 @@ window.GLOSSARY = [
    "cs": [
     "Marchettův křížek",
     "Marchetto z Padovy (kolem 1318) rozdělil celý tón na pět částí a chromatický půltón, křížek, umístil vysoko, těsně pod následující tón: citlivé tóny, které silně táhnou vzhůru. V místnosti IV lze slyšet polyfonní kadence s takovými vysokými křížky ve srovnání s pythagorejskými. Jeho pět částí se nazývá diesy."
+   ],
+   "es": [
+    "El sostenido de Marchetto",
+    "Marchetto de Padua (h. 1318) dividió el tono entero en cinco partes y colocó el semitono cromático, el sostenido, alto, cerca de la nota siguiente: sensibles que tiran con fuerza hacia arriba. La sala IV permite oír cadencias polifónicas con tales sostenidos altos frente a las pitagóricas. Sus cinco partes se llaman diesis."
    ]
   }
  },
@@ -963,6 +1099,10 @@ window.GLOSSARY = [
    "cs": [
     "Clavemusicum omnitonum",
     "Cembalo s 31 klávesami v oktávě na jedné klaviatuře, které roku 1606 v Benátkách postavil Vito Trasuntino podle Vicentinových myšlenek. Jeho klávesy hrají diatonický, chromatický i enharmonický rod a jeho ladění je rozšířené středotónové, prakticky 31-EDO."
+   ],
+   "es": [
+    "Clavemusicum omnitonum",
+    "Un clavicémbalo con 31 teclas por octava en un solo teclado, construido por Vito Trasuntino en Venecia en 1606 siguiendo las ideas de Vicentino. Sus teclas tocan los géneros diatónico, cromático y enarmónico, y su afinación es un mesotónico ampliado, prácticamente 31-EDO."
    ]
   }
  },
@@ -990,6 +1130,10 @@ window.GLOSSARY = [
    "cs": [
     "Arciorgano",
     "Dvoumanuálové varhany Nicoly Vicentina popsané v L’antica musica (1555): dolní manuál má 19 kláves v oktávě, horní 17, uspořádaných do šesti řad. V jeho prvním způsobu ladění dávají oba manuály společně 31 středotónových tónů; ve druhém je horní manuál o čtvrt komatu výš, takže kvinty mezi manuály jsou čisté."
+   ],
+   "es": [
+    "Arciorgano",
+    "El órgano de dos teclados de Nicola Vicentino descrito en L’antica musica (1555): el inferior tiene 19 teclas por octava y el superior 17, dispuestas en seis órdenes. En su primera manera de afinar, los dos teclados juntos dan 31 notas mesotónicas; en la segunda, el teclado superior está una coma de cuarto más alto, de modo que las quintas entre los teclados son justas."
    ]
   }
  },
@@ -1017,6 +1161,10 @@ window.GLOSSARY = [
    "cs": [
     "Pražec",
     "Příčky na krku loutny, violy da gamba nebo kytary, které určují půltóny. Přivázané střevové pražce lze posouvat, takže hráč může upravit temperaturu; mohly se nastavit pro téměř čisté tercie nebo pro stejné půltóny. Vincenzo Galilei (1581) doporučoval pro každý pražec poměr 18:17, který dobře napodobuje rovnoměrné ladění. Protože všechny struny sdílejí tytéž pražce, nelze nástroj s pražci ladit na každé struně v jiné temperatuře."
+   ],
+   "es": [
+    "Traste",
+    "Las barras a lo largo del mástil de un laúd, una viola o una guitarra que fijan los semitonos. Los trastes de tripa atados pueden moverse, de modo que el intérprete puede ajustar el temperamento; podían fijarse para terceras casi justas o para semitonos iguales. Vincenzo Galilei (1581) recomendó la razón 18:17 para cada traste, que da una buena aproximación del temperamento igual. Como todas las cuerdas comparten los mismos trastes, un instrumento con trastes no puede afinarse en un temperamento distinto en cada cuerda."
    ]
   }
  },
@@ -1043,6 +1191,10 @@ window.GLOSSARY = [
    "cs": [
     "Sbor",
     "Dvojice strun naladěných v unisonu nebo v oktávě a hraných jako jedna, jako u loutny a barokní kytary. Renesanční loutny mají většinou jednu strunu pro nejvyšší sbor a dvojité sbory pro ostatní. Loutna s „osmi sbory“ má osm různých výšek, ne šestnáct různých strun."
+   ],
+   "es": [
+    "Orden (de cuerdas)",
+    "Un par de cuerdas afinadas al unísono o a la octava y tocadas como una sola, como en el laúd y la guitarra barroca. Los laúdes renacentistas suelen tener una cuerda simple para el orden más agudo y órdenes dobles para los demás. Un laúd «de ocho órdenes» tiene ocho alturas, no dieciséis cuerdas distintas."
    ]
   }
  },
@@ -1071,6 +1223,10 @@ window.GLOSSARY = [
    "cs": [
     "Řecká jména tónů",
     "Řecká jména tónů jsou jména strun lyry: proslambanomenos („přidaný“, nejnižší), hypate („nejvyšší“, tedy struna nejvýš na nástroji, znějící nejníže), parhypate („vedle hypate“), lichanos („ukazovák“), mese („střední“), paramese („vedle mese“), trite („třetí“), paranete („vedle nete“) a nete („nejspodnější“, znějící nejvýš). Druhé slovo označuje tetrachord: hypaton, meson, diezeugmenon, hyperbolaion. Středověk jména podržel vedle písmen."
+   ],
+   "es": [
+    "Nombres griegos de las notas",
+    "Los nombres griegos de las notas son nombres de cuerdas de la lira: proslambanómenos («la añadida», la más grave), hípate («la más alta», es decir, la cuerda más alta del instrumento, la más grave al sonar), parhípate («junto a la hípate»), licano («índice»), mese («la media»), paramese («junto a la mese»), trite («la tercera»), paranete («junto a la nete») y nete («la última», la más aguda al sonar). Una segunda palabra nombra el tetracordo: hypaton, meson, diezeugmenon, hyperbolaion. La Edad Media conservó los nombres junto a las letras."
    ]
   }
  },
@@ -1099,6 +1255,10 @@ window.GLOSSARY = [
    "cs": [
     "Dokonalé soustavy",
     "Velká dokonalá soustava (systema teleion) je úplná řecká stupnice o dvou oktávách, od proslambanomena (A) po netu hyperbolaion (a′), složená ze čtyř tetrachordů: hypaton, meson, diezeugmenon a hyperbolaion. Tetrachord synemmenon, připojený k mesonu místo oddělení celým tónem, dává malou dokonalou soustavu a umožňuje b. Rozdíl mezi oddělenými a spojenými tetrachordy je kořenem pozdější nauky o mutaci."
+   ],
+   "es": [
+    "Sistemas perfectos",
+    "El Sistema Perfecto Mayor (systema teleion) es la escala griega completa de dos octavas, de la proslambanómenos (A) a la nete hyperbolaion (a′), construida con cuatro tetracordos: hypaton, meson, diezeugmenon e hyperbolaion. El tetracordo synemmenon, unido al meson en lugar de separado de él por un tono entero, da el Sistema Perfecto Menor y permite un B♭. La diferencia entre tetracordos disjuntos y conjuntos está en la raíz de lo que se diría después sobre la mutación."
    ]
   }
  },
@@ -1126,6 +1286,10 @@ window.GLOSSARY = [
    "cs": [
     "Oktávové druhy a tonoi",
     "Oktávový druh je vzorec tónů a půltónů oktávy vzatý z řecké soustavy; sedm druhů se jmenovalo mixolydský, lydský, frygický, dórský, hypolydský, hypofrygický a hypodórský. Tonos (množ. tonoi) je něco jiného: tatáž soustava posunutá výš nebo níž, tedy tónina. Aristoxenos napočítal třináct tonoi, Ptolemaios je omezil na sedm. Středověké církevní mody převzaly řecká jména, ale ne jejich význam."
+   ],
+   "es": [
+    "Especies de octava y tonoi",
+    "Una especie de octava es el patrón de tonos y semitonos de una octava tomada del sistema griego; las siete especies se llamaban mixolidia, lidia, frigia, dórica, hipolidia, hipofrigia e hipodoria. Un tonos (plural tonoi) es otra cosa: el mismo sistema trasladado más alto o más bajo, una tonalidad. Aristóxeno contaba trece tonoi y Ptolomeo los redujo a siete. Los modos eclesiásticos medievales tomaron los nombres griegos, pero no su significado."
    ]
   }
  },
@@ -1154,6 +1318,10 @@ window.GLOSSARY = [
    "cs": [
     "Pyknon",
     "Řecké slovo znamená „hustý“: v chromatickém a enharmonickém tetrachordu jsou dva nejnižší intervaly dohromady menší než zbývající a tato stísněná dvojice je pyknon. V enharmonickém rodu jde tetrachord čtvrttón, čtvrttón, velká tercie; pyknon tvoří první dva dohromady, půltón. Proto tyto rody znějí tak jinak než diatonický a proto Vicentino potřeboval další klávesy."
+   ],
+   "es": [
+    "Pícnon",
+    "La palabra griega significa «denso»: en los tetracordos cromático y enarmónico los dos intervalos más graves juntos son menores que el restante, y este par apretado es el pícnon. En el género enarmónico el tetracordo va cuarto de tono, cuarto de tono, tercera mayor; el pícnon son los dos primeros juntos, un semitono. Es lo que distingue estos géneros del diatónico y la razón de que Vicentino necesitara teclas adicionales."
    ]
   }
  },
@@ -1182,6 +1350,10 @@ window.GLOSSARY = [
    "cs": [
     "Diatessaron, diapente, diapason",
     "Řecká jména konsonancí znamenají „skrze čtyři“, „skrze pět“ a „skrze všechny“: kvarta (4:3), kvinta (3:2) a oktáva (2:1). Tonos, celý tón, je rozdíl kvinty a kvarty (9:8). Hemitonion, půltón, byl v pýthagorejské nauce limma (256:243); ditonos jsou dva tóny (81:64) a hemiditonos malá tercie. Středověká latina podržela diatessaron a diapente po celá staletí."
+   ],
+   "es": [
+    "Diatesarón, diapente, diapasón",
+    "Los nombres griegos de las consonancias significan «por cuatro», «por cinco» y «por todas»: la cuarta (4:3), la quinta (3:2) y la octava (2:1). El tonos, el tono entero, es la diferencia entre quinta y cuarta (9:8). El hemitonion, el semitono, era en la teoría pitagórica el limma (256:243); el ditonos son dos tonos (81:64) y el hemiditonos la tercera menor. El latín medieval conservó diatesarón y diapente durante siglos."
    ]
   }
  },
@@ -1210,6 +1382,10 @@ window.GLOSSARY = [
    "cs": [
     "Superpartikulární poměr",
     "Poměr tvaru (n+1):n: větší číslo převyšuje menší přesně o jeden jeho díl. Řekové a Boethius jim dali jména: duplum (2:1), hemiolia čili sesquialtera (3:2), epitritos čili sesquitertia (4:3), epogdoon čili sesquioctava (9:8). Každá jednoduchá konsonance je superpartikulární a antická i středověká nauka soudila, že libozvučný interval dávají jen tyto poměry. Patří sem i čisté tercie a půltóny u Ptolemaia a Zarlina (5:4, 6:5, 10:9, 16:15)."
+   ],
+   "es": [
+    "Razón superparticular",
+    "Una razón de la forma (n+1):n: el número mayor excede al menor exactamente en una parte de este. Los griegos y Boecio les dieron nombres: dupla (2:1), hemiolia o sesquiáltera (3:2), epítrito o sesquitercia (4:3), epogdoo o sesquioctava (9:8). Toda consonancia simple es superparticular, y la teoría antigua y medieval sostenía que solo estas razones dan un intervalo agradable. Las terceras y semitonos justos de Ptolomeo y de Zarlino (5:4, 6:5, 10:9, 16:15) también pertenecen aquí."
    ]
   }
  },
@@ -1238,6 +1414,10 @@ window.GLOSSARY = [
    "cs": [
     "Aristoxenos a ucho",
     "Aristoxenos (4. st. př. n. l.), žák Aristotelův, postavil soud ucha proti pýthagorejským poměrům. Intervaly měřil jako části souvislého prostoru: tón má 12 dílů, kvarta 30 dílů (dva a půl tónu) a rod je způsob, jak těch 30 dílů rozdělit. Jeho Základy harmoniky se staly hlavním antickým pramenem o tónech, rodech a tonoi. Spor „kanoniků“ (čísla) s „harmoniky“ (ucho) prochází celými dějinami ladění."
+   ],
+   "es": [
+    "Aristóxeno y el oído",
+    "Aristóxeno (siglo IV a. C.), discípulo de Aristóteles, opuso el juicio del oído a las razones pitagóricas. Medía los intervalos como partes de un espacio continuo: el tono tiene 12 partes, la cuarta 30 (dos tonos y medio), y un género es una manera de dividir esas 30 partes. Sus Elementos de armonía se convirtieron en la principal fuente antigua sobre las notas, los géneros y los tonoi. La disputa entre «canónicos» (los números) y «armónicos» (el oído) atraviesa toda la historia de la afinación."
    ]
   }
  },
@@ -1266,6 +1446,10 @@ window.GLOSSARY = [
    "cs": [
     "Ptolemaiovy dělení",
     "Ve svých Harmonikách (2. st. n. l.) Ptolemaios zkoušel dělení tetrachordu u dřívějších autorů čísly i uchem a ponechal ta, která se skládají ze superpartikulárních poměrů. Jeho syntonický diatonický rod, 10:9, 9:8, 16:15, pokládal za nejpřirozenější; obsahuje čistou velkou tercii 5:4 a naneseno na monochord je to stupnice čistého ladění, kterou v 16. století hájili Zarlino a jiní. Od pýthagorejského diatonického rodu (9:8, 9:8, 256:243) se liší o syntonické koma."
+   ],
+   "es": [
+    "Las divisiones de Ptolomeo",
+    "En sus Harmónicas (siglo II d. C.) Ptolomeo contrastó las divisiones del tetracordo de autores anteriores con las razones y con el oído, y se quedó con las formadas por razones superparticulares. Su diatónico sintónico, 10:9, 9:8, 16:15, es el que juzgaba más natural; contiene la tercera mayor justa 5:4 y, trazado sobre el monocordio, es la escala de la entonación justa que defendieron Zarlino y otros en el siglo XVI. Difiere del diatónico pitagórico (9:8, 9:8, 256:243) en la coma sintónica."
    ]
   }
  },
@@ -1294,6 +1478,10 @@ window.GLOSSARY = [
    "cs": [
     "Drsnost (drnčení)",
     "Když jsou zázněje dvou složek rychlejší než asi 15–20 za sekundu, neslyšíme je už jako jednotlivá zesilování, ale jako drnčivou drsnost. Helmholtz (1863) na tom založil teorii konsonance: souzvuk je hladký, když jen málo jeho složek padá do drsné oblasti, která závisí na poloze. Proto tentýž interval zní vysoko čistě a hluboko kalně a proto zázněje tercie na hluboké varhanní píšťale „drnčí“, kdežto čistá tercie stojí klidně."
+   ],
+   "es": [
+    "Aspereza (retumbo)",
+    "Cuando los batimientos de dos parciales son más rápidos que unos 15–20 por segundo, ya no se oyen como hinchazones separadas sino como una aspereza zumbante. Helmholtz (1863) hizo de esto la base de una teoría de la consonancia: un acorde es liso cuando pocos de sus parciales caen en la zona áspera, que depende del registro. Explica por qué el mismo intervalo suena claro en el agudo y turbio en el grave, y por qué una tercera que bate en un tubo grave de órgano «retumba» mientras que una justa permanece quieta."
    ]
   }
  },
@@ -1322,6 +1510,10 @@ window.GLOSSARY = [
    "cs": [
     "Kombinační tón",
     "Když spolu znějí dva silné tóny, ucho (i nástroj) přidá třetí, hlubší: rozdílový tón, jehož frekvence je rozdílem obou. Čistá kvinta 3:2 dává rozdílový tón o oktávu pod nižším tónem, čistá velká tercie 5:4 o dvě oktávy pod ním. Popsali ho v 18. století Tartini a Sorge a varhaníci ho používali, aby slyšeli, zda je interval čistý. Někteří stavitelé nahradili píšťalu 32′ dvěma píšťalami v kvintě."
+   ],
+   "es": [
+    "Sonido resultante",
+    "Cuando dos notas fuertes suenan juntas, el oído (y el instrumento) añade una tercera, más grave: el sonido diferencial, cuya frecuencia es la diferencia de las dos. Una quinta justa 3:2 da un sonido diferencial una octava por debajo de la nota grave, una tercera mayor justa 5:4 uno dos octavas por debajo. Tartini y Sorge lo describieron en el siglo XVIII, y los organistas lo usaban para oír si un intervalo era justo. Algunos constructores sustituyeron un tubo de 32′ por dos tubos a distancia de quinta."
    ]
   }
  },
@@ -1350,6 +1542,10 @@ window.GLOSSARY = [
    "cs": [
     "Neharmoničnost",
     "Složky tuhé struny, například klavírní nebo silné loutnové basové, nejsou přesnými celočíselnými násobky: leží trochu výš, a tím více, čím jsou vyšší. Ladič klavíru proto roztahuje oktávy, aby se složky sousedních tónů shodovaly. Střevové struny a jednoduché varhanní píšťaly jsou skutečné řadě alikvotních tónů mnohem blíž, což je jeden z důvodů, proč na nich čisté ladění zní lépe."
+   ],
+   "es": [
+    "Inarmonicidad",
+    "Los parciales de una cuerda rígida, como una cuerda de piano o un bordón grueso de laúd, no son múltiplos enteros exactos: quedan algo agudos, y tanto más cuanto más altos. El afinador de pianos estira por eso las octavas para que los parciales de notas vecinas coincidan. Las cuerdas de tripa y los tubos de órgano sencillos se acercan mucho más a una serie armónica verdadera, una de las razones por las que un temperamento justo suena mejor en ellos."
    ]
   }
  },
@@ -1378,6 +1574,10 @@ window.GLOSSARY = [
    "cs": [
     "Diaschisma a septimové koma",
     "Diaschisma je 2048:2025, 19,55 centu: rozdíl mezi pýthagorejským limmatem (256:243) a čistým chromatickým půltónem (25:24). Septimové koma je 64:63, 27,26 centu: rozdíl mezi celým tónem 9:8 a větším septimovým tónem 8:7, který se objeví, jakmile se připustí číslo 7. Obojí jsou nepatrné intervaly, které musí ladění rozdělit nebo ukrýt."
+   ],
+   "es": [
+    "Diasquisma y coma septimal",
+    "El diasquisma es 2048:2025, 19,55 cents: la diferencia entre el limma pitagórico (256:243) y el semitono cromático justo (25:24). La coma septimal es 64:63, 27,26 cents: la diferencia entre el tono entero 9:8 y el tono septimal mayor 8:7, que aparece en cuanto se admite el número 7. Ambos son intervalos diminutos que una afinación tiene que repartir u ocultar."
    ]
   }
  },
@@ -1406,6 +1606,10 @@ window.GLOSSARY = [
    "cs": [
     "Mercatorovo koma",
     "Nepatrný rozdíl mezi 53 čistými kvintami a 31 oktávami: 3,62 centu (3⁵³ : 2⁸⁴). Protože je tak malý, řetěz 53 čistých kvint se téměř uzavře do kruhu a oktávu lze rozdělit na 53 téměř stejných stupňů, v nichž má kvinta 701,89 c a velká tercie 384,91 c. Nicolaus Mercator je objevil zřejmě v 17. století; William Holder dělení popsal roku 1694."
+   ],
+   "es": [
+    "Coma de Mercator",
+    "La diferencia muy pequeña entre 53 quintas justas y 31 octavas: 3,62 cents (3⁵³ : 2⁸⁴). Por ser tan pequeña, una cadena de 53 quintas justas casi se cierra en círculo, y la octava puede dividirse en 53 pasos casi iguales en los que la quinta mide 701,89 c y la tercera mayor 384,91 c. Nicolaus Mercator parece haberla hallado en el siglo XVII; William Holder describió la división en 1694."
    ]
   }
  },
@@ -1434,6 +1638,10 @@ window.GLOSSARY = [
    "cs": [
     "Senario (Zarlino)",
     "Gioseffo Zarlino (1558) prohlásil čísla jedna až šest za zdroj všech konsonancí: oktáva 2:1, kvinta 3:2, kvarta 4:3, velká tercie 5:4 a malá tercie 6:5 v nich všechny leží. Nazval to senario a mohl tak hájit čisté tercie Ptolemaiova syntonického diatonického rodu autoritou čísla. Zarlino také popsal středotónovou temperaturu, věděl tedy, že čisté tercie na klávesách něco stojí."
+   ],
+   "es": [
+    "Senario (Zarlino)",
+    "Gioseffo Zarlino (1558) tomó los números del uno al seis como fuente de toda consonancia: la octava 2:1, la quinta 3:2, la cuarta 4:3, la tercera mayor 5:4 y la tercera menor 6:5 están todas dentro de él. Lo llamó senario, y con él pudo defender las terceras justas del diatónico sintónico de Ptolomeo con la autoridad del número. Zarlino describió también un temperamento mesotónico, así que sabía que las terceras justas en un teclado tienen un coste."
    ]
   }
  },
@@ -1462,6 +1670,10 @@ window.GLOSSARY = [
    "cs": [
     "Aritmetické a harmonické dělení",
     "Mezi tóny oktávy 1:2 lze vložit dva průměry. Aritmetický průměr 3/2 dává dole kvintu a nahoře kvartu (2:3:4); harmonický průměr 4/3 dole kvartu a nahoře kvintu (3:4:6). Řečtí i středověcí autoři z toho odvozovali kvintu a kvartu z oktávy, vysvětlovali tvar řeckých tetrachordů i odlišné dělení oktávy v autentických a plagálních církevních modech."
+   ],
+   "es": [
+    "División aritmética y armónica",
+    "Entre las notas de una octava 1:2 pueden colocarse dos medios. El medio aritmético 3/2 da la quinta abajo y la cuarta arriba (2:3:4); el medio armónico 4/3 da la cuarta abajo y la quinta arriba (3:4:6). Autores griegos y medievales lo usaban para derivar la quinta y la cuarta de la octava, para explicar la forma de los tetracordos griegos y la distinta división de la octava en los modos eclesiásticos auténticos y plagales."
    ]
   }
  },
@@ -1490,6 +1702,10 @@ window.GLOSSARY = [
    "cs": [
     "Descartův Compendium musicae",
     "Spis napsaný roku 1618 pro Isaaca Beeckmana a vytištěný po Descartově smrti (Utrecht 1650) vychází z tvrzení, že zvuk se líbí, když mysl snadno postihne jeho poměry. Descartes řadí konsonance podle toho, jak jednoduše se struna dělí: nejdřív oktáva, potom kvinta a tak dále, a odvozuje rozdělení oktávy na stupnici s čistými tercemi. První anglický překlad (1653) pochází od Williama Brounckera."
+   ],
+   "es": [
+    "Compendium musicae de Descartes",
+    "Escrito en 1618 para Isaac Beeckman e impreso tras la muerte de Descartes (Utrecht 1650), el Compendium parte de la afirmación de que un sonido agrada cuando al espíritu le resulta fácil percibir sus proporciones. Descartes ordena las consonancias por la sencillez con que se divide la cuerda: primero la octava, luego la quinta, y así sucesivamente, y deduce la división de la octava en una escala con terceras justas. La primera versión inglesa (1653) es de William Brouncker."
    ]
   }
  },
@@ -1518,6 +1734,10 @@ window.GLOSSARY = [
    "cs": [
     "Stupeň libosti (Euler)",
     "V Tentamen novae theoriae musicae (1739) přiřadil Euler každému intervalu číslo, gradus suavitatis. Poměr se napíše v základním tvaru, vezme se nejmenší společný násobek obou čísel, rozloží se na prvočinitele a sečte se 1 plus součet všech (p − 1) pro každý prvočinitel p včetně násobnosti. Oktáva 2:1 dostane 2, kvinta 3:2 dostane 4, kvarta 4:3 dostane 5, velká tercie 5:4 dostane 7 a malá tercie 6:5 dostane 8. Čím nižší stupeň, tím příjemnější interval. Pravidlo řadí konsonance tak, jak je slyší hudebníci."
+   ],
+   "es": [
+    "Grado de suavidad (Euler)",
+    "En el Tentamen novae theoriae musicae (1739) Euler asignó a cada intervalo un número, el gradus suavitatis. Se escribe la razón en términos mínimos, se toma el mínimo común múltiplo de sus dos números, se descompone en factores primos y se suma 1 más la suma de (p − 1) por cada factor primo p, con su multiplicidad. La octava 2:1 recibe 2, la quinta 3:2 recibe 4, la cuarta 4:3 recibe 5, la tercera mayor 5:4 recibe 7 y la tercera menor 6:5 recibe 8. Cuanto más bajo el grado, más agradable. La regla ordena las consonancias como las oyen los músicos."
    ]
   }
  },
@@ -1546,6 +1766,10 @@ window.GLOSSARY = [
    "cs": [
     "Eulerův genus musicum",
     "Euler nazval genus musicum množinu všech tónů, jejichž poměry k sobě jsou děliteli jediného čísla, exponentu rodu. Je-li exponent 2ᵐ·3ⁿ·5ᵖ, jsou tóny body trojrozměrné mříže oktáv, kvint a tercií. Běžná diatonicko-chromatická klaviatura je částí takového rodu a velikost exponentu říká, jak těžko ucho hudbu postihuje. Eulerův mřížový obraz toho je „speculum musicum“, hudební zrcadlo."
+   ],
+   "es": [
+    "El genus musicum de Euler",
+    "Euler llamó genus musicum al conjunto de todas las notas cuyas razones mutuas son divisores de un solo número, el exponente del género. Si el exponente es 2ᵐ·3ⁿ·5ᵖ, las notas son los puntos de una red tridimensional de octavas, quintas y terceras. El teclado diatónico-cromático corriente es una parte de tal género, y el tamaño del exponente dice lo difícil que le resulta al oído captar la música. La imagen reticular que Euler da de ello es el «speculum musicum», el espejo musical."
    ]
   }
  },
@@ -1574,6 +1798,10 @@ window.GLOSSARY = [
    "cs": [
     "Euler a číslo sedm",
     "V Conjecture sur la raison de quelques dissonances (1764) se Euler ptá, proč v praxi snášíme disonance jako septima, a domnívá se, že je ucho slyší jako poměry obsahující 7: dominantní septakord jako 4:5:6:7. V Du véritable caractère de la musique moderne (1766) se věnuje ladicím soustavám moderní hudby a místu čísla 7 v nich. Spis byl hudebníkům téměř neznámý, dokud jej Blaine a Ferré roku 2021 nepřeložili."
+   ],
+   "es": [
+    "Euler y el número siete",
+    "En la Conjecture sur la raison de quelques dissonances (1764) Euler se preguntó por qué disonancias como la séptima resultan aceptables en la práctica, y sugirió que el oído las oye como razones que contienen el 7: el acorde de séptima de dominante como 4:5:6:7. En Du véritable caractère de la musique moderne (1766) se ocupó de los sistemas de afinación de la música moderna y del lugar que el número 7 ocupa en ellos. El escrito fue casi desconocido para los músicos hasta que Blaine y Ferré lo tradujeron en 2021."
    ]
   }
  },
@@ -1602,6 +1830,10 @@ window.GLOSSARY = [
    "cs": [
     "Huygensův cyklus 31",
     "V Novus cyclus harmonicus (1691) rozdělil Christiaan Huygens oktávu na 31 stejných stupňů a pomocí logaritmů ukázal, že jde téměř přesně o čtvrtkomovou středotónovou temperaturu: kvinta má 696,77 c, velká tercie 387,10 c. Soustava rozlišuje gis a as, má tedy enharmonické rozdíly, které dvanáctitónová klaviatura skrývá. Fokker a jiní ji ve 20. století oživili a vznikly varhany s 31 klávesami na oktávu."
+   ],
+   "es": [
+    "El ciclo de 31 de Huygens",
+    "En el Novus cyclus harmonicus (1691) Christiaan Huygens dividió la octava en 31 pasos iguales y mostró, con logaritmos, que es casi exactamente el mesotónico de cuarto de coma: la quinta mide 696,77 c, la tercera mayor 387,10 c. El sistema distingue G♯ de A♭, de modo que tiene las distinciones enarmónicas que el teclado de 12 notas oculta. Fokker y otros lo resucitaron en el siglo XX, y se construyeron órganos con 31 teclas por octava."
    ]
   }
  },
@@ -1630,6 +1862,10 @@ window.GLOSSARY = [
    "cs": [
     "Sauveurovy mérides",
     "Před centem navrhl Joseph Sauveur (1701) jednotku pro srovnávání intervalů: oktáva se dělí na 43 mérides, každá na 7 éptamérides, každá na 10 décamérides, takže oktáva má 3010 desetinných jednotek (log₁₀2 = 0,30103). Dvě libovolná ladění se tak daly srovnat prostým odčítáním celých čísel. Cent (Ellis, 1885) jej nahradil 1200 jednotkami, které lépe sedí k dělení na dvanáct."
+   ],
+   "es": [
+    "Los mérides de Sauveur",
+    "Antes del cent, Joseph Sauveur (1701) propuso una unidad para comparar intervalos: la octava se divide en 43 mérides, cada uno en 7 eptamérides, cada una en 10 decamérides, de modo que la octava tiene 3010 unidades decimales (log₁₀2 = 0,30103). Así podían compararse dos afinaciones cualesquiera restando simplemente números enteros. El cent (Ellis, 1885) lo sustituyó con 1200 unidades, que encajan mejor en la división en doce."
    ]
   }
  }
