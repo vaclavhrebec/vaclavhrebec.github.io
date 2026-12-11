@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 Václav Hřebec.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tuner · Tuning Lab</title>
+<meta name="description" content="A tuner for harpsichords, organs, clavichords, lutes, viols and other instruments: over fifty historical temperaments, any pitch, microphone tuning with strobe, reference tones, a playable keyboard with MIDI, beat rates and pitch tables.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Václav Hřebec">
+<meta property="og:url" content="https://vaclavhrebec.ch/tuninglab/tuner/">
+<meta property="og:title" content="The Tuner · Tuning Lab">
+<meta property="og:description" content="Historical temperaments at any pitch: microphone tuner, reference tones, keyboard, beat rates.">
+<meta property="og:image" content="https://vaclavhrebec.ch/og/tuning.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 27 16 16 29 5 16Z' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lab.css">
+<style>
+  .settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 16px; align-items: end; }
+  .settings .wide { grid-column: span 2; }
+  @media (max-width: 560px) { .settings .wide { grid-column: span 1; } }
+  .settings select, .settings input[type=number] { width: 100%; }
+  .pair { display: flex; gap: 6px; } .pair > * { min-width: 0; flex: 1; }
+  details { margin-top: 12px; } summary { cursor: pointer; font-weight: 500; }
+  .twelve { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; margin: 10px 0; }
+  textarea { width: 100%; font: .85rem ui-monospace, monospace; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: .5rem; }
+  .meter { text-align: center; }
+  #mNote { font: 600 clamp(3.4rem, 16vw, 6rem)/1.05 var(--serif); }
+  #mNote.in { color: var(--ok); }
+  #mInfo { min-height: 1.6em; font-variant-numeric: tabular-nums; }
+  #needle, #strobe { width: 100%; max-width: 560px; margin: 8px auto; }
+  #needle { height: 96px; } #strobe { height: 44px; border-radius: 8px; }
+  .pads { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 12px; }
+  .pads button { flex-direction: column; gap: 0; justify-content: center; line-height: 1.3; }
+  .pads button b { font: 600 1.35rem var(--serif); } .pads button small { font-size: .74rem; font-variant-numeric: tabular-nums; opacity: .75; }
+  #piano { position: relative; height: 170px; margin-top: 12px; user-select: none; -webkit-user-select: none; touch-action: none; }
+  #piano .k { position: absolute; top: 0; border: 1px solid #1c1a17; border-radius: 0 0 5px 5px; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; font: 600 10px var(--sans); }
+  #piano .w { height: 100%; background: #fffdf9; color: #1c1a17; }
+  #piano .b { height: 62%; background: #1c1a17; color: #f3ede3; z-index: 1; }
+  #piano .k.on { background: var(--accent); color: #fff; }
+  #piano.steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 5px; height: auto; }
+  #piano.steps .k { position: static; height: 64px; background: #fffdf9; color: #1c1a17; }
+  #piano.steps .k.on { background: var(--accent); color: #fff; }
+  .tbl td, .tbl th { text-align: right; } .tbl tbody th { text-align: left; }
+  #plan td:nth-child(2) { text-align: left; }
+  #plan tr.done { opacity: .45; }
+  @media print { .top, .staff, .noprint, footer button, details, .fb-box { display: none !important; } body { background: #fff; color: #000; } .panel { border: 0; padding: 0; background: none; } }
+</style>
+</head>
+<body data-room="tuner" data-title="The Tuner">
+<div class="wrap">
+  <div data-top></div>
+  <header class="site">
+    <p class="kicker" data-t="Tuning Lab · Room IX">Tuning Lab · Room IX</p>
+    <h1 data-t="The Tuner">The Tuner</h1>
+    <p class="lede" data-t="For harpsichords, organs, clavichords, lutes, viols and anything else with a pitch: choose a temperament and a pitch, then tune by microphone or by ear.">For harpsichords, organs, clavichords, lutes, viols and anything else with a pitch: choose a temperament and a pitch, then tune by microphone or by ear.</p>
+  </header>
+  <div class="staff noprint" aria-hidden="true"></div>
+
+  <section class="panel noprint">
+    <div class="settings">
+      <label class="fld wide"><span data-t="Temperament">Temperament</span><select id="temp"></select></label>
+      <label class="fld"><span data-t="Temperament starts on">Temperament starts on</span><select id="root"></select></label>
+      <label class="fld"><span data-t="Pitch standard">Pitch standard</span><select id="preset"></select></label>
+      <div class="fld"><span data-t="Reference note and frequency (Hz)">Reference note and frequency (Hz)</span><div class="pair"><select id="refNote" data-ta="Reference note"></select><input type="number" id="refHz" min="8" max="4000" step="0.1" data-ta="Frequency in Hz"></div></div>
+      <label class="fld"><span><span data-t="Fine tune">Fine tune</span> <output id="fineOut"></output></span><input type="range" id="fine" min="-50" max="50" step="0.5" value="0"></label>
+      <label class="fld"><span data-t="Wave form">Wave form</span><select id="wave"></select></label>
+      <label class="fld"><span data-t="Volume">Volume</span><input type="range" id="vol" min="0" max="100" value="60"></label>
+      <label class="fld"><span><span data-t="Octave stretch">Octave stretch</span> <output id="stOut"></output></span><input type="range" id="stretch" min="0" max="8" step="0.5" value="0"></label>
+    </div>
+    <p class="note" id="about" aria-live="polite"></p>
+    <button type="button" class="btn primary" id="stop" data-t="Stop all sound">Stop all sound</button>
+
+    <details>
+      <summary data-t="Your own tunings: custom cents, equal divisions, Scala files">Your own tunings: custom cents, equal divisions, Scala files</summary>
+      <h3 data-t="Custom temperament">Custom temperament</h3>
+      <p class="note" data-t="Deviation of each key from equal temperament, in cents.">Deviation of each key from equal temperament, in cents.</p>
+      <div class="twelve" id="custom"></div>
+      <div class="pg"><button type="button" class="btn" id="cFill" data-t="Copy the current temperament">Copy the current temperament</button><button type="button" class="btn" id="cUse" data-t="Use my temperament">Use my temperament</button></div>
+      <h3 data-t="Equal division of the octave">Equal division of the octave</h3>
+      <div class="pg"><input type="number" id="edoN" min="5" max="72" value="31" style="width:6rem" data-ta="Steps to the octave"><button type="button" class="btn" id="edoUse" data-t="Use it">Use it</button></div>
+      <h3 data-t="Scala file (.scl)">Scala file (.scl)</h3>
+      <div class="pg"><input type="file" id="sclFile" accept=".scl,.txt"></div>
+      <textarea id="sclText" rows="5" data-ta="Scala file (.scl)" placeholder="! example.scl&#10;My tuning&#10;12&#10;100.0&#10;…&#10;2/1"></textarea>
+      <div class="pg"><button type="button" class="btn" id="sclUse" data-t="Use it">Use it</button><span class="note" id="sclMsg" aria-live="polite"></span></div>
+    </details>
+  </section>
+
+  <section class="noprint">
+    <h2 data-t="Tune by microphone">Tune by microphone</h2>
+    <div class="panel meter">
+      <div class="pg" style="justify-content:center">
+        <button type="button" class="btn primary" id="mic" data-t="Start the microphone">Start the microphone</button>
+        <label class="fld"><span data-t="Target">Target</span><select id="target"></select></label>
+      </div>
+      <div id="mNote">–</div>
+      <div id="mInfo" aria-live="polite"></div>
+      <canvas id="needle"></canvas>
+      <canvas id="strobe"></canvas>
+      <p class="note" data-t="The stripes drift to the right when you are sharp, to the left when you are flat, and stand still when you are in tune. The sound is analysed on your device and is not sent anywhere." style="margin-inline:auto">The stripes drift to the right when you are sharp, to the left when you are flat, and stand still when you are in tune. The sound is analysed on your device and is not sent anywhere.</p>
+    </div>
+  </section>
+
+  <section class="noprint">
+    <h2 data-t="Reference tones">Reference tones</h2>
+    <div class="panel">
+      <div class="row">
+        <label class="fld"><span data-t="Instrument">Instrument</span><select id="inst"></select></label>
+        <label class="fld" id="octFld"><span data-t="Octave">Octave</span><select id="octave"></select></label>
+        <label class="chk"><input type="checkbox" id="solo" checked><span data-t="One note at a time">One note at a time</span></label>
+      </div>
+      <div class="pads" id="pads"></div>
+    </div>
+  </section>
+
+  <section class="noprint">
+    <h2 data-t="Keyboard">Keyboard</h2>
+    <div class="panel">
+      <div class="pg">
+        <button type="button" class="btn" id="octDn" data-ta="Octave down">− 8</button>
+        <button type="button" class="btn" id="octUp" data-ta="Octave up">+ 8</button>
+        <button type="button" class="btn" id="hold" aria-pressed="false" data-t="Hold">Hold</button>
+        <button type="button" class="btn" id="midi" data-t="Connect a MIDI keyboard">Connect a MIDI keyboard</button>
+        <span class="note" id="midiMsg" aria-live="polite"></span>
+      </div>
+      <div id="piano"></div>
+      <p class="ivl" id="ivl" aria-live="polite"></p>
+      <p class="note" data-t="Computer keyboard: the rows Z–M and Q–P play two octaves; Esc stops everything.">Computer keyboard: the rows Z–M and Q–P play two octaves; Esc stops everything.</p>
+    </div>
+  </section>
+
+  <section class="noprint" id="planSec">
+    <h2 data-t="Set the temperament by ear">Set the temperament by ear</h2>
+    <p class="note" data-t="Tune the notes in this order, between f and e′. Each line sounds the two notes; the clicks give the speed of the beats. Then copy the notes in octaves.">Tune the notes in this order, between f and e′. Each line sounds the two notes; the clicks give the speed of the beats. Then copy the notes in octaves.</p>
+    <div class="panel scroll"><table class="tbl" id="plan"></table></div>
+  </section>
+
+  <section>
+    <h2 data-t="Pitches">Pitches</h2>
+    <p class="note" id="caption"></p>
+    <div class="panel scroll"><table class="tbl" id="pitches"></table></div>
+    <div class="pg noprint" style="margin-top:10px">
+      <button type="button" class="btn" id="csv" data-t="Download CSV">Download CSV</button>
+      <button type="button" class="btn" id="scl" data-t="Download Scala (.scl)">Download Scala (.scl)</button>
+      <button type="button" class="btn" id="copy" data-t="Copy the table">Copy the table</button>
+      <button type="button" class="btn" id="print" data-t="Print">Print</button>
+      <button type="button" class="btn" id="link" data-t="Copy a link to these settings">Copy a link to these settings</button>
+      <span class="note" id="expMsg" aria-live="polite"></span>
+    </div>
+    <div id="ivSec">
+      <h3 data-t="Fifths and thirds">Fifths and thirds</h3>
+      <p class="note" data-t="Deviation from pure in cents; underneath, beats per second in the octave above c′.">Deviation from pure in cents; underneath, beats per second in the octave above c′.</p>
+      <div class="panel scroll"><table class="tbl" id="ivs"></table></div>
+    </div>
+  </section>
+
+  <section class="noprint">
+    <h2 data-t="Organ pitch and temperature">Organ pitch and temperature</h2>
+    <div class="panel">
+      <p class="note" data-t="Flue pipes rise by about 3 cents for each degree Celsius, while strings and reeds hardly follow. Enter the pitch of the organ at one temperature to find it at another.">Flue pipes rise by about 3 cents for each degree Celsius, while strings and reeds hardly follow. Enter the pitch of the organ at one temperature to find it at another.</p>
+      <div class="row">
+        <label class="fld"><span data-t="a′ of the organ (Hz)">a′ of the organ (Hz)</span><input type="number" id="oHz" value="440" step="0.1"></label>
+        <label class="fld"><span data-t="measured at (°C)">measured at (°C)</span><input type="number" id="oT0" value="18" step="0.5"></label>
+        <label class="fld"><span data-t="temperature now (°C)">temperature now (°C)</span><input type="number" id="oT1" value="12" step="0.5"></label>
+        <button type="button" class="btn" id="oUse" data-t="Use this pitch">Use this pitch</button>
+      </div>
+      <p class="ivl" id="oOut" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer>© 2026 Václav Hřebec · Online since 11 December 2026 · <a href="../" data-keeplang data-t="Tuning Lab">Tuning Lab</a></footer>
+</div>
+<script src="../l10n.js"></script>
+<script src="l10n.js"></script>
+<script src="../lab.js"></script>
+<script src="temperaments.js"></script>
+<script src="tuner.js"></script>
+<script src="../../gym/feedback.js" data-topic="Tuning Lab" defer></script>
+<script src="../../lang/help.js" data-help="tuning" defer></script>
+<script data-goatcounter="https://vaclavhrebec.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
