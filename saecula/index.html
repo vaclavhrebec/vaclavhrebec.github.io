@@ -358,6 +358,7 @@ function place(idx){
 function next(){
   if(!S.free&&S.lives<=0) return finish(false);
   deal();
+  window.scrollTo({top:0,behavior:'smooth'}); // bring the new card's panel into view
 }
 function finish(won){
   clearInterval(tmr); stopAudio();
