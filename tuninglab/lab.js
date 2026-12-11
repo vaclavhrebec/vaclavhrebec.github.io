@@ -56,7 +56,7 @@
     top.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
       lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) {}
       const u = new URL(location.href); if (lang === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
-      history.replaceState(null, '', u.href); apply();
+      history.replaceState(null, '', u.href); apply(); document.dispatchEvent(new Event('langchange'));
     }));
     const root = document.documentElement;
     top.querySelector('#theme').addEventListener('click', () => {
@@ -171,5 +171,7 @@
     },
     svg(tag, attrs) { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs || {})) if (v != null) e.setAttribute(k, v); return e; },
   };
-  document.addEventListener('DOMContentLoaded', () => { topbar(); apply(); });
+  /* lab.js stands at the end of <body>: the top bar can be built at once (the help link of lang/help.js goes into it) */
+  topbar();
+  document.addEventListener('DOMContentLoaded', apply);
 })();
