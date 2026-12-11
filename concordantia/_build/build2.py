@@ -27,6 +27,7 @@ W.update(S6.WORKS)
 import sources10 as S10   # 2026-12-11: the thin diminution topics
 for _k in S10.WORKS: assert _k not in W,('duplicate work id',_k)
 W.update(S10.WORKS)
+import sources11 as S11   # 2026-12-11: four new top-level topics
 works={}
 for k,v in W.items():
     a,t,y,d,p,ctx,spec=v[:7]; q=v[7] if len(v)>7 else f"{a} {t}"
@@ -61,13 +62,26 @@ for par,i,l,a,d,q in R8.NEW_NODES:
     if i not in HASDATA: continue   # a vocabulary that found nothing makes no topic
     P=find(TREE,par); assert P,par; assert not find(TREE,i),i
     P['c'].append({"id":i,"l":l,"a":a,"d":d,"s":[],"q":q if i in HASDATA else None,"c":[]})
+for i,l,a,d in S11.TOPS:
+    assert not find(TREE,i),i; TREE.append({"id":i,"l":l,"a":a,"d":d,"s":[],"q":None,"c":[]})
+for par,i,l,a,d,q in S11.NODES:
+    P=find(TREE,par); assert P,par; assert not find(TREE,i),i
+    P['c'].append({"id":i,"l":l,"a":a,"d":d,"s":[],"q":q if i in HASDATA else None,"c":[]})
+def _detach(ns,i):
+    for k,n in enumerate(ns):
+        if n['id']==i: return ns.pop(k)
+        r=_detach(n['c'],i)
+        if r: return r
+for i,par in S11.MOVE:
+    n=_detach(TREE,i); assert n,i; P=find(TREE,par); assert P,par
+    if par in [x[0] for x in S11.TOPS] or par=='mass': P['c'].insert(0,n) if i in ('genres','parody') else P['c'].append(n)
 for i,q in S10.QFLAG.items():
     n=find(TREE,i); assert n,i
     if i in HASDATA and not n['q']: n['q']=q
 for i,q in R7.EXISTING.items():
     n=find(TREE,i); assert n,i
     if i in HASDATA and not n['q']: n['q']=q
-for nid,wid,note,qs in V.ADD+[(n,w,t,[]) for n,w,t in S.ADD+S3.ADD+S4.ADD+S5.ADD]+[(n,w,t or '',q) for n,w,t,q in S4Q.ADD+S4R.ADD+S6.ADD+S9.ADD+S10.ADD]:
+for nid,wid,note,qs in V.ADD+[(n,w,t,[]) for n,w,t in S.ADD+S3.ADD+S4.ADD+S5.ADD]+[(n,w,t or '',q) for n,w,t,q in S4Q.ADD+S4R.ADD+S6.ADD+S9.ADD+S10.ADD]+[(n,w,t,[]) for n,w,t in S11.ADD]:
     n=find(TREE,nid); assert n,nid; assert wid in works,wid
     qs=[list(x) for x in qs]
     for s in n['s']:
