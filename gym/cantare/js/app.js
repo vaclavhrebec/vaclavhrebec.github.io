@@ -151,11 +151,13 @@ async function loadLibrary() {
   const [lib, tags] = await Promise.all([fetch('data/library.json').then(r => r.json()), fetch('data/taglines.json').then(r => r.json())]);
   /* the Josquin Research Project (with The 1520s Project, CRIM and Measuring Polyphony) sits inside Polyphonic models under plain names; far too much to carry at once,
      so it is fetched piece by piece, only when opened. Its credit appears under each piece once it is opened. */
+  /* in this order: the models (gymels, the 3-5 model), the canons, then the whole repertory; the chansons, masses and
+     Du Fay hymns given here in full sit in that repertory under their composer and kind */
   const poly = lib.find(g => g.group === 'Polyphonic models');
   (poly.subs ||= []).push(
+    { group: 'Canons', note: 'Every piece here that contains a canon, sorted by the interval of the answer. Each entry says which voice follows which: use Hide on the following voice and improvise it yourself.', lazy: 'canons.json', count: 216 },
     { group: 'Ars antiqua and Ars nova', note: 'Motets of the thirteenth and fourteenth centuries: the Montpellier Codex, the Roman de Fauvel, and the isorhythmic motets of Philippe de Vitry and his contemporaries, at the original pitch.', lazy: 'c/Med.json', count: 63 },
-    { group: 'Masses, motets, madrigals and songs, 1420–1640', note: 'By Josquin, Ockeghem, La Rue, Du Fay, Gombert, Willaert, Morales, Lassus, Palestrina, Victoria, Guerrero, Janequin, Marenzio, Gomółka, Praetorius and many more, in all their voices, sorted by composer.', lazy: 'index.json', count: 3501 },
-    { group: 'Canons', note: 'Every piece here that contains a canon, sorted by the interval of the answer. Each entry says which voice follows which: use Hide on the following voice and improvise it yourself.', lazy: 'canons.json', count: 216 });
+    { group: 'Masses, motets, madrigals and songs, 1420–1640', note: 'By Josquin, Ockeghem, La Rue, Du Fay, Gombert, Willaert, Morales, Lassus, Palestrina, Victoria, Guerrero, Janequin, Marenzio, Gomółka, Praetorius and many more, in all their voices, sorted by composer.', lazy: 'index.json', count: 3509 });
   S.library = lib;
   (function walk(list, trail) { list.forEach(g => { const t = [...trail, g.group]; (g.items || []).forEach(it => { it.id ??= ++uid; S.flat.push({ item: it, trail: t }); }); if (g.subs) walk(g.subs, t); }); })(lib.filter(g => !g.lazy), []);
   S.local = S.flat.slice(); /* what the search holds from the start; the rest it reads from data/search-all.json */
@@ -1255,6 +1257,20 @@ const thParts = [...thArm.querySelectorAll('#thPalm path, #thBaton path')].map(p
   });
   return { path, cmds, palm: !!path.closest('#thPalm') };
 });
+/* a fuller hand, not a flat blade: the hand is drawn thicker about its own middle line, most at the fingers and not at
+   all where it meets the cuff, so it reads as flesh and bone rather than a thin, bendy strip */
+(function fill() {
+  ['palm', 'baton'].forEach(kind => {
+    const parts = thParts.filter(p => p.palm === (kind === 'palm')), bins = new Map();
+    parts.forEach(({ cmds }) => cmds.forEach(([, pts]) => pts.forEach(([x, y]) => {
+      const b = Math.round(x / 12), r = bins.get(b) || [y, y]; bins.set(b, [Math.min(r[0], y), Math.max(r[1], y)]);
+    })));
+    const mid = x => { for (let d = 0; d < 6; d++) for (const b of [Math.round(x / 12) - d, Math.round(x / 12) + d]) { const r = bins.get(b); if (r) return (r[0] + r[1]) / 2; } return 132; };
+    const most = kind === 'palm' ? 1.45 : 1.25;
+    const k = x => x >= 385 ? 1 : x <= 300 ? most : 1 + (most - 1) * (385 - x) / 85;
+    parts.forEach(({ cmds }) => cmds.forEach(([, pts]) => pts.forEach(p => { const c = mid(p[0]); p[1] = c + (p[1] - c) * k(p[0]); })));
+  });
+})();
 const soft = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
 /* turn p by deg about the joint at (jx, jy); how much a point follows depends on where it lies on the drawing (x0) */
 function turn(p, x0, jx, jy, half, deg) {
@@ -1268,17 +1284,18 @@ function bendHand(wrist, fingers) {
   thParts.forEach(({ path, cmds, palm }) => {
     path.setAttribute('d', cmds.map(([k, pts]) => k + pts.map(p => {
       let q = p;
-      if (palm) { q = turn(q, p[0], 245, 132, 14, fingers * .7); q = turn(q, p[0], 298, 130, 22, fingers); }
-      q = turn(q, p[0], 382, 134, 18, wrist);
+      /* narrow joints: the hand turns as stiff pieces at the knuckles and the wrist, it does not curl like rubber */
+      if (palm) { q = turn(q, p[0], 245, 132, 4, fingers * .7); q = turn(q, p[0], 298, 130, 5, fingers); }
+      q = turn(q, p[0], 382, 134, 6, wrist);
       return q[0].toFixed(1) + ' ' + q[1].toFixed(1);
     }).join(' ')).join(''));
   });
 }
 /* lift 0: the hand down (the downbeat), 1: up (the upbeat). The forearm swings, the wrist goes with it by up to
-   10 degrees each way, and the fingers trail a little behind (trail: where the hand was a moment ago, minus where it is) */
+   6 degrees each way, and the fingers trail only a little behind (a hand is firm, not jelly) (trail: where the hand was a moment ago, minus where it is) */
 function poseHand(lift, trail = 0) {
   thArm.style.transform = `rotate(${(lift - .5) * (prefs.handStyle === 'palm' ? 9 : 8)}deg)`;
-  bendHand((lift - .5) * 20, trail * 14);
+  bendHand((lift - .5) * 12, trail * 4);
 }
 /* the tactus: equal in duple time (down on the beat, up halfway);
    in tempus perfectum, when the brevis is counted, unequal (tactus inaequalis): down on 1, still on 2, up on 3 */
@@ -2912,6 +2929,14 @@ new ResizeObserver(() => {
     else try {
       const data = await jrpGet('chant/' + u + '.json'), it = data.items.find(x => slug(x.title) === s);
       if (it) { it.id ??= ++uid; it.hash = want; openItem(it, ['Cantus planus', CHANT_KINDS[u]]); opened = true; }
+    } catch (e) { /* offline: a random piece instead */ }
+  }
+  /* a link to a piece that has moved into the repertory (fetched only when opened): found through the search index */
+  if (!opened && want && !S.flat.some(f => slug(f.item.title) === want)) {
+    try {
+      const idx = allIndex || (allIndex = await jrpGet('data/search-all.json'));
+      const row = idx.items.find(r => slug(r[0]) === want);
+      if (row) { await openIndexed(row[3], row[4], idx.groups[row[2]]); opened = true; }
     } catch (e) { /* offline: a random piece instead */ }
   }
   if (!opened) {

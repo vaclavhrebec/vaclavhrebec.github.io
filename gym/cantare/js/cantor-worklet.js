@@ -138,7 +138,7 @@ class Line {
 class Cantor extends AudioWorkletProcessor {
   constructor() {
     super();
-    this.lines = new Map(); this.opt = { breath: 1, vibrato: 1, consonants: 1, clen: 1.15, cgain: 4, trans: .07, tw: 1, clear: 0 };
+    this.polyUntil = -1; this.lines = new Map(); this.opt = { breath: 1, vibrato: 1, consonants: 1, clen: 1.15, cgain: 4, trans: .07, tw: 1, clear: 0 };
     this.re = new Float32Array(N); this.im = new Float32Array(N); this.amp = new Float32Array(BINS); this.ap = new Float32Array(BINS);
     /* linear bins → mel bands and aperiodicity points */
     this.bi = new Uint8Array(BINS); this.bf = new Float32Array(BINS); this.ai = new Uint8Array(BINS); this.af = new Float32Array(BINS);
@@ -357,9 +357,14 @@ class Cantor extends AudioWorkletProcessor {
       const x = Math.max(0, Math.min(1, (t - n.at + .03) / .11));
       midi -= (n.steady ? 0 : n.scoop ?? (n.breath ? .15 : .45)) * (1 - x) * (1 - x);
     }
-    /* vibrato from the singer's own movement, coming in after the note has settled; small random unsteadiness always */
+    /* vibrato from the singer's own movement, coming in late and gently once the note has settled (nothing for the first
+       0.35 s, then a slow S-shaped swell over about a second); small random unsteadiness always. When two or more voices
+       sing together (or are about to) the vibrato is half as wide, as polyphony wants; a voice alone keeps all of it. */
     const since = t - n.at, long = n.end - n.at;
-    let depth = (n.vib ?? 1) * this.opt.vibrato * 26 * Math.max(0, Math.min(1, (since - .22) / .5));
+    let vin = Math.max(0, Math.min(1, (since - .35) / 1.05)); vin = vin * vin * (3 - 2 * vin);
+    const target = t < this.polyUntil ? .5 : 1;
+    if (l.vs == null) l.vs = target; else l.vs += (target - l.vs) * Math.min(1, H / sampleRate / .8);
+    let depth = (n.vib ?? 1) * this.opt.vibrato * 26 * vin * l.vs;
     if ((long < .45 && !n.live) || n.steady) depth = 0;
     l.vibPh += H / sampleRate * (V.rate > 5.3 ? 1 : 5.3 / V.rate) * 200;
     const vp = l.vibPh % (V.vib.length - 1), vi = Math.floor(vp), vib = V.vib[vi] * (1 - vp + vi) + V.vib[vi + 1] * (vp - vi);
@@ -483,6 +488,10 @@ class Cantor extends AudioWorkletProcessor {
 
   process(inputs, outputs) {
     const out = outputs[0], L = out[0], R = out[1] || out[0], len = L.length;
+    /* polyphony: two or more voices sounding now or within the next 1.5 s; it counts as polyphony for 4 s after */
+    let sounding = 0;
+    for (const l of this.lines.values()) if (!l.dead && l.notes.some(n => n.at < currentTime + 1.5 && n.end > currentTime)) sounding++;
+    if (sounding > 1) this.polyUntil = currentTime + 4;
     for (const [key, l] of this.lines) {
       const ring = l.ring, mask = RING - 1;
       let pos = l.pos || 0, fill = l.fill || 0;

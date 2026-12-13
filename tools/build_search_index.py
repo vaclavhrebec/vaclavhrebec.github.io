@@ -19,7 +19,11 @@ def walk(node, file, trail, count):
         jrp = it.get('jrp')
         if not jrp and 'josquin.stanford.edu, ' in it.get('desc', ''):
             jrp = it['desc'].split('josquin.stanford.edu, ')[1].split(')')[0]
-        if jrp and os.path.exists(os.path.join(ROOT, 'jrp', 'p', jrp + '.json')):
+        if jrp and it.get('poly'):
+            # a piece given here in full (checked against the edition) stands in for the plain conversion
+            seen.add(jrp)
+            items.append([it['title'], voices(it), group(trail), file, k])
+        elif jrp and os.path.exists(os.path.join(ROOT, 'jrp', 'p', jrp + '.json')):
             if jrp in seen:
                 continue
             seen.add(jrp)
@@ -37,7 +41,7 @@ for c in load('jrp/index.json'):
 walk(load('jrp/c/Med.json'), 'c/Med.json', [PM, 'Ars antiqua and Ars nova'], [0])
 walk(load('jrp/canons.json'), 'canons.json', [PM, 'Canons'], [0])
 # pieces of the collection that no composer's list names
-listed = {i[3] for i in items if len(i) == 4}
+listed = {i[3] for i in items if len(i) == 4} | seen
 for pid, title, comp in load('jrp/search.json'):
     if pid not in listed:
         items.append([title, voices(load(f'jrp/p/{pid}.json')), group([PM, comp]), pid])
