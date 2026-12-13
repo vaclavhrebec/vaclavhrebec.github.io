@@ -151,7 +151,62 @@
       text: [
         'Douze demi-tons identiques de 100 cents : chaque quinte est trop étroite d’un douzième de comma pythagoricien (2 cents), chaque tierce majeure trop large de 13,7 cents. Calculé exactement par Zhu Zaiyu en Chine (1584) et Simon Stevin aux Pays-Bas (vers 1605). Luths et violes, dont les frettes traversent droit toutes les cordes, utilisaient des demi-tons presque égaux dès le XVIe siècle – Vincenzo Galilei recommandait le rapport 18:17.',
         'Toutes les tonalités sonnent pareil ; rien n’est pur hormis l’octave. Il devint la norme des claviers au XIXe siècle et sert de référence à tout ce qui figure sur cette page.'],
-      how: ['Accordez le la₃.', 'Accordez les douze quintes chacune très légèrement étroite, de sorte qu’elles battent toutes lentement, à une vitesse qui augmente régulièrement (environ une fois par seconde au milieu du clavier).', 'Vérifiez avec les tierces et sixtes majeures : en montant chromatiquement, leurs battements doivent s’accélérer régulièrement, sans à-coups.']}
+      how: ['Accordez le la₃.', 'Accordez les douze quintes chacune très légèrement étroite, de sorte qu’elles battent toutes lentement, à une vitesse qui augmente régulièrement (environ une fois par seconde au milieu du clavier).', 'Vérifiez avec les tierces et sixtes majeures : en montant chromatiquement, leurs battements doivent s’accélérer régulièrement, sans à-coups.']},
+
+    arnaut: {name: 'Pythagoricien, loup si–fa♯', who: 'Henri Arnaut de Zwolle vers 1440',
+      temp: '11 quintes pures de sol♭ à si ; la quinte du loup si–fa♯ (sol♭) est trop étroite d’un comma pythagoricien',
+      text: [
+        'Les mêmes quintes pures que l’accord pythagoricien ordinaire, mais la chaîne est déplacée : les touches noires sont accordées en bémols (sol♭, ré♭, la♭, mi♭, si♭), et le loup tombe entre si et fa♯. Henri Arnaut de Zwolle, médecin et astronome à la cour de Bourgogne, a noté des accords de clavier de ce genre dans son traité manuscrit d’environ 1440.',
+        'Il en résulte une curiosité aux conséquences musicales : les « tierces » ré–sol♭, la–ré♭, mi–la♭ et si–mi♭ sont en réalité des quartes diminuées, et elles ne sont que de 2 cents plus étroites que pures. Les accords ré–fa♯–la, la–do♯–mi et mi–sol♯–si, joués avec la touche dièse accordée en bémol, sonnent presque purs, tandis que do, fa et sol majeur gardent leurs tierces pythagoriciennes brillantes. La musique de clavier du XVe siècle place souvent ses sonorités les plus douces précisément sur ces accords, aux cadences sur ré, la et mi.'],
+      how: ['Accordez la₃ (ou do₃) d’après votre diapason.', 'Accordez une chaîne de quintes et de quartes pures de sol♭ (la touche fa♯) jusqu’à si : sol♭–ré♭–la♭–mi♭–si♭–fa–do–sol–ré–la–mi–si.', 'Laissez si–fa♯ tel qu’il tombe : c’est le loup.', 'Vérifiez : ré–fa♯, la–do♯ et mi–sol♯ ne battent que très lentement (2 c trop étroites) ; do–mi, fa–la et sol–si sont des tierces pythagoriciennes brillantes.']},
+
+    ramos: {name: 'Ramos de Pareja', who: 'Bartolomé Ramos de Pareja, Bologne 1482',
+      temp: 'tierces pures do–mi, fa–la, sol–si, si♭–ré ; la quinte sol–ré trop étroite d’un comma syntonique ; mi♭, la♭, si♭ pythagoriciens',
+      text: [
+        'La première division imprimée du monocorde avec des tierces majeures pures. Bartolomé Ramos de Pareja, Espagnol enseignant à Bologne, soutint dans sa Musica practica (1482) que le monocorde pythagoricien de Boèce était l’affaire des théoriciens et que les chanteurs avaient besoin de nombres plus simples. Sa division donne des tierces et des sixtes pures – et déclencha une polémique acharnée avec Nicolò Burzio et Franchino Gaffurio, défenseurs de Pythagore.',
+        'Les accords de do, fa et si♭ majeur et de ré, la et mi mineur sont purs. Le prix en est la quinte sol–ré, trop étroite d’un comma syntonique entier (680,4 c), si bien que sol majeur bat fortement ; les bémols mi♭, la♭ et si♭ sont accordés par quartes pures sous fa et do, les dièses do♯ et fa♯ par quartes pures sous fa♯ et si.'],
+      how: ['Accordez do₃, puis fa et sol en quarte et quinte pures de do.', 'Accordez mi, la et si en tierces majeures pures au-dessus de do, fa et sol.', 'Accordez ré en quinte pure sous la (et non au-dessus de sol !), et si♭, mi♭, la♭ en quartes pures descendantes à partir de fa.', 'Accordez fa♯ en quarte pure sous si et do♯ en quarte pure sous fa♯. Sol–ré bat maintenant vite : c’est là que loge le comma.']},
+
+    m29: {name: 'Mésotonique au ²⁄₉ de comma', who: 'Lemme Rossi 1666',
+      temp: '11 quintes trop étroites de ²⁄₉ de comma syntonique (697,2 c)',
+      text: [
+        'Décrit par Lemme Rossi dans son Sistema musicale (Pérouse, 1666). Les quintes sont un peu moins rétrécies qu’au ¼ de comma, de sorte que les tierces majeures deviennent à peine larges (2,4 c) et les tierces mineures étroites de 7,2 c. Un mésotonique qui garde presque toute la douceur du quart de comma, avec un peu plus d’éclat dans les quintes.'],
+      how: ['Accordez comme le mésotonique au ¼ de comma, mais laissez chaque quinte un rien moins étroite, de sorte que do–mi, fa–la et sol–si battent très lentement du côté large.', 'Poursuivez la chaîne de mi♭ à sol♯ ; sol♯–mi♭ est le loup.']},
+
+    ordinaire: {name: 'Tempérament ordinaire', who: 'accord français du clavecin, fin XVIIe–XVIIIe s.',
+      temp: 'si♭–fa–do–sol–ré–la–mi–si trop étroites d’¼ de comma syntonique ; si–fa♯–do♯–sol♯ pures ; la♭–mi♭–si♭ larges d’environ 7 c',
+      text: [
+        'L’accord habituel des clavecins et des orgues français de la fin du XVIIe siècle jusque vers 1770 : un mésotonique modifié, sans loup. Les notes naturelles et si♭ gardent les quintes au quart de comma et les tierces pures do–mi, fa–la, sol–si et si♭–ré ; les dièses sont accordés par quintes pures ; et le comma restant se répartit sur les deux dernières quintes, la♭–mi♭ et mi♭–si♭, qui deviennent larges. Jean-Philippe Rameau (Nouveau système, 1726), Jean le Rond d’Alembert et Jean-Jacques Rousseau en décrivent des versions, et les sources diffèrent dans le détail : voici une forme typique.',
+        'Toutes les tonalités sont jouables, mais chacune sonne autrement – des tonalités douces et pures de do, fa et si♭ à l’éclat âpre de si, fa♯ et ré♭ majeur, dont les tierces sont plus larges que pythagoriciennes. Des auteurs français comme Marc-Antoine Charpentier ont attribué des caractères aux tonalités ; dans cet accord, on entend pourquoi.'],
+      how: ['Accordez au ¼ de comma de si♭ en montant par fa, do, sol, ré et la jusqu’à mi et si : les tierces si♭–ré, fa–la, do–mi et sol–si doivent être pures.', 'Accordez si–fa♯, fa♯–do♯ et do♯–sol♯ pures.', 'Accordez mi♭ de sorte que la♭–mi♭ et mi♭–si♭ soient également larges : toutes deux battent lentement du côté large.']},
+
+    werck6: {name: 'Werckmeister VI (Septenarius)', who: 'Andreas Werckmeister 1691',
+      temp: 'donné en longueurs de corde, do = 196 ; quintes irrégulières, sol–ré étroite de 13 c, ré–la et sol♯–mi♭ légèrement larges',
+      text: [
+        'Le dernier tempérament de la Musicalische Temperatur (1691) de Werckmeister n’est pas une recette en fractions de comma mais une table de longueurs de corde : la corde entière mesure 196 (= 4 × 7², d’où le nom « Septenarius »), et chaque touche reçoit un nombre entier – ré 176, mi 156, fa 147, sol 131, la 117, etc. Un facteur de monocorde pouvait le tracer à la règle.',
+        'Les nombres entiers rendent les quintes irrégulières : sol–ré est très étroite (13 c), do–sol, si–fa♯, fa♯–do♯ et si♭–fa modérément étroites, ré–la et sol♯–mi♭ légèrement larges, les autres pratiquement pures. La tierce si♭–ré est pure, do–mi et fa–la sont proches du quart de comma ; les tonalités éloignées ont des tierces presque pythagoriciennes.'],
+      how: ['Sur un monocorde de 196 unités, marquez les longueurs : do 196, do♯ 186, ré 176, mi♭ 165, mi 156, fa 147, fa♯ 139, sol 131, sol♯ 124, la 117, si♭ 110, si 104 (98 pour do₃).', 'Accordez chaque touche sur sa marque, ou à l’oreille : sol–ré nettement étroite, ré–la et sol♯–mi♭ légèrement larges (battant du côté large), la–mi, mi–si, do♯–sol♯, mi♭–si♭ et fa–do pures.']},
+
+    kirn1: {name: 'Kirnberger I', who: 'Johann Philipp Kirnberger vers 1766',
+      temp: 'tout le comma syntonique sur ré–la ; fa♯–do♯ trop étroite d’un schisma ; toutes les autres quintes pures',
+      text: [
+        'La première solution de Kirnberger, la plus radicale : tout le comma syntonique sur une seule quinte, ré–la (680,4 c), et toutes les autres quintes pures (fa♯–do♯ est trop étroite d’un schisma, ce que personne n’entend). Quatre tierces majeures sont pures – do–mi, fa–la, sol–si et ré–fa♯ – et les accords de do, fa et sol majeur sont entièrement purs.',
+        'Le prix est la quinte rude ré–la, au cœur des tonalités usuelles : ré majeur, ré mineur et la dominante de sol la contiennent. Kirnberger déplaça ensuite le comma sur deux quintes (Kirnberger II), puis sur quatre (Kirnberger III).'],
+      how: ['Accordez do₃ et les quintes et quartes pures do–sol, sol–ré, do–fa, fa–si♭, si♭–mi♭, mi♭–la♭.', 'Accordez mi₃ en tierce majeure pure sur do₃, puis la, si et fa♯ par quintes et quartes pures à partir de mi (la–mi, mi–si, si–fa♯).', 'Accordez do♯ en quinte pure sous sol♯/la♭ : fa♯–do♯ est alors trop étroite d’un schisma, pratiquement pure. Ré–la bat vite : c’est là que loge le comma.']},
+
+    young1: {name: 'Young I', who: 'Thomas Young 1800',
+      temp: 'do–sol–ré–la–mi trop étroites de ³⁄₁₆ de comma syntonique ; mi–si–fa♯ et si♭–fa–do d’environ 1,8 c ; fa♯–do♯–sol♯–mi♭–si♭ pures',
+      text: [
+        'Le premier des deux tempéraments que proposa en 1800 le physicien Thomas Young – connu pour la théorie ondulatoire de la lumière. Il est finement gradué : les quatre quintes de do majeur sont les plus étroites, les deux suivantes de chaque côté moins, et les cinq quintes des tonalités éloignées pures. Les tierces majeures s’élargissent pas à pas autour du cycle, de do–mi (large de 5,4 c) aux tierces pythagoriciennes de fa♯, ré♭ et si majeur, si bien que chaque tonalité a sa nuance propre.',
+        'Le second tempérament de Young (Young II, plus bas) suit la même idée avec une recette plus simple.'],
+      how: ['Accordez do–sol, sol–ré, ré–la, la–mi chacune trop étroite de 3⁄16 de comma (un peu moins qu’au ¼ de comma).', 'Accordez mi–si, si–fa♯, si♭–fa et fa–do chacune très légèrement étroite (environ 1,8 c).', 'Accordez fa♯–do♯–sol♯–mi♭–si♭ pures ; elles doivent rejoindre si♭ sans battement.']},
+
+    barnes: {name: 'Barnes (Bach)', who: 'John Barnes 1979',
+      temp: 'fa–do–sol–ré–la–mi et si–fa♯ trop étroites de ⅙ de comma pythagoricien ; mi–si et les autres quintes pures',
+      text: [
+        'John Barnes (Early Music, 1979) a analysé la fréquence avec laquelle Bach emploie chaque tierce majeure dans le Clavier bien tempéré, et cherché le tempérament qui rend meilleures les tierces les plus employées. Sa réponse est proche parente de Vallotti : six quintes trop étroites d’un sixième de comma, mais avec mi–si pure et si–fa♯ tempérée.',
+        'Mi majeur et la majeur en deviennent un peu plus doux que chez Vallotti, et toutes les tonalités restent utilisables – un tempérament pour Bach égal et pratique, l’une de plusieurs propositions modernes.'],
+      how: ['Accordez fa–do–sol–ré–la–mi chacune trop étroite d’un sixième de comma.', 'Accordez mi–si pure, puis si–fa♯ trop étroite d’un sixième de comma.', 'Accordez fa♯–do♯–sol♯–mi♭–si♭–fa pures ; le cycle se ferme sur fa.']}
   },
 
   html: {

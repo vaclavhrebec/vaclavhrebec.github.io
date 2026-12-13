@@ -16,9 +16,9 @@
     return c;
   }
   /* a regular chain of one fifth size from E♭ to G♯ (the wolf falls on G♯–E♭) */
-  function chain(fifth) {
+  function chain(fifth, from = -3) {
     const c = Array(12);
-    for (let k = -3; k <= 8; k++) c[((7 * k) % 12 + 12) % 12] = mod(k * fifth);
+    for (let k = from; k <= from + 11; k++) c[((7 * k) % 12 + 12) % 12] = mod(k * fifth);
     return c;
   }
   /* narrow the listed fifths by x, all others pure */
@@ -27,7 +27,7 @@
   const pythWolf = w => circle(Array.from({length: 12}, (_, i) => (i === w ? PC : 0)));
   const ratios = list => list.map(r => lg(r[0] / r[1]));
   const R = s => ratios(s.split(' ').map(x => x.split('/').map(Number)));
-  const edoChain = n => chain(Math.round(n * Math.log2(1.5)) * 1200 / n);
+  const edoChain = (n, from) => chain(Math.round(n * Math.log2(1.5)) * 1200 / n, from);
 
   const T = [];
   const add = (group, id, name, who, c, note) => T.push({group, id, name, who, c, note});
@@ -40,6 +40,11 @@
   add('pyth', 'pyth-bfs', 'Pythagorean, wolf B–F♯', 'Arnaut de Zwolle c. 1440', pythWolf(5), 'The late medieval keyboard disposition: the sharps are tuned as flats, so that D, A and E carry almost pure thirds.');
   add('pyth', 'pyth-fscs', 'Pythagorean, wolf F♯–C♯', 'medieval keyboards', pythWolf(6), 'Eleven pure fifths with the wolf between F♯ and C♯.');
   add('pyth', 'pyth-csgs', 'Pythagorean, wolf C♯–G♯', 'medieval keyboards', pythWolf(7), 'Eleven pure fifths with the wolf between C♯ and A♭.');
+  add('pyth', 'pyth-ds', 'Pythagorean, wolf D♯–B♭', 'medieval keyboards', pythWolf(9), 'Eleven pure fifths from B♭ to D♯: E♭ is tuned as D♯, for cadences on E.');
+  add('pyth', 'edo53', '53 equal parts (12 keys)', 'Jing Fang, Mercator, Holder 1694', edoChain(53), 'Twelve notes of the 53-fold division: fifths only 0.07 c narrow, practically Pythagorean.');
+  add('pyth', 'edo41', '41 equal parts (12 keys)', 'Paul von Jankó 1882', edoChain(41), 'Fifths 0.5 c wide; twelve notes of a division that also has nearly pure thirds elsewhere.');
+  add('pyth', 'edo17', '17 equal parts (12 keys)', 'after Arabic and Persian theory', edoChain(17), 'Fifths 3.9 c wide: high leading notes and very wide major thirds.');
+  add('pyth', 'edo22', '22 equal parts (12 keys)', 'R. H. M. Bosanquet 1875', edoChain(22), 'Fifths 7.1 c wide; a sharper, “superpythagorean” colour.');
   add('pyth', 'schism', 'Schismatic (⅛ schisma)', 'Helmholtz 1863', chain(FIFTH - SCH / 8), 'Fifths narrowed by an eighth of the schisma: the diminished fourths become pure major thirds.');
   add('pyth', 'grammateus', 'Grammateus', 'Henricus Grammateus 1518', (() => {
     const p = [0, 0, lg(9 / 8), 0, lg(81 / 64), lg(4 / 3), 0, lg(3 / 2), 0, lg(27 / 16), 0, lg(243 / 128)];
@@ -53,11 +58,17 @@
   add('just', 'kepler', 'Kepler, monochord', 'Harmonices mundi 1619', R('1/1 135/128 9/8 6/5 5/4 4/3 45/32 3/2 8/5 27/16 9/5 15/8'), 'A just chromatic monochord from the Harmony of the World.');
   add('just', 'just25', 'Just chromatic (25:24 sharps)', 'after Marpurg 1776', R('1/1 25/24 9/8 6/5 5/4 4/3 45/32 3/2 25/16 5/3 9/5 15/8'), 'Chromatic semitones of 25:24.');
   add('just', 'euler', 'Euler, diatonic-chromatic genus', 'Tentamen 1739', R('1/1 25/24 9/8 75/64 5/4 4/3 45/32 3/2 25/16 5/3 225/128 15/8'), 'All notes made of at most three fifths and two major thirds.');
+  add('just', 'just-d', 'Just intonation, D as 10:9', 'variant of Zarlino', R('1/1 16/15 10/9 6/5 5/4 4/3 45/32 3/2 8/5 5/3 9/5 15/8'), 'The lower D makes D minor pure; now G–D is a comma narrow, so G major suffers instead.');
+  add('just', 'malcolm', 'Malcolm, monochord', 'Alexander Malcolm 1721', R('1/1 16/15 9/8 6/5 5/4 4/3 45/32 3/2 8/5 5/3 16/9 15/8'), 'A just chromatic scale from Malcolm’s Treatise of Musick, with B♭ as 16:9.');
   add('just', 'sept', 'Septimal (7-limit) chromatic', 'modern', R('1/1 15/14 8/7 6/5 5/4 4/3 7/5 3/2 8/5 5/3 7/4 15/8'), 'Includes the harmonic seventh 7:4 and the septimal tritone 7:5.');
   add('just', 'harm', 'Harmonic series (partials 16–30)', 'natural harmonics', R('1/1 17/16 9/8 19/16 5/4 21/16 11/8 3/2 13/8 27/16 7/4 15/8'), 'The keys are tuned to the overtones of C.');
 
   /* ---- meantone ---- */
   const mt = (id, name, who, k, note) => add('mean', id, name, who, chain(FIFTH - SC * k), note);
+  const mtFrom = (id, name, who, k, from, note) => add('mean', id, name, who, chain(FIFTH - SC * k, from), note);
+  mtFrom('m14-ds', '¼-comma meantone, D♯ for E♭', 'organ practice, 16th–17th c.', 1 / 4, -2, 'The chain runs from B♭ to D♯: E major and B major gain a pure third, the wolf moves to D♯–B♭.');
+  mtFrom('m14-ab', '¼-comma meantone, A♭ for G♯', 'organ practice, 16th–17th c.', 1 / 4, -4, 'The chain runs from A♭ to C♯: F minor and A♭ major become usable, E major loses its third.');
+  mtFrom('m13-ab', '⅓-comma meantone, A♭ for G♯', 'after Salinas', 1 / 3, -4, 'Pure minor thirds, with the chain from A♭ to C♯.');
   mt('m13', '⅓-comma meantone', 'Salinas 1577', 1 / 3, 'Pure minor thirds; close to 19 equal parts.');
   mt('m27', '²⁄₇-comma meantone', 'Zarlino 1558', 2 / 7, 'Major and minor thirds equally impure.');
   mt('m518', '⁵⁄₁₈-comma meantone', 'Robert Smith 1749', 5 / 18, 'Smith’s system of “equal harmony”.');

@@ -151,7 +151,62 @@
       text: [
         'Dvanáct stejných půltónů po 100 centech: každá kvinta je užší o dvanáctinu pythagorejského komatu (2 centy), každá velká tercie širší o 13,7 centu. Přesně je vypočítali Zhu Zaiyu v Číně (1584) a Simon Stevin v Nizozemí (kolem 1605). Loutny a violy da gamba, jejichž pražce vedou rovně přes všechny struny, používaly téměř stejné půltóny už od 16. století – Vincenzo Galilei doporučoval poměr 18:17.',
         'Všechny tóniny znějí stejně; čistá není nic kromě oktávy. V 19. století se stalo normou pro klávesové nástroje a je měřítkem pro všechno na této stránce.'],
-      how: ['Nalaďte a¹.', 'Nalaďte dvanáct kvint, každou nepatrně zúženou, aby všechny zázněly pomalu a rovnoměrně narůstajícím tempem (uprostřed klaviatury asi jednou za sekundu).', 'Kontrolujte velkými terciemi a sextami: chromaticky vzhůru se jejich zázněje musí plynule zrychlovat, bez skoků.']}
+      how: ['Nalaďte a¹.', 'Nalaďte dvanáct kvint, každou nepatrně zúženou, aby všechny zázněly pomalu a rovnoměrně narůstajícím tempem (uprostřed klaviatury asi jednou za sekundu).', 'Kontrolujte velkými terciemi a sextami: chromaticky vzhůru se jejich zázněje musí plynule zrychlovat, bez skoků.']},
+
+    arnaut: {name: 'Pythagorejské, vlk H–Fis', who: 'Henri Arnaut de Zwolle kol. 1440',
+      temp: '11 čistých kvint od Ges po H; vlčí kvinta H–Fis (Ges) je užší o pythagorejské koma',
+      text: [
+        'Tytéž čisté kvinty jako v obvyklém pythagorejském ladění, jen řetěz je posunutý: černé klávesy se ladí jako béčka (Ges, Des, As, Es, B) a vlk padne mezi H a Fis. Henri Arnaut de Zwolle, lékař a astronom na burgundském dvoře, zapsal klávesová ladění tohoto druhu ve svém rukopisném traktátu kolem roku 1440.',
+        'Výsledkem je kuriozita s hudebními důsledky: „tercie“ D–Ges, A–Des, E–As a H–Es jsou ve skutečnosti zmenšené kvarty a vycházejí jen o 2 centy užší než čisté. Akordy D–Fis–A, A–Cis–E a E–Gis–H, hrané s křížkovou klávesou laděnou jako béčko, tak znějí téměř čistě, zatímco C, F a G dur si ponechávají jasné pythagorejské tercie. Klávesová hudba 15. století klade své nejsladší souzvuky často právě na tyto akordy, do kadencí na D, A a E.'],
+      how: ['Nalaďte a¹ (nebo c¹) podle zdroje ladicího tónu.', 'Nalaďte řetěz čistých kvint a kvart od Ges (klávesy Fis) nahoru po H: Ges–Des–As–Es–B–F–C–G–D–A–E–H.', 'H–Fis nechte, jak vyjde: to je vlk.', 'Kontrola: D–Fis, A–Cis a E–Gis rázují jen velmi pomalu (o 2 c užší); C–E, F–A a G–H jsou jasné pythagorejské tercie.']},
+
+    ramos: {name: 'Ramos de Pareja', who: 'Bartolomé Ramos de Pareja, Bologna 1482',
+      temp: 'čisté tercie C–E, F–A, G–H, B–D; kvinta G–D užší o syntonické koma; Es, As, B pythagorejské',
+      text: [
+        'První tištěné dělení monochordu s čistými velkými terciemi. Bartolomé Ramos de Pareja, Španěl vyučující v Boloni, tvrdil ve své Musica practica (1482), že Boethiův pythagorejský monochord je věcí teoretiků a zpěváci potřebují jednodušší čísla. Jeho dělení dává čisté tercie a sexty – a vyvolalo zuřivou polemiku s Nicolòm Burziem a Franchinem Gaffuriem, obhájci Pythagora.',
+        'Kvintakordy C, F a B dur a d, a a e moll jsou čisté. Cenou je kvinta G–D, užší o celé syntonické koma (680,4 c), takže G dur silně rázuje; béčka Es, As a B se ladí čistými kvartami pod F a C, křížky Cis a Fis čistými kvartami pod Fis a H.'],
+      how: ['Nalaďte c¹, potom f a g jako čistou kvartu a kvintu k c.', 'Nalaďte e, a a h jako čisté velké tercie nad c, f a g.', 'Nalaďte d jako čistou kvintu pod a (ne nad g!) a B, Es, As jako čisté kvarty od F dolů.', 'Nalaďte Fis jako čistou kvartu pod H a Cis jako čistou kvartu pod Fis. G–D teď rychle rázuje: tam bydlí koma.']},
+
+    m29: {name: 'Středotónové ladění ²⁄₉ komatu', who: 'Lemme Rossi 1666',
+      temp: '11 kvint užších o ²⁄₉ syntonického komatu (697,2 c)',
+      text: [
+        'Popsal je Lemme Rossi ve svém Sistema musicale (Perugia 1666). Kvinty jsou zúžené o něco méně než při ¼ komatu, takže velké tercie vycházejí jen nepatrně širší (2,4 c) a malé tercie o 7,2 c užší. Středotónové ladění s téměř celou sladkostí čtvrtkomatového a s trochou víc lesku v kvintách.'],
+      how: ['Laďte jako středotónové ladění ¼ komatu, ale nechte každou kvintu o vlásek méně úzkou, aby C–E, F–A a G–H velmi pomalu rázovaly na široké straně.', 'Pokračujte řetězem od Es po Gis; Gis–Es je vlk.']},
+
+    ordinaire: {name: 'Tempérament ordinaire', who: 'francouzské ladění cembala, konec 17.–18. stol.',
+      temp: 'B–F–C–G–D–A–E–H užší o ¼ syntonického komatu; H–Fis–Cis–Gis čisté; As–Es–B asi o 7 c širší',
+      text: [
+        'Obvyklé ladění francouzských cembal a varhan od konce 17. století zhruba do 70. let 18. století: upravené středotónové ladění bez vlka. Kmenové tóny a B si ponechávají čtvrtkomatové kvinty a čisté tercie C–E, F–A, G–H a B–D; křížky se ladí čistými kvintami; a koma, které zbude, se rozdělí na dvě poslední kvinty As–Es a Es–B, které jsou široké. Jean-Philippe Rameau (Nouveau système, 1726), Jean le Rond d’Alembert a Jean-Jacques Rousseau popisují jeho varianty a prameny se v podrobnostech liší: tohle je jedna typická podoba.',
+        'Hrát se dá v každé tónině, ale každá zní jinak – od sladkých, čistých tónin C, F a B po drsný lesk H, Fis a Des dur, jejichž tercie jsou širší než pythagorejské. Francouzští autoři jako Marc-Antoine Charpentier přisuzovali tóninám charaktery; v tomto ladění je slyšet proč.'],
+      how: ['Laďte středotónově ¼ komatu od B nahoru přes F, C, G, D a A po E a H: tercie B–D, F–A, C–E a G–H musí být čisté.', 'Nalaďte H–Fis, Fis–Cis a Cis–Gis čistě.', 'Nalaďte Es tak, aby As–Es a Es–B byly stejně široké: obě pomalu rázují na široké straně.']},
+
+    werck6: {name: 'Werckmeister VI (Septenarius)', who: 'Andreas Werckmeister 1691',
+      temp: 'zadáno délkami struny, C = 196; nepravidelné kvinty, G–D o 13 c užší, D–A a Gis–Es lehce širší',
+      text: [
+        'Poslední temperatura Werckmeisterovy Musicalische Temperatur (1691) není recept ze zlomků komatu, ale tabulka délek struny: celá struna měří 196 (= 4 × 7², odtud jméno „Septenarius“) a každá klávesa dostane celé číslo – D 176, E 156, F 147, G 131, A 117 atd. Výrobce monochordu ji mohl narýsovat pravítkem.',
+        'Celá čísla dělají kvinty nepravidelnými: G–D je velmi úzká (13 c), C–G, H–Fis, Fis–Cis a B–F středně úzké, D–A a Gis–Es lehce široké, ostatní prakticky čisté. Tercie B–D je čistá, C–E a F–A jsou blízko čtvrtkomatovému ladění; vzdálené tóniny mají téměř pythagorejské tercie.'],
+      how: ['Na monochordu se strunou o 196 jednotkách vyznačte délky: C 196, Cis 186, D 176, Es 165, E 156, F 147, Fis 139, G 131, Gis 124, A 117, B 110, H 104 (98 pro c¹).', 'Nalaďte každou klávesu podle značky, nebo sluchem: G–D zřetelně úzká, D–A a Gis–Es lehce široké (rázují na široké straně), A–E, E–H, Cis–Gis, Es–B a F–C čisté.']},
+
+    kirn1: {name: 'Kirnberger I', who: 'Johann Philipp Kirnberger kol. 1766',
+      temp: 'celé syntonické koma na D–A; Fis–Cis užší o schisma; všechny ostatní kvinty čisté',
+      text: [
+        'Kirnbergerovo první a nejradikálnější řešení: celé syntonické koma na jedinou kvintu D–A (680,4 c) a všechny ostatní kvinty čisté (Fis–Cis je užší o schisma, což nikdo neslyší). Čtyři velké tercie vyjdou čisté – C–E, F–A, G–H a D–Fis – a kvintakordy C, F a G dur jsou zcela čisté.',
+        'Cenou je drsná kvinta D–A uprostřed běžných tónin: obsahují ji D dur, d moll i dominanta G dur. Kirnberger později přesunul koma na dvě kvinty (Kirnberger II) a pak na čtyři (Kirnberger III).'],
+      how: ['Nalaďte c¹ a čisté kvinty a kvarty C–G, G–D, C–F, F–B, B–Es, Es–As.', 'Nalaďte e¹ jako čistou velkou tercii nad c¹, potom A, H a Fis čistými kvintami a kvartami od E (A–E, E–H, H–Fis).', 'Nalaďte Cis jako čistou kvintu pod Gis/As: Fis–Cis je pak užší o schisma, prakticky čistá. D–A rychle rázuje: tam bydlí koma.']},
+
+    young1: {name: 'Young I', who: 'Thomas Young 1800',
+      temp: 'C–G–D–A–E užší o ³⁄₁₆ syntonického komatu; E–H–Fis a B–F–C asi o 1,8 c; Fis–Cis–Gis–Es–B čisté',
+      text: [
+        'První ze dvou temperatur, které roku 1800 navrhl fyzik Thomas Young – známý vlnovou teorií světla. Je jemně odstupňovaná: čtyři kvinty C dur jsou nejužší, další dvě na každé straně méně a pět kvint vzdálených tónin čistých. Velké tercie se kolem kruhu krok za krokem rozšiřují, od C–E (o 5,4 c širší) po pythagorejské tercie Fis, Des a H dur, takže každá tónina má vlastní odstín.',
+        'Youngova druhá temperatura (Young II, níže) sleduje stejnou myšlenku s jednodušším receptem.'],
+      how: ['Nalaďte C–G, G–D, D–A, A–E každou užší o 3⁄16 komatu (o něco méně než při ¼ komatu).', 'Nalaďte E–H, H–Fis, B–F a F–C každou nepatrně užší (asi o 1,8 c).', 'Nalaďte Fis–Cis–Gis–Es–B čistě; musí se potkat na B bez rázů.']},
+
+    barnes: {name: 'Barnes (Bach)', who: 'John Barnes 1979',
+      temp: 'F–C–G–D–A–E a H–Fis užší o ⅙ pythagorejského komatu; E–H a ostatní kvinty čisté',
+      text: [
+        'John Barnes (Early Music, 1979) zkoumal, jak často Bach v Dobře temperovaném klavíru užívá kterou velkou tercii, a hledal temperaturu, v níž jsou nejužívanější tercie nejlepší. Jeho odpověď je blízce příbuzná Vallottimu: šest kvint užších o šestinu komatu, ale s čistou E–H a temperovanou H–Fis.',
+        'E dur a A dur tak znějí o něco sladčeji než u Vallottiho a každá tónina zůstává použitelná – vyrovnaná, praktická temperatura pro Bacha, jeden z několika moderních návrhů.'],
+      how: ['Nalaďte F–C–G–D–A–E každou užší o šestinu komatu.', 'Nalaďte E–H čistě, potom H–Fis užší o šestinu komatu.', 'Nalaďte Fis–Cis–Gis–Es–B–F čistě; kruh se uzavře na F.']}
   },
 
   html: {

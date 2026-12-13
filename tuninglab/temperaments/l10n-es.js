@@ -163,7 +163,62 @@
         'Todas las tonalidades suenan igual; nada es justo salvo la octava. Se convirtió en la norma para los teclados en el siglo XIX y es la referencia de todo lo que hay en esta página.'],
       how: ['Afine a′.',
         'Afine las doce quintas cada una muy ligeramente estrecha, de modo que todas batan a un ritmo lento y creciente de manera uniforme (cerca de una vez por segundo hacia el centro del teclado).',
-        'Compruebe con las terceras mayores y las sextas: al subir cromáticamente, sus batimientos deben acelerarse con suavidad, sin saltos.']}
+        'Compruebe con las terceras mayores y las sextas: al subir cromáticamente, sus batimientos deben acelerarse con suavidad, sin saltos.']},
+
+    arnaut: {name: 'Pitagórica, lobo B–F♯', who: 'Henri Arnaut de Zwolle h. 1440',
+      temp: '11 quintas justas de G♭ a B; la quinta del lobo B–F♯ (G♭) es una coma pitagórica estrecha',
+      text: [
+        'Las mismas quintas justas que la afinación pitagórica habitual, pero con la cadena desplazada: las teclas negras se afinan como bemoles (G♭, D♭, A♭, E♭, B♭) y el lobo cae entre B y F♯. Henri Arnaut de Zwolle, médico y astrónomo de la corte de Borgoña, anotó afinaciones de teclado de este tipo en su tratado manuscrito de hacia 1440.',
+        'El resultado es una curiosidad con consecuencias musicales: las «terceras» D–G♭, A–D♭, E–A♭ y B–E♭ son en realidad cuartas disminuidas, y resultan solo 2 cents más estrechas que justas. Así los acordes D–F♯–A, A–C♯–E y E–G♯–B, con la tecla sostenida afinada como bemol, suenan casi justos, mientras que do, fa y sol mayor conservan sus brillantes terceras pitagóricas. La música de teclado del siglo XV coloca a menudo sus sonoridades más dulces precisamente sobre estos acordes, en las cadencias sobre D, A y E.'],
+      how: ['Afine a′ (o c′) según su fuente de referencia.', 'Afine una cadena de quintas y cuartas justas desde G♭ (la tecla de F♯) hasta B: G♭–D♭–A♭–E♭–B♭–F–C–G–D–A–E–B.', 'Deje B–F♯ como caiga: es el lobo.', 'Compruebe: D–F♯, A–C♯ y E–G♯ baten solo muy lentamente (2 c estrechas); C–E, F–A y G–B son terceras pitagóricas brillantes.']},
+
+    ramos: {name: 'Ramos de Pareja', who: 'Bartolomé Ramos de Pareja, Bolonia 1482',
+      temp: 'terceras justas C–E, F–A, G–B, B♭–D; la quinta G–D una coma sintónica estrecha; E♭, A♭, B♭ pitagóricos',
+      text: [
+        'La primera división impresa del monocordio con terceras mayores justas. Bartolomé Ramos de Pareja, español que enseñaba en Bolonia, sostuvo en su Musica practica (1482) que el monocordio pitagórico de Boecio era cosa de teóricos y que los cantores necesitaban números más sencillos. Su división da terceras y sextas justas – y desató una agria polémica con Nicolò Burzio y Franchino Gaffurio, defensores de Pitágoras.',
+        'Las tríadas de do, fa y si♭ mayor y de re, la y mi menor son justas. El precio es la quinta G–D, una coma sintónica entera estrecha (680,4 c), de modo que sol mayor bate mucho; los bemoles E♭, A♭ y B♭ se afinan por cuartas justas bajo F y C, los sostenidos C♯ y F♯ por cuartas justas bajo F♯ y B.'],
+      how: ['Afine c′, luego f y g como cuarta y quinta justas de c.', 'Afine e, a y b como terceras mayores justas sobre c, f y g.', 'Afine d como quinta justa bajo a (¡no sobre g!), y B♭, E♭, A♭ como cuartas justas descendentes desde F.', 'Afine F♯ como cuarta justa bajo B y C♯ como cuarta justa bajo F♯. G–D bate ahora rápido: ahí vive la coma.']},
+
+    m29: {name: 'Mesotónico de ²⁄₉ de coma', who: 'Lemme Rossi 1666',
+      temp: '11 quintas ²⁄₉ de coma sintónica estrechas (697,2 c)',
+      text: [
+        'Descrito por Lemme Rossi en su Sistema musicale (Perugia, 1666). Las quintas se estrechan algo menos que en el mesotónico de cuarto de coma, de modo que las terceras mayores salen apenas anchas (2,4 c) y las menores 7,2 c estrechas. Un mesotónico con casi toda la dulzura del de cuarto de coma y un poco más de brillo en las quintas.'],
+      how: ['Afine como el mesotónico de cuarto de coma, pero deje cada quinta un pelo menos estrecha, de modo que C–E, F–A y G–B batan muy lentamente por el lado ancho.', 'Continúe la cadena de E♭ a G♯; G♯–E♭ es el lobo.']},
+
+    ordinaire: {name: 'Tempérament ordinaire', who: 'afinación francesa del clave, finales del s. XVII–XVIII',
+      temp: 'B♭–F–C–G–D–A–E–B ¼ de coma sintónica estrechas; B–F♯–C♯–G♯ justas; A♭–E♭–B♭ unos 7 c anchas',
+      text: [
+        'La afinación habitual de claves y órganos franceses desde finales del siglo XVII hasta hacia 1770: un mesotónico modificado sin lobo. Las notas naturales y B♭ conservan las quintas de cuarto de coma y las terceras justas C–E, F–A, G–B y B♭–D; los sostenidos se afinan con quintas justas; y la coma sobrante se reparte entre las dos últimas quintas, A♭–E♭ y E♭–B♭, que quedan anchas. Jean-Philippe Rameau (Nouveau système, 1726), Jean le Rond d’Alembert y Jean-Jacques Rousseau describen versiones de él, y las fuentes difieren en detalle: esta es una forma típica.',
+        'Todas las tonalidades se pueden tocar, pero cada una suena distinta – desde las dulces y puras de do, fa y si♭ hasta el brillo áspero de si, fa♯ y re♭ mayor, cuyas terceras son más anchas que pitagóricas. Autores franceses como Marc-Antoine Charpentier atribuyeron caracteres a las tonalidades; en esta afinación se oye por qué.'],
+      how: ['Afine en mesotónico de cuarto de coma desde B♭ subiendo por F, C, G, D y A hasta E y B: las terceras B♭–D, F–A, C–E y G–B deben ser justas.', 'Afine B–F♯, F♯–C♯ y C♯–G♯ justas.', 'Afine E♭ de modo que A♭–E♭ y E♭–B♭ sean igual de anchas: ambas baten lentamente por el lado ancho.']},
+
+    werck6: {name: 'Werckmeister VI (Septenarius)', who: 'Andreas Werckmeister 1691',
+      temp: 'dado como longitudes de cuerda, C = 196; quintas irregulares, G–D 13 c estrecha, D–A y G♯–E♭ algo anchas',
+      text: [
+        'El último temperamento de la Musicalische Temperatur (1691) de Werckmeister no es una receta de fracciones de coma sino una tabla de longitudes de cuerda: la cuerda entera mide 196 (= 4 × 7², de ahí el nombre «Septenarius») y cada tecla recibe un número entero – D 176, E 156, F 147, G 131, A 117, etc. Un constructor de monocordios podía trazarlo con una regla.',
+        'Los números enteros hacen irregulares las quintas: G–D es muy estrecha (13 c), C–G, B–F♯, F♯–C♯ y B♭–F moderadamente estrechas, D–A y G♯–E♭ algo anchas, las demás prácticamente justas. La tercera B♭–D es justa, C–E y F–A se acercan al cuarto de coma; las tonalidades lejanas tienen terceras casi pitagóricas.'],
+      how: ['En un monocordio con una cuerda de 196 unidades, marque las longitudes: C 196, C♯ 186, D 176, E♭ 165, E 156, F 147, F♯ 139, G 131, G♯ 124, A 117, B♭ 110, B 104 (98 para c′).', 'Afine cada tecla en su marca, o de oído: G–D claramente estrecha, D–A y G♯–E♭ algo anchas (batiendo por el lado ancho), A–E, E–B, C♯–G♯, E♭–B♭ y F–C justas.']},
+
+    kirn1: {name: 'Kirnberger I', who: 'Johann Philipp Kirnberger h. 1766',
+      temp: 'toda la coma sintónica en D–A; F♯–C♯ un esquisma estrecha; todas las demás quintas justas',
+      text: [
+        'La primera solución de Kirnberger, la más radical: toda la coma sintónica en una sola quinta, D–A (680,4 c), y todas las demás quintas justas (F♯–C♯ es un esquisma estrecha, cosa que nadie oye). Cuatro terceras mayores resultan justas – C–E, F–A, G–B y D–F♯ – y las tríadas de do, fa y sol mayor son enteramente justas.',
+        'El precio es la áspera quinta D–A, en medio de las tonalidades corrientes: re mayor, re menor y la dominante de sol la contienen. Más tarde Kirnberger trasladó la coma a dos quintas (Kirnberger II) y luego a cuatro (Kirnberger III).'],
+      how: ['Afine c′ y las quintas y cuartas justas C–G, G–D, C–F, F–B♭, B♭–E♭, E♭–A♭.', 'Afine e′ como tercera mayor justa sobre c′, luego A, B y F♯ por quintas y cuartas justas desde E (A–E, E–B, B–F♯).', 'Afine C♯ como quinta justa bajo G♯/A♭: F♯–C♯ queda entonces un esquisma estrecha, prácticamente justa. D–A bate rápido: ahí vive la coma.']},
+
+    young1: {name: 'Young I', who: 'Thomas Young 1800',
+      temp: 'C–G–D–A–E ³⁄₁₆ de coma sintónica estrechas; E–B–F♯ y B♭–F–C unos 1,8 c; F♯–C♯–G♯–E♭–B♭ justas',
+      text: [
+        'El primero de los dos temperamentos que propuso en 1800 el físico Thomas Young – conocido por la teoría ondulatoria de la luz. Está finamente graduado: las cuatro quintas de do mayor son las más estrechas, las dos siguientes a cada lado menos, y las cinco quintas de las tonalidades lejanas justas. Las terceras mayores se ensanchan paso a paso alrededor del círculo, de C–E (5,4 c ancha) a las terceras pitagóricas de fa♯, re♭ y si mayor, de modo que cada tonalidad tiene su propio matiz.',
+        'El segundo temperamento de Young (Young II, más abajo) sigue la misma idea con una receta más sencilla.'],
+      how: ['Afine C–G, G–D, D–A, A–E cada una 3⁄16 de coma estrecha (algo menos que en el cuarto de coma).', 'Afine E–B, B–F♯, B♭–F y F–C cada una muy ligeramente estrecha (unos 1,8 c).', 'Afine F♯–C♯–G♯–E♭–B♭ justas; deben llegar a B♭ sin batir.']},
+
+    barnes: {name: 'Barnes (Bach)', who: 'John Barnes 1979',
+      temp: 'F–C–G–D–A–E y B–F♯ ⅙ de coma pitagórica estrechas; E–B y las demás quintas justas',
+      text: [
+        'John Barnes (Early Music, 1979) analizó con qué frecuencia usa Bach cada tercera mayor en El clave bien temperado y buscó el temperamento que hace mejores las terceras más usadas. Su respuesta es pariente cercana de Vallotti: seis quintas un sexto de coma estrechas, pero con E–B justa y B–F♯ temperada.',
+        'Así mi mayor y la mayor suenan algo más dulces que en Vallotti, y todas las tonalidades siguen siendo utilizables – un temperamento para Bach suave y práctico, una de varias propuestas modernas.'],
+      how: ['Afine F–C–G–D–A–E cada una un sexto de coma estrecha.', 'Afine E–B justa, luego B–F♯ un sexto de coma estrecha.', 'Afine F♯–C♯–G♯–E♭–B♭–F justas; el círculo se cierra en F.']}
   },
 
   html: {

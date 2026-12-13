@@ -479,7 +479,7 @@ window.GLOSSARY = [
  {
   "id": "temperament",
   "cat": "sys",
-  "room": "temperaments/",
+  "room": "workshop/",
   "see": [
    "pure-interval",
    "equal-temperament",

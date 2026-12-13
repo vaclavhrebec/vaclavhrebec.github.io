@@ -148,7 +148,7 @@ Object.assign(window.LAB_L.de, {
  "Cello": "Cello",
  "Double bass": "Kontrabass",
  "Ukulele": "Ukulele",
- "A tuner for keyboards, lutes and viols: over fifty temperaments at any pitch, by microphone with a strobe or by ear with beat rates, reference tones in several wave forms, a playable keyboard and tables of pitches.": "Ein Stimmgerät für Tasteninstrumente, Lauten und Gamben: über fünfzig Temperaturen bei jedem Stimmton, mit Mikrofon und Stroboskop oder nach Gehör mit Schwebungszahlen, Stimmtöne in verschiedenen Wellenformen, eine spielbare Klaviatur und Tonhöhentabellen.",
+ "A tuner for keyboards, lutes and viols: over sixty temperaments at any pitch, by microphone with a strobe or by ear with beat rates, reference tones in several wave forms, a playable keyboard and tables of pitches.": "Ein Stimmgerät für Tasteninstrumente, Lauten und Gamben: über sechzig Temperaturen bei jedem Stimmton, mit Mikrofon und Stroboskop oder nach Gehör mit Schwebungszahlen, Stimmtöne in verschiedenen Wellenformen, eine spielbare Klaviatur und Tonhöhentabellen.",
  "microphone · keyboard · MIDI · beats": "Mikrofon · Klaviatur · MIDI · Schwebungen"
 });
 Object.assign(window.LAB_L.fr, {
@@ -300,7 +300,7 @@ Object.assign(window.LAB_L.fr, {
  "Cello": "Violoncelle",
  "Double bass": "Contrebasse",
  "Ukulele": "Ukulélé",
- "A tuner for keyboards, lutes and viols: over fifty temperaments at any pitch, by microphone with a strobe or by ear with beat rates, reference tones in several wave forms, a playable keyboard and tables of pitches.": "Un accordeur pour claviers, luths et violes : plus de cinquante tempéraments à tout diapason, au micro avec stroboscope ou à l’oreille avec les battements, sons de référence en plusieurs formes d’onde, clavier jouable et tables de fréquences.",
+ "A tuner for keyboards, lutes and viols: over sixty temperaments at any pitch, by microphone with a strobe or by ear with beat rates, reference tones in several wave forms, a playable keyboard and tables of pitches.": "Un accordeur pour claviers, luths et violes : plus de soixante tempéraments à tout diapason, au micro avec stroboscope ou à l’oreille avec les battements, sons de référence en plusieurs formes d’onde, clavier jouable et tables de fréquences.",
  "microphone · keyboard · MIDI · beats": "micro · clavier · MIDI · battements"
 });
 Object.assign(window.LAB_L.cs, {
@@ -452,7 +452,7 @@ Object.assign(window.LAB_L.cs, {
  "Cello": "Violoncello",
  "Double bass": "Kontrabas",
  "Ukulele": "Ukulele",
- "A tuner for keyboards, lutes and viols: over fifty temperaments at any pitch, by microphone with a strobe or by ear with beat rates, reference tones in several wave forms, a playable keyboard and tables of pitches.": "Ladička pro klávesové nástroje, loutny a gamby: přes padesát temperatur při libovolném ladicím tónu, mikrofonem se stroboskopem nebo sluchem podle záznějů, referenční tóny v několika tvarech vln, hratelná klaviatura a tabulky frekvencí.",
+ "A tuner for keyboards, lutes and viols: over sixty temperaments at any pitch, by microphone with a strobe or by ear with beat rates, reference tones in several wave forms, a playable keyboard and tables of pitches.": "Ladička pro klávesové nástroje, loutny a gamby: přes šedesát temperatur při libovolném ladicím tónu, mikrofonem se stroboskopem nebo sluchem podle záznějů, referenční tóny v několika tvarech vln, hratelná klaviatura a tabulky frekvencí.",
  "microphone · keyboard · MIDI · beats": "mikrofon · klaviatura · MIDI · zázněje"
 });
 /* temperament names, sources and descriptions */
@@ -770,4 +770,72 @@ Object.assign(window.LAB_L.cs, {
  "Varietie of Lute Lessons 1610": "Varietie of Lute Lessons 1610",
  "The fret positions printed under John Dowland’s name.": "Pozice pražců vytištěné pod jménem Johna Dowlanda.",
  "Dowland’s frets": "Dowlandovy pražce"
+});
+
+/* added temperaments (December 2026) */
+Object.assign(window.LAB_L.de, {
+ "Pythagorean, wolf D♯–B♭": "Pythagoreisch, Wolf D♯–B♭",
+ "Eleven pure fifths from B♭ to D♯: E♭ is tuned as D♯, for cadences on E.": "Elf reine Quinten von B♭ bis D♯: E♭ wird als D♯ gestimmt, für Kadenzen auf E.",
+ "53 equal parts (12 keys)": "53 gleiche Teile (12 Tasten)", "Jing Fang, Mercator, Holder 1694": "Jing Fang, Mercator, Holder 1694",
+ "Twelve notes of the 53-fold division: fifths only 0.07 c narrow, practically Pythagorean.": "Zwölf Töne der 53-fachen Teilung: Quinten nur 0,07 Cent zu eng, praktisch pythagoreisch.",
+ "41 equal parts (12 keys)": "41 gleiche Teile (12 Tasten)", "Paul von Jankó 1882": "Paul von Jankó 1882",
+ "Fifths 0.5 c wide; twelve notes of a division that also has nearly pure thirds elsewhere.": "Quinten 0,5 Cent zu weit; zwölf Töne einer Teilung, die an anderer Stelle auch fast reine Terzen hat.",
+ "17 equal parts (12 keys)": "17 gleiche Teile (12 Tasten)", "after Arabic and Persian theory": "nach arabischer und persischer Theorie",
+ "Fifths 3.9 c wide: high leading notes and very wide major thirds.": "Quinten 3,9 Cent zu weit: hohe Leittöne und sehr weite große Terzen.",
+ "22 equal parts (12 keys)": "22 gleiche Teile (12 Tasten)", "R. H. M. Bosanquet 1875": "R. H. M. Bosanquet 1875",
+ "Fifths 7.1 c wide; a sharper, “superpythagorean” colour.": "Quinten 7,1 Cent zu weit; eine schärfere, „superpythagoreische“ Farbe.",
+ "Just intonation, D as 10:9": "Reine Stimmung, D als 10:9", "variant of Zarlino": "Variante nach Zarlino",
+ "The lower D makes D minor pure; now G–D is a comma narrow, so G major suffers instead.": "Das tiefere D macht d-Moll rein; dafür ist G–D jetzt ein Komma zu eng, und G-Dur leidet.",
+ "Malcolm, monochord": "Malcolm, Monochord", "Alexander Malcolm 1721": "Alexander Malcolm 1721",
+ "A just chromatic scale from Malcolm’s Treatise of Musick, with B♭ as 16:9.": "Eine reine chromatische Leiter aus Malcolms Treatise of Musick, mit B♭ als 16:9.",
+ "¼-comma meantone, D♯ for E♭": "¼-Komma-Mitteltönigkeit, D♯ statt E♭", "organ practice, 16th–17th c.": "Orgelpraxis, 16.–17. Jh.",
+ "The chain runs from B♭ to D♯: E major and B major gain a pure third, the wolf moves to D♯–B♭.": "Die Kette läuft von B♭ bis D♯: E-Dur und H-Dur erhalten eine reine Terz, der Wolf wandert nach D♯–B♭.",
+ "¼-comma meantone, A♭ for G♯": "¼-Komma-Mitteltönigkeit, A♭ statt G♯",
+ "The chain runs from A♭ to C♯: F minor and A♭ major become usable, E major loses its third.": "Die Kette läuft von A♭ bis C♯: f-Moll und As-Dur werden brauchbar, E-Dur verliert seine Terz.",
+ "⅓-comma meantone, A♭ for G♯": "⅓-Komma-Mitteltönigkeit, A♭ statt G♯", "after Salinas": "nach Salinas",
+ "Pure minor thirds, with the chain from A♭ to C♯.": "Reine kleine Terzen, mit der Kette von A♭ bis C♯."
+});
+Object.assign(window.LAB_L.fr, {
+ "Pythagorean, wolf D♯–B♭": "Pythagoricien, loup ré♯–si♭",
+ "Eleven pure fifths from B♭ to D♯: E♭ is tuned as D♯, for cadences on E.": "Onze quintes pures de si♭ à ré♯ : mi♭ est accordé en ré♯, pour les cadences sur mi.",
+ "53 equal parts (12 keys)": "53 parties égales (12 touches)", "Jing Fang, Mercator, Holder 1694": "Jing Fang, Mercator, Holder 1694",
+ "Twelve notes of the 53-fold division: fifths only 0.07 c narrow, practically Pythagorean.": "Douze notes de la division en 53 : quintes trop étroites de 0,07 c seulement, pratiquement pythagoriciennes.",
+ "41 equal parts (12 keys)": "41 parties égales (12 touches)", "Paul von Jankó 1882": "Paul von Jankó 1882",
+ "Fifths 0.5 c wide; twelve notes of a division that also has nearly pure thirds elsewhere.": "Quintes larges de 0,5 c ; douze notes d’une division qui a aussi, ailleurs, des tierces presque pures.",
+ "17 equal parts (12 keys)": "17 parties égales (12 touches)", "after Arabic and Persian theory": "d’après la théorie arabe et persane",
+ "Fifths 3.9 c wide: high leading notes and very wide major thirds.": "Quintes larges de 3,9 c : sensibles hautes et tierces majeures très larges.",
+ "22 equal parts (12 keys)": "22 parties égales (12 touches)", "R. H. M. Bosanquet 1875": "R. H. M. Bosanquet 1875",
+ "Fifths 7.1 c wide; a sharper, “superpythagorean” colour.": "Quintes larges de 7,1 c ; une couleur plus aiguë, « superpythagoricienne ».",
+ "Just intonation, D as 10:9": "Intonation juste, ré en 10:9", "variant of Zarlino": "variante d’après Zarlino",
+ "The lower D makes D minor pure; now G–D is a comma narrow, so G major suffers instead.": "Le ré plus bas rend ré mineur pur ; mais sol–ré devient trop étroite d’un comma, et c’est sol majeur qui souffre.",
+ "Malcolm, monochord": "Malcolm, monocorde", "Alexander Malcolm 1721": "Alexander Malcolm 1721",
+ "A just chromatic scale from Malcolm’s Treatise of Musick, with B♭ as 16:9.": "Une gamme chromatique juste du Treatise of Musick de Malcolm, avec si♭ en 16:9.",
+ "¼-comma meantone, D♯ for E♭": "Mésotonique au ¼ de comma, ré♯ au lieu de mi♭", "organ practice, 16th–17th c.": "pratique de l’orgue, XVIe–XVIIe s.",
+ "The chain runs from B♭ to D♯: E major and B major gain a pure third, the wolf moves to D♯–B♭.": "La chaîne va de si♭ à ré♯ : mi majeur et si majeur gagnent une tierce pure, le loup passe à ré♯–si♭.",
+ "¼-comma meantone, A♭ for G♯": "Mésotonique au ¼ de comma, la♭ au lieu de sol♯",
+ "The chain runs from A♭ to C♯: F minor and A♭ major become usable, E major loses its third.": "La chaîne va de la♭ à do♯ : fa mineur et la♭ majeur deviennent utilisables, mi majeur perd sa tierce.",
+ "⅓-comma meantone, A♭ for G♯": "Mésotonique au ⅓ de comma, la♭ au lieu de sol♯", "after Salinas": "d’après Salinas",
+ "Pure minor thirds, with the chain from A♭ to C♯.": "Tierces mineures pures, avec la chaîne de la♭ à do♯."
+});
+Object.assign(window.LAB_L.cs, {
+ "Pythagorean, wolf D♯–B♭": "Pythagorejské, vlk D♯–B♭",
+ "Eleven pure fifths from B♭ to D♯: E♭ is tuned as D♯, for cadences on E.": "Jedenáct čistých kvint od B♭ po D♯: E♭ se ladí jako D♯, pro kadence na E.",
+ "53 equal parts (12 keys)": "53 stejných dílů (12 kláves)", "Jing Fang, Mercator, Holder 1694": "Ťing Fang, Mercator, Holder 1694",
+ "Twelve notes of the 53-fold division: fifths only 0.07 c narrow, practically Pythagorean.": "Dvanáct tónů z dělení na 53 dílů: kvinty užší jen o 0,07 c, prakticky pythagorejské.",
+ "41 equal parts (12 keys)": "41 stejných dílů (12 kláves)", "Paul von Jankó 1882": "Paul von Jankó 1882",
+ "Fifths 0.5 c wide; twelve notes of a division that also has nearly pure thirds elsewhere.": "Kvinty o 0,5 c širší; dvanáct tónů z dělení, které má jinde i téměř čisté tercie.",
+ "17 equal parts (12 keys)": "17 stejných dílů (12 kláves)", "after Arabic and Persian theory": "podle arabské a perské teorie",
+ "Fifths 3.9 c wide: high leading notes and very wide major thirds.": "Kvinty o 3,9 c širší: vysoké citlivé tóny a velmi široké velké tercie.",
+ "22 equal parts (12 keys)": "22 stejných dílů (12 kláves)", "R. H. M. Bosanquet 1875": "R. H. M. Bosanquet 1875",
+ "Fifths 7.1 c wide; a sharper, “superpythagorean” colour.": "Kvinty o 7,1 c širší; ostřejší, „superpythagorejská“ barva.",
+ "Just intonation, D as 10:9": "Čisté ladění, D jako 10:9", "variant of Zarlino": "varianta podle Zarlina",
+ "The lower D makes D minor pure; now G–D is a comma narrow, so G major suffers instead.": "Nižší D dělá d moll čistou; zato je teď G–D o koma užší a trpí G dur.",
+ "Malcolm, monochord": "Malcolm, monochord", "Alexander Malcolm 1721": "Alexander Malcolm 1721",
+ "A just chromatic scale from Malcolm’s Treatise of Musick, with B♭ as 16:9.": "Čistá chromatická stupnice z Malcolmova Treatise of Musick, s B♭ jako 16:9.",
+ "¼-comma meantone, D♯ for E♭": "Středotónové ¼ komatu, D♯ místo E♭", "organ practice, 16th–17th c.": "varhanní praxe, 16.–17. stol.",
+ "The chain runs from B♭ to D♯: E major and B major gain a pure third, the wolf moves to D♯–B♭.": "Řetěz vede od B♭ po D♯: E dur a H dur získají čistou tercii, vlk se přesune na D♯–B♭.",
+ "¼-comma meantone, A♭ for G♯": "Středotónové ¼ komatu, A♭ místo G♯",
+ "The chain runs from A♭ to C♯: F minor and A♭ major become usable, E major loses its third.": "Řetěz vede od A♭ po C♯: f moll a As dur jsou použitelné, E dur ztrácí tercii.",
+ "⅓-comma meantone, A♭ for G♯": "Středotónové ⅓ komatu, A♭ místo G♯", "after Salinas": "podle Salinase",
+ "Pure minor thirds, with the chain from A♭ to C♯.": "Čisté malé tercie, s řetězem od A♭ po C♯."
 });

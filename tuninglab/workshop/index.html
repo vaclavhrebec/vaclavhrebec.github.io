@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 Václav Hřebec.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The temperament workshop · Tuning Lab</title>
+<meta name="description" content="Build your own temperament: choose 5 to 31 keys to the octave, narrow or widen every fifth by hand, and see and hear at once what it does to the thirds. With challenges from Pythagoras and Aron to Kirnberger, Salinas and Huygens.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Václav Hřebec">
+<meta property="og:url" content="https://vaclavhrebec.ch/tuninglab/workshop/">
+<meta property="og:title" content="The temperament workshop · Tuning Lab">
+<meta property="og:description" content="Share out the comma yourself: move the fifths, hear the thirds, close the circle.">
+<meta property="og:image" content="https://vaclavhrebec.ch/og/tuning.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 27 16 16 29 5 16Z' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lab.css">
+<style>
+  .big { font: 600 2.4rem/1 var(--serif); min-width: 2.2ch; }
+  #nSl { flex: 1; min-width: 180px; }
+  .ws { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
+  @media (max-width: 760px) { .ws { grid-template-columns: 1fr; } }
+  #circle svg { display: block; width: 100%; height: auto; max-width: 480px; margin: 0 auto; }
+  svg.circ .node circle { fill: var(--card); stroke: var(--fg); stroke-width: 1.4; cursor: pointer; }
+  svg.circ .node text { font: 600 13px var(--sans); fill: var(--fg); pointer-events: none; }
+  svg.circ .node.root circle { fill: var(--fg); } svg.circ .node.root text { fill: var(--bg); }
+  svg.circ .node:hover circle, svg.circ .node:focus-visible circle { stroke: var(--accent); stroke-width: 2.5; }
+  svg.circ .arc { cursor: pointer; outline: none; }
+  svg.circ .arc:hover path:last-of-type, svg.circ .arc:focus-visible path:last-of-type { filter: brightness(1.2); }
+  svg.circ .dv { font: 500 11px var(--sans); fill: var(--muted); font-variant-numeric: tabular-nums; pointer-events: none; }
+  svg.circ .dv.fr { fill: var(--accent); font-weight: 600; }
+  svg.circ .mid { font: 600 22px var(--serif); fill: var(--fg); }
+  svg.circ .mid2 { font: italic 13px var(--serif); fill: var(--muted); }
+  svg.circ .thirds line { pointer-events: none; stroke-linecap: round; }
+  .fsel h3 { margin: 0 0 .2rem; font-size: 1.7rem; }
+  .fsel .info { margin: 0 0 .6rem; font-size: .92rem; }
+  .fsel .slrow { display: flex; gap: 10px; align-items: center; margin: .4rem 0; font-size: .8rem; color: var(--muted); }
+  .fsel input[type=range] { flex: 1; accent-color: var(--accent); }
+  .fsel output { font: 600 .95rem var(--sans); color: var(--fg); min-width: 5.5em; text-align: right; font-variant-numeric: tabular-nums; }
+  .btn.sm { font-size: .8rem; padding: .32rem .55rem; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .lbar { display: flex; height: 22px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--soft); margin: .5rem 0; }
+  .lbar span { display: flex; align-items: center; justify-content: center; font: 500 .68rem var(--sans); color: #fff; white-space: nowrap; overflow: hidden; border-right: 1px solid rgba(255,255,255,.5); }
+  .lbar span.with { background: var(--accent); } .lbar span.against { background: var(--blue); }
+  .lbar span.free { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.28) 0 4px, transparent 4px 8px); }
+  .lbar span.sel { box-shadow: inset 0 0 0 2px var(--fg); }
+  #ledger p { margin: .3rem 0; }
+  .barwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  svg.bars { display: block; user-select: none; -webkit-user-select: none; touch-action: pan-x; }
+  svg.bars .pane { fill: var(--soft); opacity: .55; }
+  svg.bars .grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  svg.bars .zero { stroke: var(--ok); stroke-width: 1.6; }
+  svg.bars .ref { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 6 4; }
+  svg.bars .refl { font: italic 11px var(--serif); fill: var(--muted); }
+  svg.bars .ax { font: 500 10px var(--sans); fill: var(--muted); }
+  svg.bars .axl { font: italic 11px var(--serif); fill: var(--muted); }
+  svg.bars .nn { font: 600 12px var(--sans); fill: var(--fg); }
+  svg.bars .nn.again { fill: var(--muted); } svg.bars .nn.rt { fill: var(--accent); }
+  svg.bars .bv { font: 500 10px var(--sans); fill: var(--fg); pointer-events: none; font-variant-numeric: tabular-nums; }
+  svg.bars .tn { font: 500 10.5px var(--sans); fill: var(--muted); } svg.bars .tn.wrap { fill: var(--accent); }
+  svg.bars .ov, svg.bars .star { font: 600 12px var(--sans); fill: var(--accent); pointer-events: none; }
+  svg.bars .hit { fill: transparent; }
+  svg.bars .fcol { cursor: ns-resize; outline: none; } svg.bars .fcol.free { cursor: not-allowed; }
+  svg.bars .fcol.free .fb { fill-opacity: .45; stroke: var(--accent); stroke-dasharray: 3 3; }
+  svg.bars .fcol.sel .fb, svg.bars .fcol:focus-visible .fb { stroke: var(--fg); stroke-width: 2; }
+  svg.bars .t3 { cursor: pointer; outline: none; }
+  svg.bars .t3.sel .tb, svg.bars .t3:focus-visible .tb { stroke: var(--fg); stroke-width: 2; }
+  svg.bars .hl { fill: var(--accent); opacity: .1; pointer-events: none; }
+  .flash { position: sticky; bottom: 12px; z-index: 5; margin: 12px auto 0; max-width: 640px; background: var(--fg); color: var(--bg); border-radius: 10px; padding: .6rem 1rem; font-size: .9rem; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+  #kb svg { display: block; }
+  .keys { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .kc { display: inline-flex; flex-direction: column; align-items: center; min-width: 2.9rem; padding: .3rem .4rem; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; box-shadow: inset 0 -5px 0 var(--c); font: 500 .8rem var(--sans); }
+  .kc b { font: 600 1rem var(--serif); } .kc small { font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .kc.wolfk { border-color: var(--accent); }
+  .kc:hover { border-color: var(--accent); }
+  .tbls { display: flex; flex-wrap: wrap; gap: 18px; } .tbw { flex: 1 1 250px; }
+  tr.wolf td, tr.wolf th { color: var(--accent); } tr.pure td { color: var(--ok); } tr.fr th { font-style: italic; }
+  details.panel summary { cursor: pointer; font: 600 1.15rem var(--serif); }
+  .chs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .chc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: .35rem; }
+  .chc.ok { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+  .chc .chh { display: flex; gap: .5rem; align-items: baseline; } .chc h3 { margin: 0; }
+  .chc .tick { font: 600 1.1rem var(--sans); color: var(--muted); } .chc.was .tick, .chc.ok .tick { color: var(--ok); }
+  .chc p { margin: 0; font-size: .92rem; } .chc p.st { font-size: .82rem; color: var(--muted); flex: 1; } .chc p.st.pure { color: var(--ok); font-weight: 600; }
+  .legend2 { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .8rem; color: var(--muted); margin: .5rem 0 0; }
+  .legend2 i { display: inline-block; width: 22px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+</style>
+</head>
+<body data-room="workshop" data-title="The temperament workshop">
+<div class="wrap">
+  <div data-top></div>
+  <header class="site">
+    <p class="kicker" data-t="Tuning Lab · Room XI">Tuning Lab · Room XI</p>
+    <h1 data-t="The temperament workshop">The temperament workshop</h1>
+    <p class="lede" data-h="wsLede">Twelve keys cannot have pure fifths and pure thirds at the same time. Here you decide how to share out the difference: choose how many keys the octave has, narrow or widen every fifth yourself, and see and hear at once what happens to every third.</p>
+  </header>
+  <div class="staff" aria-hidden="true"></div>
+
+  <section class="prose">
+    <h2 data-t="The problem in two numbers">The problem in two numbers</h2>
+    <p data-h="ws1">Two small numbers decide everything. Twelve pure fifths (3:2) overshoot seven octaves by the <b>Pythagorean comma</b>, 23.5 cents: the circle of fifths does not close. And four pure fifths overshoot a pure major third (5:4) and two octaves by the <b>syntonic comma</b>, 21.5 cents: pure fifths make wide thirds. Every tuning of a keyboard is a decision about where these two commas go. Pythagorean tuning puts the whole of the first on one fifth, the wolf; meantone gives a quarter of the second to every fifth, so that the thirds become pure, and leaves an even bigger wolf; well temperaments and equal temperament share it out over many fifths.</p>
+  </section>
+
+  <section>
+    <h2 data-t="Your circle">Your circle</h2>
+    <div class="panel">
+      <div class="row" style="align-items:center">
+        <span class="big num" id="nOut">12</span>
+        <label class="fld" style="flex:1"><span data-t="Keys to the octave">Keys to the octave</span><input type="range" id="nSl" min="5" max="31" step="1" value="12"></label>
+        <div class="pg" id="nPre" role="group" data-ta="Keys to the octave"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label class="fld"><span data-t="Start from">Start from</span><select id="preset">
+          <option value="" data-t="choose …">choose …</option>
+          <option value="pyth" data-t="pure fifths (Pythagorean)">pure fifths (Pythagorean)</option>
+          <option value="0.3333333333" data-t="⅓-comma meantone">⅓-comma meantone</option>
+          <option value="0.25" data-t="¼-comma meantone">¼-comma meantone</option>
+          <option value="0.2" data-t="⅕-comma meantone">⅕-comma meantone</option>
+          <option value="0.1666666667" data-t="⅙-comma meantone">⅙-comma meantone</option>
+          <option value="equal" data-t="the comma spread equally">the comma spread equally</option>
+        </select></label>
+        <label class="fld"><span data-t="Or a temperament from the Tuner (12 keys)">Or a temperament from the Tuner (12 keys)</span><select id="lib"><option value="" data-t="choose …">choose …</option></select></label>
+        <button type="button" class="btn" id="undo" data-t="Undo">Undo</button>
+        <label class="fld"><span data-t="Sound">Sound</span><select id="tim"><option value="organ" data-t="Organ">Organ</option><option value="harpsichord" data-t="Harpsichord">Harpsichord</option><option value="strings" data-t="Viols">Viols</option><option value="voice" data-t="Voices">Voices</option></select></label>
+        <label class="chk"><input type="checkbox" id="snd" checked> <span data-t="Sound the fifth while I move it">Sound the fifth while I move it</span></label>
+      </div>
+    </div>
+    <p class="prose note" data-h="ws2">The circle shows your keys in the order of fifths. Each arc is a fifth: red means narrower than pure, blue wider, grey pure; the thicker, the further from pure. The dotted arc marked ∗ is the free fifth: it takes whatever is left of the comma, so that the circle always closes. The lines inside join each note to its major third (or minor third), coloured from green (pure) through gold to red (as wide as Pythagorean) and dark red (a wolf). Tap an arc to choose a fifth; tap a note to hear its major and minor triads.</p>
+    <div class="ws" style="margin-top:14px">
+      <div class="panel" id="circle"></div>
+      <div>
+        <div class="panel fsel">
+          <p class="kicker" style="margin:0;font:500 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)" data-t="The chosen fifth">The chosen fifth</p>
+          <h3 id="fName">C–G</h3>
+          <p class="info" id="fInfo"></p>
+          <div class="slrow"><span data-t="narrower">narrower</span><input type="range" id="fSl" min="-30" max="30" step="0.01" value="0" data-ta="Size of the fifth"><span data-t="wider">wider</span><output id="fOut">±0 c</output></div>
+          <div class="pg" id="fBtns"></div>
+          <div class="pg" style="margin-top:10px">
+            <button type="button" class="btn" id="fFree" data-t="Let this fifth take the rest">Let this fifth take the rest</button>
+            <button type="button" class="btn" id="fAll" data-t="Give every fifth this size">Give every fifth this size</button>
+            <button type="button" class="btn primary" id="fPlay" data-t="Hear it against a pure fifth">Hear it against a pure fifth</button>
+          </div>
+          <p class="note" data-t="SC = syntonic comma (21.5 c), PC = Pythagorean comma (23.5 c).">SC = syntonic comma (21.5 c), PC = Pythagorean comma (23.5 c).</p>
+        </div>
+        <div class="panel" id="ledger" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="Fifths and thirds">Fifths and thirds</h2>
+    <p class="prose" data-h="ws3">Here the same circle is unrolled. Drag a fifth up (wider) or down (narrower): it snaps to the usual fractions of a comma, and the arrow keys move it in half cents (with Shift in tenths). A major third is four fifths, so the bar of each third, under its lower note, moves by exactly as much as the four fifths to its right give away together: the third is pure when they give away one syntonic comma. A minor third is three fifths downwards. Point at a fifth to see the thirds it belongs to, at a third to see its fifths – and remember that every change also moves the free fifth, and every third that passes through it.</p>
+    <div class="panel">
+      <div class="row" style="align-items:center;margin-bottom:8px">
+        <div class="seg" id="low" role="group" data-ta="Thirds"><button type="button" data-low="maj" data-t="Major thirds">Major thirds</button><button type="button" data-low="min" data-t="Minor thirds">Minor thirds</button></div>
+        <button type="button" class="btn" id="pure3" data-t="Make the chosen third pure">Make the chosen third pure</button>
+        <button type="button" class="btn" data-play="third" data-t="Hear the chosen third">Hear the chosen third</button>
+      </div>
+      <div class="barwrap" id="bars"></div>
+      <p class="legend2"><span><i style="background:var(--accent)"></i><span data-t="fifth narrower than pure">fifth narrower than pure</span></span><span><i style="background:var(--blue)"></i><span data-t="fifth wider than pure">fifth wider than pure</span></span><span>∗ <span data-t="the free fifth">the free fifth</span></span><span><i style="background:hsl(130 58% 42%)"></i><span data-t="pure third">pure third</span></span><span><i style="background:hsl(0 58% 36%)"></i><span data-t="as wide as Pythagorean">as wide as Pythagorean</span></span><span>↻ <span data-t="the third passes the end of the chain and is spelled differently">the third passes the end of the chain and is spelled differently</span></span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="Listen">Listen</h2>
+    <div class="panel">
+      <div class="kbwrap" id="kb"></div>
+      <div class="row" style="align-items:flex-end;margin-top:12px">
+        <label class="fld"><span data-t="Root note">Root note</span><select id="rootSel"></select></label>
+        <button type="button" class="btn" data-play="chrom" data-t="All the keys">All the keys</button>
+        <button type="button" class="btn" data-play="scale" data-t="Major scale">Major scale</button>
+        <button type="button" class="btn primary" data-play="triad" data-t="Major and minor triad">Major and minor triad</button>
+        <button type="button" class="btn" data-play="cad" data-t="Cadence I–IV–V–I">Cadence I–IV–V–I</button>
+        <button type="button" class="btn" data-play="round" data-t="Every major triad round the circle">Every major triad round the circle</button>
+        <button type="button" class="btn ghost" id="stop" data-t="Stop">Stop</button>
+      </div>
+      <p class="note" id="out" aria-live="polite"></p>
+      <h3 data-t="Every major triad">Every major triad</h3>
+      <p class="note" data-t="The colour under each key shows how far its major third is from pure; a red frame marks a wolf fifth. Tap to hear.">The colour under each key shows how far its major third is from pure; a red frame marks a wolf fifth. Tap to hear.</p>
+      <div class="keys" id="keys"></div>
+    </div>
+    <details class="panel" style="margin-top:18px">
+      <summary data-t="Tables of fifths and thirds">Tables of fifths and thirds</summary>
+      <p class="note" data-t="Beats per second with the lower note in the octave around a′ = 440 Hz.">Beats per second with the lower note in the octave around a′ = 440 Hz.</p>
+      <div id="tables"></div>
+    </details>
+  </section>
+
+  <section>
+    <h2 data-t="Challenges">Challenges</h2>
+    <p class="note" id="chCount"></p>
+    <div class="chs" id="ch"></div>
+  </section>
+
+  <section>
+    <h2 data-t="Keep it">Keep it</h2>
+    <p class="prose" data-h="ws6">Your temperament is kept in this browser. The link puts it into the address, so you can send it to someone; the Scala file opens in most tuning software; and the last button opens it in the Tuner, to tune a real instrument.</p>
+    <div class="pg">
+      <button type="button" class="btn" id="share" data-t="Link to this temperament">Link to this temperament</button>
+      <button type="button" class="btn" id="scl" data-t="Download a Scala file">Download a Scala file</button>
+      <button type="button" class="btn primary" id="toTuner" data-t="Open it in the Tuner">Open it in the Tuner</button>
+      <a id="toTunerA" href="../tuner/" data-keeplang hidden>Tuner</a>
+    </div>
+  </section>
+
+  <section class="prose">
+    <h2 data-t="What the workshop teaches">What the workshop teaches</h2>
+    <p data-h="ws4">Try to make all the thirds better at once and you will fail. Every fifth belongs to four major thirds, and the comma has to come out of the fifths one way or another, so the twelve thirds of a twelve-key circle are on average always exactly as wide as in equal temperament, 13.7 cents. A temperament cannot make the thirds better; it decides which keys get the good ones. That is the history of keyboard tuning in a sentence: meantone gives the common keys pure thirds and makes the remote ones unusable, well temperaments grade them from sweet to sharp, equal temperament makes them all alike.</p>
+    <p data-h="ws5">More keys change the problem. With 19 keys the circle almost closes with ⅓-comma fifths, with 31 with ¼-comma fifths – the meantone that Salinas, Vicentino and Huygens carried beyond twelve notes. With 7 keys the circle closes on the diminished fifth B–F, and spreading its 113.7 cents over all seven fifths gives seven equal steps that are neither tones nor semitones. With 17 or 22 keys the fifths have to become wider than pure.</p>
+    <p class="nofold" data-h="ws7">Hear the classic solutions, with tables and tuning instructions, in <a href="../temperaments/" data-keeplang>Room I</a>; slide the fifth through all the meantones in <a href="../commas/" data-keeplang>Room III</a>; compare the equal divisions in <a href="../edo/" data-keeplang>Room VIII</a>; and look up <a href="../dictionary/#comma" data-keeplang>comma</a>, <a href="../dictionary/#wolf" data-keeplang>wolf</a> or <a href="../dictionary/#well-temperament" data-keeplang>well temperament</a> in the dictionary.</p>
+  </section>
+
+  <div class="flash" id="flash" role="status" hidden></div>
+  <footer>© 2026 Václav Hřebec · <a href="../" data-keeplang data-t="Tuning Lab">Tuning Lab</a></footer>
+</div>
+<script src="../l10n.js"></script>
+<script src="../es.js"></script>
+<script src="../tuner/l10n.js"></script>
+<script src="../tuner/es.js"></script>
+<script src="../lab.js"></script>
+<script src="../tuner/temperaments.js"></script>
+<script src="../workshop-l10n.js"></script>
+<script src="../workshop.js"></script>
+<script src="../../gym/feedback.js" data-topic="Tuning Lab" defer></script>
+<script src="../../lang/help.js" data-help="tuning" defer></script>
+<script src="../fold.js" defer></script>
+<script data-goatcounter="https://vaclavhrebec.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/palette.js"></script>
+</body>
+</html>

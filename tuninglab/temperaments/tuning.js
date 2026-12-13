@@ -31,6 +31,13 @@
       'Note that some of the thirds are almost pure: B–E♭, F♯–B♭, C♯–F and G♯–C (which are really diminished fourths) come out at 384.4 c, only 2 cents narrow – a curiosity used by some 15th-century keyboard players.'],
      how: ['Tune a′ (or c′) from your pitch source.', 'Tune every fifth and fourth beatless, going round the circle from E♭ to G♯: E♭–B♭–F–C–G–D–A–E–B–F♯–C♯–G♯.', 'Leave the wolf G♯–E♭ as it falls: it will beat fast and sound rough.']},
 
+    {id: 'arnaut', group: 'pure', name: 'Pythagorean, wolf B–F♯', who: 'Henri Arnaut de Zwolle c. 1440', d: [0, 0, 0, 0, 0, null, 0, 0, 0, 0, 0, 0],
+     temp: '11 pure fifths from G♭ to B; the wolf B–F♯ (G♭) is a Pythagorean comma narrow',
+     text: [
+      'The same pure fifths as ordinary Pythagorean tuning, but with the chain moved: the black keys are tuned as flats (G♭, D♭, A♭, E♭, B♭), and the wolf falls between B and F♯. Henri Arnaut de Zwolle, physician and astronomer at the Burgundian court, wrote down keyboard tunings of this kind in his manuscript treatise of about 1440.',
+      'The result is a curiosity with musical consequences: the “thirds” D–G♭, A–D♭, E–A♭ and B–E♭ are really diminished fourths, and they come out only 2 cents narrower than pure. So the chords D–F♯–A, A–C♯–E and E–G♯–B, with the sharp played on a flat key, sound almost pure, while C, F and G major keep their bright Pythagorean thirds. 15th-century keyboard music often places its sweetest sonorities exactly on these chords, at the cadences on D, A and E.'],
+     how: ['Tune a′ (or c′) from your pitch source.', 'Tune a chain of pure fifths and fourths from G♭ (the F♯ key) up to B: G♭–D♭–A♭–E♭–B♭–F–C–G–D–A–E–B.', 'Leave B–F♯ as it falls: it is the wolf.', 'Check: D–F♯, A–C♯ and E–G♯ beat only very slowly (2 c narrow); C–E, F–A and G–B are bright Pythagorean thirds.']},
+
     {id: 'just', group: 'pure', name: 'Just intonation (C major)', who: 'Ptolemy, Zarlino 1558', just: [1, 16 / 15, 9 / 8, 6 / 5, 5 / 4, 4 / 3, 45 / 32, 3 / 2, 8 / 5, 5 / 3, 9 / 5, 15 / 8],
      temp: 'pure 3:2 fifths and 5:4 thirds in C; D–A is a syntonic comma narrow',
      text: [
@@ -38,6 +45,13 @@
       'The price: there are two sizes of whole tone (9:8 = 203.9 c and 10:9 = 182.4 c), and on a fixed instrument it works in only one key. Here, tuned on C, the triads C, F and G major and A and E minor are pure, but the fifth D–A is a syntonic comma (21.5 c) narrow, so D minor is unusable. That is why keyboards needed temperaments.',
       'Use it as the ideal against which every temperament on this page is measured: the tables show how far each third and fifth departs from these pure sizes.'],
      how: ['Tune c′.', 'Tune G and F as pure fifths/fourths of C, then D as a pure fifth above G.', 'Tune E, A and B as pure major thirds above C, F and G (beatless).', 'Tune the remaining notes as pure thirds or fifths of these (E♭ = pure minor third over C, B♭ = 9:5, F♯ = pure third over D, C♯ = 16:15, G♯/A♭ = 8:5).']},
+
+    {id: 'ramos', group: 'pure', name: 'Ramos de Pareja', who: 'Bartolomé Ramos de Pareja, Bologna 1482', just: [1, 135 / 128, 10 / 9, 32 / 27, 5 / 4, 4 / 3, 45 / 32, 3 / 2, 128 / 81, 5 / 3, 16 / 9, 15 / 8],
+     temp: 'pure thirds C–E, F–A, G–B, B♭–D; the fifth G–D a syntonic comma narrow; E♭, A♭, B♭ Pythagorean',
+     text: [
+      'The first printed division of the monochord with pure major thirds. Bartolomé Ramos de Pareja, a Spaniard teaching in Bologna, argued in his Musica practica (1482) that the Pythagorean monochord of Boethius was a matter for theorists, and that singers needed simpler numbers. His division gives pure thirds and sixths – and started a bitter polemic with Nicolò Burzio and Franchino Gaffurio, the defenders of Pythagoras.',
+      'The triads of C, F and B♭ major and of D, A and E minor are pure. The price is the fifth G–D, a whole syntonic comma narrow (680.4 c), so G major beats badly; the flats E♭, A♭ and B♭ are tuned by pure fourths below F and C, the sharps C♯ and F♯ by pure fourths below F♯ and B.'],
+     how: ['Tune c′, then f and g as a pure fourth and fifth of c.', 'Tune e, a and b as pure major thirds above c, f and g.', 'Tune d as a pure fifth below a (not above g!), and B♭, E♭, A♭ as pure fourths downwards from F.', 'Tune F♯ as a pure fourth below B and C♯ as a pure fourth below F♯. G–D now beats fast: the comma lives there.']},
 
     {id: 'm14', group: 'mean', name: '¼-comma meantone', who: 'Pietro Aron 1523, Zarlino, Salinas 1577', d: meantone(SC / 4),
      temp: '11 fifths ¼ syntonic comma narrow (696.6 c); wolf G♯–E♭ wide (737.6 c)',
@@ -66,12 +80,25 @@
       'A gentler meantone: the fifths are closer to pure, the major thirds slightly wide (4.3 c), the wolf less savage. It keeps much of the colour of quarter-comma meantone while making remote keys a little more usable.'],
      how: ['Tune as quarter-comma meantone, but leave the fifths slightly less narrow: the thirds C–E, F–A and G–B should beat slowly wide.']},
 
+    {id: 'm29', group: 'mean', name: '²⁄₉-comma meantone', who: 'Lemme Rossi 1666', d: meantone(SC * 2 / 9),
+     temp: '11 fifths ²⁄₉ syntonic comma narrow (697.2 c)',
+     text: [
+      'Described by Lemme Rossi in his Sistema musicale (Perugia, 1666). The fifths are narrowed a little less than in quarter-comma meantone, so the major thirds come out just slightly wide (2.4 c) and the minor thirds 7.2 c narrow. A meantone with almost all the sweetness of the quarter-comma kind and a touch more brilliance in the fifths.'],
+     how: ['Tune as quarter-comma meantone, but leave each fifth a hair less narrow, so that C–E, F–A and G–B beat very slowly on the wide side.', 'Continue the chain from E♭ to G♯; G♯–E♭ is the wolf.']},
+
     {id: 'm16', group: 'mean', name: '⅙-comma meantone', who: 'Gottfried Silbermann (after Sorge)', d: meantone(SC / 6),
      temp: '11 fifths ⅙ syntonic comma narrow (698.4 c)',
      text: [
       'The meantone associated with the organs of Gottfried Silbermann (1683–1753), according to his critic Georg Andreas Sorge. The fifths are only 3.6 c narrow, the thirds 7.2 c wide; the diatonic and chromatic semitones (108.1 c and 88.3 c) are less unequal than in quarter-comma.',
       'Very close to 55-tone equal division of the octave, which Telemann and the singer-theorist Pier Francesco Tosi described as the system of nine “commas” to the whole tone.'],
      how: ['Tune as quarter-comma meantone, but make the fifths only slightly narrow; the major thirds of the common keys beat moderately wide.']},
+
+    {id: 'ordinaire', group: 'mean', name: 'Tempérament ordinaire', who: 'French harpsichord tuning, late 17th–18th c.', d: [SC / 4, SC / 4, SC / 4, SC / 4, SC / 4, 0, 0, 0, null, (PC - 7 * SC / 4) / 2, SC / 4, SC / 4],
+     temp: 'B♭–F–C–G–D–A–E–B ¼ syntonic comma narrow; B–F♯–C♯–G♯ pure; A♭–E♭–B♭ about 7 c wide',
+     text: [
+      'The usual tuning of French harpsichords and organs from the late 17th century until about the 1770s: a modified meantone without a wolf. The naturals and B♭ keep the quarter-comma fifths and the pure thirds C–E, F–A, G–B and B♭–D; the sharps are tuned with pure fifths; and the comma that is left over is spread over the two last fifths, A♭–E♭ and E♭–B♭, which become wide. Jean-Philippe Rameau (Nouveau système, 1726), Jean le Rond d’Alembert and Jean-Jacques Rousseau describe versions of it, and the sources differ in detail: this is one typical form.',
+      'Every key can be played, but each sounds different – from the sweet, pure keys of C, F and B♭ to the harsh brilliance of B, F♯ and D♭ major, whose thirds are wider than Pythagorean. French writers such as Marc-Antoine Charpentier attached characters to the keys; in this tuning you can hear why.'],
+     how: ['Tune ¼-comma meantone from B♭ up through F, C, G, D and A to E and B: the thirds B♭–D, F–A, C–E and G–B must be pure.', 'Tune B–F♯, F♯–C♯ and C♯–G♯ pure.', 'Tune E♭ so that A♭–E♭ and E♭–B♭ are equally wide: both beat slowly on the wide side.']},
 
     {id: 'werck3', group: 'well', name: 'Werckmeister III', who: 'Andreas Werckmeister 1691', d: [PC / 4, PC / 4, PC / 4, 0, 0, PC / 4, 0, 0, 0, 0, 0, 0],
      temp: 'C–G, G–D, D–A and B–F♯ ¼ Pythagorean comma narrow; all other fifths pure',
@@ -92,6 +119,20 @@
       'Werckmeister’s third temperament: five fifths a quarter comma narrow, one (G♯–E♭) a quarter comma wide, the rest pure. Several notes fall on round numbers of cents (E♭ 300, F♯ 600, A 900 above C).'],
      how: ['Tune C–G and G–D pure, D–A and A–E a quarter comma narrow, E–B and B–F♯ pure.', 'Tune F♯–C♯ and C♯–G♯ a quarter comma narrow; F–C a quarter comma narrow, B♭–F and E♭–B♭ pure; G♯–E♭ comes out a quarter comma wide.']},
 
+    {id: 'werck6', group: 'well', name: 'Werckmeister VI (Septenarius)', who: 'Andreas Werckmeister 1691', c: [196, 186, 176, 165, 156, 147, 139, 131, 124, 117, 110, 104].map(l => 1200 * Math.log2(196 / l)),
+     temp: 'given as string lengths, C = 196; fifths irregular, G–D 13 c narrow, D–A and G♯–E♭ slightly wide',
+     text: [
+      'Werckmeister’s last temperament in the Musicalische Temperatur (1691) is not a recipe of commas but a table of string lengths: the whole string is 196 (= 4 × 7², hence the name “Septenarius”), and every key gets a whole number – D 176, E 156, F 147, G 131, A 117 and so on. A monochord maker could mark it with a ruler.',
+      'The whole numbers make the fifths irregular: G–D is very narrow (13 c), C–G, B–F♯, F♯–C♯ and B♭–F moderately narrow, D–A and G♯–E♭ slightly wide, the rest practically pure. The third B♭–D is pure, C–E and F–A are close to quarter-comma; the remote keys have nearly Pythagorean thirds.'],
+     how: ['On a monochord with a string of 196 units, mark the lengths: C 196, C♯ 186, D 176, E♭ 165, E 156, F 147, F♯ 139, G 131, G♯ 124, A 117, B♭ 110, B 104 (98 for c′).', 'Tune each key to its mark, or by ear: G–D clearly narrow, D–A and G♯–E♭ slightly wide (beating on the wide side), A–E, E–B, C♯–G♯, E♭–B♭ and F–C pure.']},
+
+    {id: 'kirn1', group: 'well', name: 'Kirnberger I', who: 'Johann Philipp Kirnberger c. 1766', d: [0, 0, SC, 0, 0, 0, SCH, 0, 0, 0, 0, 0],
+     temp: 'the whole syntonic comma on D–A; F♯–C♯ a schisma narrow; all other fifths pure',
+     text: [
+      'Kirnberger’s first and most radical solution: put the whole syntonic comma on a single fifth, D–A (680.4 c), and keep every other fifth pure (F♯–C♯ is a schisma narrow, which nobody can hear). Four major thirds come out pure – C–E, F–A, G–B and D–F♯ – and the triads of C, F and G major are entirely pure.',
+      'The price is the rough fifth D–A, right in the middle of the common keys: D major, D minor and the dominant of G all contain it. Kirnberger later moved the comma onto two fifths (Kirnberger II) and then four (Kirnberger III).'],
+     how: ['Tune c′ and the pure fifths and fourths C–G, G–D, C–F, F–B♭, B♭–E♭, E♭–A♭.', 'Tune e′ as a pure major third above c′, then A, B and F♯ by pure fifths and fourths from E (A–E, E–B, B–F♯).', 'Tune C♯ as a pure fifth below G♯/A♭: F♯–C♯ is then a schisma narrow, practically pure. D–A beats fast: the comma lives there.']},
+
     {id: 'kirn2', group: 'well', name: 'Kirnberger II', who: 'Johann Philipp Kirnberger 1771', d: [0, 0, SC / 2, SC / 2, 0, 0, SCH, 0, 0, 0, 0, 0],
      temp: 'D–A and A–E ½ syntonic comma narrow, F♯–C♯ a schisma narrow, all others pure',
      text: [
@@ -110,6 +151,13 @@
       'The temperament of Francesco Antonio Vallotti, maestro di cappella at the Basilica del Santo in Padua (also called Tartini–Vallotti). The six “natural” fifths from F to B are each a sixth of a comma narrow, the six chromatic ones pure. The result is symmetrical and gentle: the keys move smoothly from sweet (C, F, G) to brighter and more Pythagorean (F♯, D♭).',
       'One of the most widely used historical temperaments today, a good choice for music from the 17th to the early 19th century.'],
      how: ['Tune a′, then the fifths F–C–G–D–A–E–B each a sixth comma narrow (between the beating of equal temperament and pure).', 'Tune the fifths B–F♯–C♯–G♯ and F–B♭–E♭–A♭ pure. The pure G♯/A♭ should now meet without beating.']},
+
+    {id: 'young1', group: 'well', name: 'Young I', who: 'Thomas Young 1800', d: [3 * SC / 16, 3 * SC / 16, 3 * SC / 16, 3 * SC / 16, (PC - 3 * SC / 4) / 4, (PC - 3 * SC / 4) / 4, 0, 0, 0, 0, (PC - 3 * SC / 4) / 4, (PC - 3 * SC / 4) / 4],
+     temp: 'C–G–D–A–E ³⁄₁₆ syntonic comma narrow; E–B–F♯ and B♭–F–C about 1.8 c narrow; F♯–C♯–G♯–E♭–B♭ pure',
+     text: [
+      'The first of the two temperaments the physicist Thomas Young – known for the wave theory of light – proposed in 1800. It is finely graded: the four fifths of C major are the most narrow, the next two on either side less so, and the five fifths of the remote keys pure. The major thirds widen step by step around the circle, from C–E (5.4 c wide) to the Pythagorean thirds of F♯, D♭ and B major, so that every key has its own shade.',
+      'Young’s second temperament (Young II, below) follows the same idea with a simpler recipe.'],
+     how: ['Tune C–G, G–D, D–A, A–E each 3⁄16 of a comma narrow (a little less than in quarter-comma meantone).', 'Tune E–B, B–F♯, B♭–F and F–C each very slightly narrow (about 1.8 c).', 'Tune F♯–C♯–G♯–E♭–B♭ pure; they should meet B♭ without beating.']},
 
     {id: 'young', group: 'well', name: 'Young II', who: 'Thomas Young 1800', d: [PC / 6, PC / 6, PC / 6, PC / 6, PC / 6, PC / 6, 0, 0, 0, 0, 0, 0],
      temp: 'C–G–D–A–E–B–F♯ six fifths ⅙ comma narrow, six fifths pure',
@@ -130,6 +178,13 @@
       'A modern reconstruction of a temperament for Bach, put forward by Herbert Anton Kellner in 1977 and derived from number symbolism (Bach’s seal). Like Werckmeister III, but the comma is spread over five fifths, which gives smoother keys.'],
      how: ['Tune C–G, G–D, D–A, A–E and B–F♯ each a fifth of a comma narrow.', 'Tune all other fifths pure (E–B, F♯–C♯–G♯–E♭–B♭–F–C).']},
 
+    {id: 'barnes', group: 'well', name: 'Barnes (Bach)', who: 'John Barnes 1979', d: [PC / 6, PC / 6, PC / 6, PC / 6, 0, PC / 6, 0, 0, 0, 0, 0, PC / 6],
+     temp: 'F–C–G–D–A–E and B–F♯ ⅙ Pythagorean comma narrow; E–B and the remaining fifths pure',
+     text: [
+      'John Barnes (Early Music, 1979) analysed how often Bach uses each major third in the Well-Tempered Clavier, and looked for the temperament that makes the most used thirds the best. His answer is a close relative of Vallotti: six fifths a sixth of a comma narrow, but with E–B pure and B–F♯ tempered instead.',
+      'The effect is to make E major and A major a little sweeter than in Vallotti and to keep every key usable – a smooth, practical Bach temperament, one of several modern proposals.'],
+     how: ['Tune F–C–G–D–A–E each a sixth of a comma narrow.', 'Tune E–B pure, then B–F♯ a sixth of a comma narrow.', 'Tune F♯–C♯–G♯–E♭–B♭–F pure; the circle closes on F.']},
+
     {id: 'lehman', group: 'well', name: 'Lehman (Bach)', who: 'Bradley Lehman 2005', d: [PC / 6, PC / 6, PC / 6, PC / 6, 0, 0, 0, PC / 12, PC / 12, PC / 12, -PC / 12, PC / 6],
      temp: 'F–C–G–D–A–E ⅙ comma narrow; E–B–F♯–C♯ pure; C♯–G♯–E♭–B♭ 1⁄12 narrow; B♭–F 1⁄12 wide',
      text: [
@@ -148,6 +203,7 @@
   /* cents of the twelve notes above C (0 … 1200), from the chain of fifths */
   function cents(t) {
     if (t.just) return t.just.map(r => 1200 * Math.log2(r));
+    if (t.c) return t.c.slice();
     const d = t.d.slice();
     const known = d.reduce((a, x) => a + (x === null ? 0 : x), 0);
     const iw = d.indexOf(null);

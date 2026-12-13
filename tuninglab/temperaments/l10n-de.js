@@ -152,7 +152,62 @@
       text: [
         'Zwölf gleiche Halbtöne zu 100 Cent: Jede Quinte ist um ein Zwölftel des pythagoreischen Kommas zu eng (2 Cent), jede große Terz 13,7 Cent zu weit. Exakt berechnet von Zhu Zaiyu in China (1584) und Simon Stevin in den Niederlanden (um 1605). Lauten und Gamben, deren Bünde gerade über alle Saiten laufen, verwendeten schon seit dem 16. Jahrhundert nahezu gleiche Halbtöne – Vincenzo Galilei empfahl das Verhältnis 18:17.',
         'Alle Tonarten klingen gleich; nichts ist rein außer der Oktave. Im 19. Jahrhundert wurde sie zur Norm für Tasteninstrumente und ist der Bezugspunkt für alles auf dieser Seite.'],
-      how: ['Stimmen Sie a′.', 'Stimmen Sie die zwölf Quinten jeweils ganz wenig zu eng, sodass alle langsam und gleichmäßig zunehmend schweben (etwa einmal pro Sekunde in der Mitte der Klaviatur).', 'Prüfen Sie mit großen Terzen und Sexten: Chromatisch aufwärts müssen ihre Schwebungen gleichmäßig schneller werden, ohne Sprünge.']}
+      how: ['Stimmen Sie a′.', 'Stimmen Sie die zwölf Quinten jeweils ganz wenig zu eng, sodass alle langsam und gleichmäßig zunehmend schweben (etwa einmal pro Sekunde in der Mitte der Klaviatur).', 'Prüfen Sie mit großen Terzen und Sexten: Chromatisch aufwärts müssen ihre Schwebungen gleichmäßig schneller werden, ohne Sprünge.']},
+
+    arnaut: {name: 'Pythagoreisch, Wolf H–Fis', who: 'Henri Arnaut de Zwolle um 1440',
+      temp: '11 reine Quinten von Ges bis H; die Wolfsquinte H–Fis (Ges) ist um ein pythagoreisches Komma zu eng',
+      text: [
+        'Dieselben reinen Quinten wie in der gewöhnlichen pythagoreischen Stimmung, nur ist die Kette verschoben: Die Obertasten werden als B-Töne gestimmt (Ges, Des, As, Es, B), und der Wolf liegt zwischen H und Fis. Henri Arnaut de Zwolle, Arzt und Astronom am burgundischen Hof, hat Tastenstimmungen dieser Art in seinem handschriftlichen Traktat um 1440 festgehalten.',
+        'Daraus ergibt sich eine Kuriosität mit musikalischen Folgen: Die „Terzen“ D–Ges, A–Des, E–As und H–Es sind eigentlich verminderte Quarten und nur 2 Cent enger als rein. Die Akkorde D–Fis–A, A–Cis–E und E–Gis–H, mit der Kreuztaste als B-Ton gespielt, klingen fast rein, während C-, F- und G-Dur ihre hellen pythagoreischen Terzen behalten. Tastenmusik des 15. Jahrhunderts legt ihre süßesten Klänge oft genau auf diese Akkorde, in die Kadenzen auf D, A und E.'],
+      how: ['Stimmen Sie a′ (oder c′) nach Ihrer Tonquelle.', 'Stimmen Sie eine Kette reiner Quinten und Quarten von Ges (der Fis-Taste) aufwärts bis H: Ges–Des–As–Es–B–F–C–G–D–A–E–H.', 'Lassen Sie H–Fis, wie es fällt: Das ist der Wolf.', 'Prüfen Sie: D–Fis, A–Cis und E–Gis schweben nur sehr langsam (2 Cent zu eng); C–E, F–A und G–H sind helle pythagoreische Terzen.']},
+
+    ramos: {name: 'Ramos de Pareja', who: 'Bartolomé Ramos de Pareja, Bologna 1482',
+      temp: 'reine Terzen C–E, F–A, G–H, B–D; die Quinte G–D ein syntonisches Komma zu eng; Es, As, B pythagoreisch',
+      text: [
+        'Die erste gedruckte Teilung des Monochords mit reinen großen Terzen. Bartolomé Ramos de Pareja, ein in Bologna lehrender Spanier, vertrat in seiner Musica practica (1482) die Ansicht, das pythagoreische Monochord des Boethius sei Sache der Theoretiker und die Sänger bräuchten einfachere Zahlen. Seine Teilung ergibt reine Terzen und Sexten – und löste eine erbitterte Polemik mit Nicolò Burzio und Franchino Gaffurio aus, den Verteidigern des Pythagoras.',
+        'Die Dreiklänge C-, F- und B-Dur sowie d-, a- und e-Moll sind rein. Der Preis ist die Quinte G–D, ein ganzes syntonisches Komma zu eng (680,4 Cent), sodass G-Dur stark schwebt; die B-Töne Es, As und B werden durch reine Quarten unter F und C gestimmt, die Kreuztöne Cis und Fis durch reine Quarten unter Fis und H.'],
+      how: ['Stimmen Sie c′, dann f und g als reine Quarte und Quinte zu c.', 'Stimmen Sie e, a und h als reine große Terzen über c, f und g.', 'Stimmen Sie d als reine Quinte unter a (nicht über g!), und B, Es, As als reine Quarten von F abwärts.', 'Stimmen Sie Fis als reine Quarte unter H und Cis als reine Quarte unter Fis. G–D schwebt nun schnell: Dort wohnt das Komma.']},
+
+    m29: {name: '²⁄₉-Komma-Mitteltönigkeit', who: 'Lemme Rossi 1666',
+      temp: '11 Quinten um ²⁄₉ syntonisches Komma zu eng (697,2 Cent)',
+      text: [
+        'Beschrieben von Lemme Rossi in seinem Sistema musicale (Perugia 1666). Die Quinten sind etwas weniger verengt als bei der ¼-Komma-Mitteltönigkeit, deshalb werden die großen Terzen ganz leicht zu weit (2,4 Cent) und die kleinen Terzen 7,2 Cent zu eng. Eine Mitteltönigkeit mit fast der ganzen Süße der Viertelkomma-Stimmung und etwas mehr Glanz in den Quinten.'],
+      how: ['Stimmen Sie wie bei der ¼-Komma-Mitteltönigkeit, aber lassen Sie jede Quinte um ein Haar weniger eng, sodass C–E, F–A und G–H ganz langsam auf der weiten Seite schweben.', 'Setzen Sie die Kette von Es bis Gis fort; Gis–Es ist der Wolf.']},
+
+    ordinaire: {name: 'Tempérament ordinaire', who: 'französische Cembalostimmung, spätes 17.–18. Jh.',
+      temp: 'B–F–C–G–D–A–E–H um ¼ syntonisches Komma zu eng; H–Fis–Cis–Gis rein; As–Es–B etwa 7 Cent zu weit',
+      text: [
+        'Die übliche Stimmung französischer Cembali und Orgeln vom späten 17. Jahrhundert bis etwa in die 1770er-Jahre: eine abgewandelte Mitteltönigkeit ohne Wolf. Die Stammtöne und B behalten die Viertelkomma-Quinten und die reinen Terzen C–E, F–A, G–H und B–D; die Kreuztöne werden mit reinen Quinten gestimmt; und das übrig bleibende Komma verteilt sich auf die beiden letzten Quinten As–Es und Es–B, die zu weit werden. Jean-Philippe Rameau (Nouveau système, 1726), Jean le Rond d’Alembert und Jean-Jacques Rousseau beschreiben Fassungen davon, und die Quellen weichen im Einzelnen voneinander ab: Dies ist eine typische Form.',
+        'Jede Tonart ist spielbar, aber jede klingt anders – von den süßen, reinen Tonarten C, F und B bis zum herben Glanz von H-, Fis- und Des-Dur, deren Terzen weiter als pythagoreisch sind. Französische Autoren wie Marc-Antoine Charpentier haben den Tonarten Charaktere zugeschrieben; in dieser Stimmung hört man, warum.'],
+      how: ['Stimmen Sie ¼-Komma-mitteltönig von B aufwärts über F, C, G, D und A bis E und H: Die Terzen B–D, F–A, C–E und G–H müssen rein sein.', 'Stimmen Sie H–Fis, Fis–Cis und Cis–Gis rein.', 'Stimmen Sie Es so, dass As–Es und Es–B gleich weit sind: Beide schweben langsam auf der weiten Seite.']},
+
+    werck6: {name: 'Werckmeister VI (Septenarius)', who: 'Andreas Werckmeister 1691',
+      temp: 'als Saitenlängen gegeben, C = 196; unregelmäßige Quinten, G–D 13 Cent zu eng, D–A und Gis–Es leicht zu weit',
+      text: [
+        'Werckmeisters letzte Temperatur in der Musicalischen Temperatur (1691) ist kein Rezept aus Kommaanteilen, sondern eine Tabelle von Saitenlängen: Die ganze Saite misst 196 (= 4 × 7², daher der Name „Septenarius“), und jede Taste erhält eine ganze Zahl – D 176, E 156, F 147, G 131, A 117 usw. Ein Monochordbauer konnte sie mit dem Lineal anzeichnen.',
+        'Die ganzen Zahlen machen die Quinten unregelmäßig: G–D ist sehr eng (13 Cent), C–G, H–Fis, Fis–Cis und B–F mäßig eng, D–A und Gis–Es leicht zu weit, die übrigen praktisch rein. Die Terz B–D ist rein, C–E und F–A liegen nahe an der Viertelkomma-Stimmung; die entfernten Tonarten haben fast pythagoreische Terzen.'],
+      how: ['Zeichnen Sie auf einem Monochord mit einer Saite von 196 Einheiten die Längen an: C 196, Cis 186, D 176, Es 165, E 156, F 147, Fis 139, G 131, Gis 124, A 117, B 110, H 104 (98 für c′).', 'Stimmen Sie jede Taste nach ihrer Marke oder nach Gehör: G–D deutlich eng, D–A und Gis–Es leicht weit (auf der weiten Seite schwebend), A–E, E–H, Cis–Gis, Es–B und F–C rein.']},
+
+    kirn1: {name: 'Kirnberger I', who: 'Johann Philipp Kirnberger um 1766',
+      temp: 'das ganze syntonische Komma auf D–A; Fis–Cis um ein Schisma zu eng; alle übrigen Quinten rein',
+      text: [
+        'Kirnbergers erste und radikalste Lösung: das ganze syntonische Komma auf eine einzige Quinte, D–A (680,4 Cent), und alle übrigen Quinten rein (Fis–Cis ist um ein Schisma zu eng, was niemand hört). Vier große Terzen werden rein – C–E, F–A, G–H und D–Fis –, und die Dreiklänge C-, F- und G-Dur sind vollkommen rein.',
+        'Der Preis ist die raue Quinte D–A mitten in den gebräuchlichen Tonarten: D-Dur, d-Moll und die Dominante von G enthalten sie. Später verlegte Kirnberger das Komma auf zwei Quinten (Kirnberger II) und dann auf vier (Kirnberger III).'],
+      how: ['Stimmen Sie c′ und die reinen Quinten und Quarten C–G, G–D, C–F, F–B, B–Es, Es–As.', 'Stimmen Sie e′ als reine große Terz über c′, dann A, H und Fis durch reine Quinten und Quarten von E aus (A–E, E–H, H–Fis).', 'Stimmen Sie Cis als reine Quinte unter Gis/As: Fis–Cis ist dann um ein Schisma zu eng, praktisch rein. D–A schwebt schnell: Dort wohnt das Komma.']},
+
+    young1: {name: 'Young I', who: 'Thomas Young 1800',
+      temp: 'C–G–D–A–E um ³⁄₁₆ syntonisches Komma zu eng; E–H–Fis und B–F–C etwa 1,8 Cent zu eng; Fis–Cis–Gis–Es–B rein',
+      text: [
+        'Die erste der beiden Temperaturen, die der Physiker Thomas Young – bekannt durch die Wellentheorie des Lichts – im Jahr 1800 vorschlug. Sie ist fein abgestuft: Die vier Quinten von C-Dur sind am engsten, die nächsten zwei auf jeder Seite weniger, und die fünf Quinten der entfernten Tonarten rein. Die großen Terzen werden rund um den Zirkel Schritt für Schritt weiter, von C–E (5,4 Cent zu weit) bis zu den pythagoreischen Terzen von Fis-, Des- und H-Dur, sodass jede Tonart ihre eigene Schattierung hat.',
+        'Youngs zweite Temperatur (Young II, weiter unten) folgt derselben Idee mit einem einfacheren Rezept.'],
+      how: ['Stimmen Sie C–G, G–D, D–A, A–E jeweils um 3⁄16 Komma zu eng (etwas weniger als bei der ¼-Komma-Mitteltönigkeit).', 'Stimmen Sie E–H, H–Fis, B–F und F–C jeweils ganz leicht zu eng (etwa 1,8 Cent).', 'Stimmen Sie Fis–Cis–Gis–Es–B rein; sie müssen schwebungsfrei auf B treffen.']},
+
+    barnes: {name: 'Barnes (Bach)', who: 'John Barnes 1979',
+      temp: 'F–C–G–D–A–E und H–Fis um ⅙ pythagoreisches Komma zu eng; E–H und die übrigen Quinten rein',
+      text: [
+        'John Barnes (Early Music, 1979) untersuchte, wie oft Bach im Wohltemperierten Klavier jede große Terz verwendet, und suchte die Temperatur, die die meistgebrauchten Terzen am besten macht. Seine Antwort ist eng mit Vallotti verwandt: sechs Quinten um ein Sechstelkomma zu eng, aber mit reinem E–H und temperiertem H–Fis.',
+        'Dadurch werden E-Dur und A-Dur etwas süßer als bei Vallotti, und jede Tonart bleibt brauchbar – eine ausgeglichene, praktische Bach-Temperatur, einer von mehreren modernen Vorschlägen.'],
+      how: ['Stimmen Sie F–C–G–D–A–E jeweils um ein Sechstelkomma zu eng.', 'Stimmen Sie E–H rein, dann H–Fis um ein Sechstelkomma zu eng.', 'Stimmen Sie Fis–Cis–Gis–Es–B–F rein; der Kreis schließt sich auf F.']}
   },
 
   html: {
