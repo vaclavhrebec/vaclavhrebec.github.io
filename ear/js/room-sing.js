@@ -239,7 +239,7 @@
     if (micOn()) playFirst();
   }
   const micOn = () => mic.on || (E.sing && E.sing._f !== undefined);
-  function tone(m, d) { const A = E.audio, t = A.now(); A.tone(hz(m), t, d, { timbre: cfg.tim }); st.mute = performance.now() + (d + .45) * 1000; }
+  function tone(m, d) { const A = E.audio, t = A.now(); A.tone(hz(m), t, d, { timbre: cfg.tim, raw: true }); st.mute = performance.now() + (d + .45) * 1000; }
   function playFirst() {
     const n = st.mel.notes[0];
     st.state = 'ref'; tone(n.m, 1.0); setStatus();
@@ -280,7 +280,7 @@
   }
   function hit() {
     const A = E.audio, t = A.now();
-    A.tone(hz(target().m), t, .18, { timbre: 'sine', vol: .12 });
+    A.tone(hz(target().m), t, .18, { timbre: 'sine', vol: .12, raw: true });
     E.practised(); cfg.done++;
     st.nodes && st.nodes[st.i] && st.nodes[st.i].classList.replace('now', 'done');
     st.i++; st.held = 0; st.hist = []; st.cents = null; st.sung = null; st.mute = performance.now() + 250;

@@ -1,5 +1,5 @@
 import * as fmt from './formats.js';
-import { readTokens, pieceFrom, stamp, lengthOf, gridOf, regionAt, CLEFS, CLEF_ORDER, CLEF_PALETTE, clefFor, fitClef, midiOf, hz, slug, stepName, VALUE_NAME } from './music.js';
+import { readTokens, pieceFrom, stamp, lengthOf, gridOf, regionAt, CLEFS, CLEF_ORDER, CLEF_PALETTE, clefFor, fitClef, midiOf, alterationOf, hz, slug, stepName, VALUE_NAME } from './music.js';
 import { engraveSystems, buildColumns, systemSVG, styleOf, glyphIcon, setFont, headWidth, clefAt, setSpacing } from './engrave.js';
 import * as snd from './audio.js';
 import { syllablesOf } from './latin.js';
@@ -857,6 +857,8 @@ function buildSection(which, c) {
     el('div', { class: 'row' }, el('label', {}, tr('Volume')), el('input', { type: 'range', min: 0, max: 100, value: Math.round(prefs.volume * 100), oninput: e => { prefs.volume = e.target.value / 100; snd.setVolume(prefs.volume); savePrefs(); } })),
     slider(tr('Brightness'), 0, 100, snd.SOUND.bright, v => setSound({ bright: v })),
     slider(tr('Room'), 0, 100, snd.SOUND.room, v => setSound({ room: v })),
+    el('div', { class: 'row' }, el('label', {}, TEMPER.t('Tuning')), TEMPER.select()),
+    el('p', { class: 'hint' }, TEMPER.t('hint')),
     /* inégalité: pairs of semiminims in stepwise motion sung unequally. Bourgeois (Le droict chemin de musique, 1550):
        long–short, as if the first were dotted; contre-inégalité the other way round, short–long */
     chipRow(tr('Inégalité'), [['off', tr('Equal')], ['inegal', tr('Inégal (long–short, Bourgeois)')], ['contre', tr('Contre-inégal (short–long)')]].map(([k, n]) => chip(n, (prefs.inegal || 'off') === k, () => { prefs.inegal = k; savePrefs(); buildStudio(); }))),
@@ -1042,12 +1044,18 @@ function markSel() {
 function select(vi, i) { if (S.contra) return; S.sel = { vi, i }; markSel(); buildEditTools(); }
 /* the notes the organ has sounded lately, so the microphone can tell the organ from the singer */
 const SOUNDED = [];
+/* The tuning (TEMPER, shared by the whole site): o.dc is the note's offset from equal temperament in cents, worked out
+   with the whole piece in view when it plays (sounding()); a single note takes the offset of its key, o.p being its
+   place on the chain of fifths when the spelling is known. */
+const pOfNote = (n, bflat, shift = 0) => { const s = ((7 * shift) % 12 + 12) % 12; return TEMPER.pOf(n.step, alterationOf(n, bflat)) + (s > 5 ? s - 12 : s); };
 function playNote(o) {
+  const dc = o.dc != null ? o.dc : TEMPER.dev(o.midi, o.p);
+  if (dc) o = { ...o, midi: o.midi + dc / 100 };
   snd.note(o);
   SOUNDED.push({ t0: o.at, t1: o.at + o.dur, f: hz(o.midi, o.a4) });
   if (SOUNDED.length > 400) SOUNDED.splice(0, SOUNDED.length - 400);
 }
-function hear(n) { if (!n || n.rest || !prefs.audition) return; const ctx = snd.ensure(); playNote({ timbre: prefs.timbre, midi: midiOf(n, S.piece.bflat, S.shift), a4: prefs.a4, text: n.text, at: ctx.currentTime + .02, dur: .6 }); }
+function hear(n) { if (!n || n.rest || !prefs.audition) return; const ctx = snd.ensure(); playNote({ timbre: prefs.timbre, midi: midiOf(n, S.piece.bflat, S.shift), p: pOfNote(n, S.piece.bflat, S.shift), a4: prefs.a4, text: n.text, at: ctx.currentTime + .02, dur: .6 }); }
 
 const EDIT = {
   pitch(d) { const n = selNote(); if (!n || n.rest) return; commit(() => { n.step = Math.max(7, Math.min(55, n.step + d)); }); hear(selNote()); },
@@ -1409,6 +1417,9 @@ function sounding() {
     list.forEach(e => { e.singer = who; e.pan = alone ? 0 : snd.PAN[who]; });
     breathe(list, spm());
   });
+  /* the tuning, with the whole piece in view (in pure tuning a note is tuned to what sounds with it): e.dev in cents */
+  TEMPER.tune(out.map(e => ({ e, midi: mid(e.n), t: e.n.t, d: e.n.len + (e.extra || 0), v: e.vi, p: pOfNote(e.n, P.bflat, S.shift) })), { gap: 4 })
+    .forEach(x => { x.e.dev = x.dev; });
   return out.sort((a, b) => a.n.t - b.n.t);
 }
 /* breath: the voice takes it at rests by itself; in a long unbroken line it takes one where a word ends, sooner after a
@@ -1464,7 +1475,7 @@ function startPlayback() {
       const ev = events[ei - 1], nx = ev.next, lead = nx ? Math.min(.25, snd.leadOf(nx.u, midiOf(nx.n, p.bflat, S.shift), prefs.timbre)) : 0;
       const close = at + dur - (ev.inWord ? lead * .3 : lead);
       const shaped = prefs.timbre !== 'organ' && prefs.musical !== false;
-      playNote({ timbre: prefs.timbre, midi, a4: prefs.a4, at, text: syl, tied: tie, legato: !!legato, value: n.len + (ev.extra || 0), joined: !!joined && cut === 0, dur, u: ev.u, last: ev.last, close, inWord: !!ev.inWord,
+      playNote({ timbre: prefs.timbre, midi, dc: ev.dev, a4: prefs.a4, at, text: syl, tied: tie, legato: !!legato, value: n.len + (ev.extra || 0), joined: !!joined && cut === 0, dur, u: ev.u, last: ev.last, close, inWord: !!ev.inWord,
         swell: shaped && legato ? ev.swell : null, fade: shaped ? ev.fade : null, lift: !!ev.pairA, key: vi, dyn: shaped ? ev.dyn || 1 : 1, breath: !!ev.breath, singer: ev.singer, pan: ev.pan, level: .2 / Math.sqrt(Math.max(1, p.voices.length)) * (shaped ? ev.dyn || 1 : 1) });
     }
     while (prefs.click && bi < beats.length && t0 + (beats[bi][0] - from) * k < horizon) { snd.click(t0 + (beats[bi][0] - from) * k, beats[bi][1]); bi++; }
@@ -1488,7 +1499,7 @@ function opRelease() {
   else snd.silence();
 }
 function opSound(e, fwd) {
-  const midi = midiOf(e.n, S.piece.bflat, S.shift);
+  const midi = midiOf(e.n, S.piece.bflat, S.shift) + (e.dev || 0) / 100;
   if (isSung()) {
     const fresh = !OP.h || !OP.h.alive;
     if (fresh) OP.h = snd.hold({ a4: prefs.a4, level: .2, timbre: prefs.timbre, singer: e.singer });
@@ -1499,12 +1510,12 @@ function opSound(e, fwd) {
     if (OP.h) { try { OP.h.release(); } catch (x) { /* gone */ } OP.h = null; }
     voiceReady();
     snd.silence(); const ctx = snd.ensure();
-    playNote({ timbre: 'organ', midi, a4: prefs.a4, at: ctx.currentTime + .015, dur: 600, level: .2 });
+    playNote({ timbre: 'organ', midi, dc: 0, a4: prefs.a4, at: ctx.currentTime + .015, dur: 600, level: .2 });
     return;
   }
   snd.silence();
   const ctx = snd.ensure();
-  playNote({ timbre: prefs.timbre, midi, a4: prefs.a4, at: ctx.currentTime + .015, dur: 600, level: .2, text: e.syl, legato: true });
+  playNote({ timbre: prefs.timbre, midi, dc: 0, a4: prefs.a4, at: ctx.currentTime + .015, dur: 600, level: .2, text: e.syl, legato: true });
 }
 function opMark(scroll = true) {
   S.index.forEach(x => { if (x.on) { x.e.classList.remove('on'); x.on = false; } });
@@ -1678,7 +1689,7 @@ paper.addEventListener('click', e => {
   S.startAt = t;
   paper.querySelectorAll('.note.sel').forEach(x => x.classList.remove('sel'));
   g.classList.add('sel');
-  if (!n.rest && !S.playing) { const ctx = snd.ensure(); playNote({ timbre: prefs.timbre, midi: midiOf(n, S.piece.bflat, S.shift), a4: prefs.a4, text: n.text, at: ctx.currentTime + .02, dur: .7 }); }
+  if (!n.rest && !S.playing) { const ctx = snd.ensure(); playNote({ timbre: prefs.timbre, midi: midiOf(n, S.piece.bflat, S.shift), p: pOfNote(n, S.piece.bflat, S.shift), a4: prefs.a4, text: n.text, at: ctx.currentTime + .02, dur: .7 }); }
   if (S.playing) { stopPlayback(true); startPlayback(); }
 });
 
@@ -1719,6 +1730,9 @@ $('#pitchHz').addEventListener('change', e => {
   if (S.playing && clock) { const pos = clock.from + (snd.now() - clock.t0) / clock.k; stopPlayback(true); S.startAt = pos; startPlayback(); }
 });
 showPitch();
+/* the tuning: a menu beside the pitch, and the same one in the Sound window; a change while it plays is heard at once */
+$('#tuningSlot').append(TEMPER.select());
+TEMPER.onChange(() => { if (S.playing && clock) { const pos = clock.from + (snd.now() - clock.t0) / clock.k; stopPlayback(true); S.startAt = pos; startPlayback(); } });
 $('#tempo').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 $('#tempo').addEventListener('change', e => { const v = +e.target.value; if (!v) { e.target.value = prefs.tempo; return; } prefs.tempo = Math.max(10, Math.min(300, Math.round(v))); e.target.value = prefs.tempo; showTempo(); savePrefs(); if (S.playing) { const pos = clock.from + (snd.now() - clock.t0) / clock.k; stopPlayback(true); S.startAt = pos; startPlayback(); } });
 /* the beat: which value the tactus counts, tapping it, and looping */
@@ -1890,6 +1904,7 @@ function singIn(title = '') {
     play: (it, o = {}) => {
       const p = pieceFrom(it, []), ctx = snd.ensure(); let at = ctx.currentTime + .1;
       let syl = '';
+      const tn = TEMPER.tuner({ gap: 1.5 }), tuned = (n, dur) => tn.add(midiOf(n, p.bflat, 0), at, dur, { p: pOfNote(n, p.bflat, 0) });
       if (it.n != null) { /* measured: the notes at their written lengths, the tempo being the one sung to */
         const sm = 60 / (o.tempo || prefs.tempo) / 2; /* seconds per minim */
         const ev = [];
@@ -1901,7 +1916,7 @@ function singIn(title = '') {
           const dur = e.len * sm;
           if (!e.rest) {
             const tied = !e.n.text && !!syl; if (e.n.text) syl = e.n.text;
-            playNote({ timbre: prefs.timbre, midi: midiOf(e.n, p.bflat, 0), a4: prefs.a4, at, dur: dur * .96, text: syl || 'a', tied, legato: true, value: e.len });
+            playNote({ timbre: prefs.timbre, midi: midiOf(e.n, p.bflat, 0), dc: tuned(e.n, dur), a4: prefs.a4, at, dur: dur * .96, text: syl || 'a', tied, legato: true, value: e.len });
           }
           at += dur;
         });
@@ -1910,7 +1925,7 @@ function singIn(title = '') {
       p.voices[0].notes.forEach(n => {
         if (n.rest) return;
         const tied = !n.text && !!syl; if (n.text) syl = n.text;
-        playNote({ timbre: prefs.timbre, midi: midiOf(n, p.bflat, 0), a4: prefs.a4, at, dur: .5, text: syl || 'a', tied, value: 4 });
+        playNote({ timbre: prefs.timbre, midi: midiOf(n, p.bflat, 0), dc: tuned(n, .5), a4: prefs.a4, at, dur: .5, text: syl || 'a', tied, value: 4 });
         at += .55;
       });
     },

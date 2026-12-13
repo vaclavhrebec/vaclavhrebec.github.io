@@ -344,6 +344,7 @@
         <option value="12">an octave</option>
       </select>
     </div>
+    <div class="group pitch" title="How the notes are tuned: equal, pure or a historical temperament (the same on every page of the site)"><span class="lbl">Tuning</span><span id="tuningSlot"></span></div>
     <div class="group"><span class="lbl">Sound</span><div class="seg" role="group" aria-label="Sound"><button data-snd="voice" aria-pressed="true" title="A human voice, built from recordings of real singers">Voice</button><button data-snd="organ" aria-pressed="false">Organ</button><button data-snd="off" aria-pressed="false">Silent</button></div></div>
     <div class="group" title="Raise the palm into the top third of the picture for C♯, F♯, G♯; lower it into the bottom third for E♭, B♭, A♭. D never changes."><span class="lbl">Musica ficta</span><div class="seg" role="group" aria-label="Musica ficta by height"><button data-ficta="1" aria-pressed="true">By height</button><button data-ficta="0" aria-pressed="false">Off</button></div></div>
     <label class="group"><span class="lbl">Volume</span><input type="range" id="vol" min="0" max="100" value="70"></label>
@@ -643,8 +644,19 @@ function makeVoice(){
 const shiftOf = () => prefs.oct + prefs.tdir * prefs.tint;   // octave switch plus the transposition, in semitones
 const hzOf = midi => prefs.ref * Math.pow(2, (midi + shiftOf() - 69) / 12);
 const voices = [null, null, null];  // left hand, right hand, tapping
+/* the tuning chosen for the whole site (window.TEMPER, loaded with Cantare's sound engine). In pure tuning a note is
+   tuned pure to what the other hand holds, and a note alone pure to the first note of its phrase. */
+const handTuner = TEMPER.tuner({gap: 2.5}), HT = [null, null, null];
+function tuneHand(slot, midi, pos, same){
+  if (same && HT[slot] && HT[slot].m === midi && HT[slot].sys === TEMPER.sys()) return HT[slot].dev;
+  const m = midi + shiftOf(), flat = pos >= 0 && midi < POS[pos].midi;
+  const dev = handTuner.on(slot, m, TEMPER.spell(m, flat));
+  HT[slot] = {m: midi, dev, sys: TEMPER.sys()};
+  return dev;
+}
 function noteOn(slot, midi, pos = -1, same = false){
   if (prefs.snd === 'off') return;
+  midi += tuneHand(slot, midi, pos, same) / 100;
   if (prefs.snd === 'voice' && singOn(slot, midi, pos, same)) { oldOff(slot); return; }
   singOff(slot);
   const c = audio(); if (!c) return;
@@ -661,7 +673,7 @@ function noteOn(slot, midi, pos = -1, same = false){
   }
   v.hz = hz;
 }
-function noteOff(slot){ singOff(slot); oldOff(slot); quietSince(); }
+function noteOff(slot){ handTuner.off(slot); HT[slot] = null; singOff(slot); oldOff(slot); quietSince(); }
 function oldOff(slot){
   const v = voices[slot]; if (!v || !ctx) return;
   const t = ctx.currentTime; v.dying = true; voices[slot] = null;
@@ -1442,6 +1454,7 @@ $('#ref').addEventListener('change', e => {
   const v = parseFloat(String(e.target.value).replace(',', '.'));
   prefs.ref = v >= 100 && v <= 1000 ? Math.round(v * 100) / 100 : 440; e.target.value = prefs.ref; savePrefs(); retune();
 });
+document.getElementById('tuningSlot').append(TEMPER.select());
 seg('snd', 'snd', String, () => { silenceAll(); if (prefs.snd === 'voice') { try { singer.ensure(); } catch (e) {} preloadVoice(); } });
 seg('ficta', 'ficta', Number, () => [0, 1].forEach(s => { if (hands[s].pos >= 0) setPos(s, hands[s].pos); }));
 $('#vol').value = prefs.vol;

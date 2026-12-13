@@ -1,4 +1,4 @@
-import { pieceFrom, stepName, midiOf } from '../../gym/cantare/js/music.js';
+import { pieceFrom, stepName, midiOf, alterationOf } from '../../gym/cantare/js/music.js';
 import { engraveSystems, systemSVG } from '../../gym/cantare/js/engrave.js';
 import * as snd from '../../gym/cantare/js/audio.js';
 import { bookPlan, bookOrder } from './book.js';
@@ -177,7 +177,7 @@ $('#paper').addEventListener('click', e => {
   const g = e.target.closest('.note'); if (!g) return;
   const vi = +g.dataset.v, x = S.exps[vi]?.[+g.dataset.i]; if (!x) return;
   S.sel = { v: vi, k: x.k }; markSel();
-  if (!x.rest && !S.playing) { const c = snd.ensure(); playNote({ timbre: P.timbre, midi: midiOf(x, S.st.bflat), a4: P.a4, at: c.currentTime + .02, dur: .7, text: underlay(S.st.voices[vi], S.exps[vi]).get(x)?.text || 'a', key: vi }); }
+  if (!x.rest && !S.playing) { const c = snd.ensure(); playNote({ timbre: P.timbre, midi: midiOf(x, S.st.bflat), p: pOfNote(x, S.st.bflat), a4: P.a4, at: c.currentTime + .02, dur: .7, text: underlay(S.st.voices[vi], S.exps[vi]).get(x)?.text || 'a', key: vi }); }
   openSheet();
 });
 
@@ -219,7 +219,10 @@ $('#shBody').addEventListener('click', e => {
 /* ---------- playing: Cantare's sound engine, scheduled the way Cantare's player does it ---------- */
 const spm = () => (60 / P.tempo) / 2; /* seconds per minim: the tempo is in semibreves per minute */
 let clock = null, timer = 0, raf = 0, lastSys = -1;
-function playNote(o) { snd.note(o); }
+/* the tuning chosen for the whole site (window.TEMPER, loaded with Cantare's sound engine): o.dc in cents from equal
+   temperament, worked out for the whole piece when it plays; a single note takes the offset of its key */
+const pOfNote = (n, bflat) => TEMPER.pOf(n.step, alterationOf(n, bflat));
+function playNote(o) { const dc = o.dc != null ? o.dc : TEMPER.dev(o.midi, o.p); snd.note(dc ? { ...o, midi: o.midi + dc / 100 } : o); }
 function setPlaying(on) {
   S.playing = on;
   $('#playIcon').innerHTML = on ? '<path d="M7 6h3v12H7zM14 6h3v12h-3z"/>' : '<path d="M8 5.500v13l10.500-6.500z"/>';
@@ -284,6 +287,10 @@ async function startPlayback(from = 0, until = Infinity, src = null) {
   if (!src) { const words = exps.map((ex, vi) => underlay(S.st.voices[vi], ex)); events.forEach(e => Object.assign(e, words[e.vi].get(e.n))); }
   phrase(events, bflat);
   events.sort((a, c) => a.n.t - c.n.t);
+  /* the tuning, with every sounding note of the piece in view (in pure tuning a note is tuned to what sounds with it) */
+  const devs = new Map();
+  TEMPER.tune(exps.flatMap((ex, vi) => mute[vi] ? [] : ex.filter(n => !n.rest).map(n => ({ n, midi: midiOf(n, bflat), t: n.t, d: n.len, v: vi, p: pOfNote(n, bflat) }))), { gap: 4 })
+    .forEach(x => devs.set(x.n, x.dev));
   /* the voice's syllables (or "a" where a voice has no text) load before it sings */
   const timbre = P.timbre, ready = timbre === 'voice' ? snd.prepare(timbre).then(() => { events.forEach(e => { e.u = snd.units(e.sy || null); }); return snd.load(events.map(e => ({ u: e.u, midi: midiOf(e.n, bflat), singer: e.singer })), timbre); }) : snd.warm(timbre);
   await Promise.race([ready, new Promise(r => setTimeout(r, 8000))]);
@@ -299,7 +306,7 @@ async function startPlayback(from = 0, until = Infinity, src = null) {
       const dur = Math.max(.08, (n.len + (e.dl || 0) - cut) * k - (e.legato ? 0 : .03));
       /* a syllable closes before the next one's consonants begin; inside a word the vowel runs on into them */
       const lead = e.next && e.next.u ? Math.min(.25, snd.leadOf(e.next.u, midiOf(e.next.n, bflat), P.timbre)) : 0;
-      playNote({ timbre: P.timbre, midi: midiOf(n, bflat), a4: P.a4, at, text: e.text || 'a', u: e.u, close: at + dur - (e.inWord ? lead * .3 : lead), inWord: !!e.inWord, value: n.len, dur,
+      playNote({ timbre: P.timbre, midi: midiOf(n, bflat), dc: devs.get(n) || 0, a4: P.a4, at, text: e.text || 'a', u: e.u, close: at + dur - (e.inWord ? lead * .3 : lead), inWord: !!e.inWord, value: n.len, dur,
         tied: !!e.tied && cut === 0, legato: !!e.legato, joined: !!e.joined && cut === 0, last: e.last !== false, key: vi,
         swell: shaped && e.legato ? e.swell : null, fade: shaped ? e.fade : null, lift: !!e.pairA, dyn: shaped ? e.dyn || 1 : 1, singer: e.singer, pan: e.pan,
         level: .2 / Math.sqrt(Math.max(1, exps.length)) * (shaped ? e.dyn || 1 : 1) });
@@ -337,6 +344,9 @@ const restartHere = () => { if (S.playing && clock && clock.follow) { const p = 
 $('#tempo').value = P.tempo;
 $('#tempo').addEventListener('change', e => { const v = +e.target.value; if (!v) { e.target.value = P.tempo; return; } P.tempo = Math.max(10, Math.min(300, Math.round(v))); e.target.value = P.tempo; savePrefs(); restartHere(); });
 $('#pitchHz').value = P.a4;
+/* the tuning menu beside the pitch: the same choice as on every other page of the site */
+$('#tuningSlot').append(TEMPER.select());
+TEMPER.onChange(() => restartHere());
 $('#pitchHz').addEventListener('change', e => { const v = parseFloat(String(e.target.value).replace(',', '.')); if (!(v >= 380 && v <= 500)) { e.target.value = P.a4; return; } P.a4 = v; e.target.value = v; savePrefs(); restartHere(); });
 /* the sound: one button naming the sound; its window holds the same sounds as Cantare, the volume, brightness, room and inégalité */
 const SNDCARD = () => {

@@ -352,6 +352,7 @@
           <span class="seg" role="group" aria-label="Sound of the following voices"><button class="b" type="button" data-mode="voice">Your voice</button><button class="b" type="button" data-mode="organ">Organ</button></span></div>
         <div class="row"><span class="lbl">Intervals</span>
           <span class="seg" role="group" aria-label="Tuning of the intervals"><button class="b" type="button" data-tune="pure" title="Pure fifths 3:2, fourths 4:3, octaves 2:1">Pure</button><button class="b" type="button" data-tune="equal" title="Equal temperament">Equal</button></span></div>
+        <div class="row" title="How the cantus firmus and the examples are tuned: equal, pure or a historical temperament (the same on every page of the site)"><span class="lbl">Tuning of the chant and the examples</span><span id="tuningSlot"></span></div>
         <label class="check" id="snapRow"><input type="checkbox" id="snap"> Organ: settle on the nearest note, a′ =&nbsp;<input type="number" id="ref" min="380" max="480" step="1" aria-label="Pitch of a′ in Hz">&nbsp;Hz</label>
         <label class="check"><input type="checkbox" id="hear"> Hear my own voice too</label>
         <label class="check"><input type="checkbox" id="speakers"> I am using speakers, not headphones</label>
@@ -618,6 +619,7 @@ class CanonProcessor extends AudioWorkletProcessor {
 registerProcessor('canon', CanonProcessor);
 </script>
 
+<script src="/temper.js"></script>
 <script type="module" src="canon.js"></script>
 <script src="../feedback.js" data-topic="Improvising canons" defer></script>
 <script src="../exercises.js" data-room="canon" defer></script>

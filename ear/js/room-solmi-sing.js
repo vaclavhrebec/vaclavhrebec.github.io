@@ -108,7 +108,7 @@
       draw();
     }
     function stop() { clearTimeout(st.t1); cancelAnimationFrame(st.raf); st.raf = 0; A.stop(); }
-    function tone(m, d) { A.tone(hz(m), A.now(), d, {}); st.mute = performance.now() + (d + .45) * 1000; }
+    function tone(m, d) { A.tone(hz(m), A.now(), d, { raw: true }); st.mute = performance.now() + (d + .45) * 1000; }
     function hearNote() { if (st.it) tone(st.it.mel[Math.min(st.i, st.it.mel.length - 1)], 1); }
     function hearAll() {
       stop(); const svg = stage.querySelector('svg'); st.state = st.state === 'sing' ? 'idle' : st.state;

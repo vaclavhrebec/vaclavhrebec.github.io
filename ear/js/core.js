@@ -124,6 +124,7 @@ window.E = (function () {
     const t = ctx.currentTime;
     A.live.forEach(n => { try { n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value, t); n.g.gain.linearRampToValueAtTime(0, t + .03); n.o.forEach(o => o.stop(t + .05)); } catch (e) {} });
     A.live.clear();
+    if (A.tuner) A.tuner.reset();
     (A.timers || []).forEach(clearTimeout); A.timers = [];
   };
   A.later = function (fn, ms) { (A.timers = A.timers || []).push(setTimeout(fn, ms)); };
@@ -163,7 +164,17 @@ window.E = (function () {
       syl: { on: [], v: 'a', co: [] }, tied: false, last: true });
     return true;
   }
-  E.mtof = m => (E.settings.a4 || 440) * Math.pow(2, (m - 69) / 12);   // a′ is a setting (default 440 Hz)
+  /* a′ is a setting (default 440 Hz). The frequency carries its key (.m), so that A.tone can play it in the tuning chosen
+     for the whole site (window.TEMPER, /temper.js): equal, pure, Pythagorean, meantone or a well temperament. */
+  E.mtof = m => { const f = new Number((E.settings.a4 || 440) * Math.pow(2, (m - 69) / 12)); f.m = m; return f; };
+  A.tuner = window.TEMPER ? TEMPER.tuner({ gap: 1.2 }) : null;
+  /* the frequency of key m (a whole number, or with a deliberate detuning) in the chosen tuning; in pure tuning it is tuned
+     to what is sounding at t0 or to the first note of the phrase */
+  A.tuned = function (f, t0, d, o) {
+    if (!f || f.m == null || (o && o.raw) || !A.tuner) return +f;
+    const k = Math.round(f.m);
+    return +f * Math.pow(2, A.tuner.add(k, t0, d) / 1200);
+  };
   /* one tone. f in Hz, t0 = absolute ctx time, d = seconds */
   /* Piano: recordings of a Yamaha C5 (Salamander Grand Piano V3, Alexander Holm, CC BY 3.0), one note every minor third.
      Each note is retuned from its measured pitch (audio/piano/map.json) to the a' of the settings. They are fetched and
@@ -206,6 +217,7 @@ window.E = (function () {
   }
   A.tone = function (f, t0, d, o) {
     o = o || {};
+    f = A.tuned(f, t0, d, o);
     const ctx = A.get(), tim = o.timbre || E.settings.timbre || 'piano';
     if (tim === 'voice') { if (!VOICE.started) A.loadVoice(); if (voiceTone(f, t0, d, o)) return; }
     if (tim === 'piano' || tim === 'voice') { if (!PIANO.started) A.loadPiano(); if (PIANO.ready && pianoTone(ctx, f, t0, d, o)) return; }
@@ -464,9 +476,11 @@ window.E = (function () {
     out.prepend(btn);
     return out;
   };
-  E.timbreField = () => E.selectField(E.t('Sound'), E.settings.timbre,
+  E.timbreField = () => { const fr = document.createDocumentFragment(); fr.append(E.selectField(E.t('Sound'), E.settings.timbre,
     [{ v: 'voice', l: E.t('Human voice') }, { v: 'piano', l: E.t('Piano-like') }, { v: 'organ', l: E.t('Organ (principal)') }, { v: 'reed', l: E.t('Reed') }, { v: 'sine', l: E.t('Sine tone') }],
-    v => { E.settings.timbre = v; E.saveSettings(); if (v === 'piano') E.audio.loadPiano(); if (v === 'voice') E.audio.loadVoice(); });
+    v => { E.settings.timbre = v; E.saveSettings(); if (v === 'piano') E.audio.loadPiano(); if (v === 'voice') E.audio.loadVoice(); }), E.tuningField()); return fr; };
+  /* the tuning of what is played, shared with every page of the site */
+  E.tuningField = () => window.TEMPER ? h('label', { class: 'fld', title: TEMPER.t('hint') }, h('span', null, TEMPER.t('Tuning')), TEMPER.select()) : null;
 
   /* ---------- rooms & router ---------- */
   E.rooms = [];

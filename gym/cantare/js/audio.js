@@ -1,5 +1,6 @@
 /* Sound: a small additive/subtractive synthesiser with a church-like room. */
 import { midiOf, hz } from './music.js';
+import '../../../temper.js';   /* window.TEMPER: the tuning chosen for the whole site */
 import { word } from './latin.js';
 import * as I from './instruments.js';
 import * as C from './cantor.js';

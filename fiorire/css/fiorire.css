@@ -181,3 +181,6 @@ a.scan:hover, a.scan:focus-visible { background: var(--accent); color: var(--acc
 .src .acts button { font: 13px var(--sans); }
 .banh { margin: 0 0 6px; font-size: 18px; }
 #banch[hidden] { display: none; }
+
+/* the tuning menu beside the pitch (13 Dec 2026) */
+.temper-sel { min-height: 34px; padding: 4px 6px; max-width: 11rem; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); color: var(--ink); font: 14px var(--sans); }

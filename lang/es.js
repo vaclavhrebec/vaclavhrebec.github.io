@@ -651,3 +651,11 @@ Object.assign(window.LANG_ES, {
 window.LANG_PATTERNS_ES.push(["^(\\d+) elements \u00b7 (\\d+) styles \u00b7 (\\d+) links \u00b7 last updated December 2026 \u00b7 \u00a9 2026 V\u00e1clav H\u0159ebec$", "$1 elementos · $2 estilos · $3 vínculos · última actualización: diciembre de 2026 · © 2026 Václav Hřebec"]);
 window.LANG_PATTERNS_ES.push(["^Comes (\\d+) enters (\\d+) semibrevis after you, at the upper fifth\\.$", "El comes $1 entra $2 semibreve después de usted, en la quinta superior."]);
 window.LANG_PATTERNS_ES.push(["^This canon can be sung on for ever; freedom of the dux ([\\d.]+) good continuations per note\\.$", "Este canon puede cantarse sin fin; libertad del dux $1 buenas continuaciones por nota."]);
+/* 13 Dec 2026: the tuning menu (its entries come from /temper.js) */
+Object.assign(window.LANG_ES, {
+  "Tuning": "Afinación",
+  "Tuning of the chant and the examples": "Afinación del canto y de los ejemplos",
+  "Tuning: equal, pure or a historical temperament (the same on every page of the site)": "Afinación: igual, justa o un temperamento histórico (la misma en todas las páginas del sitio)",
+  "How the notes are tuned: equal, pure or a historical temperament (the same on every page of the site)": "Cómo se afinan las notas: igual, justa o un temperamento histórico (la misma en todas las páginas del sitio)",
+  "How the cantus firmus and the examples are tuned: equal, pure or a historical temperament (the same on every page of the site)": "Cómo se afinan el cantus firmus y los ejemplos: igual, justa o un temperamento histórico (la misma en todas las páginas del sitio)"
+});

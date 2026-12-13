@@ -626,3 +626,10 @@ header.bar .pal-m { top: 50%; right: calc(100% + 6px); transform: translateY(-50
 .vfilter .nm-in { flex: 1 1 0; min-width: 0; height: 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--ink); font: 13px var(--sans); padding: 0 6px; }
 .vfilter .chip { flex: none; }
 .nm .hint.warn { color: var(--accent); }
+
+/* the tuning menu beside the pitch (13 Dec 2026) */
+.tempo.tuning { margin-left: 6px; }
+.temper-sel { max-width: 11.5rem; padding: 5px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); color: var(--ink); font: 14px var(--sans); }
+.temper-sel:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.card .row .temper-sel { max-width: 100%; flex: 1; }
+html.embed .dock .tempo.tuning { display: none !important; }

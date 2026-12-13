@@ -647,14 +647,17 @@ async function hearPattern(P, merge, low100) {
     g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(g1, at + .03); g.gain.setValueAtTime(g1, at + len - .06); g.gain.linearRampToValueAtTime(0, at + len);
     o.connect(g).connect(c.destination); o.start(at); o.stop(at + len + .02); patStop.push(o);
   };
+  const ev = [];
   P.voices.forEach((v, i) => {
     /* a note repeated in the next slots is one longer note (the composed examples are written that way) */
     for (let k = 0; k < v.notes.length; k++) {
       const x = v.notes[k]; if (!x) continue;
       let n = 1; while (merge && v.notes[k + n] && v.notes[k + n].midi === x.midi && v.notes[k + n].step === x.step) n++;
-      tone(x.midi, t0 + k * beat, beat * n - beat * .04, i ? g0 * .8 : g0, i); k += n - 1;
+      ev.push({ midi: x.midi, t: k, d: n, v: i }); k += n - 1;
     }
   });
+  /* in the tuning chosen for the site (window.TEMPER); in pure tuning each note is tuned to what sounds with it */
+  TEMPER.tune(ev, { gap: 2 }).forEach(e => tone(e.midi + e.dev / 100, t0 + e.t * beat, beat * e.d - beat * .04, e.v ? g0 * .8 : g0, e.v));
 }
 /* ---------- composed examples: a dux written for a canon, every voice worked out and checked by rules.js/patterns.js ---------- */
 const exVoices = it => realise(it.dux, it.ts, SCN, { 0: [0, 1], 3: [5, 4 / 3], '-3': [-5, 3 / 4], 4: [7, 3 / 2], '-4': [-7, 2 / 3], 7: [12, 2], '-7': [-12, 1 / 2] });
@@ -808,7 +811,10 @@ const cfNoteSec = () => S.cf.len * unitSec();
 const cfMidi = step => stepMidi(step, S.bb || S.cf.bb ? SCB : SCN);
 let cfNext = 0, cfNodes = [], cfWave = null;
 function cfPeriodic(c) { return cfWave && cfWave.c === c ? cfWave.w : (cfWave = { c, w: c.createPeriodicWave(new Float32Array([0, 0, 0, 0, 0, 0, 0, 0]), new Float32Array([0, 1, 0.06, 0.22, 0.02, 0.07, 0.01, 0.03])) }).w; }
+/* the chant in the tuning chosen for the site: one tuner per run, so that in pure tuning it is pure to its first note */
+let cfTuner = TEMPER.tuner({ gap: 3 });
 function cfTone(c, dest, midi, at, len, level) {
+  midi += cfTuner.add(midi, at, len) / 100;
   if (c === ctx && sung('cf', midi, at, len, .5 * level * (dest === c.destination ? 1 : Math.pow(S.cf.vol / 100, 1.5)))) return;
   const o = c.createOscillator(), g = c.createGain();
   o.setPeriodicWave(cfPeriodic(c)); o.frequency.value = (S.ref || 440) * Math.pow(2, (midi - 69) / 12);
@@ -817,7 +823,7 @@ function cfTone(c, dest, midi, at, len, level) {
   o.connect(g).connect(dest); o.start(at); o.stop(at + l + .02);
   const rec = { o, g }; o.onended = () => { cfNodes = cfNodes.filter(x => x !== rec); }; cfNodes.push(rec);
 }
-function cfStart() { cfNext = 0; VERT = []; vNext = 0; cfLine(); }
+function cfStart() { cfTuner = TEMPER.tuner({ gap: 3 }); cfNext = 0; VERT = []; vNext = 0; cfLine(); }
 function cfSched() {
   if (!running || !cfOn() || !cfBus) return;
   const len = cfNoteSec();
@@ -957,9 +963,11 @@ $('cfHear').onclick = async () => {
   patCtx = patCtx || new (window.AudioContext || window.webkitAudioContext)();
   const c = ctx && cantor.ready('tenor') ? ctx : patCtx; if (c.state === 'suspended') c.resume();
   const len = Math.min(cfNoteSec(), 2.4), t0 = c.currentTime + .08;
+  cfTuner = TEMPER.tuner({ gap: 3 });
   S.cf.steps.forEach((st, k) => cfTone(c, c.destination, cfMidi(st + 7 * S.cf.oct), t0 + k * len, len, 0.2 * Math.pow(S.cf.vol / 100, 1.5)));
 };
 
+$('tuningSlot').append(TEMPER.select());
 syncSettings(); syncTime(); buildUnits(); buildTools(); renderVoices(); poseHand(.5); render(true); renderRules();
 syncCF();
 window.canonPage = { S, render, cfCheck, get VERT() { return VERT; }, get DUX() { return DUX; }, set DUX(v) { DUX = v; }, get SLOTS() { return SLOTS; }, liveRules, analysisOf, curTs };
