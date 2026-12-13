@@ -253,7 +253,9 @@
       var li = document.createElement('li'), t = document.createElement('b'), d = document.createElement('span');
       t.textContent = x[0]; d.textContent = x[1]; li.appendChild(t); li.appendChild(d); ol.appendChild(li);
     });
-    box.appendChild(ol); box.open = open;
+    box.appendChild(ol);
+    if (room === 'librum' && window.GYM_CH_DRAW) window.GYM_CH_DRAW(box, l);
+    box.open = open;
     if (box.btn) box.btn.textContent = HEAD[l];
   }
   new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

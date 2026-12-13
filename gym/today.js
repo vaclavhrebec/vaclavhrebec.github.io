@@ -7,19 +7,19 @@
     'Vexilla regis prodeunt', 'Adoro te devote', 'Ubi caritas', 'Salve Regina, simple tone', 'Regina caeli, simple tone', 'Alma Redemptoris Mater, simple tone'];
   var L = ['en', 'de', 'fr', 'cs', 'es'];
   var T = {
-    en: { h: 'Today’s exercise', open: 'Open the chant', other: 'Another chant', levels: 'Level', rooms: 'More exercises in the rooms:', season: 'The season',
+    en: { ch: 'Today’s challenge', h: 'Today’s exercise', open: 'Open the chant', other: 'Another chant', levels: 'Level', rooms: 'More exercises in the rooms:', season: 'The season',
       weekday: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], from: 'chants of the Sunday',
       kinds: { in: 'Introit', gr: 'Gradual', al: 'Alleluia', tr: 'Tract', se: 'Sequence', of: 'Offertory', co: 'Communion', an: 'Antiphon', hy: 'Hymn', ky: 'Kyrie', re: 'Responsory', ca: 'Canticle' } },
-    de: { h: 'Die Übung für heute', open: 'Choral öffnen', other: 'Anderer Choral', levels: 'Stufe', rooms: 'Weitere Übungen in den Räumen:', season: 'Die Zeit im Kirchenjahr',
+    de: { ch: 'Die Herausforderung für heute', h: 'Die Übung für heute', open: 'Choral öffnen', other: 'Anderer Choral', levels: 'Stufe', rooms: 'Weitere Übungen in den Räumen:', season: 'Die Zeit im Kirchenjahr',
       weekday: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], from: 'Gesänge des Sonntags',
       kinds: { in: 'Introitus', gr: 'Graduale', al: 'Alleluja', tr: 'Tractus', se: 'Sequenz', of: 'Offertorium', co: 'Communio', an: 'Antiphon', hy: 'Hymnus', ky: 'Kyrie', re: 'Responsorium', ca: 'Canticum' } },
-    fr: { h: 'L’exercice du jour', open: 'Ouvrir le chant', other: 'Un autre chant', levels: 'Niveau', rooms: 'Plus d’exercices dans les salles :', season: 'Le temps liturgique',
+    fr: { ch: 'Le défi du jour', h: 'L’exercice du jour', open: 'Ouvrir le chant', other: 'Un autre chant', levels: 'Niveau', rooms: 'Plus d’exercices dans les salles :', season: 'Le temps liturgique',
       weekday: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'], from: 'chants du dimanche',
       kinds: { in: 'Introït', gr: 'Graduel', al: 'Alléluia', tr: 'Trait', se: 'Séquence', of: 'Offertoire', co: 'Communion', an: 'Antienne', hy: 'Hymne', ky: 'Kyrie', re: 'Répons', ca: 'Cantique' } },
-    cs: { h: 'Dnešní cvičení', open: 'Otevřít chorál', other: 'Jiný chorál', levels: 'Stupeň', rooms: 'Další cvičení v místnostech:', season: 'Liturgická doba',
+    cs: { ch: 'Dnešní výzva', h: 'Dnešní cvičení', open: 'Otevřít chorál', other: 'Jiný chorál', levels: 'Stupeň', rooms: 'Další cvičení v místnostech:', season: 'Liturgická doba',
       weekday: ['Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota'], from: 'zpěvy neděle',
       kinds: { in: 'Introit', gr: 'Graduale', al: 'Alleluja', tr: 'Traktus', se: 'Sekvence', of: 'Offertorium', co: 'Communio', an: 'Antifona', hy: 'Hymnus', ky: 'Kyrie', re: 'Responsorium', ca: 'Kantikum' } },
-    es: { h: 'El ejercicio de hoy', open: 'Abrir el canto', other: 'Otro canto', levels: 'Nivel', rooms: 'Más ejercicios en las salas:', season: 'El tiempo litúrgico',
+    es: { ch: 'El reto de hoy', h: 'El ejercicio de hoy', open: 'Abrir el canto', other: 'Otro canto', levels: 'Nivel', rooms: 'Más ejercicios en las salas:', season: 'El tiempo litúrgico',
       weekday: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'], from: 'cantos del domingo',
       kinds: { in: 'Introito', gr: 'Gradual', al: 'Aleluya', tr: 'Tracto', se: 'Secuencia', of: 'Ofertorio', co: 'Comunión', an: 'Antífona', hy: 'Himno', ky: 'Kyrie', re: 'Responsorio', ca: 'Cántico' } }
   };
@@ -229,6 +229,12 @@
     var tx = el('p', 'tx');
     if (ex) { tx.appendChild(el('b', '', ex[level][0])); tx.appendChild(document.createTextNode(ex[level][1])); }
     box.appendChild(tx);
+    if (window.GYM_CH) {
+      var A = window.GYM_CH.all, day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+      var c0 = A[(day * 97) % A.length], cp = el('p', 'tx ch-day');
+      cp.appendChild(el('b', '', t.ch + ': ' + c0.t)); cp.appendChild(document.createTextNode(c0.d));
+      box.appendChild(cp);
+    }
     var go = el('div', 'ex-go'), a = el('a', '', t.open + ' →');
     var c = DATA && chants.length ? chants[pick] : null;
     a.href = 'cantare/?practice=1#' + (c ? c[1] : slug(FALLBACK[pick % FALLBACK.length]));
