@@ -594,3 +594,8 @@ Object.assign(D.de, { 'Tuning': 'Stimmung', 'Tuning: equal, pure or a historical
 Object.assign(D.fr, { 'Tuning': 'Tempérament', 'Tuning: equal, pure or a historical temperament (the same on every page of the site)': 'Tempérament : égal, juste ou historique (le même sur toutes les pages du site)' });
 Object.assign(D.cs, { 'Tuning': 'Ladění', 'Tuning: equal, pure or a historical temperament (the same on every page of the site)': 'Ladění: rovnoměrné, čisté nebo historické (stejné na všech stránkách webu)' });
 if (D.es) Object.assign(D.es, { 'Tuning': 'Afinación', 'Tuning: equal, pure or a historical temperament (the same on every page of the site)': 'Afinación: igual, justa o un temperamento histórico (la misma en todas las páginas del sitio)' });
+/* 13 Dec 2026: the new groups of polyphonic models */
+Object.assign(D.de, { 'Tenth-gymel': 'Dezimen-Gymel', 'Fauxbourdon': 'Fauxbourdon', 'Falsobordone': 'Falsobordone', 'Cadences': 'Kadenzen', 'Progressions': 'Fortschreitungen', 'Grounds': 'Ostinatobässe' });
+Object.assign(D.fr, { 'Tenth-gymel': 'Gymel de dixièmes', 'Fauxbourdon': 'Fauxbourdon', 'Falsobordone': 'Falsobordone', 'Cadences': 'Cadences', 'Progressions': 'Marches et progressions', 'Grounds': 'Basses obstinées' });
+Object.assign(D.cs, { 'Tenth-gymel': 'Decimový gymel', 'Fauxbourdon': 'Fauxbourdon', 'Falsobordone': 'Falsobordone', 'Cadences': 'Kadence', 'Progressions': 'Postupy', 'Grounds': 'Ostinátní basy' });
+if (D.es) Object.assign(D.es, { 'Tenth-gymel': 'Gymel de décimas', 'Fauxbourdon': 'Fauxbourdon', 'Falsobordone': 'Falsobordone', 'Cadences': 'Cadencias', 'Progressions': 'Progresiones', 'Grounds': 'Bajos obstinados' });
