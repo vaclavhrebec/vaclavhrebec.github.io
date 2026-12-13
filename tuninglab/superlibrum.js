@@ -1,6 +1,6 @@
 /* Tuning Lab — Polyphony in tune.
-   The polyphony of the Counterpoint Gym's Cantare super librum (its polyphonic models and the 2,200 pieces of the
-   Josquin Research Project) played in four tunings:
+   The polyphony of the Counterpoint Gym's Cantare super librum (its polyphonic models and the 5,200 pieces of its
+   library, from the Josquin Research Project and other editions) played in four tunings:
      Pythagorean   every note from a chain of pure fifths, as written (G♯ and A♭ are different notes)
      meantone      the same with tempered fifths (¼ comma by default)
      equal         twelve equal semitones, for comparison

@@ -157,7 +157,7 @@ async function loadLibrary() {
   (poly.subs ||= []).push(
     { group: 'Canons', note: 'Every piece here that contains a canon, sorted by the interval of the answer. Each entry says which voice follows which: use Hide on the following voice and improvise it yourself.', lazy: 'canons.json', count: 216 },
     { group: 'Ars antiqua and Ars nova', note: 'Motets of the thirteenth and fourteenth centuries: the Montpellier Codex, the Roman de Fauvel, and the isorhythmic motets of Philippe de Vitry and his contemporaries, at the original pitch.', lazy: 'c/Med.json', count: 63 },
-    { group: 'Masses, motets, madrigals and songs, 1420–1640', note: 'By Josquin, Ockeghem, La Rue, Du Fay, Gombert, Willaert, Morales, Lassus, Palestrina, Victoria, Guerrero, Janequin, Marenzio, Gomółka, Praetorius and many more, in all their voices, sorted by composer.', lazy: 'index.json', count: 3509 });
+    { group: 'Masses, motets, madrigals and songs, 1320–1650', note: 'By Landini, Josquin, Ockeghem, La Rue, Du Fay, Gombert, Willaert, Morales, Lassus, Palestrina (101 masses), Victoria, Guerrero, Janequin, Marenzio, Gomółka, Praetorius, Pękiel, the settings of Tasso and many more, in all their voices, sorted by composer.', lazy: 'index.json', count: 5280 });
   S.library = lib;
   (function walk(list, trail) { list.forEach(g => { const t = [...trail, g.group]; (g.items || []).forEach(it => { it.id ??= ++uid; S.flat.push({ item: it, trail: t }); }); if (g.subs) walk(g.subs, t); }); })(lib.filter(g => !g.lazy), []);
   S.local = S.flat.slice(); /* what the search holds from the start; the rest it reads from data/search-all.json */
@@ -404,7 +404,7 @@ function render(resetLeaf) {
   $('#note').hidden = !S.noteOpen;
   $('#noteToggle').setAttribute('aria-expanded', String(!!S.noteOpen));
   $('#credit').hidden = !p.credit;
-  $('#credit').innerHTML = p.credit ? esc(p.credit).replace('josquin.stanford.edu', '<a href="https://josquin.stanford.edu" target="_blank" rel="noopener">josquin.stanford.edu</a>').replace('gregobase.selapa.net', '<a href="https://gregobase.selapa.net" target="_blank" rel="noopener">gregobase.selapa.net</a>').replace('1520s-project.org', '<a href="https://1520s-project.org" target="_blank" rel="noopener">1520s-project.org</a>').replace('crimproject.org', '<a href="https://crimproject.org" target="_blank" rel="noopener">crimproject.org</a>').replace('measuringpolyphony.org', '<a href="https://measuringpolyphony.org" target="_blank" rel="noopener">measuringpolyphony.org</a>') : '';
+  $('#credit').innerHTML = p.credit ? esc(p.credit).replace('josquin.stanford.edu', '<a href="https://josquin.stanford.edu" target="_blank" rel="noopener">josquin.stanford.edu</a>').replace('gregobase.selapa.net', '<a href="https://gregobase.selapa.net" target="_blank" rel="noopener">gregobase.selapa.net</a>').replace('1520s-project.org', '<a href="https://1520s-project.org" target="_blank" rel="noopener">1520s-project.org</a>').replace('crimproject.org', '<a href="https://crimproject.org" target="_blank" rel="noopener">crimproject.org</a>').replace('measuringpolyphony.org', '<a href="https://measuringpolyphony.org" target="_blank" rel="noopener">measuringpolyphony.org</a>').replace('tassomusic.org', '<a href="https://www.tassomusic.org" target="_blank" rel="noopener">tassomusic.org</a>').replace('web.mit.edu/music21', '<a href="https://web.mit.edu/music21/" target="_blank" rel="noopener">web.mit.edu/music21</a>') : '';
   const useBook = prefs.view === 'book' && p.voices.length > 1;
   syncLayoutSw(p);
   $('#pager').hidden = !useBook;
