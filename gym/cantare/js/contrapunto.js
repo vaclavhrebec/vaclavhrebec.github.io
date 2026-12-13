@@ -66,7 +66,7 @@ function random(seed) {
 /* ---------- a free voice: the best path through the consonances ----------
    fixed: the voices already there (arrays of pitches, one per cantus firmus note); fixed[0] is the cantus firmus.
    role: 'low' | 'mid' | 'high'. allowed(k) may narrow the pitches at a note. */
-function freeVoice(X, C, fixed, { lo, hi, role, rnd, allowed, extra, prev, held, still, pass }) {
+function freeVoice(X, C, fixed, { lo, hi, role, rnd, allowed, extra, prev, held, still, pass, rests }) {
   const cf = fixed[0], n = cf.length;
   if (!n) return [];
   const m = X.midi;
@@ -77,9 +77,12 @@ function freeVoice(X, C, fixed, { lo, hi, role, rnd, allowed, extra, prev, held,
       list = [];
       for (let s = lo; s <= hi; s++) { list.push(X.plain(s)); if (deg(s) === 6 && !X.sig(s)) list.push({ s, a: -1, soft: true }); }
     }
+    /* where it is allowed, the voice may pause (a rest is consonant with everything), though never at a phrase's ends */
+    if (rests && k && k < n - 1 && !C[k].start && !C[k].end) list = [...list, null];
     cands.push(list);
   }
   const vertical = (p, k) => {
+    if (!p) return 8;
     let c = p.soft ? 1.2 : 0;
     const lowest = Math.min(m(p), ...fixed.filter(f => f[k]).map(f => m(f[k])));
     fixed.forEach((f, j) => {
@@ -108,6 +111,7 @@ function freeVoice(X, C, fixed, { lo, hi, role, rnd, allowed, extra, prev, held,
   };
   const two = fixed.length === 1; /* two voices only: a perfect consonance may never be reached in similar motion */
   const move = (a, b, k) => {
+    if (!a || !b) return 0;
     const ds = b.s - a.s, d = Math.abs(ds), st = Math.abs(m(b) - m(a));
     let c = d === 0 ? (st ? 20 : 1.1) : d === 1 ? 0 : d === 2 ? .5 : d === 3 ? (role === 'low' ? .8 : 1.5) : d === 4 ? (role === 'low' ? .9 : 2) : d === 5 ? (ds > 0 && st === 8 ? 4 : 40) : d === 7 ? 3.5 : 200;
     if (st === 6) c += 200;
@@ -535,7 +539,9 @@ function canon(cfg0, C, X, rnd, mean) {
   const Lc = Math.round(mean + lift - (Math.max(...off) + Math.min(...off)) / 2), R = 4;
   const cands = [];
   for (let s = Lc - R; s <= Lc + R; s++) { cands.push(X.plain(s)); if (deg(s) === 6 && !X.sig(s)) cands.push({ s, a: -1, soft: true }); }
-  const T = off.map(o => cands.map(p => trans(X, p, o)));
+  /* a rest is the last choice: the canon may pause where a note would break a rule, and the comes pauses there too */
+  const REST = cands.length;
+  const T = off.map(o => [...cands.map(p => trans(X, p, o)), null]);
   const W = per === 1 ? 300 : per === 2 ? 150 : 110;
   const melo = (a, b, hold) => {
     const ds = b.s - a.s, d1 = Math.abs(ds), st = Math.abs(m(b) - m(a));
@@ -555,7 +561,7 @@ function canon(cfg0, C, X, rnd, mean) {
        A dissonance between two struck notes is never allowed. On the weak half a struck note may pass against a held one
        (reached and left by step); on the beat a held note may be a suspension against the struck ones (it must then
        fall by step to a consonance). */
-    const same = (x, y) => x && y && x.s === y.s && x.a === y.a;
+    const same = (x, y) => !!(x && y && x.s === y.s && x.a === y.a);
     const heldAt = (a, u, P, Q) => (a === 0 ? !(strong(u) && kOf(u) < n) && u > 0 : !!Q && same(P[a], Q[a]) && (per > 1 || kOf(u) >= n));
     const cost = (u, P, Q, R) => {
       let c = 0;
@@ -579,9 +585,11 @@ function canon(cfg0, C, X, rnd, mean) {
             }
             else c += 3;
           } else if (X.interval(x, y) === 'p' && x.s === y.s && u && k < n) c += a ? 2.5 : 1;
-          if (Q && Q[a] && Q[b]) {
-            const dx = x.s - Q[a].s, dy = y.s - Q[b].s;
-            const i0 = mod(Math.abs(m(Q[a]) - m(Q[b])), 12), i1 = mod(Math.abs(m(x) - m(y)), 12), perf = i1 === 0 || i1 === 7;
+          /* (across a rest, the note sung before it counts) */
+          const qa = Q && (Q[a] || (R && R[a])), qb = Q && (Q[b] || (R && R[b]));
+          if (qa && qb) {
+            const dx = x.s - qa.s, dy = y.s - qb.s;
+            const i0 = mod(Math.abs(m(qa) - m(qb)), 12), i1 = mod(Math.abs(m(x) - m(y)), 12), perf = i1 === 0 || i1 === 7;
             if (perf && i0 === i1 && dx && dy) c += 500;
             else if (perf && dx * dy > 0) c += Math.abs(dx) > 1 && Math.abs(dy) > 1 ? 5 : 2;
             else if (dx * dy < 0) c -= .3;
@@ -607,8 +615,9 @@ function canon(cfg0, C, X, rnd, mean) {
       if (u >= 1 && Q) {
         const lowQ = Math.min(...Q.filter(Boolean).map(m)), sq = strong(u - 1);
         for (let a = 1; a < Q.length; a++) {
-          if (!Q[a] || !P[a]) continue;
+          if (!Q[a]) continue;
           if (!Q.some((y, b) => b !== a && y && bad(Q[a], y, lowQ))) continue;
+          if (!P[a]) { if (coda || u !== S - 1) c += 1000; continue; } /* a dissonance is not left into a rest */
           const h = heldAt(a, u - 1, Q, R);
           if (sq && h) { if (P[a].s !== Q[a].s - 1) c += 1000; else c -= .5; } /* the suspension falls by step */
           else if (!sq && !h && (!R || !R[a] || Math.abs(Q[a].s - R[a].s) !== 1 || Math.abs(P[a].s - Q[a].s) !== 1)) c += 1000; /* the passing note */
@@ -617,7 +626,7 @@ function canon(cfg0, C, X, rnd, mean) {
       return c;
     };
     let beam = [{ tail: [], c: 0, up: null, ci: -1 }];
-    const B = cands.length + 1;
+    const B = cands.length + 2;
     for (let j = 0; j < S; j++) {
       const kids = new Map();
       for (const st of beam) {
@@ -637,13 +646,16 @@ function canon(cfg0, C, X, rnd, mean) {
           }
           ahead.push([i, u, j ? T[i][A(j - 1)] : null, here]);
         }
-        for (let ci = 0; ci < cands.length; ci++) {
+        for (let ci = 0; ci <= REST; ci++) {
+          if (ci === REST && (j === 0 || j === S - 1)) continue; /* the dux begins and ends with a note */
           P[1] = T[0][ci];
           let c = st.c + cost(j, P, Q, R) + rnd() * 1.2;
+          if (ci === REST) c += edge(j) ? 20 : strong(j) ? 9 : 7;
           /* looking ahead: what this note will make when a follower sings it, against the cantus firmus and against
              every voice whose note at that moment is already decided (those that entered later) */
           for (const [i, u, h, here] of ahead) {
             const f = T[i][ci];
+            if (!f) continue;
             for (const [g1, g0] of here) {
               const g = g1 === 'new' ? T[0][ci] : g1;
               if (!g) continue;
@@ -651,7 +663,7 @@ function canon(cfg0, C, X, rnd, mean) {
               if (iv === 'x') c += !strong(u) ? 2 : per > 1 && h && f.s === h.s && f.a === h.a ? 15 : 1000;
               else if (iv === '4' && m(g) < m(f) && strong(u)) c += 40;
               if (h && g0) {
-                const dx = f.s - h.s, dy = g.s - g0.s;
+                const dx = f.s - h.s, dy = g.s - g0.s; /* (no consecutive fifths across a rest are counted) */
                 const i0 = mod(Math.abs(m(h) - m(g0)), 12), i1 = mod(Math.abs(m(f) - m(g)), 12);
                 if ((i1 === 0 || i1 === 7) && i0 === i1 && dx && dy) c += 500;
               }
@@ -686,7 +698,7 @@ function canon(cfg0, C, X, rnd, mean) {
         if (!i) return [[T[0][A[S - 1]], 0]];
         const t = S - 1 - lagS[i];
         if (t < 0) return [[null, 0]];
-        const c0 = T[i][A[t]], l = [[c0, 0]];
+        const c0 = T[i][A[t]] || T[i][A[S - 1]], l = [[c0, 0]];
         for (let s = c0.s - 3; s <= c0.s + 3; s++) if (s !== c0.s) l.push([X.plain(s), 1.5 + Math.abs(s - c0.s) * .2]);
         return l;
       });
@@ -738,7 +750,7 @@ function canon(cfg0, C, X, rnd, mean) {
       let c = 0;
       out.forEach((v, i) => {
         const f = v.fig && v.fig[k];
-        if (!f) return;
+        if (!f || !p) return;
         f.forEach(([w], j) => {
           if (!j || !w) return;
           const iv = X.interval(w, p), low = Math.min(m(w), m(p), m(cfx[k]));
@@ -756,7 +768,7 @@ function canon(cfg0, C, X, rnd, mean) {
       const fixed = [cfx, ...out.map(v => v.p), ...frees.map(v => v.p)];
       const prev = [null, ...before, ...frees.map(() => null)];
       const held = [null, ...out.map((v, i) => v.p.map((q, k) => !!(v.tied && q && k && before[i][k] && before[i][k].s === q.s && before[i][k].a === q.a && v.fig && v.fig[k] && v.fig[k][1] && v.fig[k][1][0] && v.fig[k][1][0].s === q.s - 1))), ...frees.map(() => null)];
-      const p = freeVoice(X, Cx, fixed, { lo: Math.round(lo), hi: Math.round(hi), role, rnd, prev, held, extra: passing });
+      const p = freeVoice(X, Cx, fixed, { lo: Math.round(lo), hi: Math.round(hi), role, rnd, prev, held, extra: passing, rests: true });
       frees.push({ role: '', p, free: true });
       res.flaws += p.flaws || 0;
     };
@@ -847,7 +859,7 @@ function makeChecker(voices, X) {
   /* is the figure f (a list of [pitch, quarters]) good for voice v at place k? */
   return (v, k, f, { strong = true, passOnly = false } = {}) => {
     const next = v.p[k + 1];
-    const others = voices.filter(o => o !== v && pAt(o, k));
+    const others = voices.filter(o => o !== v && (pAt(o, k) || (o.fig && o.fig[k])));
     const atk = [];
     let t = 0;
     f.forEach(([p, q]) => { atk.push([t, p]); t += q; });
@@ -1141,13 +1153,15 @@ export function contrapunto(p, cfg, shift = 0) {
       /* two against one: a note sung on into the next beat is one note (a syncope), or tied */
       let from = 0, tie = false;
       const prev = notes[notes.length - 1], x0 = seq[0][0];
-      if (v.tied && prev && !prev.rest && prev.step === x0.s - shift && prev.acc === acc(x0)) {
+      if (v.tied && x0 && prev && !prev.rest && prev.step === x0.s - shift && prev.acc === acc(x0)) {
         if (seq[0][1] === 2 && seq.length > 1 && prev.v === HALF[n.v] && !prev.dot && !prev.col) { prev.v = n.v; prev.bar = undefined; from = 1; }
         else tie = true;
       }
       for (let j = from; j < seq.length; j++) {
         const [x, qq] = seq[j], first = j === from;
-        const text = first && !tie ? w : j === from + 1 && (tie || from) ? w : NOTEXT;
+        if (!x) { notes.push({ ...n, ...val(n, qq), rest: true, acc: '', ficta: false, tie: false, ...NOTEXT, ...(j < seq.length - 1 ? { bar: undefined } : {}) }); continue; }
+        const lead = seq.findIndex((e, jj) => jj >= from && e[0] && !(jj === from && tie)); /* the syllable goes to the first note sung */
+        const text = j === lead ? w : NOTEXT;
         notes.push(note(n, x, { ...val(n, qq), ...(Object.keys(text).length ? text : {}), ...(first && tie ? { tie: true, ...NOTEXT } : {}), ...(j < seq.length - 1 ? { bar: undefined } : {}) }));
       }
       if (tie && seq.length === 1) { /* nothing struck here: the syllable waits */ }
