@@ -373,7 +373,7 @@ function drawStaff(piece, vi, cols, xs, opts) {
         const total = run.reduce((a, r) => a + r.n.len, 0), N = Math.round(total / unit);
         if (Math.abs(N * unit - total) < 1e-6 && N >= 2) {
           const strokes = [...Array(Math.floor(N / 2)).fill('E9F2'), ...(N % 2 ? ['E9F3'] : [])];
-          restGroup.set(run[0].k, strokes);
+          restGroup.set(run[0].k, { strokes, len: total });
           run.slice(1).forEach(r => restGroup.set(r.k, null));
         }
       }
@@ -400,12 +400,14 @@ function drawStaff(piece, vi, cols, xs, opts) {
       if (ch) body += `<g class="msign">${signSVG(ch.s, x - 1 - signWidth(ch.s), mid, style)}</g>`;
     }
     if (n.rest) {
-      let g;
+      let g, len = n.len;
       if (restGroup.has(k)) {
-        const strokes = restGroup.get(k);
-        g = strokes ? strokes.map((code, j) => go(code, x + .45 + j * .5, restLine)).join('') : '';
+        /* the gathered sign stands for the whole run, so it stays lit for the whole silence */
+        const grp = restGroup.get(k);
+        g = grp ? grp.strokes.map((code, j) => go(code, x + .45 + j * .5, restLine)).join('') : '';
+        if (grp) len = grp.len;
       } else g = restGlyph(n, x + .55, restLine, style);
-      body += `<g class="note" data-v="${vi}" data-i="${n.src ?? i}" data-t="${n.t}" data-len="${n.len}">${g}</g>`;
+      body += `<g class="note" data-v="${vi}" data-i="${n.src ?? i}" data-t="${n.t}" data-len="${len}">${g}</g>`;
       return;
     }
     const step = n.step + shift;
