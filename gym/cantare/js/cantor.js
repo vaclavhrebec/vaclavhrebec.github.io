@@ -51,7 +51,7 @@ function bank(name) {
 export async function load(singers) {
   if (!(await starting)) return;
   const names = new Set();
-  for (const s of singers) { names.add(s); names.add('cons-' + gender(s)); names.add('breath-' + gender(s)); }
+  for (const s of singers) { names.add(s); names.add('cons-' + gender(s)); }
   await Promise.all([...names].map(bank));
 }
 export const ready = s => !!node && have.has(s) && have.has('cons-' + gender(s));

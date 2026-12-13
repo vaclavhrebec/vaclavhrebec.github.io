@@ -1,5 +1,5 @@
 /* Cantor: a singing voice for the browser, © 2026 Václav Hřebec.
-   It is built from recordings of real people: the vowels (soft and loud, low to high), the vibrato and the breaths of
+   It is built from recordings of real people: the vowels (soft and loud, low to high) and the vibrato of
    four singers of the VocalSet collection, and consonants measured from open speech voices (see audio/cantor/README.txt).
    Nothing is played back as a finished syllable: each singer is synthesised while it sings, so it can put any
    syllable on any pitch, glide, swell, fade and take a breath.
@@ -56,7 +56,27 @@ function sample(buf, base, o) {
   return { x: y, sr: o.sr };
 }
 
-const VOICES = {}, CONS = {}, BREATHS = {};
+const VOICES = {}, CONS = {};
+const BREATH = .0016;  /* how loud a breath is: far below the singing, a light rush of air */
+/* air drawn in: noise between about 400 and 3000 Hz (a little higher for the smaller throat), of unit strength at its
+   fullest, rising slowly and falling away to nothing */
+function air(secs, female, rnd) {
+  const n = Math.ceil(secs * sampleRate), y = new Float32Array(n), k = female ? 1.15 : 1;
+  const pole = f => 1 - Math.exp(-2 * Math.PI * f * k / sampleRate);
+  const lo = pole(2600), hi = pole(450);
+  let a = 0, b = 0, c = 0, d = 0, sum = 0;
+  for (let i = -512; i < n; i++) {
+    const w = rnd() * 2 - 1;
+    a += lo * (w - a); b += lo * (a - b); c += hi * (b - c); const h = b - c; d += hi * (h - d);
+    if (i >= 0) { y[i] = h - d; sum += y[i] * y[i]; }
+  }
+  const norm = 1 / Math.sqrt(sum / n + 1e-12), top = .6;
+  for (let i = 0; i < n; i++) {
+    const u = i / (n - 1), e = u < top ? .5 - .5 * Math.cos(Math.PI * u / top) : .5 + .5 * Math.cos(Math.PI * (u - top) / (1 - top));
+    y[i] *= norm * e;
+  }
+  return y;
+}
 function addBank(buf) {
   const { head: h, base } = parse(buf);
   if (h.kind === 'vowels') {
@@ -82,7 +102,7 @@ function addBank(buf) {
     const src = {}; for (const s in h.src) { src[s] = {}; for (const vw in h.src[s].base) src[s][vw] = Float32Array.from(h.src[s].base[vw]); }
     const vow = {}; for (const vw in h.v) vow[vw] = { src: h.v[vw].src, db: Float32Array.from(h.v[vw].db) };
     CONS[h.gender] = { c, src, vow };
-  } else if (h.kind === 'breaths') BREATHS[h.gender] = h.list.map(o => sample(buf, base, o));
+  }
 }
 
 /* -------------------------------------------------------------- phonemes */
@@ -186,6 +206,7 @@ class Cantor extends AudioWorkletProcessor {
     n.plan = 1;
     const joined = prev && n.at - prev.end < .06;
     n.joined = joined;
+    n.soft = false;
     if (!joined) l.phraseStart = n.at;
     n.phrase = joined ? (prev.phrase ?? prev.at) : n.at;
     if (n.tied && joined) return;                                    /* the syllable goes on: only the pitch moves */
@@ -197,6 +218,8 @@ class Cantor extends AudioWorkletProcessor {
     let t = Math.max(now, n.at - total);
     const start = t;
     const vow = syl.v, d = DIPH[vow], v1 = d ? d[0] : vow;
+    /* a phrase that opens on a vowel (first note, or after a breath) starts gently, without a catch in the throat */
+    n.soft = !cons.length && !n.live && (!joined || !!n.breath);
     cons.forEach((c, k) => {
       const last = k === cons.length - 1, x = this.cvOf(c, 'cv', v1), dur = k === cons.length - 1 ? Math.max(.02, n.at - t) : c.d;
       this.consonant(l, c, x, t, dur, 0, n);
@@ -224,10 +247,11 @@ class Cantor extends AudioWorkletProcessor {
       l.push({ t, k: 'con', fr: x.t, from, to: from + x.nc, d, src: c.u.src, boost, note: n, trill: c.name === 'r' || c.name === 'r̝' });
     }
   }
+  /* a breath is only air: soft noise that swells and dies away, with no voice, click or catch in it */
   breathe(l, end, max, n) {
-    const bank = BREATHS[genderOf(l.voice)]; if (!bank || !bank.length || max < .12) return;
-    const s = bank[Math.floor(this.rnd() * bank.length)], len = s.x.length / s.sr, use = Math.min(len, max);
-    l.raws.push({ t: end - use, s, from: 0, len: use, g: .75 * this.opt.breath, note: n, breath: true });
+    if (max < .12) return;
+    const use = Math.min(.55, max), x = air(use, genderOf(l.voice) === 'female', () => this.rnd());
+    l.raws.push({ t: end - use, s: { x, sr: sampleRate }, from: 0, len: use, g: BREATH * this.opt.breath, note: n, breath: true });
   }
   planEnd(l, i, now) {
     const n = l.notes[i], next = l.notes[i + 1];
@@ -266,7 +290,7 @@ class Cantor extends AudioWorkletProcessor {
     });
     const breaks = !joined || (next.breath && this.opt.breath) || codaList.length > 0;
     if (!joined || (next.breath && this.opt.breath)) {
-      n.release = codaList.length ? .03 : Math.min(.13, (n.end - n.at) * .3);
+      n.release = codaList.length ? .06 : Math.min(.18, (n.end - n.at) * .4);
       l.push({ t: endT, k: 'sil' });
       if (joined && next.breath && this.opt.breath) {
         const onset = next.at - this.onsetLength(l, next);
@@ -330,7 +354,7 @@ class Cantor extends AudioWorkletProcessor {
       midi = prev.midi + (n.midi - prev.midi) * x;
     } else {
       const x = Math.max(0, Math.min(1, (t - n.at + .03) / .11));
-      midi -= (n.scoop ?? .45) * (1 - x) * (1 - x);
+      midi -= (n.scoop ?? (n.breath ? .15 : .45)) * (1 - x) * (1 - x);
     }
     /* vibrato from the singer's own movement, coming in after the note has settled; small random unsteadiness always */
     const since = t - n.at, long = n.end - n.at;
@@ -353,6 +377,7 @@ class Cantor extends AudioWorkletProcessor {
     l.shim = l.shim * .92 + (this.rnd() - .5) * .016;
     level *= 1 + l.shim;
     if (n.release && t > n.stop - n.release) level *= Math.max(0, (n.stop - t) / n.release);
+    if (n.soft) { const x = Math.max(0, Math.min(1, (t - n.at + .04) / .13)); level *= x * x * (3 - 2 * x); }
     l.level = level;
     const effort = Math.max(0, Math.min(1, .8 + (n.dyn - 1) * 1.3 + (n.swell != null ? (n.swell - 1) * frac : 0)));
     l.effort = effort;
@@ -485,11 +510,11 @@ class Cantor extends AudioWorkletProcessor {
         if (currentTime > x.t + x.len + .02) { l.raws.splice(r, 1); continue; }
         if (currentTime + len / sampleRate <= x.t) continue;
         const n = x.note, gain = x.g * n.level * (x.breath ? 1 : .9 + .1 * n.dyn);
-        const i0 = x.from * s.sr, fade = .006, fin = x.breath ? .05 : .008;
+        const i0 = x.from * s.sr, fade = .006, fin = .008;
         for (let k = 0; k < len; k++) {
           const t = currentTime + k / sampleRate - x.t; if (t < 0 || t >= x.len) continue;
           const p = i0 + t * s.sr, j = Math.floor(p); if (j + 1 >= s.x.length) continue;
-          const v = (s.x[j] + (s.x[j + 1] - s.x[j]) * (p - j)) * gain * Math.min(1, t / fin + (x.from ? 0 : .3), 1) * Math.min(1, (x.len - t) / fade);
+          const v = (s.x[j] + (s.x[j + 1] - s.x[j]) * (p - j)) * gain * (x.breath ? 1 : Math.min(1, t / fin + (x.from ? 0 : .3), 1) * Math.min(1, (x.len - t) / fade));
           L[k] += v * pl; if (R !== L) R[k] += v * pr;
         }
       }
