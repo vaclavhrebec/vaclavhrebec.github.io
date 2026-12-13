@@ -160,6 +160,7 @@ class Cantor extends AudioWorkletProcessor {
     else if (m.type === 'silence') { for (const l of this.lines.values()) l.dead = true; }
     else if (m.type === 'opt') Object.assign(this.opt, m.opt);
     else if (m.type === 'end') this.release(m.key);
+    else if (m.type === 'retune') { const l = this.lines.get(m.key); if (l) for (const n of l.notes) if (Math.abs(n.at - m.at) < 1e-4) n.midi = m.midi; }
   }
   line(key) {
     let l = this.lines.get(key);
@@ -354,18 +355,18 @@ class Cantor extends AudioWorkletProcessor {
       midi = prev.midi + (n.midi - prev.midi) * x;
     } else {
       const x = Math.max(0, Math.min(1, (t - n.at + .03) / .11));
-      midi -= (n.scoop ?? (n.breath ? .15 : .45)) * (1 - x) * (1 - x);
+      midi -= (n.steady ? 0 : n.scoop ?? (n.breath ? .15 : .45)) * (1 - x) * (1 - x);
     }
     /* vibrato from the singer's own movement, coming in after the note has settled; small random unsteadiness always */
     const since = t - n.at, long = n.end - n.at;
     let depth = (n.vib ?? 1) * this.opt.vibrato * 26 * Math.max(0, Math.min(1, (since - .22) / .5));
-    if (long < .45 && !n.live) depth = 0;
+    if ((long < .45 && !n.live) || n.steady) depth = 0;
     l.vibPh += H / sampleRate * (V.rate > 5.3 ? 1 : 5.3 / V.rate) * 200;
     const vp = l.vibPh % (V.vib.length - 1), vi = Math.floor(vp), vib = V.vib[vi] * (1 - vp + vi) + V.vib[vi + 1] * (vp - vi);
     const seam = Math.min(1, Math.min(vp, V.vib.length - 1 - vp) / 8);
     const wave = vib * seam * .55 + .6 * Math.sin(2 * Math.PI * (5.4 * t) + l.vibPh0);
     l.jitV = l.jitV * .9 + (this.rnd() - .5) * 2.2; l.jit = l.jit * .96 + l.jitV * .25;
-    const cents = depth * wave + l.jit;
+    const cents = n.steady ? 0 : depth * wave + l.jit;
     l.f0 = n.a4 * Math.pow(2, (midi - 69 + cents / 100) / 12);
     /* loudness */
     let level = n.level;

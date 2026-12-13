@@ -11,6 +11,7 @@
                    the meantone step from the note before.
    The note strings are read with the Cantare app's own music model (gym/cantare/js/music.js). */
 import { pieceFrom, alterationOf, gridOf, breveStarts, breveNumber } from '../../gym/cantare/js/music.js';
+import * as cantor from '../../gym/cantare/js/cantor.js';
 
 const { t, h, tone, stopAll, ac, C, fmt, fmtC } = window.LAB;
 const BASE = '../../gym/cantare/';
@@ -21,9 +22,32 @@ const JI = { 0: 0, 1: C.FIFTH, '-1': 1200 - C.FIFTH, 4: C.THIRD, '-4': 1200 - C.
 const CONS = new Set([0, 1, -1, 3, -3, 4, -4]);
 const VCOL = ['#c8102e', '#24479a', '#2f7d4a', '#b07a12', '#7b3fa0', '#0f7c86', '#a5532a', '#555'];
 
-const S = Object.assign({ sys: 'pure', f: .25, limit: 11, a4: 440, tactus: 60, timbre: 'organ', twelve: false, src: 'models', comp: null, piece: null },
+const S = Object.assign({ sys: 'pure', f: .25, limit: 11, a4: 440, tactus: 60, timbre: 'voice', twelve: false, src: 'models', comp: null, piece: null },
   (() => { try { return JSON.parse(localStorage.getItem('tl-superlibrum') || '{}'); } catch (e) { return {}; } })());
 const save = () => { try { localStorage.setItem('tl-superlibrum', JSON.stringify(S)); } catch (e) {} };
+/* 13 Dec 2026: the singing voice (Cantor) became the default sound, once for everyone */
+if (!S.cantorDefault) { S.timbre = 'voice'; S.cantorDefault = true; save(); }
+
+/* Voices are Cantor, without vibrato, so that every comma stays audible. Where the browser cannot run it, or until the
+   singers are in, the synthesised tone of the lab stands in. */
+let voiceUp = null;
+function loadVoice() {
+  if (!voiceUp) voiceUp = (async () => { const c = ac(); if (await cantor.attach(c, [c.destination])) await cantor.load(cantor.SINGERS); })().catch(() => { voiceUp = null; });
+  return voiceUp;
+}
+const singing = () => S.timbre === 'voice' && cantor.ready('tenor');
+function sound(f, o, key) {
+  if (o.timbre === 'voice' && key != null) {
+    const midiOfHz = hzz => 69 + 12 * Math.log2(hzz / S.a4), midi = midiOfHz(f);
+    const who = midi >= 67 ? 'soprano' : midi >= 60 ? 'alto' : midi >= 50 ? 'tenor' : 'bass';
+    if (cantor.ready(who)) {
+      cantor.note({ key, voice: who, pan: o.pan || 0, at: o.at, end: o.at + o.dur, midi, a4: S.a4, level: o.vol * 1.2, dyn: 1, steady: true,
+        syl: { on: [], v: 'a', co: [] }, tied: false, last: true });
+      return { set: g => cantor.retune(key, o.at, midiOfHz(g)) };
+    }
+  }
+  return tone(f, o);
+}
 
 /* ---------- the library ---------- */
 let MODELS = [], COMPOSERS = [], LIST = [];
@@ -156,6 +180,7 @@ function adaptive() {
 let STATS = null;
 
 /* ---------- playing ---------- */
+let waited = false;
 let playing = false, t0 = 0, pos0 = 0, timer = null, nextIdx = 0, active = [], startAt = 0;
 const mps = () => 60 / S.tactus / 2; /* seconds per minim: the tactus is the semibreve */
 const cA = () => S.sys === 'et' ? 900 : S.sys === 'pyth' ? 3 * C.FIFTH - 1200 : S.sys === 'mean' ? 3 * (C.FIFTH - S.f * C.SC) - 1200 : 3 * MEAN14 - 1200;
@@ -164,18 +189,20 @@ const now = () => playing ? pos0 + (ac().currentTime - t0) / mps() : startAt;
 function play(from) {
   stop(true);
   const c = ac();
+  if (S.timbre === 'voice' && !singing() && !waited) { waited = true; Promise.race([loadVoice(), new Promise(r => setTimeout(r, 6000))]).then(() => play(from)); return; }
+  waited = false;
   playing = true; pos0 = from == null ? startAt : from; t0 = c.currentTime + .1;
   nextIdx = NOTES.findIndex(x => x.end > pos0 + 1e-6); if (nextIdx < 0) nextIdx = NOTES.length;
   timer = setInterval(pump, 40); pump();
   $('#play').textContent = t('Stop'); requestAnimationFrame(frame);
 }
 function pump() {
-  const c = ac(), horizon = pos0 + (c.currentTime + .35 - t0) / mps();
+  const c = ac(), horizon = pos0 + (c.currentTime + (singing() ? 1.2 : .35) - t0) / mps();
   while (nextIdx < NOTES.length && NOTES[nextIdx].t < horizon) {
     const x = NOTES[nextIdx++];
     if (!VOICES[x.vi].on) continue;
     const st = Math.max(x.t, pos0), at = t0 + (st - pos0) * mps(), dur = (x.end - st) * mps();
-    const n = tone(hz(x.c[S.sys]), { at, dur: Math.max(.05, dur - .015), timbre: S.timbre, vol: .1, pan: VOICES.length > 1 ? (x.vi / (VOICES.length - 1) - .5) * .5 : 0 });
+    const n = sound(hz(x.c[S.sys]), { at, dur: Math.max(.05, dur - .015), timbre: S.timbre, vol: .1, pan: VOICES.length > 1 ? (x.vi / (VOICES.length - 1) - .5) * .5 : 0 }, 'tl' + x.vi);
     active.push({ n, x });
   }
   active = active.filter(a => a.x.end > now() - .1);
@@ -184,7 +211,7 @@ function pump() {
 function stop(quiet) {
   if (timer) clearInterval(timer); timer = null;
   if (playing) startAt = Math.min(now(), END);
-  playing = false; stopAll(); active = [];
+  playing = false; stopAll(); cantor.silence(); active = [];
   if (!quiet) { $('#play').textContent = t('Play'); draw(); }
 }
 /* switching the tuning while playing: the sounding and the already scheduled notes move at once */
@@ -346,13 +373,13 @@ async function init() {
 /* Marchetto of Padua: a 6–8 and a 3–5 cadence with the sharp at four fifths of a whole tone above its natural,
    against the Pythagorean apotome and the ¼-comma meantone chromatic semitone */
 function marchetto(kind) {
-  if (playing) stop(); else stopAll();
+  if (playing) stop(); else { stopAll(); cantor.silence(); }
   const c = ac(), t0 = c.currentTime + .05, a = S.a4 / 2;
   const up = (f, ct) => f * Math.pow(2, ct / 1200), g = up(a, -203.91);
   const sharp = { pyth: 113.69, mean: 76.05, march: 203.91 * 4 / 5 }[kind];
   const Fs = up(up(a, 792.18), sharp), G2 = up(g, 1200), Cs = up(up(a, 294.13), sharp), D = up(g, 701.96);
   [[a, Fs, 0, 1.4], [g, G2, 1.4, 1.6], [a, Cs, 3.4, 1.4], [g, D, 4.8, 1.8]].forEach(([lo, hi, at, d]) => {
-    tone(lo, { at: t0 + at, dur: d, timbre: S.timbre, vol: .13 }); tone(hi, { at: t0 + at, dur: d, timbre: S.timbre, vol: .13 });
+    sound(lo, { at: t0 + at, dur: d, timbre: S.timbre, vol: .13 }, 'marLo'); sound(hi, { at: t0 + at, dur: d, timbre: S.timbre, vol: .13 }, 'marHi');
   });
 }
 document.querySelectorAll('[data-mar]').forEach(b => b.addEventListener('click', () => marchetto(b.dataset.mar)));

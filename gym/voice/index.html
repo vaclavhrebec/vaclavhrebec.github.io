@@ -66,7 +66,6 @@
   <div class="row">
     <button type="button" class="main" id="sing">Sing</button>
     <button type="button" id="stop">Stop</button>
-    <button type="button" id="old">Compare with Chimera</button>
   </div>
   <div id="status" role="status"></div>
   <p id="sylls" data-no-lang></p>
@@ -225,7 +224,6 @@ async function sing(timbre) {
   } catch (e) { console.error(e); $('#status').textContent = t('The voice could not start in this browser.'); }
 }
 $('#sing').onclick = () => sing('voice');
-$('#old').onclick = () => sing('chimera');
 $('#stop').onclick = () => { stop(); $('#status').textContent = ''; };
 $('#tune').onchange = () => { $('#ownBox').hidden = $('#tune').value !== 'own'; };
 </script>
@@ -245,7 +243,7 @@ $('#tune').onchange = () => { $('#ownBox').hidden = $('#tune').value !== 'own'; 
     'Dynamics': ['Dynamik', 'Nuances', 'Dynamika', 'Dinámica'], 'Soft': ['Leise', 'Doux', 'Slabě', 'Suave'], 'Medium': ['Mittel', 'Moyen', 'Středně', 'Media'], 'Loud': ['Laut', 'Fort', 'Silně', 'Fuerte'], 'Swell and fade': ['An- und abschwellend', 'Crescendo et decrescendo', 'Zesílit a zeslabit', 'Crecer y decrecer'],
     'Notes, one to each syllable (for example D4 F4 G4 A4 Bb4)': ['Töne, je einer pro Silbe (zum Beispiel D4 F4 G4 A4 Bb4)', 'Notes, une par syllabe (par exemple D4 F4 G4 A4 Bb4)', 'Tóny, jeden na slabiku (například D4 F4 G4 A4 Bb4)', 'Notas, una por sílaba (por ejemplo D4 F4 G4 A4 Bb4)'],
     'Speed': ['Tempo', 'Vitesse', 'Tempo', 'Velocidad'], 'Vibrato': ['Vibrato', 'Vibrato', 'Vibrato', 'Vibrato'], 'Breathing': ['Atmen', 'Respiration', 'Dýchání', 'Respiración'], 'On': ['An', 'Oui', 'Zapnuto', 'Sí'], 'Off': ['Aus', 'Non', 'Vypnuto', 'No'],
-    'Sing': ['Singen', 'Chanter', 'Zpívat', 'Cantar'], 'Stop': ['Stopp', 'Arrêter', 'Zastavit', 'Parar'], 'Compare with Chimera': ['Mit Chimera vergleichen', 'Comparer avec Chimera', 'Porovnat s Chimérou', 'Comparar con Chimera'],
+    'Sing': ['Singen', 'Chanter', 'Zpívat', 'Cantar'], 'Stop': ['Stopp', 'Arrêter', 'Zastavit', 'Parar'],
     'A hyphen divides a word into syllables where the page guesses wrongly (Ky-ri-e). Punctuation gives the singer a place to breathe.': ['Ein Bindestrich trennt Silben, wo die Seite falsch rät (Ky-ri-e). Satzzeichen geben dem Sänger Platz zum Atmen.', 'Un trait d’union sépare les syllabes quand la page se trompe (Ky-ri-e). La ponctuation laisse au chanteur le temps de respirer.', 'Spojovníkem rozdělíte slabiky, když je stránka odhadne špatně (Ky-ri-e). Interpunkce dává zpěvákovi místo k nádechu.', 'Un guion separa las sílabas cuando la página se equivoca (Ky-ri-e). La puntuación da al cantante un momento para respirar.'],
     'The voice is built from recordings of real singers, the VocalSet collection (CC BY 4.0), with consonants from open speech voices. It is a synthesiser, not a person, and some words come out less clearly than others.': ['Die Stimme ist aus Aufnahmen echter Sänger gebaut, der Sammlung VocalSet (CC BY 4.0), mit Konsonanten aus offenen Sprechstimmen. Sie ist ein Synthesizer, kein Mensch, und manche Wörter klingen weniger deutlich als andere.', 'La voix est construite à partir d’enregistrements de vrais chanteurs, la collection VocalSet (CC BY 4.0), avec des consonnes tirées de voix parlées libres. C’est un synthétiseur et non une personne, et certains mots sont moins clairs que d’autres.', 'Hlas je sestaven z nahrávek skutečných zpěváků, ze sbírky VocalSet (CC BY 4.0), se souhláskami z volně dostupných mluvených hlasů. Je to syntezátor, ne člověk, a některá slova znějí méně zřetelně než jiná.', 'La voz está construida con grabaciones de cantantes reales, la colección VocalSet (CC BY 4.0), con consonantes de voces habladas libres. Es un sintetizador, no una persona, y algunas palabras se entienden peor que otras.'],
     'Sources': ['Quellen', 'Sources', 'Zdroje', 'Fuentes'], 'Loading the voice…': ['Die Stimme wird geladen…', 'Chargement de la voix…', 'Načítá se hlas…', 'Cargando la voz…'], 'The voice could not start in this browser.': ['Die Stimme konnte in diesem Browser nicht starten.', 'La voix n’a pas pu démarrer dans ce navigateur.', 'Hlas se v tomto prohlížeči nepodařilo spustit.', 'La voz no pudo arrancar en este navegador.'],

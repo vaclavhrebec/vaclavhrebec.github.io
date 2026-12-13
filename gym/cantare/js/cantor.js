@@ -57,6 +57,7 @@ export async function load(singers) {
 export const ready = s => !!node && have.has(s) && have.has('cons-' + gender(s));
 export function note(n) { if (node) node.port.postMessage({ type: 'note', n }); }
 export function release(key) { if (node) node.port.postMessage({ type: 'end', key }); }
+export function retune(key, at, midi) { if (node) node.port.postMessage({ type: 'retune', key, at, midi }); }
 export function silence() { if (node) node.port.postMessage({ type: 'silence' }); }
 
 /* how long before the beat a syllable's first consonants begin (as the synthesiser sings them) */

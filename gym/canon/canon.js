@@ -4,6 +4,7 @@ import { readAnyFile, ACCEPT_ALL } from '../cantare/js/formats.js';
 import { engraveSystems, systemSVG, glyphIcon } from '../cantare/js/engrave.js';
 import { analyse, rules, nextSteps, MOTION_NAME, INTERVAL_NAME, consonant } from './rules.js';
 import { findPatterns, realise } from './patterns.js';
+import * as cantor from '../cantare/js/cantor.js';
 
 const $ = id => document.getElementById(id);
 const escH = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -337,6 +338,7 @@ async function start() {
     node.port.postMessage({ type: 'reset' }); node.port.postMessage({ type: 'mute', on: false });
     await openMic();
     SLOTS = []; DUX = []; trV = 0; lastLive = '';
+    await voiceReady();
     startMetro(); running = true; sendConfig(); cfStart();
     $('start').classList.add('on'); $('start').querySelector('span').textContent = 'Stop';
     $('start').querySelector('svg').innerHTML = '<path d="M2 2h10v10H2Z"/>';
@@ -611,16 +613,35 @@ function patSVG(P) {
   return systemSVG(sys, 12);
 }
 let patCtx = null, patStop = [];
-function hearPattern(P, merge, low100) {
+/* The examples and the chant are sung by Cantor, on an open vowel and with a steady pitch to sing against.
+   Where the browser cannot run it, or before the singers are in, the plain tones below sound instead. */
+let voiceUp = null;
+function loadVoice() {
+  if (!voiceUp) voiceUp = ensureAudio().then(async () => { if (await cantor.attach(ctx, [ctx.destination])) await cantor.load(cantor.SINGERS); }).catch(() => { voiceUp = null; });
+  return voiceUp;
+}
+const singerOf = m => (m >= 67 ? 'soprano' : m >= 60 ? 'alto' : m >= 50 ? 'tenor' : 'bass');
+function sung(key, midi, at, len, level, who = singerOf(midi)) {
+  if (!ctx || !cantor.ready(who)) return false;
+  cantor.note({ key, voice: who, pan: 0, at, end: at + Math.max(.2, len - .02), midi, a4: S.ref || 440, level, dyn: 1, steady: true, syl: { on: [], v: 'a', co: [] }, tied: false, last: true });
+  return true;
+}
+async function voiceReady() { await Promise.race([loadVoice(), new Promise(r => setTimeout(r, 6000))]); if (ctx && ctx.state === 'suspended') await ctx.resume(); }
+let hearRun = 0;
+async function hearPattern(P, merge, low100) {
+  const run = ++hearRun;
+  patStop.forEach(o => { try { o.stop(); } catch (e) { /* done */ } }); patStop = []; cantor.silence();
+  await voiceReady(); if (run !== hearRun) return;
   patCtx = patCtx || new (window.AudioContext || window.webkitAudioContext)();
-  const c = patCtx; if (c.state === 'suspended') c.resume();
-  patStop.forEach(o => { try { o.stop(); } catch (e) { /* done */ } }); patStop = [];
+  const c = ctx && cantor.ready('tenor') ? ctx : patCtx; if (c.state === 'suspended') c.resume();
   const beat = Math.min(unitSec(), 1.6), t0 = c.currentTime + .08, ref = S.ref || 440;
   /* the composed examples: transposed so that the lowest note sounds at 100 Hz */
   const lowM = Math.min(...P.voices.flatMap(v => v.notes.filter(Boolean).map(x => x.midi)));
   const f = low100 ? m => 100 * Math.pow(2, (m - lowM) / 12) : m => ref * Math.pow(2, (m - 69) / 12);
   const g0 = .2 / Math.sqrt(P.voices.length);
-  const tone = (m, at, len, g1) => {
+  const tone = (m, at, len, g1, i) => {
+    /* the voice takes exactly the pitch of the tone, also when the example is transposed */
+    if (c === ctx && sung('pat' + i, 69 + 12 * Math.log2(f(m) / ref), at, len, g1 * 1.2)) return;
     const o = c.createOscillator(), g = c.createGain();
     o.type = 'triangle'; o.frequency.value = f(m);
     g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(g1, at + .03); g.gain.setValueAtTime(g1, at + len - .06); g.gain.linearRampToValueAtTime(0, at + len);
@@ -631,7 +652,7 @@ function hearPattern(P, merge, low100) {
     for (let k = 0; k < v.notes.length; k++) {
       const x = v.notes[k]; if (!x) continue;
       let n = 1; while (merge && v.notes[k + n] && v.notes[k + n].midi === x.midi && v.notes[k + n].step === x.step) n++;
-      tone(x.midi, t0 + k * beat, beat * n - beat * .04, i ? g0 * .8 : g0); k += n - 1;
+      tone(x.midi, t0 + k * beat, beat * n - beat * .04, i ? g0 * .8 : g0, i); k += n - 1;
     }
   });
 }
@@ -788,6 +809,7 @@ const cfMidi = step => stepMidi(step, S.bb || S.cf.bb ? SCB : SCN);
 let cfNext = 0, cfNodes = [], cfWave = null;
 function cfPeriodic(c) { return cfWave && cfWave.c === c ? cfWave.w : (cfWave = { c, w: c.createPeriodicWave(new Float32Array([0, 0, 0, 0, 0, 0, 0, 0]), new Float32Array([0, 1, 0.06, 0.22, 0.02, 0.07, 0.01, 0.03])) }).w; }
 function cfTone(c, dest, midi, at, len, level) {
+  if (c === ctx && sung('cf', midi, at, len, .5 * level * (dest === c.destination ? 1 : Math.pow(S.cf.vol / 100, 1.5)))) return;
   const o = c.createOscillator(), g = c.createGain();
   o.setPeriodicWave(cfPeriodic(c)); o.frequency.value = (S.ref || 440) * Math.pow(2, (midi - 69) / 12);
   const l = Math.max(.05, len - .012);
@@ -806,6 +828,7 @@ function cfSched() {
 }
 function cfStopAll() {
   if (!ctx) return;
+  cantor.silence();
   const t = ctx.currentTime;
   cfNodes.forEach(({ o, g }) => { try { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, 0.012); o.stop(t + 0.08); } catch (e) { /* ended */ } });
   cfNodes = []; cfNext = 0;
@@ -926,11 +949,13 @@ $('cfVoice').onchange = () => {};
 $('cfUseVoice').onclick = () => { if (CFIMPORT) { const v = CFIMPORT.voices[+$('cfVoice').value]; setCF(v.steps, CFIMPORT.title + ' (' + v.name + ')', false); $('cfVoiceRow').hidden = true; } };
 $('cfUseText').onclick = () => { const t = $('cfText').value.trim(); if (/[(]/.test(t) && /[a-m]/i.test(t)) setCF(stepsFromGabc(t), 'Typed chant', false); else setCF(stepsFromNames(t), 'Typed chant', false); };
 $('cfClear').onclick = () => { S.cf = { ...S.cf, steps: [], title: '', on: false }; VERT = []; vNext = 0; save(); syncCF(); render(true); };
-$('cfHear').onclick = () => {
+$('cfHear').onclick = async () => {
   if (!S.cf.steps.length) return;
+  const run = ++hearRun;
+  patStop.forEach(o => { try { o.stop(); } catch (e) { /* done */ } }); patStop = []; cantor.silence();
+  await voiceReady(); if (run !== hearRun) return;
   patCtx = patCtx || new (window.AudioContext || window.webkitAudioContext)();
-  const c = patCtx; if (c.state === 'suspended') c.resume();
-  patStop.forEach(o => { try { o.stop(); } catch (e) { /* done */ } }); patStop = [];
+  const c = ctx && cantor.ready('tenor') ? ctx : patCtx; if (c.state === 'suspended') c.resume();
   const len = Math.min(cfNoteSec(), 2.4), t0 = c.currentTime + .08;
   S.cf.steps.forEach((st, k) => cfTone(c, c.destination, cfMidi(st + 7 * S.cf.oct), t0 + k * len, len, 0.2 * Math.pow(S.cf.vol / 100, 1.5)));
 };

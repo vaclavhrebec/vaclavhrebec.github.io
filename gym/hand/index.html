@@ -344,7 +344,7 @@
         <option value="12">an octave</option>
       </select>
     </div>
-    <div class="group"><span class="lbl">Sound</span><div class="seg" role="group" aria-label="Sound"><button data-snd="organ" aria-pressed="true">Organ</button><button data-snd="voice" aria-pressed="false" title="A human voice, built from recordings of real singers">Voice</button><button data-snd="off" aria-pressed="false">Silent</button></div></div>
+    <div class="group"><span class="lbl">Sound</span><div class="seg" role="group" aria-label="Sound"><button data-snd="voice" aria-pressed="true" title="A human voice, built from recordings of real singers">Voice</button><button data-snd="organ" aria-pressed="false">Organ</button><button data-snd="off" aria-pressed="false">Silent</button></div></div>
     <div class="group" title="Raise the palm into the top third of the picture for C♯, F♯, G♯; lower it into the bottom third for E♭, B♭, A♭. D never changes."><span class="lbl">Musica ficta</span><div class="seg" role="group" aria-label="Musica ficta by height"><button data-ficta="1" aria-pressed="true">By height</button><button data-ficta="0" aria-pressed="false">Off</button></div></div>
     <label class="group"><span class="lbl">Volume</span><input type="range" id="vol" min="0" max="100" value="70"></label>
     <div class="group handtools">
@@ -383,7 +383,7 @@
 </div>
 
 <script type="module">
-import * as chimera from "../cantare/js/audio.js";
+import * as singer from "../cantare/js/audio.js";
 import { word as latinWord } from "../cantare/js/latin.js";
 import { MASS, prepareLine, sound as soundOf, similarity } from "./mass.js";
 import { pieceFrom } from "../cantare/js/music.js";
@@ -578,7 +578,7 @@ function classify(P, wasOn, side){
 
 /* ---------- sound: one voice per hand, gliding from note to note while the contact holds ---------- */
 let ctx = null, master = null;
-const prefs = {ref: 440, vol: 70, snd: 'organ', bfa: false, oct: 0, hands: 1, cam: 'environment', tdir: 1, tint: 0, side: 'L', ficta: 1};
+const prefs = {ref: 440, vol: 70, snd: 'voice', bfa: false, oct: 0, hands: 1, cam: 'environment', tdir: 1, tint: 0, side: 'L', ficta: 1};
 try { const c = JSON.parse(localStorage.getItem('cantus-firmus:v1') || 'null'); if (c && c.prefs && c.prefs.ref >= 100 && c.prefs.ref <= 1000) prefs.ref = c.prefs.ref; } catch (e) {}
 try { Object.assign(prefs, JSON.parse(localStorage.getItem('manus:v1') || '{}')); } catch (e) {}
 const EMBED = document.documentElement.dataset.embed === '1';
@@ -611,7 +611,7 @@ function unlockSound(){
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
   if (!keepAlive) { keepAlive = new Audio(silentWav()); keepAlive.loop = true; keepAlive.setAttribute('playsinline', ''); }
   if (keepAlive.paused) keepAlive.play().catch(() => {});
-  if (prefs.snd === 'voice') { try { chimera.ensure(); } catch (e) {} }
+  if (prefs.snd === 'voice') { try { singer.ensure(); } catch (e) {} }
   const c = audio(); if (!c) return;
   // a tiny silent sound, played inside the tap, opens the audio on every browser
   const src = c.createBufferSource(); src.buffer = c.createBuffer(1, 1, 22050); src.connect(c.destination); src.start(0);
@@ -645,8 +645,8 @@ const hzOf = midi => prefs.ref * Math.pow(2, (midi + shiftOf() - 69) / 12);
 const voices = [null, null, null];  // left hand, right hand, tapping
 function noteOn(slot, midi, pos = -1, same = false){
   if (prefs.snd === 'off') return;
-  if (prefs.snd === 'voice' && chimOn(slot, midi, pos, same)) { oldOff(slot); return; }
-  chimOff(slot);
+  if (prefs.snd === 'voice' && singOn(slot, midi, pos, same)) { oldOff(slot); return; }
+  singOff(slot);
   const c = audio(); if (!c) return;
   let v = voices[slot];
   const hz = hzOf(midi), t = c.currentTime;
@@ -661,7 +661,7 @@ function noteOn(slot, midi, pos = -1, same = false){
   }
   v.hz = hz;
 }
-function noteOff(slot){ chimOff(slot); oldOff(slot); quietSince(); }
+function noteOff(slot){ singOff(slot); oldOff(slot); quietSince(); }
 function oldOff(slot){
   const v = voices[slot]; if (!v || !ctx) return;
   const t = ctx.currentTime; v.dying = true; voices[slot] = null;
@@ -699,18 +699,18 @@ function zoneOf(P, H, was){
    Without a sentence every note is sung on one open vowel. */
 const TXT = {line: null, units: [], follow: false, heard: -1, k: [-1, -1, -1], sol: {}};
 const CH = [null, null, null];
-const unitOf = text => { const sy = latinWord([text])[0]; return chimera.units(sy); };
+const unitOf = text => { const sy = latinWord([text])[0]; return singer.units(sy); };
 ['a'].forEach(x => { TXT.sol[x] = null; });   // without a text the voice sings one open vowel, no syllables
 let bankAsked = false;
 function preloadVoice(){
   if (prefs.snd !== 'voice') return;
-  chimera.prepare().then(() => {
+  singer.prepare().then(() => {
     Object.keys(TXT.sol).forEach(x => { TXT.sol[x] = unitOf(x); });
     if (TXT.line) TXT.units = TXT.line.syl.map((x, k) => unitOfWord(k));
     const list = [];
     const us = Object.values(TXT.sol).concat(TXT.units);
     us.forEach(u => { [48, 64].forEach(midi => list.push({u, midi})); });
-    chimera.load(list);
+    singer.load(list);
   });
   bankAsked = true;
 }
@@ -718,7 +718,7 @@ function preloadVoice(){
 function unitOfWord(k){
   const S = TXT.line.syl[k], W = TXT.line.words[S.word];
   const sy = latinWord(W.syls)[k - W.first];
-  return chimera.units(sy);
+  return singer.units(sy);
 }
 function nextSyl(slot){
   const L = TXT.line, cur = TXT.k[slot], N = L.syl.length;
@@ -731,18 +731,18 @@ function nextSyl(slot){
   }
   return Math.min(N - 1, cur + 1);
 }
-function chimOn(slot, midi, pos, same){
+function singOn(slot, midi, pos, same){
   if (!bankAsked) preloadVoice();
   const m = midi + shiftOf();
   let k = -1, u;
   if (TXT.line) { k = same && TXT.k[slot] >= 0 ? TXT.k[slot] : nextSyl(slot); u = TXT.units[k]; }
   else u = TXT.sol.a || null;
   if (!u) return false;
-  try { chimera.ensure(); chimera.setVolume(volGain() * 1.25); } catch (e) { return false; }
+  try { singer.ensure(); singer.setVolume(volGain() * 1.25); } catch (e) { return false; }
   let h = CH[slot];
   const glide = h && h.alive && (same || (TXT.line && k === TXT.k[slot]));
   let ok;
-  if (!h || !h.alive) { h = CH[slot] = chimera.hold({a4: prefs.ref, level: .2}); ok = !!h && h.sing(u, m); }
+  if (!h || !h.alive) { h = CH[slot] = singer.hold({a4: prefs.ref, level: .2}); ok = !!h && h.sing(u, m); }
   else ok = glide ? h.glide(m) : h.say(u, m);
   if (!ok) { if (h) h.release(); CH[slot] = null; preloadVoice(); return false; }
   if (TXT.line) TXT.k[slot] = k;
@@ -750,7 +750,7 @@ function chimOn(slot, midi, pos, same){
   paintText();
   return true;
 }
-function chimOff(slot){ const h = CH[slot]; if (h) { h.release(); CH[slot] = null; } }
+function singOff(slot){ const h = CH[slot]; if (h) { h.release(); CH[slot] = null; } }
 /* when all the hands have been still for a while, the next note starts the sentence again (or where the singer is) */
 let quietT = 0;
 function quietSince(){
@@ -1442,10 +1442,10 @@ $('#ref').addEventListener('change', e => {
   const v = parseFloat(String(e.target.value).replace(',', '.'));
   prefs.ref = v >= 100 && v <= 1000 ? Math.round(v * 100) / 100 : 440; e.target.value = prefs.ref; savePrefs(); retune();
 });
-seg('snd', 'snd', String, () => { silenceAll(); if (prefs.snd === 'voice') { try { chimera.ensure(); } catch (e) {} preloadVoice(); } });
+seg('snd', 'snd', String, () => { silenceAll(); if (prefs.snd === 'voice') { try { singer.ensure(); } catch (e) {} preloadVoice(); } });
 seg('ficta', 'ficta', Number, () => [0, 1].forEach(s => { if (hands[s].pos >= 0) setPos(s, hands[s].pos); }));
 $('#vol').value = prefs.vol;
-$('#vol').addEventListener('input', e => { prefs.vol = Number(e.target.value); savePrefs(); if (master) master.gain.value = volGain(); try { chimera.setVolume(volGain() * 1.25); } catch (x) {} });
+$('#vol').addEventListener('input', e => { prefs.vol = Number(e.target.value); savePrefs(); if (master) master.gain.value = volGain(); try { singer.setVolume(volGain() * 1.25); } catch (x) {} });
 $('#start').addEventListener('click', () => { audio(); running ? stopCam() : startCam(); });
 $('#teachBtn').addEventListener('click', () => teachStart(false));
 $('#drillBtn').addEventListener('click', () => teachStart(true));
@@ -1494,13 +1494,13 @@ function buildParts(){
 function chooseLine(part, idx){
   TXT.line = prepareLine(MASS[part].lines[idx]); TXT.part = part; TXT.idx = idx;
   TXT.k = [-1, -1, -1]; TXT.heard = -1; TXT.units = [];
-  [0, 1, 2].forEach(chimOff);
+  [0, 1, 2].forEach(singOff);
   if (prefs.snd !== 'voice') { prefs.snd = 'voice'; savePrefs(); document.querySelectorAll('[data-snd]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.snd === 'voice'))); silenceAll(); }
-  try { chimera.ensure(); } catch (e) {}
+  try { singer.ensure(); } catch (e) {}
   preloadVoice();
   buildParts(); paintText();
 }
-$('#clearText').onclick = () => { TXT.line = null; TXT.part = TXT.idx = -1; [0, 1, 2].forEach(chimOff); buildParts(); paintText(); };
+$('#clearText').onclick = () => { TXT.line = null; TXT.part = TXT.idx = -1; [0, 1, 2].forEach(singOff); buildParts(); paintText(); };
 function paintText(){
   const el = $('#sung');
   if (!TXT.line) { el.innerHTML = '<span class="none">No sentence chosen: ut, re, mi, fa, sol, la.</span>'; return; }

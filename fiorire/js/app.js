@@ -19,10 +19,12 @@ const FSTORE = 'fiorire:v1';
 let cp = {}, fp = {};
 try { cp = JSON.parse(localStorage.getItem('cantare-next:v1')) || {}; } catch (e) { /* none */ }
 try { fp = JSON.parse(localStorage.getItem(FSTORE)) || {}; } catch (e) { /* none */ }
-/* the same sounds as Cantare, in the same order; Chimera's voice first and by default */
+/* the same sounds as Cantare, in the same order; the singing voice first and by default */
 const okTimbre = t => t && snd.TIMBRES[t];
 const P = { theme: cp.theme === 'light' ? 'light' : 'dark', tempo: cp.tempo || 60, timbre: 'voice', a4: cp.a4 || 440, volume: cp.volume ?? .8, zoom: 12, view: 'score', click: false, loop: false, bookKind: cp.bookKind || 'it', ...fp };
-if (!fp.voiceDefault) { P.timbre = 'voice'; P.voiceDefault = true; }
+/* 13 Dec 2026: the new singing voice (Cantor) is the default, once for everyone */
+if (!fp.cantorDefault) P.timbre = 'voice';
+P.cantorDefault = true;
 if (!okTimbre(P.timbre)) P.timbre = 'voice';
 snd.setSound(cp.sound || {});
 const savePrefs = () => { try { localStorage.setItem(FSTORE, JSON.stringify(P)); } catch (e) { /* ignore */ } };
@@ -227,7 +229,7 @@ function setPlaying(on) {
    a phrase begins gently and grows, rising lines grow and falling ones soften, semiminims go in slurred pairs,
    and a phrase ending on a long note lets it die away */
 function phrase(events, bflat) {
-  const flowing = ['voice', 'chimera', 'lute', 'sackbut'].includes(P.timbre);
+  const flowing = ['voice', 'lute', 'sackbut'].includes(P.timbre);
   const by = new Map();
   events.forEach(e => { if (!by.has(e.vi)) by.set(e.vi, []); by.get(e.vi).push(e); });
   by.forEach(list => {
@@ -265,7 +267,7 @@ function phrase(events, bflat) {
       if (joined) {
         e.joined = true;
         if (flowing) p.legato = true;
-        if (P.timbre === 'voice' || P.timbre === 'chimera') { if (!e.own) { e.tied = true; p.last = false; } else { p.next = e; if (p.hyphen) p.inWord = true; } }
+        if (P.timbre === 'voice') { if (!e.own) { e.tied = true; p.last = false; } else { p.next = e; if (p.hyphen) p.inWord = true; } }
       }
       ph.push(e);
     });
@@ -283,7 +285,7 @@ async function startPlayback(from = 0, until = Infinity, src = null) {
   phrase(events, bflat);
   events.sort((a, c) => a.n.t - c.n.t);
   /* the voice's syllables (or "a" where a voice has no text) load before it sings */
-  const timbre = P.timbre, ready = timbre === 'voice' || timbre === 'chimera' ? snd.prepare(timbre).then(() => { events.forEach(e => { e.u = snd.units(e.sy || null); }); return snd.load(events.map(e => ({ u: e.u, midi: midiOf(e.n, bflat), singer: e.singer })), timbre); }) : snd.warm(timbre);
+  const timbre = P.timbre, ready = timbre === 'voice' ? snd.prepare(timbre).then(() => { events.forEach(e => { e.u = snd.units(e.sy || null); }); return snd.load(events.map(e => ({ u: e.u, midi: midiOf(e.n, bflat), singer: e.singer })), timbre); }) : snd.warm(timbre);
   await Promise.race([ready, new Promise(r => setTimeout(r, 8000))]);
   b.disabled = false;
   const k = spm(), t0 = ctx.currentTime + .15, end = Math.min(until, Math.max(0, ...exps.map(ex => ex.length ? ex[ex.length - 1].t + ex[ex.length - 1].len : 0)));
@@ -450,7 +452,7 @@ $('#aboutBody').innerHTML = `
 <p>The manners that drive the engine are modern descriptions of what the tutors teach, as the scholarship on them describes it. They are <strong>not</strong> transcriptions of the printed tables of any one book, and the generated figures are not quotations. Choosing “this figure from this page” in the workshop needs the printed figures encoded note by note, which has not been done.</p>
 <p>The rules are a practical model of Renaissance counterpoint, not a complete one: they do not yet know about suspensions in the model, musica ficta in the figures, or the text underlay a singer would have to fit.</p>
 <h2>Credits</h2>
-<p>The polyphonic models come from the Josquin Research Project (josquin.stanford.edu; CC BY-NC 4.0) and from the collection of <a href="../gym/cantare/">Cantare super librum</a>, which converted them to its own notation. The notation, the font and the sounds are those of Cantare: music in <a href="https://github.com/steinbergmedia/bravura" target="_blank" rel="noopener">Bravura</a> by Steinberg Media Technologies (SIL Open Font License 1.1); the voice sung by <a href="https://github.com/jamesondh/chimera-vocal-synth" target="_blank" rel="noopener">CHIMERA</a>, a physical voice synthesiser by Jameson Hodge (MIT License); organ, sackbut, recorders and harpsichord recorded by <a href="https://versilian-studios.com/vcsl/" target="_blank" rel="noopener">Versilian Studios</a> (VCSL and VSCO 2 CE, public domain); regal, cornett, crumhorn and chalumeau modelled after the Synthesis ToolKit (Cook and Scavone).</p>
+<p>The polyphonic models come from the Josquin Research Project (josquin.stanford.edu; CC BY-NC 4.0) and from the collection of <a href="../gym/cantare/">Cantare super librum</a>, which converted them to its own notation. The notation, the font and the sounds are those of Cantare: music in <a href="https://github.com/steinbergmedia/bravura" target="_blank" rel="noopener">Bravura</a> by Steinberg Media Technologies (SIL Open Font License 1.1); a singing voice built from the <a href="https://zenodo.org/records/1193957" target="_blank" rel="noopener">VocalSet</a> recordings of real singers (CC BY 4.0; <a href="../gym/cantare/audio/cantor/README.txt">sources</a>); organ, sackbut, recorders and harpsichord recorded by <a href="https://versilian-studios.com/vcsl/" target="_blank" rel="noopener">Versilian Studios</a> (VCSL and VSCO 2 CE, public domain); regal, cornett, crumhorn and chalumeau modelled after the Synthesis ToolKit (Cook and Scavone).</p>
 <p class="small">A project by Václav Hřebec. The treatise notes are short and cautious; check a title page before you cite any of this.</p>`;
 
 /* ---------- catalogue controls and schools ---------- */

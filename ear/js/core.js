@@ -159,7 +159,7 @@ window.E = (function () {
     const a4 = E.settings.a4 || 440, midi = 69 + 12 * Math.log2(f / a4);
     let who = midi >= 67 ? 'soprano' : midi >= 60 ? 'alto' : midi >= 50 ? 'tenor' : 'bass';
     if (!m.ready(who)) return false;
-    m.note({ key: 'ear' + (++VOICE.n), voice: who, pan: 0, at: t0, end: t0 + Math.max(.25, d), midi, a4, level: (o.vol || .32) * 1.1, dyn: 1,
+    m.note({ steady: true, key: 'ear' + (++VOICE.n), voice: who, pan: 0, at: t0, end: t0 + Math.max(.25, d), midi, a4, level: (o.vol || .32) * 1.1, dyn: 1,
       syl: { on: [], v: 'a', co: [] }, tied: false, last: true });
     return true;
   }
@@ -266,8 +266,10 @@ window.E = (function () {
   A.now = () => A.get().currentTime + .06;
 
   /* global listening settings */
-  E.settings = Object.assign({ timbre: 'piano', a4: 440 }, E.load('settings', {}));
-  setTimeout(() => { if (E.settings.timbre === 'piano' && E.audio && E.audio.loadPiano) E.audio.loadPiano(); if (E.settings.timbre === 'voice' && E.audio && E.audio.loadVoice) E.audio.loadVoice(); }, 0);
+  E.settings = Object.assign({ timbre: 'voice', a4: 440 }, E.load('settings', {}));
+  /* 13 Dec 2026: the singing voice became the default sound, once for everyone */
+  if (!E.settings.voiceDefault) { E.settings.timbre = 'voice'; E.settings.voiceDefault = true; E.save('settings', E.settings); }
+  setTimeout(() => { if (E.settings.timbre === 'piano' && E.audio && E.audio.loadPiano) E.audio.loadPiano(); if (E.settings.timbre === 'voice' && E.audio && E.audio.loadVoice) { E.audio.loadPiano(); E.audio.loadVoice(); } }, 0);
   E.saveSettings = () => E.save('settings', E.settings);
 
   /* ---------- pitch spelling & names ---------- */
@@ -463,7 +465,7 @@ window.E = (function () {
     return out;
   };
   E.timbreField = () => E.selectField(E.t('Sound'), E.settings.timbre,
-    [{ v: 'piano', l: E.t('Piano-like') }, { v: 'organ', l: E.t('Organ (principal)') }, { v: 'reed', l: E.t('Reed') }, { v: 'sine', l: E.t('Sine tone') }, { v: 'voice', l: E.t('Human voice') }],
+    [{ v: 'voice', l: E.t('Human voice') }, { v: 'piano', l: E.t('Piano-like') }, { v: 'organ', l: E.t('Organ (principal)') }, { v: 'reed', l: E.t('Reed') }, { v: 'sine', l: E.t('Sine tone') }],
     v => { E.settings.timbre = v; E.saveSettings(); if (v === 'piano') E.audio.loadPiano(); if (v === 'voice') E.audio.loadVoice(); });
 
   /* ---------- rooms & router ---------- */

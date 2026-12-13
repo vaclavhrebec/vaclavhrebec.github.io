@@ -2,7 +2,7 @@ import { language, FRONT_ENDS } from './tongues.js';
 
 /* Latin as it is sung (the Italianate, ecclesiastical pronunciation), syllable by syllable, in IPA.
    Each sung syllable becomes { on: [onset consonants], v: vowel, co: [coda consonants] }; its key (onset.vowel.coda,
-   e.g. "kw.i." for qui, "s.a.ŋk" for sanc-, "t.u.s" for -tus) names the syllable in the voice bank sung by Chimera.
+   e.g. "kw.i." for qui, "s.a.ŋk" for sanc-, "t.u.s" for -tus) names the syllable for the singing voice.
    The rules look across the syllables of one word: c, g and sc before front vowels, gn, ti before a vowel, x before c,
    n before k/g, mihi and nihil. */
 

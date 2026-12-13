@@ -35,8 +35,9 @@ try { Object.assign(prefs, JSON.parse(localStorage.getItem(STORE) || '{}')); } c
 /* 13 Nov 2026: the engraved Bravura shapes became the default for everyone, once */
 if (!prefs.fontBravura) { prefs.font = 'bravura'; prefs.fontBravura = true; try { localStorage.setItem(STORE, JSON.stringify(prefs)); } catch (e) { /* ignore */ } }
 setFont(prefs.font);
-/* 13 Nov 2026: the voice sung by Chimera became the default sound for everyone, once */
-if (!prefs.voiceDefault) { prefs.timbre = 'voice'; prefs.voiceDefault = true; try { localStorage.setItem(STORE, JSON.stringify(prefs)); } catch (e) { /* ignore */ } }
+/* 13 Dec 2026: the new singing voice (Cantor) became the default sound for everyone, once */
+if (!prefs.cantorDefault) { prefs.timbre = 'voice'; prefs.cantorDefault = true; try { localStorage.setItem(STORE, JSON.stringify(prefs)); } catch (e) { /* ignore */ } }
+if (prefs.timbre === 'chimera') prefs.timbre = 'voice';   /* a choice saved before that voice was removed */
 /* 14 Nov 2026: the bare hand (flat palm, no baton) became the default for everyone, once */
 if (!prefs.palmDefault) { prefs.handStyle = 'palm'; prefs.palmDefault = true; try { localStorage.setItem(STORE, JSON.stringify(prefs)); } catch (e) { /* ignore */ } }
 setSpacing(prefs.spacing);
@@ -1044,7 +1045,7 @@ const ICON = {
 /* ---------- text under the notes, for melodies people write themselves.
    Typed as words with hyphens between syllables ("A-ve ma-ris stel-la"); one syllable to each note, in order (rests are
    skipped). A dot ( . ) lets a syllable go on over one more note; after the last syllable the last one simply goes on.
-   Kept in the voice as the library's own text format ("A- ve ma- ris"), so Chimera sings it, the link carries it and the
+   Kept in the voice as the library's own text format ("A- ve ma- ris"), so the voice sings it, the link carries it and the
    copy sent to Václav contains it. */
 function lyrOfTyped(t) {
   const out = [];
@@ -1114,7 +1115,7 @@ function askText(vi0 = 0) {
       voiceRow,
       el('label', {}, tr('Type the text, with a hyphen between the syllables of a word'), area),
       count,
-      el('p', { class: 'hint' }, tr('One syllable to each note, in order. A dot ( . ) lets a syllable go on over one more note: A-.-ve gives “A” two notes. Chimera sings the text when you press Play.')),
+      el('p', { class: 'hint' }, tr('One syllable to each note, in order. A dot ( . ) lets a syllable go on over one more note: A-.-ve gives “A” two notes. The voice sings the text when you press Play.')),
       el('div', { class: 'nm-go' },
         el('button', { type: 'button', class: 'chip', onclick: () => { area.value = ''; put(); } }, tr('Clear the text')),
         el('button', { type: 'button', class: 'chip primary', onclick: close }, tr('Done')))));
@@ -1277,7 +1278,7 @@ function sounding() {
        music): it is sung on that syllable's vowel and tied to the note before, with no new accent */
     const texted = !!v.lyrics && v.notes.some(n => n.text);
     /* voice, lute and sackbut sing the whole line legato: every note flows into the next unless a rest comes between */
-    const flowing = ['voice', 'chimera', 'lute', 'sackbut'].includes(prefs.timbre);
+    const flowing = ['voice', 'lute', 'sackbut'].includes(prefs.timbre);
     /* the voice sings each syllable in Latin, with its consonants: the onset before the first note, the coda at the end of the last */
     const syls = texted ? syllablesOf(v.notes) : new Map();
     let syl = '', prev = null, u = null, hy = false, phrase = [];
@@ -1385,7 +1386,7 @@ function breathe(list, secs) {
     prev = e;
   }
 }
-const isSung = () => prefs.timbre === 'voice' || prefs.timbre === 'chimera';
+const isSung = () => prefs.timbre === 'voice';
 
 /* the voice's syllables for this piece, fetched before it sings (the files of a piece are small and stay cached) */
 function voiceReady() {
@@ -2877,7 +2878,7 @@ new ResizeObserver(() => {
 })();
 
 if (isSung()) snd.prepare(prefs.timbre); else if (snd.TIMBRES[prefs.timbre]) snd.warm(prefs.timbre);
-/* the sound, chosen in the bar at the bottom (the same choice as Timbre in the Studio); Voice is sung by Chimera */
+/* the sound, chosen in the bar at the bottom (the same choice as Timbre in the Studio); Voice is Cantor */
 function buildSoundSel() {
   const sel = $('#soundSel'); if (!sel) return; sel.textContent = '';
   Object.entries(snd.TIMBRES).forEach(([k, v]) => sel.append(el('option', { value: k, selected: prefs.timbre === k }, tr(v.label))));
