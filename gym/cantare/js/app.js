@@ -873,8 +873,7 @@ function buildSection(which, c) {
       chipRow(tr('Who sings'), [['auto', tr('By the range of each part')], ['soprano', tr('Soprano')], ['alto', tr('Alto')], ['tenor', tr('Tenor')], ['bass', tr('Bass')]].map(([k, n]) => chip(n, snd.CANTOR.singers === k, () => again({ singers: k })))),
       chipRow(tr('Breathing'), [chip(tr('On'), snd.CANTOR.breath, () => again({ breath: true })), chip(tr('Off'), !snd.CANTOR.breath, () => again({ breath: false }))]),
       slider(tr('Vibrato'), 0, 200, snd.CANTOR.vibrato, v => snd.setCantor({ vibrato: v }), 5, ' %'),
-      el('p', { class: 'hint' }, tr('A voice built from recordings of real singers, synthesised as it sings.')),
-      el('p', { class: 'hint' }, el('a', { href: '../voice/' }, tr('Try the voice with your own words'))));
+      el('p', { class: 'hint' }, tr('A voice built from recordings of real singers, synthesised as it sings.')));
   }
 
   /* the organ registers speak with the pipe settings; Your own takes the drawbars (shown in the same Sound window) */
