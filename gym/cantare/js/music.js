@@ -185,6 +185,7 @@ export function pieceFrom(item, trail) {
       notes: s.map((step, i) => ({ v: i === s.length - 1 ? 'L' : 'B', rest: false, step, acc: (item.a && item.a[i]) || '', dot: false, col: false, ficta: false })) }];
   }
   /* the division lines of the chant books (after a note) and the signs of verse and respond (before its syllable) */
+  if (kind === 'chant' && !item.b && !item.noficta) faSuperLa(voices[0].notes);
   (item.d || []).forEach(([i, k]) => { const n = voices[0].notes[i]; if (n) n.bar = k; });
   Object.entries(item.vm || {}).forEach(([i, k]) => { const n = voices[0].notes[i]; if (n) n.vm = k; });
   if (item.st && item.v) { /* further voices written note against note beneath the tune */
@@ -249,6 +250,27 @@ export function breveStarts(grid, a, b) {
     for (let t = g.t; t < Math.min(next, b) - 1e-6; t += g.bar) if (t >= a - 1e-6) out.push(t);
   });
   return out;
+}
+
+
+/* Fa super la, for the plainchant: a B that is the top of a little arch (A–B–A, G–A–B–A, A–B–G, also B repeated) is sung as B-flat,
+   because a note that stands a step above la is fa. A rise through B to C (A–B–C) keeps the natural, and so does a B written with a sign.
+   Where the arch is followed at once by A–B–C (B–A–B–C) the natural is kept as well, since the next B is the leading note to C.
+   The flat is marked as editorial (small flat above the note); the book's own B-flat signature is never touched. */
+export function faSuperLa(notes) {
+  const isB = n => !n.rest && ((n.step % 7) + 7) % 7 === 6 && !n.acc;
+  let count = 0;
+  for (let i = 1; i < notes.length - 1; i++) {
+    if (!isB(notes[i]) || (isB(notes[i - 1]) && notes[i - 1].step === notes[i].step)) continue;
+    let j = i; while (j + 1 < notes.length && isB(notes[j + 1]) && notes[j + 1].step === notes[i].step) j++;
+    const prev = notes[i - 1], next = notes[j + 1];
+    if (!next || prev.rest || next.rest || prev.step >= notes[i].step || next.step >= notes[i].step) continue;
+    const a = notes[j + 2], b = notes[j + 3];
+    if (next.step === notes[i].step - 1 && a && a.step === notes[i].step && b && b.step > a.step) continue; /* B–A–B–C */
+    for (let k = i; k <= j; k++) { notes[k].acc = 'b'; notes[k].ficta = true; notes[k].auto = true; count++; }
+    i = j;
+  }
+  return count;
 }
 
 /* ---------- pitch ---------- */
