@@ -266,6 +266,7 @@ window.EAR_T.es = Object.assign(window.EAR_T.es || {}, {
  "Piano-like": "Tipo piano",
  "Organ (principal)": "Órgano (principal)",
  "Reed": "Lengüeta",
+ "Human voice": "Voz humana",
  "Sine tone": "Sonido sinusoidal",
  "It was": "Era",
  "semitones": "semitonos",

@@ -2,9 +2,12 @@
 import { midiOf, hz } from './music.js';
 import { word } from './latin.js';
 import * as I from './instruments.js';
+import * as C from './cantor.js';
+export const CANTOR = C.CANTOR, setCantor = C.set, singerFor = C.singerFor, PAN = C.PAN;
 
 export const TIMBRES = {
   voice: { label: 'Voice' },
+  chimera: { label: 'Voice (Chimera)' },
   organ: { label: 'Organ, Principal 8′' },
   plenum: { label: 'Organ, full (plenum)' },
   regal: { label: 'Regal' },
@@ -47,8 +50,14 @@ export const vowelOf = t => { const m = /[aeiouyáéíóúæœ]/i.exec((t || '')
    The files are fetched as a piece needs them. */
 const BANK = { map: null, buf: {}, pending: {}, loops: {} };
 const BASE = new URL('../audio/voice/', import.meta.url).href;   /* next to this file, from any page that uses it */
-export function prepare() {
+/* 'voice' is Cantor, built from real singers (js/cantor.js); Chimera stays as a second voice, and stands in where a
+   browser cannot run Cantor. */
+const isSung = t => t === 'voice' || t === 'chimera';
+const useCantor = t => t === 'voice' && C.usable();
+function cantorUp() { ensure(); return C.attach(ctx, [dry, wet]); }
+export function prepare(timbre = 'voice') {
   ensure();
+  if (useCantor(timbre)) return cantorUp().then(ok => (ok ? null : prepare('chimera')));
   if (!BANK.ready) BANK.ready = fetch(BASE + 'map.json').then(r => r.json()).then(m => { BANK.map = m; }).catch(() => {});
   return BANK.ready;
 }
@@ -74,6 +83,9 @@ function vcUnit(v, co) {
    onset ("fɾ.a"), and the closing half ("aʊ.", "aʊ.s") carries the glide, on the syllable's last note. */
 const DIPH = { aʊ: 'a', aɪ: 'a', ɔɪ: 'ɔ', eɪ: 'e', ɔʏ: 'ɔ' };
 export function units(syl) {
+  return { ...chimeraUnits(syl), s: syl || null };
+}
+function chimeraUnits(syl) {
   if (!syl) return { cv: cvUnit([], 'a'), vc: null };
   const d = DIPH[syl.v], u = BANK.map && BANK.map.cv.units;
   if (d && u) {
@@ -83,11 +95,16 @@ export function units(syl) {
   return { cv: cvUnit(syl.on, syl.v), vc: vcUnit(syl.v, syl.co) };
 }
 /* fetch the files of these halves for these pitches; resolves when they are in */
-export async function load(list) {
-  await prepare(); if (!BANK.map) return;
+export async function load(list, timbre = 'voice') {
+  if (useCantor(timbre) && await cantorUp()) {
+    const who = new Set(list.map(x => (C.CANTOR.singers !== 'auto' ? C.CANTOR.singers : x.singer || C.singerFor([x.midi], true))));
+    return C.load([...who]);
+  }
+  await prepare('chimera'); if (!BANK.map) return;
   const want = new Set();
   for (const { u, midi } of list) {
     if (!u) continue;
+    if (!u.cv) Object.assign(u, chimeraUnits(u.s));
     const b = bodyOf(midi)[0];
     if (u.cv) want.add(`${b}_cv${BANK.map.cv.units[u.cv][0]}`);
     if (u.vc) want.add(`${b}_vc${BANK.map.vc.units[u.vc][0]}`);
@@ -100,7 +117,8 @@ export async function load(list) {
 }
 export const loaded = (u, midi) => !!(BANK.map && u && u.cv && BANK.buf[`${bodyOf(midi)[0]}_cv${BANK.map.cv.units[u.cv][0]}`]);
 /* how long before its beat a syllable's onset consonants begin */
-export function leadOf(u, midi) {
+export function leadOf(u, midi, timbre = 'voice') {
+  if (useCantor(timbre)) return u ? C.leadOf(u.s) : 0;
   if (!BANK.map || !u || !u.cv) return 0;
   const e = BANK.map.cv.units[u.cv]; return e ? e[bodyOf(midi) === 'male' ? 1 : 2] : 0;
 }
@@ -344,7 +362,7 @@ function openGate() {
   gate.click = ctx.createGain(); gate.click.connect(master);
 }
 export function silence() {
-  LINES.clear();
+  LINES.clear(); WHO.clear(); C.silence();
   if (!ctx || !gate) return;
   const g = gate, t = ctx.currentTime;
   [g.gain, g.click.gain].forEach(p => { p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(0, t + .012); });
@@ -359,6 +377,19 @@ function out(node, gain) {
 }
 
 
+/* a note for Cantor. A line keeps its singer from its first note until the playing stops. */
+const WHO = new Map();
+function sing({ midi, a4 = 440, at, dur, level = .22, text, tied = false, u = null, last = true, close = null, swell = null, fade = null, key = null, dyn = null, breath = false, singer = null, pan = 0 }) {
+  cantorUp();
+  const k = key == null ? 'one' : key;
+  let who = C.CANTOR.singers !== 'auto' ? C.CANTOR.singers : singer || WHO.get(k) || C.singerFor([midi], true);
+  if (!C.ready(who)) { C.load([who]); return false; }
+  WHO.set(k, who);
+  const syl = u ? u.s : word([text || 'a'])[0];
+  C.note({ key: k, voice: who, pan: C.CANTOR.singers !== 'auto' ? 0 : pan, at, end: at + dur, midi, a4, level, dyn: dyn ?? 1, syl, tied, last, close, swell, fade, breath });
+  return true;
+}
+
 /* One note. `bars` are the organ's drawbar levels; other timbres ignore them. */
 /* tied: the note continues a syllable (a ligature, a melisma), so it glides in from the note before without a new attack;
    legato: the next note is tied to this one, so this one fades into it. A note that is not tied carries a gentle accent.
@@ -366,13 +397,14 @@ function out(node, gain) {
    follows the note value: a breve or longer gets a small accent, a semibreve less, a minim very little, semiminims and
    fusae almost none. joined: the note follows another note of its line without a rest. The organ keeps its own speech. */
 export const XF = .09;
-const FLOW = new Set(['voice', 'lute', 'sackbut']);
+const FLOW = new Set(['voice', 'chimera', 'lute', 'sackbut']);
 /* Recorded and modelled instruments play once they have loaded; until then (and where the browser cannot run the
    models) the synthesised sound of a related instrument stands in, so that nothing is ever silent. */
 const STAND_IN = { plenum: 'organ', recorder: 'flute', harpsichord: 'lute', crumhorn: 'regal', cornett: 'sackbut' };
 export function warm(t) { return I.warm(ensure(), t); }
 export function note(args) {
   ensure();
+  if (useCantor(args.timbre) && sing(args)) return true;
   const r = instrumentNote(args);
   if (r) return r;
   const t = args.timbre || 'organ';
@@ -445,13 +477,14 @@ function modelNote({ timbre, midi, a4, at, dur, level, tied, legato }) {
 function synthNote({ timbre = 'organ', midi, a4 = 440, at, dur, level = .22, text, tied = false, legato = false, value = null, joined = false, u = null, last = true, close = null, swell = null, inWord = false, key = null, fade = null, lift = false }) {
   ensure();
   const f0 = hz(midi, a4), vowel = vowelOf(text);
-  if (timbre === 'voice' && BANK.map) {
+  if (isSung(timbre) && BANK.map && !useCantor(timbre)) {
     const unit = u || units(word([text || 'a'])[0]);
+    if (!unit.cv) Object.assign(unit, chimeraUnits(unit.s));
     /* the accent follows the note value (as for the other flowing sounds); a quick note inside a line on a syllable
        without onset consonants glides in from the note before */
     const acc = value != null ? .15 * Math.min(1, value / 4) : .3, glide = tied || (joined && value != null && value < 2 && unit.cv && unit.cv[0] === '.');
     if (loaded(unit, midi)) return sungNote({ midi, f0, at, dur, level, tied: glide, legato, u: unit, last, close, acc, swell, inWord, key, melisma: tied, fade, lift });
-    if (!u) load([{ u: unit, midi }]);
+    if (!u) load([{ u: unit, midi }], 'chimera');
   }
   if (tied) { at -= XF / 2; dur += XF / 2; }
   if (legato) dur += XF / 2;
@@ -462,7 +495,7 @@ function synthNote({ timbre = 'organ', midi, a4 = 440, at, dur, level = .22, tex
   const soft = flow && joined && value < 2;                   /* a quick note inside a line: no new onset */
   const env = ctx.createGain();
   const reg = REG[timbre];
-  const atk = reg ? Math.max(.005, SOUND.atk / 1000) : timbre === 'organ' ? .045 : timbre === 'voice' ? .1 : timbre === 'sackbut' ? .08 : .055, rel = reg ? Math.max(.01, SOUND.rel / 1000) : timbre === 'organ' ? .09 : .15;
+  const atk = reg ? Math.max(.005, SOUND.atk / 1000) : timbre === 'organ' ? .045 : isSung(timbre) ? .1 : timbre === 'sackbut' ? .08 : .055, rel = reg ? Math.max(.01, SOUND.rel / 1000) : timbre === 'organ' ? .09 : .15;
   /* every point of the envelope later than the one before, also for very short notes */
   const fall0 = legato ? end - XF : end - rel, fall1 = legato ? end : end + rel * .5;
   const rise = Math.min(tied ? at + XF : at + atk, fall0 - .005);
@@ -477,7 +510,7 @@ function synthNote({ timbre = 'organ', midi, a4 = 440, at, dur, level = .22, tex
   env.gain.linearRampToValueAtTime(0, Math.max(at + .02, fall1));
   const stop = legato ? end + .02 : end + rel;
   const sources = [];
-  const sink = out(env, timbre === 'voice' ? level * 2.6 : timbre === 'lute' ? level * 1.9 : level);
+  const sink = out(env, isSung(timbre) ? level * 2.6 : timbre === 'lute' ? level * 1.9 : level);
 
   const noise = (dur, hp, q, g0) => {
     if (tied) return; g0 *= nz; if (g0 < .002) return;
@@ -627,9 +660,31 @@ function sungNote({ midi, f0, at, dur, level, tied, legato, u, last, close, acc,
    with its coda and sings the next one with its onset when the text moves on, and ends with the coda when released.
    Returns null until the voice bank's map has loaded; say() and sing() return false when a syllable's files are
    not in yet (load() them first). */
-export function hold({ a4 = 440, level = .2 } = {}) {
+let liveKey = 0;
+function cantorHold(a4, level, singer) {
+  const key = 'live' + (++liveKey);
+  let dead = false, cur = null, who = null;
+  const put = (s, midi, tied) => {
+    const at = ctx.currentTime + (tied ? .02 : Math.min(.09, C.leadOf(s) + .02));
+    who = who || (C.CANTOR.singers !== 'auto' ? C.CANTOR.singers : singer || C.singerFor([midi], true));
+    if (!C.ready(who)) { C.load([who]); return false; }
+    cur = { s, midi };
+    C.note({ key, voice: who, pan: 0, at, end: at + 3600, live: true, midi, a4, level, dyn: 1, syl: s, tied, last: true });
+    return true;
+  };
+  return {
+    get alive() { return !dead; },
+    get midi() { return cur && cur.midi; },
+    sing(u, midi) { return put(u && u.s ? u.s : { on: [], v: 'a', co: [] }, midi, false); },
+    say(u, midi) { return put(u && u.s ? u.s : { on: [], v: 'a', co: [] }, midi, false); },
+    glide(midi) { return !!cur && put(cur.s, midi, true); },
+    release() { dead = true; C.release(key); },
+  };
+}
+export function hold({ a4 = 440, level = .2, timbre = 'voice', singer = null } = {}) {
   ensure();
-  if (!BANK.map) { prepare(); return null; }
+  if (useCantor(timbre)) { cantorUp(); return cantorHold(a4, level, singer); }
+  if (!BANK.map) { prepare('chimera'); return null; }
   const m = BANK.map;
   const env = ctx.createGain(); env.gain.value = 1;
   const sink = out(env, level * 2.6);

@@ -34,6 +34,9 @@ export function language(text) {
     if (t.length > 1 && t.endsWith('-')) { w += t.slice(0, -1); continue; }
     words.push(clean((w + t).replace(/_/g, ' ')).replace(/'/g, "'")); w = '';
   }
+  if (/[ěřůčšžťďň]/i.test(text || '')) return 'cs';
+  const english = words.filter(x => /^(the|and|of|you|your|my|with|this|that|thee|thy|shall|was|are|what|when|have)$/.test(x)).length;
+  if (english > 0 && english >= words.length * .12) { loadEnglish(); return 'en'; }
   const score = { la: 0, fr: 0, de: 0, it: 0, nl: 0 };
   for (const x of words) for (const part of x.split(/[ ']/)) {
     if (!part) continue;
@@ -253,4 +256,89 @@ export function nlWord(sylsRaw) {
 }
 
 /* one word in a language: 'la' and 'it' are left to latin.js */
-export const FRONT_ENDS = { fr: frWord, de: deWord, nl: nlWord };
+/* ---------------------------------------------------------------- Czech */
+const CSV = { a: 'a', á: 'a', e: 'ɛ', é: 'ɛ', ě: 'ɛ', i: 'i', í: 'i', y: 'i', ý: 'i', o: 'ɔ', ó: 'ɔ', u: 'u', ú: 'u', ů: 'u' };
+const CSC = { b: 'b', c: 'ts', č: 'tʃ', d: 'd', ď: 'd j', f: 'f', g: 'g', h: 'ɦ', j: 'j', k: 'k', l: 'l', m: 'm', n: 'n', ň: 'ɲ', p: 'p', q: 'k v', r: 'ɾ', ř: 'r̝', s: 's', š: 'ʃ', t: 't', ť: 't j', v: 'v', w: 'v', x: 'k s', z: 'z', ž: 'ʒ' };
+const DEVOICE = { b: 'p', d: 't', g: 'k', v: 'f', z: 's', ʒ: 'ʃ', ɦ: 'x', dz: 'ts', dʒ: 'tʃ' };
+export function csWord(sylsRaw) {
+  const syls = sylsRaw.map(t => (t || '').toLowerCase().normalize('NFC').replace(/[^a-záčďéěíňóřšťúůýž]/g, ''));
+  const out = syls.map(s => {
+    const on = [], co = []; let v = null;
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i], d = s[i + 1] || '';
+      const put = p => (v ? co : on).push(...p.split(' '));
+      if (CSV[c]) {
+        if (v) { co.push(c === 'u' ? 'w' : 'j'); continue; }
+        v = c === 'o' && d === 'u' ? 'oʊ' : c === 'a' && d === 'u' ? 'aʊ' : CSV[c];
+        if ((v === 'oʊ' || v === 'aʊ')) i++;
+        continue;
+      }
+      if (c === 'c' && d === 'h') { put('x'); i++; continue; }
+      if (c === 'd' && d === 'z') { put('dz'); i++; continue; }
+      if (c === 'd' && d === 'ž') { put('dʒ'); i++; continue; }
+      if ('dtn'.includes(c) && d && 'iíě'.includes(d)) { put(c === 'n' ? 'ɲ' : c + ' j'); continue; }
+      if (c === 'm' && d === 'ě') { put('m ɲ'); continue; }
+      if ('bpvf'.includes(c) && d === 'ě') { put(c + ' j'); continue; }
+      put(CSC[c] || c);
+    }
+    if (!v) {                                                   /* syllabic r, l (prst, vlk) */
+      const k = on.findIndex(p => p === 'ɾ' || p === 'l');
+      if (k < 0) return on.length ? { on, v: 'ə', co: [] } : null;
+      return { on: on.slice(0, k), v: 'ə', co: on.slice(k) };
+    }
+    return { on, v, co };
+  });
+  /* voiced consonants lose their voice at a word's end and before a voiceless one */
+  const flat = []; out.forEach(o => { if (o) { o.on.forEach((p, i) => flat.push([o.on, i])); flat.push(null); o.co.forEach((p, i) => flat.push([o.co, i])); } });
+  let hard = true;
+  for (let i = flat.length - 1; i >= 0; i--) {
+    if (!flat[i]) { hard = false; continue; }
+    const [list, k] = flat[i];
+    if (hard && DEVOICE[list[k]]) list[k] = DEVOICE[list[k]];
+    else hard = ['p', 't', 'k', 'f', 's', 'ʃ', 'ts', 'tʃ', 'x'].includes(list[k]);
+  }
+  return out;
+}
+
+/* ---------------------------------------------------------------- English */
+/* from the CMU Pronouncing Dictionary (BSD licence), fetched only when English is sung */
+const EN = { dict: null, loading: null };
+const ARPA = ['ɑ', 'æ', 'ʌ', 'ɔ', 'aʊ', 'aɪ', 'ɛ', 'ɜ', 'eɪ', 'ɪ', 'i', 'oʊ', 'ɔɪ', 'ʊ', 'u', 'ə', 'b', 'tʃ', 'd', 'ð', 'f', 'g', 'h', 'dʒ', 'k', 'l', 'm', 'n', 'ŋ', 'p', 'ɹ', 's', 'ʃ', 't', 'θ', 'v', 'w', 'j', 'z', 'ʒ'];
+const CODE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmn';
+export function loadEnglish() {
+  if (!EN.loading) EN.loading = fetch(new URL('../audio/cantor/english.txt', import.meta.url).href).then(r => r.text()).then(t => {
+    EN.dict = new Map(t.split('\n').map(l => l.split(' ')));
+  }).catch(() => { EN.loading = null; });
+  return EN.loading;
+}
+export function enWord(sylsRaw) {
+  const syls = sylsRaw.map(t => (t || '').toLowerCase().replace(/’/g, "'").replace(/[^a-z']/g, ''));
+  const word = syls.join('').replace(/^'+|'+$/g, '');
+  const code = EN.dict && (EN.dict.get(word) || EN.dict.get(word.replace(/'/g, '')));
+  if (!code) { if (!EN.dict) loadEnglish(); return syls.map(s => (s ? { on: [], v: 'ə', co: [] } : null)); }
+  const ph = [...code].map(c => ARPA[CODE.indexOf(c)]);
+  const isVowel = p => ARPA.indexOf(p) < 16;
+  const nuclei = ph.map((p, i) => (isVowel(p) ? i : -1)).filter(i => i >= 0);
+  const n = syls.length, out = [];
+  /* one nucleus to each written syllable; spare ones join the last, missing ones repeat it */
+  const ONSET2 = /^(p|b|k|g|f|θ|t|d|ʃ|s) (ɹ|l|w)$|^s (p|t|k|m|n|w|l)$|^(k|p|b|f|m|h|v) j$/;
+  let start = 0;
+  for (let s = 0; s < n; s++) {
+    const k = nuclei[Math.min(s, nuclei.length - 1)];
+    if (s >= nuclei.length) { out.push({ on: [], v: ph[k], co: [] }); continue; }
+    let end = ph.length;
+    if (s < n - 1 && s + 1 < nuclei.length) {
+      const next = nuclei[s + 1], gap = next - k - 1;
+      let take = Math.min(1, gap);
+      if (gap >= 2 && ONSET2.test(ph[next - 2] + ' ' + ph[next - 1])) take = 2;
+      if (gap >= 3 && ph[next - 3] === 's' && take === 2) take = 3;
+      end = next - take;
+    }
+    out.push({ on: ph.slice(start, k), v: ph[k], co: ph.slice(k + 1, end).map(p => (isVowel(p) ? (p === 'u' || p === 'ʊ' ? 'w' : 'j') : p)) });
+    start = end;
+  }
+  if (out.length && out[0]) for (const o of out) if (o.v === 'ɜ') o.co.unshift('ɹ');
+  return out;
+}
+
+export const FRONT_ENDS = { fr: frWord, de: deWord, nl: nlWord, cs: csWord, en: enWord };

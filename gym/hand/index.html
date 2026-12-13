@@ -344,7 +344,7 @@
         <option value="12">an octave</option>
       </select>
     </div>
-    <div class="group"><span class="lbl">Sound</span><div class="seg" role="group" aria-label="Sound"><button data-snd="organ" aria-pressed="true">Organ</button><button data-snd="voice" aria-pressed="false" title="Sung by Chimera, a physical model of the human voice">Voice (Chimera)</button><button data-snd="off" aria-pressed="false">Silent</button></div></div>
+    <div class="group"><span class="lbl">Sound</span><div class="seg" role="group" aria-label="Sound"><button data-snd="organ" aria-pressed="true">Organ</button><button data-snd="voice" aria-pressed="false" title="A human voice, built from recordings of real singers">Voice</button><button data-snd="off" aria-pressed="false">Silent</button></div></div>
     <div class="group" title="Raise the palm into the top third of the picture for C♯, F♯, G♯; lower it into the bottom third for E♭, B♭, A♭. D never changes."><span class="lbl">Musica ficta</span><div class="seg" role="group" aria-label="Musica ficta by height"><button data-ficta="1" aria-pressed="true">By height</button><button data-ficta="0" aria-pressed="false">Off</button></div></div>
     <label class="group"><span class="lbl">Volume</span><input type="range" id="vol" min="0" max="100" value="70"></label>
     <div class="group handtools">
@@ -693,7 +693,7 @@ function zoneOf(P, H, was){
   return y < 1 / 3 - m ? 1 : y > 2 / 3 + m ? -1 : 0;
 }
 
-/* ---------- the voice: Chimera sings, one voice for each hand ----------
+/* ---------- the voice: Cantor sings, one voice for each hand ----------
    With a sentence chosen, each new note takes the next syllable; when the singer is followed and the voice is ahead
    of them it holds its syllable (a melisma); when the singer is ahead it finishes its word and jumps to theirs.
    Without a sentence every note is sung on one open vowel. */

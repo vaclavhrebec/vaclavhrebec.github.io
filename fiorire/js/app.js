@@ -227,11 +227,13 @@ function setPlaying(on) {
    a phrase begins gently and grows, rising lines grow and falling ones soften, semiminims go in slurred pairs,
    and a phrase ending on a long note lets it die away */
 function phrase(events, bflat) {
-  const flowing = ['voice', 'lute', 'sackbut'].includes(P.timbre);
+  const flowing = ['voice', 'chimera', 'lute', 'sackbut'].includes(P.timbre);
   const by = new Map();
   events.forEach(e => { if (!by.has(e.vi)) by.set(e.vi, []); by.get(e.vi).push(e); });
   by.forEach(list => {
     list.sort((a, b) => a.n.t - b.n.t);
+    const who = snd.singerFor(list.map(e => midiOf(e.n, bflat)), by.size < 2);
+    list.forEach(e => { e.singer = who; e.pan = by.size < 2 ? 0 : snd.PAN[who]; });
     let ph = [];
     const shape = () => {
       if (!ph.length) return;
@@ -263,7 +265,7 @@ function phrase(events, bflat) {
       if (joined) {
         e.joined = true;
         if (flowing) p.legato = true;
-        if (P.timbre === 'voice') { if (!e.own) { e.tied = true; p.last = false; } else { p.next = e; if (p.hyphen) p.inWord = true; } }
+        if (P.timbre === 'voice' || P.timbre === 'chimera') { if (!e.own) { e.tied = true; p.last = false; } else { p.next = e; if (p.hyphen) p.inWord = true; } }
       }
       ph.push(e);
     });
@@ -281,7 +283,7 @@ async function startPlayback(from = 0, until = Infinity, src = null) {
   phrase(events, bflat);
   events.sort((a, c) => a.n.t - c.n.t);
   /* the voice's syllables (or "a" where a voice has no text) load before it sings */
-  const ready = P.timbre === 'voice' ? snd.prepare().then(() => { events.forEach(e => { e.u = snd.units(e.sy || null); }); return snd.load(events.map(e => ({ u: e.u, midi: midiOf(e.n, bflat) }))); }) : snd.warm(P.timbre);
+  const timbre = P.timbre, ready = timbre === 'voice' || timbre === 'chimera' ? snd.prepare(timbre).then(() => { events.forEach(e => { e.u = snd.units(e.sy || null); }); return snd.load(events.map(e => ({ u: e.u, midi: midiOf(e.n, bflat), singer: e.singer })), timbre); }) : snd.warm(timbre);
   await Promise.race([ready, new Promise(r => setTimeout(r, 8000))]);
   b.disabled = false;
   const k = spm(), t0 = ctx.currentTime + .15, end = Math.min(until, Math.max(0, ...exps.map(ex => ex.length ? ex[ex.length - 1].t + ex[ex.length - 1].len : 0)));
@@ -294,10 +296,10 @@ async function startPlayback(from = 0, until = Infinity, src = null) {
       const shaped = P.timbre !== 'organ';
       const dur = Math.max(.08, (n.len + (e.dl || 0) - cut) * k - (e.legato ? 0 : .03));
       /* a syllable closes before the next one's consonants begin; inside a word the vowel runs on into them */
-      const lead = e.next && e.next.u ? Math.min(.25, snd.leadOf(e.next.u, midiOf(e.next.n, bflat))) : 0;
+      const lead = e.next && e.next.u ? Math.min(.25, snd.leadOf(e.next.u, midiOf(e.next.n, bflat), P.timbre)) : 0;
       playNote({ timbre: P.timbre, midi: midiOf(n, bflat), a4: P.a4, at, text: e.text || 'a', u: e.u, close: at + dur - (e.inWord ? lead * .3 : lead), inWord: !!e.inWord, value: n.len, dur,
         tied: !!e.tied && cut === 0, legato: !!e.legato, joined: !!e.joined && cut === 0, last: e.last !== false, key: vi,
-        swell: shaped && e.legato ? e.swell : null, fade: shaped ? e.fade : null, lift: !!e.pairA,
+        swell: shaped && e.legato ? e.swell : null, fade: shaped ? e.fade : null, lift: !!e.pairA, dyn: shaped ? e.dyn || 1 : 1, singer: e.singer, pan: e.pan,
         level: .2 / Math.sqrt(Math.max(1, exps.length)) * (shaped ? e.dyn || 1 : 1) });
     }
     while (P.click && bi * 2 < end && t0 + (bi * 2 - from) * k < horizon) { snd.click(t0 + (bi * 2 - from) * k, bi % 2 === 0); bi++; }

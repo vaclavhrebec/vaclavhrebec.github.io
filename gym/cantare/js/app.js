@@ -821,6 +821,16 @@ function buildSection(which, c) {
     prefs.inegal && prefs.inegal !== 'off' ? chipRow(tr('Degree'), [['gentle', tr('Gentle (3 : 2)')], ['dotted', tr('Dotted (3 : 1)')]].map(([k, n]) => chip(n, (prefs.inegalDeg || 'gentle') === k, () => { prefs.inegalDeg = k; savePrefs(); buildStudio(); }))) : '',
     el('p', { class: 'hint' }, tr('Semiminims are always sung in pairs, as under one slur. Inégalité makes the pairs that move by step unequal: Bourgeois (1550) sings the first longer, as if dotted; contre-inégalité sings it shorter.')));
 
+  if (which === 'sound' && prefs.timbre === 'voice') {
+    const again = o => { snd.setCantor(o); voiceReady(); buildStudio(); };
+    card(tr('Singers'),
+      chipRow(tr('Who sings'), [['auto', tr('By the range of each part')], ['soprano', tr('Soprano')], ['alto', tr('Alto')], ['tenor', tr('Tenor')], ['bass', tr('Bass')]].map(([k, n]) => chip(n, snd.CANTOR.singers === k, () => again({ singers: k })))),
+      chipRow(tr('Breathing'), [chip(tr('On'), snd.CANTOR.breath, () => again({ breath: true })), chip(tr('Off'), !snd.CANTOR.breath, () => again({ breath: false }))]),
+      slider(tr('Vibrato'), 0, 200, snd.CANTOR.vibrato, v => snd.setCantor({ vibrato: v }), 5, ' %'),
+      el('p', { class: 'hint' }, tr('A voice built from recordings of real singers, synthesised as it sings.')),
+      el('p', { class: 'hint' }, el('a', { href: '../voice/' }, tr('Try the voice with your own words'))));
+  }
+
   /* the organ registers speak with the pipe settings; Your own takes the drawbars (shown in the same Sound window) */
   if ((which === 'pipes' || which === 'sound') && (snd.REG[prefs.timbre] || prefs.timbre === 'custom')) {
     const pipe = card(tr('Pipes'));
@@ -1267,7 +1277,7 @@ function sounding() {
        music): it is sung on that syllable's vowel and tied to the note before, with no new accent */
     const texted = !!v.lyrics && v.notes.some(n => n.text);
     /* voice, lute and sackbut sing the whole line legato: every note flows into the next unless a rest comes between */
-    const flowing = ['voice', 'lute', 'sackbut'].includes(prefs.timbre);
+    const flowing = ['voice', 'chimera', 'lute', 'sackbut'].includes(prefs.timbre);
     /* the voice sings each syllable in Latin, with its consonants: the onset before the first note, the coda at the end of the last */
     const syls = texted ? syllablesOf(v.notes) : new Map();
     let syl = '', prev = null, u = null, hy = false, phrase = [];
@@ -1304,7 +1314,7 @@ function sounding() {
       if ((e.tied || flowing) && prev) prev.legato = true;
       if (e.tied && prev) prev.last = false;
       /* a voice without words sings its whole phrase on one breath: every note joined to the one before continues it */
-      if (!texted && prefs.timbre === 'voice' && prev && Math.abs(prev.n.t + prev.n.len + (prev.extra || 0) - n.t) < 1e-6) { e.tied = true; prev.last = false; prev.legato = true; }
+      if (!texted && isSung() && prev && Math.abs(prev.n.t + prev.n.len + (prev.extra || 0) - n.t) < 1e-6) { e.tied = true; prev.last = false; prev.legato = true; }
       if (prev && !e.tied && Math.abs(prev.n.t + prev.n.len - n.t) < 1e-6) { prev.next = e; if (inWord) prev.inWord = true; }
       out.push(e); prev = e; phrase.push(e);
     });
@@ -1348,16 +1358,43 @@ function sounding() {
   /* the dynamics kept within a singer's range, then each note swells towards the next of its phrase */
   out.forEach(e => { e.dyn = Math.max(.5, Math.min(1.7, e.dyn || 1)); });
   out.forEach(e => { const ph = e.ph, i = ph ? ph.indexOf(e) : -1; if (i >= 0 && i + 1 < ph.length) e.swell = ph[i + 1].dyn / e.dyn; delete e.ph; });
+  /* who sings each part, by its range, and where each stands */
+  const sung = new Map();
+  out.forEach(e => { if (!sung.has(e.vi)) sung.set(e.vi, []); sung.get(e.vi).push(e); });
+  const alone = S.piece.voices.length < 2;
+  sung.forEach(list => {
+    const who = snd.singerFor(list.map(e => midiOf(e.n, S.piece.bflat, S.shift)), alone);
+    list.forEach(e => { e.singer = who; e.pan = alone ? 0 : snd.PAN[who]; });
+    breathe(list, spm());
+  });
   return out.sort((a, b) => a.n.t - b.n.t);
 }
+/* breath: the voice takes it at rests by itself; in a long unbroken line it takes one where a word ends, sooner after a
+   comma or a full stop, and at the latest between two notes, as a singer must */
+function breathe(list, secs) {
+  let since = 0, prev = null, sinceWord = null;
+  for (const e of list) {
+    if (!prev || e.n.t - (prev.n.t + prev.n.len + (prev.extra || 0)) > 1e-6) since = 0;
+    else {
+      const wordEnd = !e.tied && !prev.inWord && prev.last !== false;
+      const stop = wordEnd && /[,.;:!?]\s*$/.test(prev.syl || '');
+      const long = (prev.n.len + (prev.extra || 0)) * secs >= .55;
+      if ((stop && since > 4) || (wordEnd && long && since > 6) || (wordEnd && since > 9) || (since > 12 && long)) { e.breath = true; since = 0; }
+    }
+    since += (e.n.len + (e.extra || 0)) * secs;
+    prev = e;
+  }
+}
+const isSung = () => prefs.timbre === 'voice' || prefs.timbre === 'chimera';
 
 /* the voice's syllables for this piece, fetched before it sings (the files of a piece are small and stay cached) */
 function voiceReady() {
   /* recorded and modelled instruments: their notes (a few MB at most, kept for offline use) load before they play */
-  if (prefs.timbre !== 'voice') return Promise.race([snd.warm(prefs.timbre), new Promise(r => setTimeout(r, 8000))]);
+  if (!isSung()) return Promise.race([snd.warm(prefs.timbre), new Promise(r => setTimeout(r, 8000))]);
   if (!S.piece) return Promise.resolve();
   const p = S.piece;
-  return Promise.race([snd.prepare().then(() => snd.load(sounding().map(e => ({ u: e.u, midi: midiOf(e.n, p.bflat, S.shift) })))), new Promise(r => setTimeout(r, 6000))]);
+  const timbre = prefs.timbre;
+  return Promise.race([snd.prepare(timbre).then(() => snd.load(sounding().map(e => ({ u: e.u, midi: midiOf(e.n, p.bflat, S.shift), singer: e.singer })), timbre)), new Promise(r => setTimeout(r, 9000))]);
 }
 
 function startPlayback() {
@@ -1382,11 +1419,11 @@ function startPlayback() {
       const midi = midiOf(n, p.bflat, S.shift), dur = Math.max(.08, (n.len + (ev0.dl || 0) + (events[ei - 1].extra || 0) - cut) * k - (legato ? 0 : .03));
       /* the coda closes before the next syllable's onset consonants begin */
       /* inside a word the vowel runs on into the next syllable's consonants (legato); between words it gives way to them */
-      const ev = events[ei - 1], nx = ev.next, lead = nx ? Math.min(.25, snd.leadOf(nx.u, midiOf(nx.n, p.bflat, S.shift))) : 0;
+      const ev = events[ei - 1], nx = ev.next, lead = nx ? Math.min(.25, snd.leadOf(nx.u, midiOf(nx.n, p.bflat, S.shift), prefs.timbre)) : 0;
       const close = at + dur - (ev.inWord ? lead * .3 : lead);
       const shaped = prefs.timbre !== 'organ' && prefs.musical !== false;
       playNote({ timbre: prefs.timbre, midi, a4: prefs.a4, at, text: syl, tied: tie, legato: !!legato, value: n.len + (ev.extra || 0), joined: !!joined && cut === 0, dur, u: ev.u, last: ev.last, close, inWord: !!ev.inWord,
-        swell: shaped && legato ? ev.swell : null, fade: shaped ? ev.fade : null, lift: !!ev.pairA, key: vi, level: .2 / Math.sqrt(Math.max(1, p.voices.length)) * (shaped ? ev.dyn || 1 : 1) });
+        swell: shaped && legato ? ev.swell : null, fade: shaped ? ev.fade : null, lift: !!ev.pairA, key: vi, dyn: shaped ? ev.dyn || 1 : 1, breath: !!ev.breath, singer: ev.singer, pan: ev.pan, level: .2 / Math.sqrt(Math.max(1, p.voices.length)) * (shaped ? ev.dyn || 1 : 1) });
     }
     while (prefs.click && bi < beats.length && t0 + (beats[bi][0] - from) * k < horizon) { snd.click(t0 + (beats[bi][0] - from) * k, beats[bi][1]); bi++; }
   };
@@ -1410,9 +1447,9 @@ function opRelease() {
 }
 function opSound(e, fwd) {
   const midi = midiOf(e.n, S.piece.bflat, S.shift);
-  if (prefs.timbre === 'voice') {
+  if (isSung()) {
     const fresh = !OP.h || !OP.h.alive;
-    if (fresh) OP.h = snd.hold({ a4: prefs.a4, level: .2 });
+    if (fresh) OP.h = snd.hold({ a4: prefs.a4, level: .2, timbre: prefs.timbre, singer: e.singer });
     let ok = false;
     if (OP.h) ok = fresh ? OP.h.sing(e.u, midi) : (e.tied && fwd ? OP.h.glide(midi) : OP.h.say(e.u, midi));
     if (ok) return;
@@ -2839,7 +2876,7 @@ new ResizeObserver(() => {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 
-if (prefs.timbre === 'voice') snd.prepare(); else if (snd.TIMBRES[prefs.timbre]) snd.warm(prefs.timbre);
+if (isSung()) snd.prepare(prefs.timbre); else if (snd.TIMBRES[prefs.timbre]) snd.warm(prefs.timbre);
 /* the sound, chosen in the bar at the bottom (the same choice as Timbre in the Studio); Voice is sung by Chimera */
 function buildSoundSel() {
   const sel = $('#soundSel'); if (!sel) return; sel.textContent = '';

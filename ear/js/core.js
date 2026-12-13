@@ -120,6 +120,7 @@ window.E = (function () {
   ['touchend', 'click', 'keydown'].forEach(ev => window.addEventListener(ev, revive, true));
   A.stop = function () {
     const ctx = A.ctx; if (!ctx) return;
+    if (VOICE.mod) VOICE.mod.silence();
     const t = ctx.currentTime;
     A.live.forEach(n => { try { n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value, t); n.g.gain.linearRampToValueAtTime(0, t + .03); n.o.forEach(o => o.stop(t + .05)); } catch (e) {} });
     A.live.clear();
@@ -138,7 +139,30 @@ window.E = (function () {
     }
     return (A.waves[name] = ctx.createPeriodicWave(re, im));
   }
-  E.timbres = ['piano', 'organ', 'reed', 'sine'];
+  E.timbres = ['piano', 'organ', 'reed', 'sine', 'voice'];
+  /* the human voice: Cantor, the singer of Cantare, sings each note on an open vowel. Until its data are in (or where a
+     browser cannot run it) the piano sounds instead. */
+  const VOICE = A.voice = { mod: null, started: false, n: 0 };
+  A.loadVoice = function () {
+    if (VOICE.started) return VOICE.promise;
+    VOICE.started = true;
+    VOICE.promise = import(new URL('../gym/cantare/js/cantor.js', document.baseURI).href).then(async m => {
+      A.get();
+      if (!(await m.attach(A.ctx, [A.out]))) return;
+      VOICE.mod = m;
+      await m.load(m.SINGERS);
+    }).catch(() => { VOICE.started = false; });
+    return VOICE.promise;
+  };
+  function voiceTone(f, t0, d, o) {
+    const m = VOICE.mod; if (!m) return false;
+    const a4 = E.settings.a4 || 440, midi = 69 + 12 * Math.log2(f / a4);
+    let who = midi >= 67 ? 'soprano' : midi >= 60 ? 'alto' : midi >= 50 ? 'tenor' : 'bass';
+    if (!m.ready(who)) return false;
+    m.note({ key: 'ear' + (++VOICE.n), voice: who, pan: 0, at: t0, end: t0 + Math.max(.25, d), midi, a4, level: (o.vol || .32) * 1.1, dyn: 1,
+      syl: { on: [], v: 'a', co: [] }, tied: false, last: true });
+    return true;
+  }
   E.mtof = m => (E.settings.a4 || 440) * Math.pow(2, (m - 69) / 12);   // a′ is a setting (default 440 Hz)
   /* one tone. f in Hz, t0 = absolute ctx time, d = seconds */
   /* Piano: recordings of a Yamaha C5 (Salamander Grand Piano V3, Alexander Holm, CC BY 3.0), one note every minor third.
@@ -183,7 +207,8 @@ window.E = (function () {
   A.tone = function (f, t0, d, o) {
     o = o || {};
     const ctx = A.get(), tim = o.timbre || E.settings.timbre || 'piano';
-    if (tim === 'piano') { if (!PIANO.started) A.loadPiano(); if (PIANO.ready && pianoTone(ctx, f, t0, d, o)) return; }
+    if (tim === 'voice') { if (!VOICE.started) A.loadVoice(); if (voiceTone(f, t0, d, o)) return; }
+    if (tim === 'piano' || tim === 'voice') { if (!PIANO.started) A.loadPiano(); if (PIANO.ready && pianoTone(ctx, f, t0, d, o)) return; }
     const g = ctx.createGain(), osc = ctx.createOscillator();
     if (tim === 'sine') osc.type = 'sine'; else osc.setPeriodicWave(wave(ctx, tim));
     osc.frequency.value = f;
@@ -242,7 +267,7 @@ window.E = (function () {
 
   /* global listening settings */
   E.settings = Object.assign({ timbre: 'piano', a4: 440 }, E.load('settings', {}));
-  setTimeout(() => { if (E.settings.timbre === 'piano' && E.audio && E.audio.loadPiano) E.audio.loadPiano(); }, 0);
+  setTimeout(() => { if (E.settings.timbre === 'piano' && E.audio && E.audio.loadPiano) E.audio.loadPiano(); if (E.settings.timbre === 'voice' && E.audio && E.audio.loadVoice) E.audio.loadVoice(); }, 0);
   E.saveSettings = () => E.save('settings', E.settings);
 
   /* ---------- pitch spelling & names ---------- */
@@ -438,8 +463,8 @@ window.E = (function () {
     return out;
   };
   E.timbreField = () => E.selectField(E.t('Sound'), E.settings.timbre,
-    [{ v: 'piano', l: E.t('Piano-like') }, { v: 'organ', l: E.t('Organ (principal)') }, { v: 'reed', l: E.t('Reed') }, { v: 'sine', l: E.t('Sine tone') }],
-    v => { E.settings.timbre = v; E.saveSettings(); if (v === 'piano') E.audio.loadPiano(); });
+    [{ v: 'piano', l: E.t('Piano-like') }, { v: 'organ', l: E.t('Organ (principal)') }, { v: 'reed', l: E.t('Reed') }, { v: 'sine', l: E.t('Sine tone') }, { v: 'voice', l: E.t('Human voice') }],
+    v => { E.settings.timbre = v; E.saveSettings(); if (v === 'piano') E.audio.loadPiano(); if (v === 'voice') E.audio.loadVoice(); });
 
   /* ---------- rooms & router ---------- */
   E.rooms = [];
