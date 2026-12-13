@@ -157,7 +157,7 @@ async function loadLibrary() {
   (poly.subs ||= []).push(
     { group: 'Canons', note: 'Every piece here that contains a canon, sorted by the interval of the answer. Each entry says which voice follows which: use Hide on the following voice and improvise it yourself.', lazy: 'canons.json', count: 216 },
     { group: 'Ars antiqua and Ars nova', note: 'Motets of the thirteenth and fourteenth centuries: the Montpellier Codex, the Roman de Fauvel, and the isorhythmic motets of Philippe de Vitry and his contemporaries, at the original pitch.', lazy: 'c/Med.json', count: 63 },
-    { group: 'Masses, motets, madrigals and songs, 1320–1650', note: 'By Landini, Josquin, Ockeghem, La Rue, Du Fay, Gombert, Willaert, Morales, Lassus, Palestrina (101 masses), Victoria, Guerrero, Janequin, Marenzio, Gomółka, Praetorius, Pękiel, the settings of Tasso and many more, in all their voices, sorted by composer.', lazy: 'index.json', count: 5280 });
+    { group: 'Masses, motets, madrigals and songs, 1320–1650', note: 'By Landini, Josquin, Ockeghem, La Rue, Du Fay, Gombert, Willaert, Morales, Lassus, Palestrina (101 masses), Victoria, Guerrero, Janequin, Marenzio, Gomółka, Praetorius, Pękiel, the settings of Tasso and many more, in all their voices, sorted by composer.', lazy: 'index.json', count: 5230 });
   S.library = lib;
   (function walk(list, trail) { list.forEach(g => { const t = [...trail, g.group]; (g.items || []).forEach(it => { it.id ??= ++uid; S.flat.push({ item: it, trail: t }); }); if (g.subs) walk(g.subs, t); }); })(lib.filter(g => !g.lazy), []);
   S.local = S.flat.slice(); /* what the search holds from the start; the rest it reads from data/search-all.json */

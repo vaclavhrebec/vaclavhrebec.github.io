@@ -2,7 +2,7 @@
   - Palestrina, 101 masses section by section (music21 corpus; Humdrum edition by John Miller, 2000), the six masses
     already in the library (from CRIM and the Polish archives) left out
   - Tasso in Music Project (Emiliano Ricciardi, Craig Stuart Sapp; Humdrum): the complete settings for voices only
-    (those whose voices all survive and that have no basso continuo)
+    (those whose voices all survive; settings with basso continuo are left out)
   - Orlande and Rudolph de Lassus, Geistliche Psalmen mit dreyen Stimmen (1588), edited by Wolfgang Drescher (Humdrum)
   - Trecento: Italian and related polyphony of the fourteenth century from the music21 corpus (MusicXML, after PMFC)
   - The 1520s Project: the anonymous pieces (left out by build_extra.py)
@@ -105,6 +105,14 @@ def reclef(poly):
 def voices_bit(poly):
     names = [v.get('nm') for v in poly]
     return f'{len(poly)} voices' + (f" ({', '.join(names)})" if all(names) else '') + ', each on its own staff.'
+
+
+CONT = re.compile(r'contin|b\.\s*c\.|organo|organ\b', re.I)
+
+
+def has_continuo(poly, *texts):
+    """a voice named as a continuo, or a print 'con il basso continuo': pieces with continuo stay out of the library"""
+    return any(CONT.search(v.get('nm') or '') for v in poly) or any(re.search(r'continuo', t or '', re.I) for t in texts)
 
 
 def music_key(poly):
@@ -226,13 +234,11 @@ if 'tasso' in SOURCES:
             meta, item = kbuild(f)
         except Exception as e:
             fails.append((f, repr(e)[:100])); continue
-        BC = re.compile(r'contin|b\.\s*c\.', re.I)
-        bc = any(BC.search(v.get('nm') or '') for v in item['poly'])
-        if bc:
-            item['poly'] = [v for v in item['poly'] if not BC.search(v.get('nm') or '')]
-            for v in item['poly']: v.pop('ms', None)
-        elif any(BC.search(x) for x in insts):
-            fails.append((f, 'continuo not found')); continue
+        if any(re.search(r'contin|b\.\s*c\.', x, re.I) for x in insts) or any(re.search(r'contin|b\.\s*c\.', v.get('nm') or '', re.I) for v in item['poly']):
+            fails.append((f, 'with continuo: left out')); continue
+        if has_continuo(item['poly'], h.get('PTL'), h.get('OPR')):
+            fails.append((f, 'with continuo: left out')); continue
+        bc = False
         poly = reclef(item['poly'])
         if not sound(poly): fails.append((f, 'a voice is lost or uneven')); continue
         cat = os.path.basename(f).split('-')[0]
@@ -433,6 +439,7 @@ if 'pol' in SOURCES:
             fails.append((f, repr(e)[:100])); continue
         poly = reclef(item['poly'])
         if not sound(poly): fails.append((f, 'incomplete')); continue
+        if has_continuo(poly, h.get('OPR'), h.get('PTL')): fails.append((f, 'with continuo: left out')); continue
         otl = u(h.get('OTL')) or 'Untitled'
         opr = u(h.get('OPR'))
         short = C[code][1]

@@ -196,6 +196,8 @@ for f in sorted(glob.glob(f'{SRC_POL}/*/kern/*.krn')):
         fails.append((f, repr(e)[:120])); continue
     if len(item['poly']) < 2 or not sound(item['poly']):
         fails.append((f, 'incomplete')); continue
+    if any(re.search(r'contin|b\.\s*c\.', v.get('nm') or '', re.I) for v in item['poly']):
+        fails.append((f, 'with continuo: left out')); continue
     item['poly'] = reclef(item['poly'])
     base = os.path.basename(f).split('_')[0]
     pid = 'PL_' + re.sub(r'\W+', '_', base).strip('_')
