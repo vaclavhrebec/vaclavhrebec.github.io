@@ -438,6 +438,13 @@ function drawStaff(piece, vi, cols, xs, opts) {
     notesHere.push({ n, x, k, i });
     body += pre + `<g class="note" data-v="${vi}" data-i="${n.src ?? i}" data-t="${n.t}" data-len="${n.len}">${g}<rect x="${f(x - .8)}" y="${f(Math.min(y, 0) - 1)}" width="1.6" height="${f(Math.abs(Math.max(y, lines - 1) - Math.min(y, 0)) + 2)}" class="hit"/></g>`;
   });
+  /* the interval of each note of an added voice to the cantus firmus, in one row above the staff */
+  const figs = notesHere.filter(e => e.n.fig);
+  if (figs.length) {
+    const fy = Math.min(top, -.6) - .3;
+    body += figs.map(({ n, x }) => `<text x="${f(x)}" y="${f(fy)}" class="fig${n.figD ? ' dis' : ''}${n.figX ? ' cross' : ''}" text-anchor="middle">${esc(n.fig)}</text>`).join('');
+    top = fy - 1.05;
+  }
   /* division lines: a short stroke across the top line, the half bar, the whole bar and the double bar */
   if (style === 'chant') notesHere.forEach(({ n, x, k, i }) => {
     if (!n.bar || (xs.final && i === voice.notes.length - 1)) return;

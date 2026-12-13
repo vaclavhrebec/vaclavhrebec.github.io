@@ -610,3 +610,19 @@ header.bar .pal-m { top: 50%; right: calc(100% + 6px); transform: translateY(-50
 .si-how summary { cursor: pointer; }
 .si-how ul { margin: 6px 0 0; padding-left: 20px; }
 .si-how li { margin: 4px 0; }
+/* the lower toolbar always fits the width of the screen: what does not fit goes onto the next row, nothing scrolls sideways */
+.dock, .dock .optbar { flex-wrap: wrap; overflow: visible !important; }
+.dock .optbar { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 900px) { .dock .optbar { flex: 1 1 100%; } }
+/* the intervals of each added voice to the cantus firmus, in a row above its staff */
+.system .fig { font: 600 1.05px var(--serif); fill: var(--accent); }
+.system .fig.dis { fill: var(--soft); font-weight: 400; }
+.system .fig.cross { font-style: italic; }
+.nm .more { font-size: 13px; line-height: 1.45; margin: 2px 0 4px; }
+.nm .more summary { cursor: pointer; color: var(--accent); }
+.nm .more p { margin: 6px 0 0; }
+/* the narrowing of the library search: one compact row */
+.vfilter { flex-wrap: nowrap; gap: 6px; padding: 6px 12px; }
+.vfilter .nm-in { flex: 1 1 0; min-width: 0; height: 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--ink); font: 13px var(--sans); padding: 0 6px; }
+.vfilter .chip { flex: none; }
+.nm .hint.warn { color: var(--accent); }

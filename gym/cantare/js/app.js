@@ -181,24 +181,30 @@ async function fillLazy(g, trail) {
   renderTree($('#search').value);
 }
 
-/* a random piece: every piece of the whole library equally likely, whatever its category –
-   the pieces carried here, the whole Josquin collection and every chant from GregoBase */
+/* a random piece, drawn from the whole library (the pieces carried here, the whole Josquin collection and every chant
+   from GregoBase), but not evenly: there are thousands of chants, so a piece of polyphony is six times as likely as it
+   would be by pure chance and a basse danse tenor seventy times; the cantus mensurabilis songs and the chants stay as
+   chance has them */
+const PICK_WEIGHT = { 'Polyphonic models': 6, 'Basse danse tenors': 70 };
 async function randomPick() {
   const here = S.flat;
   let jrp = [], chant = [];
   try { jrp = jrpTitles || (jrpTitles = await jrpGet('search.json')); } catch (e) { /* offline */ }
   try { chant = chantTitles || (chantTitles = await jrpGet('chant/search.json')); } catch (e) { /* offline */ }
-  let k = Math.floor(Math.random() * (here.length + jrp.length + chant.length));
-  if (k < here.length) return here[k];
-  k -= here.length;
+  const w = g => PICK_WEIGHT[g] || 1;
+  const hereW = here.map(x => w(x.trail[0])), sumHere = hereW.reduce((a, b) => a + b, 0);
+  const total = sumHere + jrp.length * w('Polyphonic models') + chant.length;
+  let r = Math.random() * total;
+  if (r < sumHere) { for (let k = 0; k < here.length; k++) { r -= hereW[k]; if (r < 0) return here[k]; } return here[here.length - 1]; }
+  r -= sumHere;
   try {
-    if (k < jrp.length) {
-      const [id, , c] = jrp[k];
+    if (r < jrp.length * w('Polyphonic models')) {
+      const [id, , c] = jrp[Math.min(jrp.length - 1, Math.floor(r / w('Polyphonic models')))];
       const it = await jrpGet('p/' + id + '.json'); it.id ??= ++uid;
       return { item: it, trail: ['Polyphonic models', c] };
     }
-    k -= jrp.length;
-    const [u, i] = chant[k];
+    r -= jrp.length * w('Polyphonic models');
+    const [u, i] = chant[Math.min(chant.length - 1, Math.floor(r))];
     const data = await jrpGet('chant/' + u + '.json'), it = data.items[i]; it.id ??= ++uid;
     return { item: it, trail: u.startsWith('gb/') ? ['Cantus planus', 'Complete GregoBase collection', GB_KINDS[u.slice(3, 5)] || 'Other chants'] : ['Cantus planus', CHANT_KINDS[u]] };
   } catch (e) { return here[Math.floor(Math.random() * here.length)]; }
@@ -214,7 +220,7 @@ function renderTree(filter = '') {
   const q = plain(filter.trim());
   const tree = $('#tree');
   tree.textContent = '';
-  if (q || vFilter) { renderHits(q); return; }
+  if (q || vFilter || kFilter) { renderHits(q); return; }
   const make = (g, trail, first) => {
     const key = [...trail, g.group].join('/');
     const items = g.items || [];
@@ -240,23 +246,38 @@ async function openEntry(it, trail) {
 /* ---------- searching: by words (title, composer, genre; accents do not matter) and by the number of voices,
    through the whole library: what is carried here, your own melodies, the Josquin collection and the GregoBase chants */
 const plain = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-let vFilter = 0, hitLimit = 100, allIndex = null, indexFailed = false;
+let vFilter = 0, kFilter = '', hitLimit = 100, allIndex = null, indexFailed = false;
+/* the kinds of piece the search can be narrowed to: by where a piece stands in the library, or by its title */
+const KINDS = [
+  ['', 'All kinds'],
+  ['chant', 'Cantus planus', t => t[0] === 'Cantus planus'],
+  ['fractus', 'Cantus fractus', t => t[0] === 'Cantus fractus'],
+  ['mens', 'Cantus mensurabilis', t => t[0] === 'Cantus mensurabilis'],
+  ['bd', 'Basse danse tenors', t => t[0] === 'Basse danse tenors'],
+  ['poly', 'Polyphonic models', t => t[0] === 'Polyphonic models'],
+  ['mass', 'Masses', (t, n) => t.some(x => /mass|missa|kyriale/i.test(x)) || /^(missa|kyrie|gloria|credo|sanctus|agnus|benedictus|osanna)\b/i.test(n)],
+  ['motet', 'Motets', t => t.some(x => /motet/i.test(x))],
+  ['song', 'Songs', t => t.some(x => /song|chanson|secular/i.test(x))],
+  ['hymn', 'Hymns', (t, n) => t.some(x => /hymn/i.test(x))],
+  ['ant', 'Antiphons', t => t.some(x => /antiphon/i.test(x))],
+  ['mine', 'Your melodies', t => t[0] === 'Your melodies']];
+const kMatch = (trail, title) => { if (!kFilter) return true; const k = KINDS.find(x => x[0] === kFilter); return !k || k[2](trail, title || ''); };
 const voicesOf = it => it.poly ? it.poly.length : 1 + (it.st && it.v ? it.st.length : 0);
 const vMatch = n => !vFilter || (vFilter === 7 ? n >= 7 : n === vFilter);
 const trailText = trail => trail.join(' ') + ' ' + trail.map(x => tr(x)).join(' ');
 function renderHits(q) {
   const tree = $('#tree'), words = q.split(/\s+/).filter(Boolean);
   if (!allIndex && !indexFailed) jrpGet('data/search-all.json').then(d => { allIndex = d; renderTree($('#search').value); }).catch(() => { indexFailed = true; renderTree($('#search').value); });
-  const hit = (n, h) => vMatch(n) && (!words.length || (h = plain(h), words.every(w => h.includes(w))));
+  const hit = (n, h, trail, title) => vMatch(n) && kMatch(trail, title) && (!words.length || (h = plain(h), words.every(w => h.includes(w))));
   const hits = [];
-  mine.forEach(it => { if (hit(voicesOf(it), it.title + ' ' + tr('Your melodies'))) hits.push({ title: it.title, n: voicesOf(it), trail: [tr('Your melodies')], open: () => openEntry(it, [tr('Your melodies')]) }); });
-  (S.local || []).forEach(({ item: it, trail }) => { if (hit(voicesOf(it), it.title + ' ' + trailText(trail) + ' ' + (it.desc || ''))) hits.push({ title: it.title, n: voicesOf(it), trail, open: () => openEntry(it, trail) }); });
+  mine.forEach(it => { if (hit(voicesOf(it), it.title + ' ' + tr('Your melodies'), ['Your melodies'], it.title)) hits.push({ title: it.title, n: voicesOf(it), trail: [tr('Your melodies')], open: () => openEntry(it, [tr('Your melodies')]) }); });
+  (S.local || []).forEach(({ item: it, trail }) => { if (hit(voicesOf(it), it.title + ' ' + trailText(trail) + ' ' + (it.desc || ''), trail, it.title)) hits.push({ title: it.title, n: voicesOf(it), trail, open: () => openEntry(it, trail) }); });
   if (allIndex) {
     const texts = allIndex.texts || (allIndex.texts = {});
     const trails = (texts[getLang()] ||= allIndex.groups.map(trailText));
     allIndex.items.forEach(row => {
       const [title, n, g, ref, k] = row;
-      if (hit(n, title + ' ' + trails[g])) hits.push({ title, n, trail: allIndex.groups[g], open: () => openIndexed(ref, k, allIndex.groups[g]) });
+      if (hit(n, title + ' ' + trails[g], allIndex.groups[g], title)) hits.push({ title, n, trail: allIndex.groups[g], open: () => openIndexed(ref, k, allIndex.groups[g]) });
     });
   }
   tree.append(el('p', { class: 'more hitcount' }, !allIndex && !indexFailed ? tr('Loading…') : hits.length + ' ' + tr('found')));
@@ -276,10 +297,30 @@ async function openIndexed(ref, k, trail) {
     openItem(it, trail); if (innerWidth < 1100) closeDrawer('library');
   } catch (e) { toast(tr('Could not load that piece (offline?).')); }
 }
+/* the narrowing of the search, in one compact row: how many voices, what kind of piece; the composers are offered
+   as you type (a list under the search field) */
 function buildVoiceFilter() {
   const box = $('#vfilter');
-  box.replaceChildren(el('span', {}, tr('Voices')), ...[0, 1, 2, 3, 4, 5, 6, 7].map(n => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(vFilter === n),
-    onclick: () => { vFilter = vFilter === n ? 0 : n; hitLimit = 100; buildVoiceFilter(); renderTree($('#search').value); $('#tree').scrollTop = 0; } }, n === 0 ? tr('All') : n === 7 ? '7+' : String(n))));
+  const go = () => { hitLimit = 100; renderTree($('#search').value); $('#tree').scrollTop = 0; };
+  box.replaceChildren(
+    el('select', { class: 'nm-in', 'aria-label': tr('Voices'), onchange: e => { vFilter = +e.target.value; go(); } },
+      ...[0, 1, 2, 3, 4, 5, 6, 7].map(n => el('option', { value: n, selected: vFilter === n }, n === 0 ? tr('All voices') : n === 7 ? '7+ ' + tr('voices') : n + ' ' + tr(n === 1 ? 'voice' : 'voices')))),
+    el('select', { class: 'nm-in', 'aria-label': tr('Kind'), onchange: e => { kFilter = e.target.value; go(); } },
+      ...KINDS.map(([k, label]) => el('option', { value: k, selected: kFilter === k }, tr(label)))),
+    vFilter || kFilter ? el('button', { type: 'button', class: 'chip', title: tr('Reset'), onclick: () => { vFilter = 0; kFilter = ''; buildVoiceFilter(); go(); } }, '×') : '');
+  composerList();
+}
+let composersDone = false;
+async function composerList() {
+  if (composersDone) return;
+  composersDone = true;
+  let jrp = [];
+  try { jrp = jrpTitles || (jrpTitles = await jrpGet('search.json')); } catch (e) { composersDone = false; return; }
+  const names = [...new Set(jrp.map(r => r[2]).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  let dl = $('#composers');
+  if (!dl) { dl = el('datalist', { id: 'composers' }); document.body.append(dl); }
+  dl.replaceChildren(...names.map(n => el('option', { value: n })));
+  $('#search').setAttribute('list', 'composers');
 }
 
 /* ------------------------------------------------------------------ opening a piece */
