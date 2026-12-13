@@ -91,6 +91,7 @@ function freeVoice(X, C, fixed, { lo, hi, role, rnd, allowed }) {
     c += Math.abs(p.s - (lo + hi) / 2) * .08;
     return c;
   };
+  const two = fixed.length === 1; /* two voices only: a perfect consonance may never be reached in similar motion */
   const move = (a, b, k) => {
     const ds = b.s - a.s, d = Math.abs(ds), st = Math.abs(m(b) - m(a));
     let c = d === 0 ? (st ? 20 : 1.1) : d === 1 ? 0 : d === 2 ? .5 : d === 3 ? (role === 'low' ? .8 : 1.5) : d === 4 ? (role === 'low' ? .9 : 2) : d === 5 ? (ds > 0 && st === 8 ? 4 : 40) : d === 7 ? 3.5 : 200;
@@ -100,7 +101,8 @@ function freeVoice(X, C, fixed, { lo, hi, role, rnd, allowed }) {
       const i0 = mod(Math.abs(m(a) - m(o0)), 12), i1 = mod(Math.abs(m(b) - m(o1)), 12);
       const perf = i1 === 0 || i1 === 7;
       if (perf && i0 === i1 && ds && od) c += 500;                          /* no consecutive perfect consonances */
-      else if (perf && ds * od > 0) c += d > 1 ? 7 : 3.5;                   /* nor a perfect one reached in similar motion */
+      else if (perf && ds * od > 0) c += two ? 500 : d > 1 ? 7 : 3.5;        /* nor a perfect one reached in similar motion
+                                                                               (in two voices never: hidden fifths and octaves) */
       else if (ds * od < 0) c -= .35;                                       /* contrary motion is the nobler */
       else if (ds && ds === od) c += .25;                                   /* too long in parallel palls */
     });
@@ -295,6 +297,55 @@ function target(cfg) {
     fauxbourdon: 31, faburden: 28, t35: 26, t10: 22, falso: 31, free: 26 }[cfg.t] || 28;
 }
 
+/* Two voices: no fifth, octave or unison reached in similar motion (hidden fifths and octaves, verdeckte Quinten
+   und Oktaven), nor two perfect consonances of one kind in a row. This holds in two-voice counterpoint in every
+   century. A voice made by rule (parallel thirds or sixths closing on a perfect consonance) can fall into one at
+   a phrase's end or beginning: the note is then moved to the perfect consonance reached in contrary or oblique
+   motion, or, where none can be, to a consonance reached that way. */
+const perfOf = (X, p, o) => { const i = mod(Math.abs(X.midi(p) - X.midi(o)), 12); return i === 0 || i === 7 ? i : -1; };
+/* a perfect consonance reached in similar motion, or the same one twice in a row (by sounding pitch: B to B flat is a move too) */
+function wrongMove(X, a, b, o0, o1) {
+  const ds = X.midi(b) - X.midi(a), od = X.midi(o1) - X.midi(o0), i1 = perfOf(X, b, o1);
+  if (i1 < 0 || !ds || !od) return false;
+  return ds * od > 0 || perfOf(X, a, o0) === i1;
+}
+/* a leap no singer of the time would take: a chromatic semitone, a tritone, a seventh, beyond the octave, a sixth but the minor one upwards */
+function badLeap(X, a, b) {
+  const d = Math.abs(b.s - a.s), st = Math.abs(X.midi(b) - X.midi(a));
+  return (d === 0 && st > 0) || st === 6 || d === 6 || d > 7 || (d === 5 && !(b.s > a.s && st === 8));
+}
+function noHidden(v, cf, X, C) {
+  const n = cf.length;
+  const side = Math.sign(v.p.reduce((t, p, k) => t + p.s - cf[k].s, 0)) || 1;
+  const wrong = (a, b, o0, o1) => wrongMove(X, a, b, o0, o1), leap = (a, b) => badLeap(X, a, b);
+  let fine = true;
+  for (let k = 1; k < n && fine; k++) if (wrong(v.p[k - 1], v.p[k], cf[k - 1], cf[k])) fine = false;
+  if (fine) return;
+  /* the notes as made cost nothing; another perfect consonance costs a little, an imperfect one more
+     (most at the ends of a phrase, which want a perfect one); then the cheapest path without a hidden or parallel perfect */
+  const cands = cf.map((o, k) => {
+    const edge = C[k].start || C[k].end, list = [[v.p[k], 0]];
+    [0, 4, 7, 11].forEach((d, i) => list.push([X.perfect(o, side * d), (edge ? 2 : 6) + i * .3]));
+    [2, 5, 9].forEach((d, i) => list.push([X.plain(o.s + side * d), (edge ? 25 : 5) + i * .3]));
+    return list.filter(([q]) => { const iv = X.interval(q, o); return iv === 'p' || iv === 'i'; });
+  });
+  let cost = cands[0].map(([, c]) => c);
+  const back = [];
+  for (let k = 1; k < n; k++) {
+    const from = [];
+    cost = cands[k].map(([q, c], j) => {
+      let best = Infinity;
+      cands[k - 1].forEach(([a], i) => {
+        const t = cost[i] + (wrong(a, q, cf[k - 1], cf[k]) ? 1e4 : 0) + (leap(a, q) ? 1e3 : 0) + Math.abs(q.s - a.s) * .1;
+        if (t < best) { best = t; from[j] = i; }
+      });
+      return best + c;
+    });
+    back.push(from);
+  }
+  for (let k = n - 1, j = cost.indexOf(Math.min(...cost)); k >= 0; k--) { v.p[k] = cands[k][j][0]; if (k) j = back[k - 1][j]; }
+}
+
 /* the cadential sharp: a voice rising by a half step's place into D, G or A, where it clashes with nothing */
 function ficta(voices, C, X) {
   voices.forEach(v => {
@@ -342,6 +393,12 @@ export function contrapunto(p, cfg, shift = 0) {
   });
   C.forEach((c, k) => { if (k && C[k - 1].end) c.start = true; });
   const voices = write(cfg, C, X);
+  /* two voices made by rule: mend any fifth or octave reached in similar motion (not in parallel organum,
+     which moves in perfect consonances by design) */
+  if (voices.length === 2 && TECHNIQUES[cfg.t].group === 2 && !(cfg.t === 'par' && [0, 3, 4, 7].includes(cfg.iv))) {
+    const cf = voices.find(v => v.cf).p;
+    voices.forEach(v => { if (!v.cf) noHidden(v, cf, X, C); });
+  }
   /* the old organum and the drone know no cadential sharps */
   if (cfg.cad && !['organum', 'oblique', 'drone'].includes(cfg.t)) ficta(voices, C, X);
 
@@ -364,7 +421,9 @@ export function contrapunto(p, cfg, shift = 0) {
         notes.push({ ...note(b), v: HALF[n.v], text: undefined, hyphen: false, vm: undefined, ...second });
       };
       if (v.fiveSix) { /* fifth, then sixth, over every note; the ends stay whole */
-        if (half && !C[k].start && !C[k].end) { const five = v.fiveSix[k]; two(five, q); return; }
+        /* but not where the fifth would be reached in similar motion (a hidden fifth), after a fifth, or by a bad leap: then the sixth alone */
+        const five = v.fiveSix[k], ok = k && !wrongMove(X, v.p[k - 1], five, C[k - 1], C[k]) && !badLeap(X, v.p[k - 1], five);
+        if (half && !C[k].start && !C[k].end && ok) { two(five, q); return; }
         notes.push(note(q)); return;
       }
       if (v.syncope && half && k && C[k - 1].s - C[k].s === 1 && !C[k].end && !C[k].start && !C[k - 1].end) {

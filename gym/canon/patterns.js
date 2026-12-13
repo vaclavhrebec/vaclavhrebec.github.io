@@ -6,7 +6,8 @@
    2. The whole resulting score is then written out in real pitches and checked note by note, the entries and the
       ending included: every voice consonant with the lowest one (third, fifth, sixth, octave, unison; a fourth only
       between two upper voices; no diminished fifth or augmented fourth), no parallel fifths, octaves or unisons
-      between two voices that both move (in similar or contrary motion), and no tritone leap in any voice. */
+      between two voices that both move (in similar or contrary motion), in a canon of two voices no fifth, octave or
+      unison reached in similar motion (hidden fifths and octaves), and no tritone leap in any voice. */
 import { nextSteps, MOTION_NAME, MOTIONS } from './rules.js';
 
 const STEPS = MOTIONS;
@@ -56,6 +57,8 @@ export function check(voices) {
     if (a0.midi === a1.midi || b0.midi === b1.midi) continue;          /* one voice holds: no parallel */
     const x = mod(a0.midi - b0.midi, 12), y = mod(a1.midi - b1.midi, 12);
     if (PERFECT.has(x) && x === y) return `parallel ${x ? 'fifths' : 'octaves or unisons'} at slot ${k + 1}`;
+    if (voices.length === 2 && PERFECT.has(y) && Math.sign(a1.midi - a0.midi) === Math.sign(b1.midi - b0.midi))
+      return `hidden ${y ? 'fifth' : 'octave or unison'} at slot ${k + 1}`;
   }
   return null;
 }

@@ -128,7 +128,7 @@ function renderBuilder() {
     const ctc = ts.map((_, i) => rateOf(i) > 1 ? `Comes ${i + 1} catches up with you after ${(rateOf(i) * entryOf(i) / (rateOf(i) - 1)).toFixed(1).replace(/\.0$/, '')} ${UNIT_PL[S.unit]} of singing, and is silent from then on.` : '').filter(Boolean);
     msg = `A mensural canon: the voices do not move together, so the rules and patterns of the page cannot guide you; the staves show where they meet. ${ctc.join(' ')}`;
   } else if (A.lambda > 0) msg = `This canon can be sung on for ever; freedom of the dux ${A.lambda.toFixed(1)} good continuations per note.`;
-  else msg = 'No melody can be sung on for ever in this canon: every melody will sooner or later meet a dissonance or a parallel fifth. Try another interval.';
+  else msg = 'No melody can be sung on for ever in this canon: every melody will sooner or later meet a dissonance, a parallel fifth or (in two voices) a hidden one. Try another interval.';
   box.innerHTML = h + `<p class="note" id="bmsg">${escH(msg)}</p>`;
   box.querySelectorAll('[data-from]').forEach(b => { b.onclick = () => { S.from = b.dataset.from; save(); renderBuilder(); }; });
   box.querySelectorAll('select[data-bi]').forEach(sel => { sel.onchange = () => {
@@ -180,7 +180,7 @@ function renderRules() {
     <div class="moves" id="moves">${allowed.map(m => stepFigure(m, clef)).join('')}</div>
     <p class="nextline" id="nextline"></p>
     <h4 class="pathead">Patterns to practise</h4>
-    <p class="sub">Formulas of steps that this canon allows over and over, as in the 16th-century tables of canonic formulas. Each one is written out in full below and was checked note by note, entries and ending included: only consonances, no parallel fifths or octaves. Sing a pattern, continue it, then leave it and improvise.</p>
+    <p class="sub">Formulas of steps that this canon allows over and over, as in the 16th-century tables of canonic formulas. Each one is written out in full below and was checked note by note, entries and ending included: only consonances, no parallel fifths or octaves, and in a canon of two voices no fifth or octave reached in similar motion (hidden fifths and octaves). Sing a pattern, continue it, then leave it and improvise.</p>
     <div class="pats" id="patList"></div>
     ${R.pairs.length ? `<h4>Never one after the other</h4><ul class="cols">${R.pairs.map(p => `<li>${pair(p)}</li>`).join('')}</ul>` : ''}
     ${R.triples.length ? `<details><summary>And never these three in a row (${R.triples.length})</summary><ul class="cols">${R.triples.map(([a, b, c]) => `<li>${MOTION_NAME[a]}, ${MOTION_NAME[b]}, ${MOTION_NAME[c]}</li>`).join('')}</ul></details>` : ''}
@@ -714,7 +714,7 @@ function renderLib() {
     if (g.sub) {
       const subs = g.sub.map((b, si) => [b, si]).filter(([b]) => vOk(b.v) && words.every(w => ('composed examples ' + VOICES_N[b.v] + ' ' + b.ts.map(t => INTERVAL_NAME(t)).join(' ')).toLowerCase().includes(w)));
       if (!subs.length) return '';
-      const nt = '<p class="note">Written for practice and not taken from a source. Every note has been checked against the rules of this page: consonances, no parallel fifths or octaves, no tritone leaps. The examples of one canon show different movements of the dux. Written without ledger lines; the playback is set so that the lowest note sounds at 100 Hz.</p>';
+      const nt = '<p class="note">Written for practice and not taken from a source. Every note has been checked against the rules of this page: consonances, no parallel fifths or octaves, in two voices no fifth or octave reached in similar motion (hidden fifths and octaves), no tritone leaps. The examples of one canon show different movements of the dux. Written without ledger lines; the playback is set so that the lowest note sounds at 100 Hz.</p>';
       let lastV = 0;
       return `<details${q || libV ? ' open' : ''}><summary>${escH(g.g)}<small>${subs.length}</small></summary>` + nt + subs.map(([b, si]) => {
         const head = b.v !== lastV ? `<h3 class="vh">${VOICES_N[b.v]}</h3>` : ''; lastV = b.v;

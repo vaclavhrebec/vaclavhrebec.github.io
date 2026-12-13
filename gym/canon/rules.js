@@ -3,7 +3,9 @@
    t steps of the scale higher (negative: lower). The dux sings one note for every unit of the delay.
    At every moment all the voices must sound together as consonances (thirds, fifths, sixths, octaves and unisons
    against the lowest voice; a fourth only between two upper voices), and no two voices may move in fifths or
-   octaves (or unisons) one after another. From that follows which melodic steps the dux may take. */
+   octaves (or unisons) one after another. In a canon of two voices a fifth, octave or unison may not even be
+   reached in similar motion (hidden fifths and octaves, verdeckte Quinten und Oktaven): the two-voice rule of
+   every century. From that follows which melodic steps the dux may take. */
 
 export const MOTIONS = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, 7, -7];
 const K = MOTIONS.length;
@@ -34,7 +36,8 @@ export function consonant(p) {
   }
   return Math.max(...p) - low <= 18;
 }
-/* fifths or octaves (unisons) one after another between two voices that both move */
+/* fifths or octaves (unisons) one after another between two voices that both move;
+   in two voices also a fifth or octave (unison) reached by both voices moving the same way */
 function parallels(voices, win) {
   /* win has D+1 motions: the state before (first D) and the newest motion */
   const before = pitches(voices, win.slice(0, -1)), last = win.at(-1);
@@ -44,6 +47,7 @@ function parallels(voices, win) {
     if (!mv[i] || !mv[j]) continue;
     const a = mod7(Math.abs(before[i] - before[j])), b = mod7(Math.abs(after[i] - after[j]));
     if (PERFECT.has(a) && a === b) return true;
+    if (voices.length === 2 && PERFECT.has(b) && Math.sign(mv[i]) === Math.sign(mv[j])) return true;
   }
   return false;
 }
