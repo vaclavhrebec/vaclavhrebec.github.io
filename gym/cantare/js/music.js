@@ -185,7 +185,7 @@ export function pieceFrom(item, trail) {
       notes: s.map((step, i) => ({ v: i === s.length - 1 ? 'L' : 'B', rest: false, step, acc: (item.a && item.a[i]) || '', dot: false, col: false, ficta: false })) }];
   }
   /* the division lines of the chant books (after a note) and the signs of verse and respond (before its syllable) */
-  if (kind === 'chant' && !item.b && !item.noficta) faSuperLa(voices[0].notes);
+  if (kind === 'chant' && !item.b && !item.noficta) { faSuperLa(voices[0].notes); if (keepsMi(item, voices[0].notes)) voices[0].notes.forEach(n => { if (n.auto && n.ficta) n.mute = true; }); }
   (item.d || []).forEach(([i, k]) => { const n = voices[0].notes[i]; if (n) n.bar = k; });
   Object.entries(item.vm || {}).forEach(([i, k]) => { const n = voices[0].notes[i]; if (n) n.vm = k; });
   if (item.st && item.v) { /* further voices written note against note beneath the tune */
@@ -273,8 +273,20 @@ export function faSuperLa(notes) {
   return count;
 }
 
+/* In the deuterus and tetrardus modes on their own finals (3 and 4 on E, 7 and 8 on G) the B stays mi: the editorial flat
+   of fa super la is still shown above the note, as a suggestion, but the playback sings B natural. A chant whose mode is not
+   named in its description is judged by its final. */
+export function keepsMi(item, notes) {
+  const last = notes.filter(n => !n.rest).at(-1);
+  if (!last) return false;
+  const fin = ((last.step % 7) + 7) % 7, m = /\bmode\s+(\d)/i.exec(item.desc || ''), mode = m ? +m[1] : 0;
+  if (mode) return ((mode === 3 || mode === 4) && fin === 2) || ((mode === 7 || mode === 8) && fin === 4);
+  return fin === 2 || fin === 4;
+}
+
 /* ---------- pitch ---------- */
 export function alterationOf(n, bflat) {
+  if (n.acc === 'b' && n.mute && n.ficta) return 0; /* shown, not sung (see keepsMi) */
   if (n.acc === 'b') return -1;
   if (n.acc === '#') return 1;
   if (n.acc === 'n') return 0;
