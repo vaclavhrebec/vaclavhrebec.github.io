@@ -33,6 +33,7 @@ W.update(S12.WORKS)
 import sources13 as S13   # 2026-12-13: 1,000 catalogue entries
 for _k in S13.WORKS: assert _k not in W,('duplicate work id',_k)
 W.update(S13.WORKS)
+import sources14 as S14   # 2026-12-15: passages from the catalogue13 books
 import sources11 as S11   # 2026-12-11: four new top-level topics
 works={}
 for k,v in W.items():
@@ -103,6 +104,18 @@ for nid,wid,note,qs in V.ADD+[(n,w,t,[]) for n,w,t in S.ADD+S3.ADD+S4.ADD+S5.ADD
             if qs: (s.append(qs) if len(s)==2 else s[2].extend(qs))
             break
     else: n['s'].append([wid,note]+([qs] if qs else []))
+for nid,wid,note,qs in S14.ADD:
+    n=find(TREE,nid); assert n,nid
+    e=next(s for s in n['s'] if s[0]==wid)
+    e[1]=note
+    if len(e)==2: e.append([list(x) for x in qs])
+    else: e[2].extend(list(x) for x in qs)
+def _other(ns):
+    for n in ns:
+        for s in n['s']:
+            if s[0] in S14.QUOTED and s[1]==S13.NOTE: s[1]=S14.OTHER
+        _other(n['c'])
+_other(TREE)
 ids=set()
 def walk(n):
     assert n['id'] not in ids,n['id']; ids.add(n['id'])

@@ -222,7 +222,7 @@ window.LANG_ES = {
 "cc sol fa, ring finger, upper joint": "cc sol fa, anular, articulación superior",
 "dd la sol, middle finger, upper joint": "dd la sol, dedo corazón, articulación superior",
 "ee la, back of the middle finger": "ee la, dorso del dedo corazón",
-"26,974 passages quoted from the treatises": "26.974 pasajes citados de los tratados",
+"29,198 passages quoted from the treatises": "29.198 pasajes citados de los tratados",
 "A topical concordance of music treatises, with their sources and their world": "Una concordancia temática de tratados de música, con sus fuentes y su mundo",
 "← vaclavhrebec.ch": "← vaclavhrebec.ch",
 "Topics": "Temas",
