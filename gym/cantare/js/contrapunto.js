@@ -1025,7 +1025,8 @@ export function contrapunto(p, cfg, shift = 0) {
   };
   const C = at.map((i, k) => {
     const n = src.notes[i], s = n.step + octaves + shift;
-    const alt = n.acc === 'b' ? -1 : n.acc === '#' ? 1 : n.acc === 'n' ? 0 : X.sig(n.step + octaves);
+    /* an editorial fa-super-la flat that is shown but not sung (modes 3, 4, 7, 8) counts as B mi, as it sounds */
+    const alt = n.acc === 'b' && n.mute && n.ficta ? 0 : n.acc === 'b' ? -1 : n.acc === '#' ? 1 : n.acc === 'n' ? 0 : X.sig(n.step + octaves);
     const before = src.notes[i - 1], after = src.notes[i + 1];
     return { s, a: alt, i,
       start: k === 0 || !!(before && before.rest),
@@ -1070,7 +1071,7 @@ export function contrapunto(p, cfg, shift = 0) {
   const cfLast = { ...lastSrc, step: lastSrc.step + octaves };
   const built = voices.map(v => {
     const notes = [];
-    const note = (n, x, more) => ({ ...n, step: x.s - shift, acc: acc(x), ficta: !!acc(x), ...more });
+    const note = (n, x, more) => ({ ...n, step: x.s - shift, acc: acc(x), ficta: !!acc(x), mute: false, auto: false, ...more });
     const first = v.p.find(Boolean);
     /* a canonic voice sings the words the dux sang at its notes */
     const words = k => {

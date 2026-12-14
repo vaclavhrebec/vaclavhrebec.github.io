@@ -210,9 +210,12 @@ class Cantor extends AudioWorkletProcessor {
     n.soft = false;
     if (!joined) l.phraseStart = n.at;
     n.phrase = joined ? (prev.phrase ?? prev.at) : n.at;
-    if (n.tied && joined) return;                                    /* the syllable goes on: only the pitch moves */
+    /* a breath taken inside a melisma: the note before fell silent for it (planEnd), so the voice comes in again on the
+       same vowel, gently and without the syllable's consonants */
+    const again = n.tied && joined && !!n.breath && !!this.opt.breath;
+    if (n.tied && joined && !again) return;                          /* the syllable goes on: only the pitch moves */
     const syl = n.syl || { on: [], v: 'a', co: [] };
-    let cons = this.onsetPlan(l, syl);
+    let cons = again ? [] : this.onsetPlan(l, syl);
     let total = cons.reduce((a, c) => a + c.d, 0);
     const room = joined ? Math.max(.03, (n.at - prev.at) * .5) : Math.max(0, n.at - now - .005);
     if (total > room && total > 0) { const s = Math.max(.45, room / total); cons.forEach(c => { c.d *= s; }); total *= s; }
