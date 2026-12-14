@@ -149,7 +149,19 @@ const CONN=[
  ["buttstett","mattheson-orch","polemic","The quarrel over solmisation."],
  ["galilei","zarlino","polemic","Galilei, Zarlino's pupil, attacks his teacher."],
  ["playford","caccini","translation","An English version of Caccini's preface."],
- ["rameau-diss","campion","critique","Rameau weighs the règle de l'octave."]
+ ["rameau-diss","campion","critique","Rameau weighs the règle de l'octave."],
+ ["taylor-a-dissertation-on-1786","boyce-a-candid-and-1787","reply","Boyce answers Taylor's dissertation on singing in worship."],
+ ["boyce-a-candid-and-1787","taylor-a-second-dissertation-1787","reply","Taylor's second dissertation answers Boyce."],
+ ["galin-exposition-d-une-1818","paris-theorie-de-p-1837","exposition","Aimé Paris presents Galin's theory."],
+ ["brown-a-dissertation-on-1763","brown-remarks-on-some-1764","defence","Brown returns to the observations made on his dissertation."],
+ ["brown-a-dissertation-on-1763","brown-dell-origine-unione-1772","translation","The dissertation in Italian."],
+ ["browne-a-mechanical-essay-1727","browne-medicina-musica-or-1729","related","Richard Browne's two essays on the effects of singing."],
+ ["ulybyshev-nouvelle-biographie-de-1843","ulybyshev-mozart-s-leben-1847","translation","The Mozart biography in German."],
+ ["orlov-essai-sur-l-1822","orlov-entwurf-einer-geschichte-1824","translation","The history of Italian music in German."],
+ ["stafford-a-history-of-1830","stafford-histoire-de-la-1832","translation","The history in French."],
+ ["stafford-a-history-of-1830","stafford-geschichte-der-musik-1835","translation","The history in German, after Fétis and Stafford."],
+ ["lichtenthal-der-musikalische-arzt-1807","lichtenthal-trattato-dell-influenza-1811","related","Lichtenthal on music and the body, in German and in Italian."],
+ ["chadwick-harmony-a-course-1897","chadwick-a-key-to-1902","key","The key to the harmony course."]
 ];
 
 /* ---------- helpers ---------- */
@@ -270,6 +282,7 @@ function topicsView(r){
   html+=`<h2>${esc(n.l)}</h2><div class="aka">${esc(n.a)}</div><p class="lede" style="margin-bottom:6px">${esc(n.d)}</p>`;
   if(n.c.length) html+=`<div class="tiles">${n.c.map(c=>`<a class="tile" href="#t-${c.id}"><b>${esc(c.l)}</b><span>${[c.c.length?countSub(c)+" subtopics":"",c.s.length?c.s.length+(c.s.length===1?" source":" sources"):""].filter(Boolean).join(" · ")}</span></a>`).join("")}</div>`;
   const sub=[n.id,...descendants(n.id)];
+  html+=seeAlso(n.id);
   html+=related(n.id);
   if(n.s.length){
     html+=`<h3 class="sec">What the treatises say</h3>`;
@@ -286,9 +299,26 @@ function topicsView(r){
       <a href="#w-${w}" style="color:inherit;text-decoration:none"><b>${esc(WORKS[w].a)}</b>, <i>${esc(WORKS[w].t)}</i></a> <span class="meta">${esc(WORKS[w].d)}</span>
       <div class="meta" style="margin:2px 0 0">${esc(note)} → <a href="#t-${id}">${esc(NODES[id].l)}</a></div></div>`).join("")}</div>`;
   }
+  html+=foundInTopic(n);
   html+=tmlList(n,sub);
   return html;
 }
+/* cross-references between topics */
+const SEE=[["harmony-18","fundamental-bass"],["harmony-18","consonance-math"],["generalbass-manuals","harmony-18"],["generalbass-manuals","continuo"],["thoroughbass-manuals","figured-bass"],["thoroughbass-manuals","accompaniment"],["accompaniment","chant-accompaniment"],["accompaniment","organ-playing"],["chant-accompaniment","chant-singing"],["chant-france","chant"],["chant-italy","chant"],["chant-iberia","chant"],["catholic-music","chant-reform"],["catholic-music","church-abuses"],["psalmody-britain","reformed-psalter"],["psalmody-britain","singing-books-america"],["singing-books-america","solfege"],["worship-debates","church-abuses"],["solfege","solmisation"],["new-notations","solfege"],["new-notations","neumes"],["choral-school","music-teaching"],["music-teaching","pueri"],["singing-18","vocal-production"],["singing-19","vocal-production"],["singing-18","phrasing"],["phrasing","ornament-19"],["phrasing","german-manieren"],["cpt-manuals","fugue-theory"],["cpt-manuals","species-cpt"],["composition-manuals","melody"],["composition-manuals","cpt-manuals"],["composition-manuals","instrumentation"],["instrumentation","military-music"],["instrumentation","conducting"],["harmonium","organ"],["organ-playing","keyboard-technique"],["organ-playing","organists"],["piano-methods","keyboard-technique"],["piano-methods","preluding"],["histories-ancient","greek-theorists"],["histories-ancient","ancient-instruments"],["histories-general","histories"],["composer-studies","lives"],["histories-instruments","instruments"],["institutions","academies"],["aesthetics","affects"],["aesthetics","taste"],["criticism","periodicals"],["criticism","polemics"],["hearing","ear"],["hearing","acoustics"],["medicine","effects"],["rud-latin","rud-german"],["rud-latin","solmisation"],["dictionaries-terms","lexica"],["dictionaries-biography","lives"],["bibliography","editions"],["modulation","circle-of-keys"],["transposition","chiavette"],["harmony-german-19","harmony-textbooks"],["harmony-french-italian-19","harmony-textbooks"],["harmony-english","thoroughbass-manuals"]];
+function seeAlso(id){const l=SEE.filter(p=>p[0]===id||p[1]===id).map(p=>p[0]===id?p[1]:p[0]).filter(i=>NODES[i]);
+  return l.length?`<div style="margin:0 0 8px"><span class="meta">See also</span> ${l.map(i=>`<a class="pill" href="#t-${i}">${esc(NODES[i].l)}</a>`).join("")}</div>`:""}
+/* topics found by automatic word search in the digitised texts (Internet Archive OCR) */
+let FOUND=null; fetch("found.json").then(r=>r.json()).then(j=>{FOUND=j;render()}).catch(()=>{});
+function foundInWork(id){const h=FOUND&&FOUND[id]; if(!h) return "";
+  return `<h3 class="sec">Words found in the digitised text</h3><p class="meta">An automatic search of the scanned text, with the number of hits. It can err; check the book.</p><div>${Object.entries(h).filter(([t])=>NODES[t]).map(([t,c])=>`<a class="pill" href="#t-${t}">${esc(NODES[t].l)} · ${c}</a>`).join("")}</div>`}
+function foundInTopic(n){if(!FOUND) return "";
+  const rows=Object.keys(FOUND).filter(w=>FOUND[w][n.id]&&WORKS[w]&&!n.s.some(x=>x[0]===w)).sort((a,b)=>WORKS[a].y-WORKS[b].y); if(!rows.length) return "";
+  const k="f|"+n.id, open=OPEN.has(k);
+  return `<h3 class="sec">Also named in these digitised books</h3><p class="meta">${rows.length} books, found by an automatic word search of the scanned text.</p>`+
+   (open?`<div class="card">${rows.map(w=>`<div class="trow"><a href="#w-${w}">${workLine(w)}</a> <span class="meta">${FOUND[w][n.id]} hits</span></div>`).join("")}</div>`:"")+`<button class="more" data-open="${esc(k)}">${open?"Hide the books":"Show the books"}</button>`}
+function sameAuthor(id){const a=WORKS[id].a; if(a==="Anonymous") return "";
+  const l=Object.keys(WORKS).filter(i=>i!==id&&WORKS[i].a===a).sort((x,y)=>WORKS[x].y-WORKS[y].y);
+  return l.length?`<h3 class="sec">Other works by this author</h3><div class="card">${l.map(i=>`<div class="trow"><a href="#w-${i}">${workLine(i)}</a></div>`).join("")}</div>`:""}
 function tmlList(n,sub){
   const qids=sub.filter(i=>NODES[i].hasq); if(!qids.length) return "";
   if(!IDX) return `<p class="meta">Loading the Thesaurus…</p>`;
@@ -325,9 +355,11 @@ function workView(id){
       return `<div class="card"><div class="crumbs" style="margin:0">${path(nid).map(p=>`<a href="#t-${p}">${esc(NODES[p].l)}</a>`).join("<i>›</i>")}</div>
        ${open?other[nid].map(k=>`<div class="loc" style="margin-top:10px">${esc(bookLabel(META[k]))}</div>`+quotes(k,nid)).join(""):""}${toggleBtn(key,"Show passages")}</div>`}).join("");
   }
-  const conns=CONN.filter(c=>c[0]===id||c[1]===id).map(c=>{const o=c[0]===id?c[1]:c[0];return `<div class="trow"><span class="pill">${esc(c[2])}</span> <a href="#w-${o}">${workLine(o)}</a> — ${esc(c[3])}</div>`}).join("");
+  html+=foundInWork(id);
+  const conns=CONN.filter(c=>WORKS[c[0]]&&WORKS[c[1]]).filter(c=>c[0]===id||c[1]===id).map(c=>{const o=c[0]===id?c[1]:c[0];return `<div class="trow"><span class="pill">${esc(c[2])}</span> <a href="#w-${o}">${workLine(o)}</a> — ${esc(c[3])}</div>`}).join("");
   if(conns) html+=`<h3 class="sec">Connections</h3><div class="card">${conns}</div>`;
   const near=CONTEXT.filter(c=>Math.abs(c.y-w.y)<=12).map(c=>`<div class="trow"><span class="lane" style="--c:var(${LANES[c.lane][1]})"></span>${esc(c.date)} · ${esc(c.title)} <span class="meta">— ${esc(c.n)}</span></div>`).join("");
+  html+=sameAuthor(id);
   if(near) html+=`<h3 class="sec">Around the same time</h3><div class="card">${near}</div>`;
   return html;
 }
