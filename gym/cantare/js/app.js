@@ -2930,6 +2930,14 @@ new ResizeObserver(() => {
       if (it) { it.id ??= ++uid; it.hash = want; openItem(it, ['Cantus planus', CHANT_KINDS[u]]); opened = true; }
     } catch (e) { /* offline: a random piece instead */ }
   }
+  /* a chant of the complete GregoBase collection, by its file and GregoBase number: #gb:<file>:<id> (Today's exercise in the Gym) */
+  if (!opened && /^gb:[a-z]{2}-\d{3}:\d+$/.test(want)) {
+    const [, f, id] = want.split(':');
+    try {
+      const data = await jrpGet('chant/gb/' + f + '.json'), it = data.items.find(x => x.gb === +id);
+      if (it) { it.id ??= ++uid; it.hash = want; openItem(it, ['Cantus planus', 'Complete GregoBase collection', GB_KINDS[f.slice(0, 2)] || 'Other chants']); opened = true; }
+    } catch (e) { /* offline: a random piece instead */ }
+  }
   /* a link to a piece that has moved into the repertory (fetched only when opened): found through the search index */
   if (!opened && want && !S.flat.some(f => slug(f.item.title) === want)) {
     try {

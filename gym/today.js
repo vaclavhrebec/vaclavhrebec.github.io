@@ -9,19 +9,19 @@
   var T = {
     en: { ch: 'Today’s challenge', h: 'Today’s exercise', open: 'Open the chant', other: 'Another chant', levels: 'Level', rooms: 'More exercises in the rooms:', season: 'The season',
       weekday: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], from: 'chants of the Sunday',
-      kinds: { in: 'Introit', gr: 'Gradual', al: 'Alleluia', tr: 'Tract', se: 'Sequence', of: 'Offertory', co: 'Communion', an: 'Antiphon', hy: 'Hymn', ky: 'Kyrie', re: 'Responsory', ca: 'Canticle' } },
+      kinds: { in: 'Introit', gr: 'Gradual', al: 'Alleluia', tr: 'Tract', se: 'Sequence', of: 'Offertory', co: 'Communion', an: 'Antiphon', hy: 'Hymn', ky: 'Kyrie', re: 'Responsory', ca: 'Canticle', rb: 'Short responsory', im: 'Improperia', pa: 'Devotional chant', rh: 'Rhymed office', va: 'Chant' }, allW: 'All chants of the week', allF: 'All chants of the feast', fewer: 'Fewer' },
     de: { ch: 'Die Herausforderung für heute', h: 'Die Übung für heute', open: 'Choral öffnen', other: 'Anderer Choral', levels: 'Stufe', rooms: 'Weitere Übungen in den Räumen:', season: 'Die Zeit im Kirchenjahr',
       weekday: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], from: 'Gesänge des Sonntags',
-      kinds: { in: 'Introitus', gr: 'Graduale', al: 'Alleluja', tr: 'Tractus', se: 'Sequenz', of: 'Offertorium', co: 'Communio', an: 'Antiphon', hy: 'Hymnus', ky: 'Kyrie', re: 'Responsorium', ca: 'Canticum' } },
+      kinds: { in: 'Introitus', gr: 'Graduale', al: 'Alleluja', tr: 'Tractus', se: 'Sequenz', of: 'Offertorium', co: 'Communio', an: 'Antiphon', hy: 'Hymnus', ky: 'Kyrie', re: 'Responsorium', ca: 'Canticum', rb: 'Kurzresponsorium', im: 'Improperien', pa: 'Andachtsgesang', rh: 'Reimoffizium', va: 'Gesang' }, allW: 'Alle Gesänge der Woche', allF: 'Alle Gesänge des Festes', fewer: 'Weniger' },
     fr: { ch: 'Le défi du jour', h: 'L’exercice du jour', open: 'Ouvrir le chant', other: 'Un autre chant', levels: 'Niveau', rooms: 'Plus d’exercices dans les salles :', season: 'Le temps liturgique',
       weekday: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'], from: 'chants du dimanche',
-      kinds: { in: 'Introït', gr: 'Graduel', al: 'Alléluia', tr: 'Trait', se: 'Séquence', of: 'Offertoire', co: 'Communion', an: 'Antienne', hy: 'Hymne', ky: 'Kyrie', re: 'Répons', ca: 'Cantique' } },
+      kinds: { in: 'Introït', gr: 'Graduel', al: 'Alléluia', tr: 'Trait', se: 'Séquence', of: 'Offertoire', co: 'Communion', an: 'Antienne', hy: 'Hymne', ky: 'Kyrie', re: 'Répons', ca: 'Cantique', rb: 'Répons bref', im: 'Impropères', pa: 'Chant de dévotion', rh: 'Office rimé', va: 'Chant' }, allW: 'Tous les chants de la semaine', allF: 'Tous les chants de la fête', fewer: 'Moins' },
     cs: { ch: 'Dnešní výzva', h: 'Dnešní cvičení', open: 'Otevřít chorál', other: 'Jiný chorál', levels: 'Stupeň', rooms: 'Další cvičení v místnostech:', season: 'Liturgická doba',
       weekday: ['Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota'], from: 'zpěvy neděle',
-      kinds: { in: 'Introit', gr: 'Graduale', al: 'Alleluja', tr: 'Traktus', se: 'Sekvence', of: 'Offertorium', co: 'Communio', an: 'Antifona', hy: 'Hymnus', ky: 'Kyrie', re: 'Responsorium', ca: 'Kantikum' } },
+      kinds: { in: 'Introit', gr: 'Graduale', al: 'Alleluja', tr: 'Traktus', se: 'Sekvence', of: 'Offertorium', co: 'Communio', an: 'Antifona', hy: 'Hymnus', ky: 'Kyrie', re: 'Responsorium', ca: 'Kantikum', rb: 'Krátké responsorium', im: 'Improperia', pa: 'Pobožný zpěv', rh: 'Rýmované oficium', va: 'Zpěv' }, allW: 'Všechny zpěvy týdne', allF: 'Všechny zpěvy svátku', fewer: 'Méně' },
     es: { ch: 'El reto de hoy', h: 'El ejercicio de hoy', open: 'Abrir el canto', other: 'Otro canto', levels: 'Nivel', rooms: 'Más ejercicios en las salas:', season: 'El tiempo litúrgico',
       weekday: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'], from: 'cantos del domingo',
-      kinds: { in: 'Introito', gr: 'Gradual', al: 'Aleluya', tr: 'Tracto', se: 'Secuencia', of: 'Ofertorio', co: 'Comunión', an: 'Antífona', hy: 'Himno', ky: 'Kyrie', re: 'Responsorio', ca: 'Cántico' } }
+      kinds: { in: 'Introito', gr: 'Gradual', al: 'Aleluya', tr: 'Tracto', se: 'Secuencia', of: 'Ofertorio', co: 'Comunión', an: 'Antífona', hy: 'Himno', ky: 'Kyrie', re: 'Responsorio', ca: 'Cántico', rb: 'Responsorio breve', im: 'Improperios', pa: 'Canto devocional', rh: 'Oficio rimado', va: 'Canto' }, allW: 'Todos los cantos de la semana', allF: 'Todos los cantos de la fiesta', fewer: 'Menos' }
   };
   var ROOMS = { en: ['Cantare super librum', 'Canons', 'Guidonian hand'], de: ['Cantare super librum', 'Kanons', 'Guidonische Hand'],
     fr: ['Cantare super librum', 'Canons', 'Main guidonienne'], cs: ['Cantare super librum', 'Kánony', 'Guidonská ruka'], es: ['Cantare super librum', 'Cánones', 'Mano guidoniana'] };
@@ -155,7 +155,7 @@
 
   var main = document.querySelector('main.rooms'); if (!main) return;
   var level = 0; try { level = Math.min(13, Math.max(0, +localStorage.getItem('gymLevel') || 0)); } catch (e) {}
-  var DATA = null, chants = [], pick = 0, today = liturgicalDay(new Date());
+  var DATA = null, G = { day: [], all: [] }, chants = [], pick = 0, today = liturgicalDay(new Date());
   var box = document.createElement('section'); box.className = 'today-ex'; box.setAttribute('data-no-lang', '');
   main.parentNode.insertBefore(box, main);
   var st = document.createElement('style');
@@ -164,6 +164,7 @@
     '.today-ex .ch{font:italic 1.25rem "EB Garamond",Georgia,serif;color:var(--accent);margin:0 0 .6rem}' +
     '.today-ex .chs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 .9rem}.today-ex .chs button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:.3rem .75rem;cursor:pointer;font:inherit;font-size:.9rem;text-align:left}' +
     '.today-ex .chs button small{opacity:.65;margin-right:.35rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}' +
+    '.today-ex .chs button.all{border-style:dashed;opacity:.8;font-size:.85rem}' +
     '.today-ex .chs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}' +
     '.today-ex .tx{margin:.7rem 0 1rem;max-width:62ch;line-height:1.5}.today-ex .tx b{display:block;margin-bottom:.15rem}.today-ex .lv{display:flex;gap:6px;align-items:center;flex-wrap:wrap}' +
     '.today-ex .lv button{min-width:2.4rem;height:2.4rem;padding:0 .35rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;font:600 .95rem "EB Garamond",Georgia,serif}' +
@@ -185,20 +186,52 @@
     if (today.nk === 'eas') return t.weekday[today.w] + ' · ' + nm;
     return nm;
   }
-  /* the chants of the day: the feast (if it takes precedence), then the Sunday or day, then the season */
+  /* the chants of the day. A Sunday or feast: its Mass propers and some chants of its Office. A weekday: chants of the
+     week (the Masses of the weekdays, the Office antiphons, hymns and responsories of the week), a different share
+     each day, so no two days of the week repeat. Then one chant of the season, changing every day. */
+  var MASS = { in: 1, gr: 1, al: 1, tr: 1, se: 1, of: 1, co: 1 };
+  function seedOf(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function shuffled(a, seed) {
+    var b = (a || []).slice(), s = seed || 1;
+    for (var i = b.length - 1; i > 0; i--) { s = (Math.imul(s, 1103515245) + 12345) >>> 0; var j = (s >>> 8) % (i + 1), x = b[i]; b[i] = b[j]; b[j] = x; }
+    return b;
+  }
+  function share(list, i, n) { if (list.length <= n) return list; var out = [], k = (i * n) % list.length; for (var j = 0; j < n; j++) out.push(list[(k + j) % list.length]); return out; }
   function gather() {
-    var list = [], seen = {};
-    function add(a) { (a || []).forEach(function (c) { if (!seen[c[1]]) { seen[c[1]] = 1; list.push(c); } }); }
-    var f = DATA.f[today.mmdd];
+    var day = [], all = [], seen = {}, seenAll = {};
+    function add(a) { (a || []).forEach(function (c) { if (!seen[c[1]]) { seen[c[1]] = 1; day.push(c); } }); }
+    function addAll(a) { (a || []).forEach(function (c) { if (!seenAll[c[1]]) { seenAll[c[1]] = 1; all.push(c); } }); }
+    var now = new Date(), D = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    var f = DATA.f[today.mmdd], feast = null;
     if (f) {
       var rank = f[0], isSun = today.w === 0;
       var wins = rank === 0 || (rank === 1 && (!isSun || today.fixOK || today.season === 'epi' || today.season === 'pent')) || (rank === 2 && !isSun && (today.fixOK || today.season === 'epi' || today.season === 'adv' || today.season === 'pent'));
       if (today.key === 'hthu' || today.key === 'gfri' || today.key === 'hsat' || /^eas/.test(today.key) || today.key === 'east' || today.key === 'palm') wins = false;
-      if (rank === 3) { add(f[1]); } else if (wins && f[1].length) { today.fixKey = today.mmdd; add(f[1]); }
+      if (rank === 3) add(f[1]); /* the great O antiphon of the day, before the chants of the week */
+      else if (wins && f[1].length) { today.fixKey = today.mmdd; feast = f; }
     }
-    add(DATA.t[today.key]); add(DATA.s[today.season]);
-    return list;
+    var t = DATA.t[today.key] || [[], []], props = t[0] || [], more = t[1] || [], season = DATA.s[today.season] || [];
+    var seed = seedOf(today.key + now.getFullYear());
+    if (feast) {
+      add(feast[1]); add(shuffled(feast[2], seed).slice(0, 4));
+      addAll(feast[1]); addAll(feast[2]);
+    } else if (!today.weekday) {
+      add(props); add(shuffled(more.filter(function (c) { return !MASS[c[0]]; }), seed).slice(0, 4));
+    } else {
+      var w = today.w - 1;
+      var mass = shuffled(more.filter(function (c) { return MASS[c[0]]; }), seed), office = shuffled(more.filter(function (c) { return !MASS[c[0]]; }), seed);
+      add(share(mass.length ? mass : props, w, 2));
+      add(share(office, w, 5));
+      if (day.length < 6) add(share(shuffled(props, seed), w, 6 - day.length));
+    }
+    var sp = season.filter(function (c) { return c[0] !== 'ky'; }), ky = season.filter(function (c) { return c[0] === 'ky'; });
+    if (sp.length) add([sp[D % sp.length]]);
+    addAll(day); addAll(props); addAll(more); addAll(sp); addAll(ky);
+    today.allIsFeast = !!feast;
+    return { day: day, all: all };
   }
+  var showAll = false;
+  function clean(t) { return t.replace(/\s*\((?:\d+|Grad\.?|All\.?|Alleluia|Intr\.?|Off\.?|Offertorium|Com\.?|Communio|Ant\.?|Tractus)\)/g, ''); }
   function draw() {
     var l = (document.documentElement.lang || 'en').slice(0, 2); if (!T[l]) l = 'en';
     var t = T[l], ex = (window.GYM_EX && window.GYM_EX.librum[l]) || null;
@@ -209,10 +242,18 @@
       var row = el('div', 'chs');
       chants.forEach(function (c, i) {
         var b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === pick));
-        b.appendChild(el('small', '', t.kinds[c[0]] || '')); b.appendChild(document.createTextNode(c[2]));
+        b.appendChild(el('small', '', t.kinds[c[0]] || t.kinds.va)); b.appendChild(document.createTextNode(clean(c[2])));
         b.addEventListener('click', function () { pick = i; draw(); });
         row.appendChild(b);
       });
+      if (G.all.length > G.day.length) {
+        var tg = el('button', 'all', showAll ? t.fewer : (today.allIsFeast ? t.allF : t.allW) + ' (' + G.all.length + ')'); tg.type = 'button';
+        tg.addEventListener('click', function () {
+          var cur = chants[pick]; showAll = !showAll; chants = showAll ? G.all : G.day;
+          pick = Math.max(0, cur ? chants.indexOf(cur) : 0); draw();
+        });
+        row.appendChild(tg);
+      }
       box.appendChild(row);
     } else {
       box.appendChild(el('p', 'ch', FALLBACK[pick % FALLBACK.length]));
@@ -251,7 +292,7 @@
   pick = Math.floor(Date.now() / 864e5) % FALLBACK.length;
   draw();
   fetch('liturgy.json').then(function (r) { return r.json(); }).then(function (d) {
-    DATA = d; chants = gather(); pick = 0; draw();
+    DATA = d; G = gather(); chants = G.day; pick = 0; draw();
   }).catch(function () {});
   window.GYM_TODAY = { liturgicalDay: liturgicalDay };
 })();
