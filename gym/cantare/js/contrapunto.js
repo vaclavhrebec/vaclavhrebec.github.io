@@ -292,7 +292,11 @@ function write(cfg, C, X) {
           left++;
         }
       }
-      return more([R('Cantus', top), R('Tenor', ten), R('Bassus', bass)], [ten, top, bass], cfg.nv,
+      const vs = [R('Cantus', top), R('Tenor', ten), R('Bassus', bass)];
+      /* the voice reckoned by the 3–5 rule keeps it (varietas changes the other voices around it) */
+      if (lay === 'low') vs[1].rel = true;
+      else if (cfg.bass !== 'free') vs[2].rel = true;
+      return more(vs, [ten, top, bass], cfg.nv,
         { A: [tm - 1, tm + 6], C2: [tm + 2, tm + 8], A2: [tm - 2, tm + 4] }, (lo, hi) => chordTones(bass, lo, hi));
     }
     case 't10': {
@@ -438,6 +442,92 @@ function noHidden(v, cf, X, C) {
     back.push(from);
   }
   for (let k = n - 1, j = cost.indexOf(Math.min(...cost)); k >= 0; k--) { v.p[k] = cands[k][j][0]; if (k) j = back[k - 1][j]; }
+}
+
+/* ---------- varietas ----------
+   Where the cantus firmus repeats its note, the other voices do not repeat their chord: each new note of the chant gets
+   a new constellation of the added voices (another consonance, another position, a voice exchange), different from the
+   one just before it and, where possible, from the one before that. The ends of phrases keep their perfect
+   consonances; no dissonance, no fourth against the lowest voice, no consecutive fifths or octaves (in two voices no
+   hidden ones either), no false leap; the voices keep their order and their ranges. */
+const VARIETAS_SKIP = new Set(['organum', 'oblique', 'drone', 'syn', 's56', 'sp2', 'sp3', 'sp4', 'canon', 'falso']);
+function varietas(voices, C, X) {
+  const cfv = voices.find(v => v.cf);
+  if (!cfv || voices.some(v => v.held || v.syncope || v.fiveSix || v.species)) return;
+  const cf = cfv.p, n = cf.length, m = X.midi;
+  const add = voices.filter(v => !v.cf);
+  if (!add.length) return;
+  const same = (x, y) => !!(x && y && x.s === y.s && m(x) === m(y));
+  const range = add.map(v => { const s = v.p.filter(Boolean).map(p => p.s); return [Math.min(...s) - 1, Math.max(...s) + 1]; });
+  const all = k => voices.map(v => v.p[k]);
+  const two = voices.length === 2;
+  const consec = (a0, a1, b0, b1) => {
+    if (!a0 || !a1 || !b0 || !b1) return false;
+    const i0 = mod(Math.abs(m(a0) - m(b0)), 12), i1 = mod(Math.abs(m(a1) - m(b1)), 12), perf = i1 === 0 || i1 === 7;
+    const da = m(a1) - m(a0), db = m(b1) - m(b0);
+    if (perf && i0 === i1 && da && db) return true;
+    return two && perf && da * db > 0;
+  };
+  for (let k = 1; k < n - 1; k++) {
+    if (!same(cf[k], cf[k - 1]) || C[k].end || C[k].start) continue;
+    const was = all(k - 1), now = all(k), twoBack = k > 1 && same(cf[k - 2], cf[k]) ? all(k - 2) : null;
+    /* a voice that stays where it was while the chant repeats its note is a voice to move */
+    if (!add.some(v => same(v.p[k], v.p[k - 1])) && !(twoBack && add.every(v => same(v.p[k], v.p[k - 2])))) continue;
+    /* the order of the voices at this note, top to bottom, is kept */
+    const order = voices.map((v, i) => i).sort((a, b) => m(now[b]) - m(now[a]));
+    const cands = add.map((v, i) => {
+      const cur = v.p[k], out = [];
+      if (v.rel) return [cur]; /* the voice the model builds by rule (the bassus strictly in thirds and fifths) keeps its course */
+      for (let s = Math.max(range[i][0], cur.s - 5); s <= Math.min(range[i][1], cur.s + 5); s++) {
+        const list = [X.plain(s)];
+        if (deg(s) === 6 && !X.sig(s)) list.push({ s, a: -1, soft: true });
+        /* fifths and octaves to the chant are kept true */
+        const d = s - cf[k].s, r = mod(Math.abs(d), 7);
+        if (r === 0 || r === 4 || r === 3) list.splice(0, list.length, X.perfect(cf[k], d));
+        list.forEach(p => { const iv = X.interval(p, cf[k]); if (iv === 'p' || iv === 'i' || iv === '4') out.push(p); });
+      }
+      return out;
+    });
+    let best = null, low = Infinity;
+    const P = now.slice(), ai = add.map(v => voices.indexOf(v));
+    const score = () => {
+      /* the order of the voices */
+      for (let j = 1; j < order.length; j++) if (m(P[order[j - 1]]) < m(P[order[j]])) return Infinity;
+      if (add.every((v, i) => same(P[ai[i]], was[ai[i]]))) return Infinity;
+      const lowest = Math.min(...P.map(m));
+      for (let a = 0; a < P.length; a++) for (let b = a + 1; b < P.length; b++) {
+        const iv = X.interval(P[a], P[b]);
+        if (iv === 'x' || (iv === '4' && Math.min(m(P[a]), m(P[b])) === lowest)) return Infinity;
+      }
+      let c = 0;
+      for (let i = 0; i < add.length; i++) {
+        const j = ai[i], p = P[j], a = was[j], b = voices[j].p[k + 1];
+        if (badLeap(X, a, p) || (b && badLeap(X, p, b))) return Infinity;
+        const d0 = Math.abs(p.s - a.s), d1 = b ? Math.abs(b.s - p.s) : 0;
+        const lp = d => (d <= 1 ? d * .2 : d === 2 ? .6 : d * .9);
+        c += lp(d0) + lp(d1) + (p.soft ? 1 : 0);
+        if (p.s === now[j].s) c += .4;
+        if (same(p, a)) c += 1.2;
+        if (p.s === cf[k].s) c += 1.5; /* a unison with the chant in the middle of a phrase is empty */
+
+        for (let o = 0; o < P.length; o++) {
+          if (o === j) continue;
+          if (consec(a, p, was[o], P[o]) || (b && consec(p, b, P[o], voices[o].p[k + 1]))) return Infinity;
+        }
+      }
+      if (twoBack && add.every((v, i) => same(P[ai[i]], twoBack[ai[i]]))) c += 3;
+      /* in three or more voices the chord keeps its third */
+      if (P.length > 2) { const bass = P.reduce((x, y) => (m(y) < m(x) ? y : x)); if (!P.some(p => mod(p.s - bass.s, 7) === 2)) c += 2.5; }
+      return c;
+    };
+    const go = i => {
+      if (i === add.length) { const c = score(); if (c < low) { low = c; best = P.slice(); } return; }
+      for (const p of cands[i]) { P[ai[i]] = p; go(i + 1); }
+      P[ai[i]] = now[ai[i]];
+    };
+    go(0);
+    if (best) add.forEach((v, i) => { v.p[k] = best[ai[i]]; });
+  }
 }
 
 /* the cadential sharp: a voice rising by a half step's place into D, G or A, where it clashes with nothing */
@@ -594,7 +684,12 @@ function canon(cfg0, C, X, rnd, mean) {
         if (a && Q && Q[a]) c += melo(Q[a], x, k >= n || (per > 1 && !sg));
         if (x.soft) c += .8;
         /* in many parts to the note, a line that swings back and forth (a b a b) is a trill, not a melody */
-        if (a && per > 2 && R && R[a] && Q && Q[a] && x.s === R[a].s && x.s !== Q[a].s) c += .9;
+        if (a && per > 2 && R && R[a] && Q && Q[a] && x.s === R[a].s && x.s !== Q[a].s) {
+          c += 2.5;
+          /* above one held note the voice never swings back to a fourth or a dissonance it has just left (4–3–4):
+             the music of the time knows no such figure */
+          if (kOf(u - 2) === k) { const iv = X.interval(x, P[0]); if (iv === '4' || iv === 'x') c += 1000; }
+        }
         for (let b = a + 1; b < P.length; b++) {
           const y = P[b];
           if (!y) continue;
@@ -647,6 +742,7 @@ function canon(cfg0, C, X, rnd, mean) {
       }
       return c;
     };
+    const keep = Math.max(lastS, 2 * per) + 2; /* the notes a state remembers */
     let beam = [{ tail: [], c: 0, up: null, ci: -1 }];
     const B = cands.length + 2;
     for (let j = 0; j < S; j++) {
@@ -672,6 +768,14 @@ function canon(cfg0, C, X, rnd, mean) {
           if (ci === REST && (j === 0 || j === S - 1)) continue; /* the dux begins and ends with a note */
           P[1] = T[0][ci];
           let c = st.c + cost(j, P, Q, R) + rnd() * 1.2;
+          /* varietas: on a new note of the chant the canon does not sing the chord it sang on the note before (nor the
+             one before that), above all where the chant repeats its note */
+          if (strong(j) && j >= per && ci !== REST) {
+            const sameAll = (Pp, D) => { let any = false; for (let a = 1; a < P.length; a++) { const x = a === 1 ? D : P[a], y = Pp[a]; if (!x && !y) continue; if (!x || !y || x.s !== y.s || x.a !== y.a) return false; any = true; } return any; };
+            const Pp = slot(j - per), rep = same(cfAt(j), cfAt(j - per));
+            if (Pp && sameAll(Pp, T[0][ci])) c += rep ? 9 : 2.5;
+            if (j >= 2 * per) { const P2 = slot(j - 2 * per); if (P2 && rep && same(cfAt(j), cfAt(j - 2 * per)) && sameAll(P2, T[0][ci])) c += 4; }
+          }
           if (ci === REST) c += edge(j) ? 20 : strong(j) ? 9 : 7;
           /* looking ahead: what this note will make when a follower sings it, against the cantus firmus and against
              every voice whose note at that moment is already decided (those that entered later) */
@@ -691,7 +795,7 @@ function canon(cfg0, C, X, rnd, mean) {
               }
             }
           }
-          const tail = tl.length > lastS + 2 ? tl.slice(1) : tl.slice();
+          const tail = tl.length > keep ? tl.slice(1) : tl.slice();
           tail.push(ci);
           if (j === S - 1 && coda) {
             const Af = t => tail[tail.length - 1 - (j - t)];
@@ -859,15 +963,23 @@ function canon(cfg0, C, X, rnd, mean) {
 function figuresFor(d, L, q4) {
   const u = Math.sign(d) || 1, a = Math.abs(d), out = [];
   const add = (lv, f) => { if (lv <= L && (q4 || f.every(([, q]) => q % 2 === 0))) out.push({ lv, f }); };
-  if (a === 2) { add(4, [[0, 1], [-u, 1], [0, 1], [u, 1]]); add(4, [[0, 1], [u, 1], [2 * u, 1], [3 * u, 1]]); add(1, [[0, 3], [u, 1]]); }
-  if (a === 3) { add(2, [[0, 2], [u, 1], [2 * u, 1]]); add(2, [[0, 2], [2 * u, 2]]); }
-  if (a === 4) { add(4, [[0, 1], [u, 1], [2 * u, 1], [3 * u, 1]]); add(2, [[0, 2], [2 * u, 2]]); }
-  if (a === 1) { add(4, [[0, 1], [-u, 1], [0, 2]]); add(3, [[0, 2], [-u, 2]]); add(3, [[0, 2], [2 * u, 2]]); add(3, [[0, 3], [u, 1]]); }
-  if (a === 0) { add(4, [[0, 1], [1, 1], [0, 1], [-1, 1]]); add(3, [[0, 3], [-1, 1]]); add(3, [[0, 2], [2, 2]]); add(3, [[0, 2], [-2, 2]]); }
-  if (a === 5) { add(3, [[0, 2], [2 * u, 2]]); add(3, [[0, 2], [3 * u, 2]]); }
+  if (a === 2) { add(4, [[0, 1], [-u, 1], [0, 1], [u, 1]]); add(4, [[0, 1], [u, 1], [2 * u, 1], [3 * u, 1]]); add(1, [[0, 3], [u, 1]]); add(1, [[0, 2], [u, 2]]);
+    add(3, [[0, 1], [u, 1], [0, 2]]); add(4, [[null, 1], [0, 1], [u, 2]]); }
+  if (a === 3) { add(2, [[0, 2], [u, 1], [2 * u, 1]]); add(2, [[0, 2], [2 * u, 2]]); add(2, [[0, 2], [u, 2]]); add(3, [[0, 1], [u, 1], [2 * u, 2]]);
+    add(3, [[0, 3], [2 * u, 1]]); add(4, [[null, 1], [0, 1], [u, 1], [2 * u, 1]]); }
+  if (a === 4) { add(4, [[0, 1], [u, 1], [2 * u, 1], [3 * u, 1]]); add(2, [[0, 2], [2 * u, 2]]); add(3, [[0, 2], [3 * u, 2]]); add(3, [[0, 1], [u, 1], [2 * u, 2]]); }
+  if (a === 1) { add(4, [[0, 1], [-u, 1], [0, 2]]); add(3, [[0, 2], [-u, 2]]); add(3, [[0, 2], [2 * u, 2]]); add(3, [[0, 3], [u, 1]]);
+    add(4, [[0, 2], [2 * u, 1], [u, 1]]); add(4, [[0, 2], [-u, 1], [-2 * u, 1]]); }
+  if (a === 0) { add(4, [[0, 1], [1, 1], [0, 1], [-1, 1]]); add(3, [[0, 3], [-1, 1]]); add(3, [[0, 2], [2, 2]]); add(3, [[0, 2], [-2, 2]]);
+    add(2, [[0, 2], [1, 2]]); add(2, [[0, 2], [-1, 2]]); add(4, [[0, 2], [-1, 1], [-2, 1]]); }
+  if (a === 5) { add(3, [[0, 2], [2 * u, 2]]); add(3, [[0, 2], [3 * u, 2]]); add(3, [[0, 2], [4 * u, 2]]); }
   if (a === 7) { add(3, [[0, 2], [4 * u, 2]]); add(3, [[0, 2], [2 * u, 2]]); }
+  /* pauses: the voice breathes after its note (a minim rest before the next), or enters late, a minim after the beat */
+  if (a <= 7 && a !== 6) { add(2, [[0, 2], [null, 2]]); add(3, [[null, 2], [0, 2]]); }
   return out;
 }
+/* the shape of a figure, to tell one figure from another */
+const shapeOf = f => f.map(([o, q]) => (o === null ? 'r' : o) + ':' + q).join(' ');
 function makeChecker(voices, X) {
   const m = X.midi;
   const pAt = (o, k) => (o.cf ? o.p[Math.min(k, o.p.length - 1)] : o.p[k]);
@@ -878,7 +990,8 @@ function makeChecker(voices, X) {
     const p = pAt(o, k);
     return p ? { p, att: s === 0 } : null;
   };
-  /* is the figure f (a list of [pitch, quarters]) good for voice v at place k? */
+  const cfV = voices.find(o => o.cf);
+  /* is the figure f (a list of [pitch or null for a rest, quarters]) good for voice v at place k? */
   return (v, k, f, { strong = true, passOnly = false } = {}) => {
     const next = v.p[k + 1];
     const others = voices.filter(o => o !== v && (pAt(o, k) || (o.fig && o.fig[k])));
@@ -888,7 +1001,13 @@ function makeChecker(voices, X) {
     atk.push([4, next]);
     for (let j = 1; j < atk.length; j++) {
       const [s, x] = atk[j], [s0, x0] = atk[j - 1];
-      if (Math.abs(m(x) - m(x0)) === 6) return false;
+      if (!x) continue; /* a rest clashes with nothing */
+      if (x0 && Math.abs(m(x) - m(x0)) === 6) return false;
+      /* above one note of the chant the voice never swings back to a fourth or a dissonance it has just left (4–3–4) */
+      if (s < 4 && j >= 2 && cfV && cfV !== v) {
+        const z = atk[j - 2][1], c0 = pAt(cfV, k);
+        if (z && x0 && c0 && z.s === x.s && x0.s !== x.s) { const iv = X.interval(x, c0); if (iv === '4' || iv === 'x') return false; }
+      }
       if (s < 4) {
         const here = others.map(o => sounding(o, k, s)).filter(Boolean);
         const low = Math.min(m(x), ...here.map(h => m(h.p)));
@@ -896,14 +1015,16 @@ function makeChecker(voices, X) {
         if (here.some(h => h.att && bad(h))) return false;
         if (here.some(bad)) {
           if (strong && s % 2 === 0) return false;
-          const x1 = atk[j + 1][1], in1 = x.s - x0.s, out1 = x1.s - x.s;
+          const x1 = atk[j + 1][1];
+          if (!x0 || !x1) return false; /* a dissonance is neither reached from a rest nor left into one */
+          const in1 = x.s - x0.s, out1 = x1.s - x.s;
           if (Math.abs(in1) !== 1) return false;
           if (!(Math.abs(out1) === 1 || (out1 === 0 && j === atk.length - 2))) return false;
           if (passOnly && in1 !== out1) return false;
         }
       }
       for (const o of voices) {
-        if (o === v) continue;
+        if (o === v || !x0) continue;
         const a = sounding(o, k, s0), b = sounding(o, k, s);
         if (!a || !b) continue;
         const i0 = mod(Math.abs(m(x0) - m(a.p)), 12), i1 = mod(Math.abs(m(x) - m(b.p)), 12);
@@ -914,7 +1035,7 @@ function makeChecker(voices, X) {
     const own = s => { let p = atk[0][1]; for (const [t, q] of atk) if (t <= s) p = q; return p; };
     for (let s = 1; s <= 4; s++) {
       const x0 = own(s - 1), x = own(s);
-      if (x.s === x0.s) continue;
+      if (!x || !x0 || x.s === x0.s) continue;
       for (const o of voices) {
         if (o === v) continue;
         const a = sounding(o, k, s - 1), b = sounding(o, k, s);
@@ -955,11 +1076,26 @@ function diminish(voices, POS, X, L, rnd, nC) {
       const ds = occ.map(([v, k]) => v.p[k + 1].s - v.p[k].s);
       if (ds.some(x => x !== ds[0])) continue;
       const q4 = occ.every(([, k]) => POS[k].q4);
-      const list = figuresFor(ds[0], L, q4).map(f => ({ ...f, r: (L - f.lv) + rnd() * 1.4 })).sort((a, b) => a.r - b.r);
+      /* varietas: not the figure the voice has just sung, nor one a voice sings at the same moment; a pause now and
+         then, never two in a row; a voice that carries the harmony (the lowest, or one held to the model's rule) does
+         not leave the beat empty */
+      const key = members[0], hist = key.figs || (key.figs = []), lastRest = hist.length && /r/.test(hist[hist.length - 1]);
+      const lowest = occ.some(([v, k]) => voices.every(o => o === v || !o.p[k] || X.midi(o.p[k]) >= X.midi(v.p[k])));
+      const here = new Set(order.filter(o => o.members !== members && o.members[0].fig && o.members[0].fig[t]).map(o => shapeOf(o.members[0].fig[t].map(([p, q]) => [p ? 1 : null, q]))));
+      const list = figuresFor(ds[0], L, q4).filter(f => !(f.f[0][0] === null && (lowest || occ.some(([v]) => v.rel) || t === 0 || occ.some(([, k]) => !k || POS[k - 1].end))))
+        .map(f => { const sh = shapeOf(f.f), rest = f.f.some(([o]) => o === null);
+          return { ...f, sh, r: (L - f.lv) + rnd() * 1.6 + (sh === hist[hist.length - 1] ? 4 : 0) + (sh === hist[hist.length - 2] ? 3 : 0)
+            + (rest ? (lastRest ? 12 : lowest || occ.some(([v]) => v.rel) ? 7 : 3) : 0) + (here.has(shapeOf(f.f.map(([o, q]) => [o === null ? null : 1, q]))) ? .8 : 0) }; });
+      /* the plain note is always a choice too, so that a pause is never the only way out */
+      list.push({ f: null, sh: 'plain', r: L * .85 + rnd() * 1.6 + (hist[hist.length - 1] === 'plain' ? 1.5 : 0) });
+      list.sort((a, b) => a.r - b.r);
+      let done = false;
       for (const f of list) {
-        const made = occ.map(([v, k]) => f.f.map(([o, q]) => [o ? X.plain(v.p[k].s + o) : v.p[k], q]));
-        if (occ.every(([v, k], j) => ok(v, k, made[j]))) { occ.forEach(([v, k], j) => { v.fig[k] = made[j]; }); break; }
+        if (!f.f) break;
+        const made = occ.map(([v, k]) => f.f.map(([o, q]) => [o === null ? null : o ? X.plain(v.p[k].s + o) : v.p[k], q]));
+        if (occ.every(([v, k], j) => ok(v, k, made[j]))) { occ.forEach(([v, k], j) => { v.fig[k] = made[j]; }); hist.push(f.sh); done = true; break; }
       }
+      if (!done) hist.push('plain');
     }
   }
 }
@@ -1045,6 +1181,8 @@ export function contrapunto(p, cfg, shift = 0) {
     const cf = voices.find(v => v.cf).p;
     voices.forEach(v => { if (!v.cf) noHidden(v, cf, X, C); });
   }
+  /* varietas: over a repeated note of the chant the other voices change their constellation */
+  if (!VARIETAS_SKIP.has(cfg.t)) varietas(voices, C, X);
   const nC = C.length, extra = voices.extra || 0, N = nC + extra;
   /* the old organum and the drone know no cadential sharps */
   if (cfg.cad && !['organum', 'oblique', 'drone'].includes(cfg.t)) ficta(voices, C, X);
