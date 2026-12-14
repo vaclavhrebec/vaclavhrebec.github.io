@@ -833,7 +833,7 @@ function canon(cfg0, C, X, rnd, mean) {
    a neighbour note), or left by the repetition of the following note (an anticipation). It never falls on the beat
    (transitus irregularis) and never clashes with a note struck at the same moment. No figure makes consecutive
    fifths or octaves with any voice. Five levels: 0 none, 1 thirds filled, 2 fourths and fifths too (and consonant
-   leaps), 3 nearly every note moves, 4 runs in quarters, with a second voice diminished as well. */
+   leaps), 3 nearly every note moves, 4 runs in quarters. Every added voice is diminished; the cantus firmus never. */
 function figuresFor(d, L, q4) {
   const u = Math.sign(d) || 1, a = Math.abs(d), out = [];
   const add = (lv, f) => { if (lv <= L && (q4 || f.every(([, q]) => q % 2 === 0))) out.push({ lv, f }); };
@@ -907,21 +907,24 @@ function makeChecker(voices, X) {
 function diminish(voices, POS, X, L, rnd, nC) {
   if (!L) return;
   const ok = makeChecker(voices, X);
+  /* every added voice may be diminished (the bassus too); only the given voice, the cantus firmus, stays plain */
   const able = voices.filter(v => !v.cf && !v.held && !v.syncope && !v.fiveSix && !v.species && !v.fig && v.p.some(Boolean));
   if (!able.length) return;
-  const avg = v => { const q = v.p.filter(Boolean); return q.reduce((a, x) => a + x.s, 0) / q.length; };
-  const groups = [];
+  const units = [];
   const canonic = able.filter(v => v.canon != null);
-  if (canonic.length) groups.push({ members: canonic, L, canon: true });
-  else {
-    const byPitch = able.slice().sort((a, b) => avg(b) - avg(a));
-    groups.push({ members: [byPitch[0]], L });
-    if (L >= 4 && byPitch.length > 1) groups.push({ members: [byPitch.at(-1)], L: 2 });
-  }
-  groups.forEach(({ members, L, canon: isCanon }) => {
-    members.forEach(v => { v.fig = []; });
-    const top = isCanon ? nC - 1 : members[0].p.length - 1;
-    for (let t = 0; t < top; t++) {
+  if (canonic.length) units.push({ members: canonic, canon: true });
+  able.filter(v => v.canon == null).forEach(v => units.push({ members: [v] }));
+  units.forEach(u => u.members.forEach(v => { v.fig = []; }));
+  const len = u => (u.canon ? nC - 1 : u.members[0].p.length - 1);
+  const T = Math.max(...units.map(len));
+  /* note by note, the voices take their turn in a fresh order each time, so no voice has the first choice throughout;
+     each figure is checked against the figures already given to the other voices. The structural note keeps its
+     place on the beat, so a bassus moving between fifth and third still lands on them where the model needs it. */
+  for (let t = 0; t < T; t++) {
+    const order = units.slice();
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    for (const { members, canon: isCanon } of order) {
+      if (t >= len({ members, canon: isCanon })) continue;
       /* in a canon the dux's figure is sung by every follower in its turn, so it must be good wherever it sounds */
       const occ = members.map(v => [v, t + (v.lag || 0)]).filter(([v, k]) => k < v.p.length - 1);
       if (!occ.length) continue;
@@ -936,7 +939,7 @@ function diminish(voices, POS, X, L, rnd, nC) {
         if (occ.every(([v, k], j) => ok(v, k, made[j]))) { occ.forEach(([v, k], j) => { v.fig[k] = made[j]; }); break; }
       }
     }
-  });
+  }
 }
 /* second and third species: two or four notes against each note of the cantus firmus */
 function species(voices, POS, X, rnd) {
