@@ -34,7 +34,11 @@ export function language(text) {
     if (t.length > 1 && t.endsWith('-')) { w += t.slice(0, -1); continue; }
     words.push(clean((w + t).replace(/_/g, ' ')).replace(/'/g, "'")); w = '';
   }
+  /* Polish first: its letters, or the old prints' ʒ̇ (an old Polish print may also show ť, which is not Czech) */
+  if (/[łąęśćźżńẃ]|[ʒӡᴣ]̇|[sczn]́/i.test(text || '')) return 'pl';
   if (/[ěřůčšžťďň]/i.test(text || '')) return 'cs';
+  const pol = words.filter(x => /^(nie|sye|pan|panie|pana|panu|boze|iest|jest|ktory|ktora|iako|jako|tak|gdy|przez|abo|albo|wszytko|wszystko|wszyscy|moja|moia|twoja|twoia|naszy|nasze|ciebie|tobie|mnie|swoie|swoje|iego|jego)$/.test(x)).length;
+  if (pol > 0 && pol >= words.length * .1) return 'pl';
   const english = words.filter(x => /^(the|and|of|you|your|my|with|this|that|thee|thy|shall|was|are|what|when|have)$/.test(x)).length;
   if (english > 0 && english >= words.length * .12) { loadEnglish(); return 'en'; }
   const score = { la: 0, fr: 0, de: 0, it: 0, nl: 0 };
@@ -288,7 +292,10 @@ export function csWord(sylsRaw) {
     }
     return { on, v, co };
   });
-  /* voiced consonants lose their voice at a word's end and before a voiceless one */
+  return devoice(out);
+}
+/* voiced consonants lose their voice at a word's end and before a voiceless one (Czech and Polish alike) */
+function devoice(out) {
   const flat = []; out.forEach(o => { if (o) { o.on.forEach((p, i) => flat.push([o.on, i])); flat.push(null); o.co.forEach((p, i) => flat.push([o.co, i])); } });
   let hard = true;
   for (let i = flat.length - 1; i >= 0; i--) {
@@ -298,6 +305,78 @@ export function csWord(sylsRaw) {
     else hard = ['p', 't', 'k', 'f', 's', 'ʃ', 'ts', 'tʃ', 'x'].includes(list[k]);
   }
   return out;
+}
+
+/* ---------------------------------------------------------------- Polish, sung with Czech sounds */
+/* Polish is read here as a Czech singer reads it: the spřežky are the Czech sounds they stand for (rz = ř, sz = š,
+   cz = č, ch = ch, dż = dž, dz = dz), the soft letters ś ć ź dź ń (and si ci zi dzi ni before a vowel) become
+   š č ž dž ň, ł is l, w is v, y is i, ó is u, h is the Czech voiced h; ę and ą are en/on (em/om before p and b),
+   final ę is e and final ą is ou. The old prints' spellings are understood too: ſ (ʃ) = s, ß = sz, ʒ = z,
+   ʒ̇ = ż, á é = a e, i/y before a vowel = j (iáko, moiá, sye), y after a vowel = j (moy, iéy). */
+const PL_OLD = s => (s || '').toLowerCase()
+  .replace(/[ʒӡᴣ](̇)/g, 'ż').replace(/[ʒӡᴣ]/g, 'z').replace(/ʃ/g, 's').replace(/ß/g, 'sz').replace(/ẃ/g, 'w')
+  .replace(/ƈ/g, 'c').replace(/ť/g, 't').replace(/æ/g, 'e').replace(/ÿ/g, 'y').replace(/ò/g, 'o')
+  .normalize('NFC').replace(/[áà]/g, 'a').replace(/é/g, 'e').replace(/_/g, '')
+  .replace(/[^a-ząćęłńóśźż]/g, '');
+const PLV = 'aeiouyąęó';
+const PL_ONE = { b: 'b', c: 'ts', d: 'd', f: 'f', g: 'g', h: 'ɦ', j: 'j', k: 'k', l: 'l', ł: 'l', m: 'm', n: 'n', ń: 'ɲ', p: 'p', q: 'k', r: 'ɾ', s: 's', ś: 'ʃ', t: 't', v: 'v', w: 'v', x: 'k s', z: 'z', ź: 'ʒ', ż: 'ʒ', ć: 'tʃ' };
+const PL_SOFTEN = { s: 'ʃ', ts: 'tʃ', z: 'ʒ', n: 'ɲ', dz: 'dʒ' };
+const PL_SOFT = new Set(['ʃ', 'tʃ', 'ʒ', 'dʒ', 'ɲ', 'j']);
+export function plWord(sylsRaw) {
+  const syls = sylsRaw.map(PL_OLD);
+  const out = syls.map((s, si) => {
+    const after = syls.slice(si + 1).join('');
+    const on = [], co = []; let v = null;
+    const put = p => (v ? co : on).push(...p.split(' '));
+    const prev = () => (v ? co : on).at(-1);
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i], d = s[i + 1] || '', e = s[i + 2] || '';
+      const vowelNext = !!d && PLV.includes(d);
+      /* i and y: a vowel, a softening sign, or the glide j */
+      if (c === 'i' || c === 'y') {
+        const p = prev();
+        if (vowelNext && !v) {                                  /* before a vowel: softness or j */
+          if (p && PL_SOFTEN[p]) { const l = v ? co : on; l[l.length - 1] = PL_SOFTEN[p]; }
+          else if (!p || !PL_SOFT.has(p)) on.push('j');
+          continue;
+        }
+        if (v) { co.push('j'); continue; }                      /* moy, iéy, kray: a closing j */
+        if (c === 'i' && p && PL_SOFTEN[p]) { const l = on; l[l.length - 1] = PL_SOFTEN[p]; }   /* ci, si, zi, ni, dzi */
+        v = 'i'; continue;
+      }
+      if (PLV.includes(c)) {
+        if (v) { co.push(c === 'u' || c === 'o' ? 'w' : 'j'); continue; }
+        if (c === 'ą' || c === 'ę') {
+          const base = c === 'ą' ? 'ɔ' : 'ɛ';
+          const nx = (s.slice(i + 1) + after)[0] || '';
+          if (!nx && !s.slice(i + 1)) { v = c === 'ą' ? 'oʊ' : 'ɛ'; continue; }    /* the word's end */
+          v = base;
+          co.push('pb'.includes(nx) ? 'm' : 'kg'.includes(nx) ? 'ŋ' : 'n');
+          continue;
+        }
+        v = { a: 'a', e: 'ɛ', o: 'ɔ', u: 'u', ó: 'u' }[c];
+        continue;
+      }
+      /* the spřežky */
+      if (c === 'd' && (d === 'ż' || d === 'ź')) { put('dʒ'); i++; continue; }
+      if (c === 'd' && d === 'z') { put('dz'); i++; continue; }
+      if (c === 'r' && d === 'z') { put('r̝'); i++; continue; }
+      if (c === 's' && d === 'z') { put('ʃ'); i++; continue; }
+      if (c === 'c' && d === 'z') { put('tʃ'); i++; continue; }
+      if (c === 'c' && d === 'h') { put('x'); i++; continue; }
+      if (PL_ONE[c]) put(PL_ONE[c]);
+    }
+    if (!v) {                                                   /* a syllable with no vowel (a lone w, z): syllabic r or l, else none */
+      const k = on.findIndex(p => p === 'ɾ' || p === 'l');
+      if (k < 0) return on.length ? { on, v: 'ə', co: [] } : null;
+      return { on: on.slice(0, k), v: 'ə', co: on.slice(k) };
+    }
+    const dedup = a => a.filter((p, k) => p !== a[k - 1]);
+    return { on: dedup(on), v, co: dedup(co) };
+  });
+  /* a syllable that ends in a consonant and a next one that is only a vowel: the consonant opens it (nothing to do:
+     the library writes the syllables as sung); voiced consonants unvoice as in Czech */
+  return devoice(out);
 }
 
 /* ---------------------------------------------------------------- English */
@@ -341,4 +420,4 @@ export function enWord(sylsRaw) {
   return out;
 }
 
-export const FRONT_ENDS = { fr: frWord, de: deWord, nl: nlWord, cs: csWord, en: enWord };
+export const FRONT_ENDS = { fr: frWord, de: deWord, nl: nlWord, cs: csWord, pl: plWord, en: enWord };
