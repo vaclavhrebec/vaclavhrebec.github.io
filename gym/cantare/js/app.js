@@ -184,10 +184,8 @@ async function fillLazy(g, trail) {
 }
 
 /* a random piece, drawn from the whole library (the pieces carried here, the whole Josquin collection and every chant
-   from GregoBase), but not evenly: there are thousands of chants, so a piece of polyphony is six times as likely as it
-   would be by pure chance and a basse danse tenor seventy times; the cantus mensurabilis songs and the chants stay as
-   chance has them */
-const PICK_WEIGHT = { 'Polyphonic models': 6, 'Basse danse tenors': 70 };
+   from GregoBase), evenly: every piece has the same chance, whatever its category */
+const PICK_WEIGHT = {};
 async function randomPick() {
   const here = S.flat;
   let jrp = [], chant = [];
