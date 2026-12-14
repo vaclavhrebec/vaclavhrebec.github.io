@@ -22,16 +22,20 @@ export const TECHNIQUES = {
   drone:     { group: 'o', opts: ['fifth'] },
   fauxbourdon: { group: 3, opts: ['dim'] },
   faburden:  { group: 3, opts: ['dim'] },
-  t35:       { group: 3, opts: ['nv', 'bass', 'dim'] },
-  t10:       { group: 3, opts: ['dim'] },
+  t35:       { group: 3, opts: ['lay', 'nv', 'bass', 'dim'] },
+  t10:       { group: 3, opts: ['lay', 'dim'] },
   falso:     { group: 4, opts: ['dim', 'again'] },
   free:      { group: 4, opts: ['nv', 'dim', 'again'] },
   canon:     { group: 'c', opts: ['ci', 'fol', 'cd', 'cr', 'fx', 'pos', 'end', 'dim', 'again'] },
 };
 export const DEFAULTS = { t: 't35', vi: 0, iv: 2, dir: 'above', frame: 1, florid: 0, cad: 1, nv: 3, bass: 'strict', organ: 5, dbl: 0, fifth: 1, seed: 1, me: '', how: 'hide',
-  dim: 0, figs: 1, ci: 4, cd: 2, cp: 0, cv: 2, cr: 2, fx: 0, fol: 'above', pos: 'above', end: 'auto' };
+  lay: 'auto', dim: 0, figs: 1, ci: 4, cd: 2, cp: 0, cv: 2, cr: 2, fx: 0, fol: 'above', pos: 'above', end: 'auto' };
 /* the voices a technique may have (nv) */
 export const VOICES = { t35: [3, 4, 5, 6], free: [3, 4, 5, 6] };
+/* where the given voice (the reference voice, Bezugsstimme) lies in a model: t35 top, middle (tenor) or bass;
+   t10 on top (the tenths below it: the lower Dezimensatz) or in the bass (the tenths above it) */
+export const LAYS = { t35: ['top', 'mid', 'low'], t10: ['top', 'low'] };
+export const layOf = cfg => { const l = LAYS[cfg.t]; if (!l) return null; return l.includes(cfg.lay) ? cfg.lay : cfg.t === 't10' ? 'low' : 'mid'; };
 
 /* ---------- pitches ---------- */
 function context(bf) {
@@ -176,13 +180,16 @@ function write(cfg, C, X) {
   const rnd = random(cfg.seed || 1);
   const mean = Math.round(cf.reduce((t, p) => t + p.s, 0) / Math.max(1, cf.length));
   const edge = k => C[k].start || C[k].end;
-  const par = (d, frame) => C.map((c, k) => {
+  const parOn = (line, d, frame) => C.map((c, k) => {
     const dd = frame != null && edge(k) ? frame : d;
-    return [0, 3, 4, 7].includes(Math.abs(dd)) ? X.perfect(cf[k], dd) : X.plain(cf[k].s + dd);
+    return [0, 3, 4, 7].includes(Math.abs(dd)) ? X.perfect(line[k], dd) : X.plain(line[k].s + dd);
   });
+  const par = (d, frame) => parOn(cf, d, frame);
   const up = cfg.dir !== 'below', sign = up ? 1 : -1;
   const V = (role, p, extra) => ({ role, p, ...extra });
   const CF = role => V(role, cf, { cf: true });
+  const R = (role, line) => (line === cf ? CF(role) : V(role, line));
+  const meanOf = line => Math.round(line.reduce((t, p) => t + p.s, 0) / Math.max(1, line.length));
   /* the notes of the chord over the bass: its root, third and fifth, anywhere between lo and hi */
   const chordTones = (bass, lo, hi) => k => {
     const b = bass[k], out = [];
@@ -258,33 +265,48 @@ function write(cfg, C, X) {
     case 'faburden':
       return [V('Cantus', cf.map(p => X.perfect(p, 3))), CF('Tenor'), V('Bassus', par(-2, -4))];
     case 't35': {
-      const top = par(5, 7);
-      let bass;
-      if (cfg.bass === 'free') {
-        bass = freeVoice(X, C, [cf, top], { lo: mean - 7, hi: mean, role: 'low', rnd, allowed: k => (edge(k) ? [X.perfect(cf[k], -7), X.perfect(cf[k], -4)] : [X.plain(cf[k].s - 2), X.perfect(cf[k], -4)]) });
+      /* the model is reckoned from the tenor: the given voice is the tenor, or the cantus (the tenor then a sixth
+         beneath it), or the bassus (the tenor then over it a fifth and a third in turn) */
+      const lay = layOf(cfg);
+      let ten = cf, top = null, bass = null;
+      if (lay === 'top') { top = cf; ten = par(-5, -7); }
+      if (lay === 'low') {
+        bass = cf; ten = new Array(C.length);
+        for (let k = C.length - 1, left = 0; k >= 0; k--) {
+          if (C[k].end || k === 0) { ten[k] = X.perfect(cf[k], 7); left = 0; continue; }
+          ten[k] = left % 2 === 0 ? X.perfect(cf[k], 4) : X.plain(cf[k].s + 2);
+          left++;
+        }
+      }
+      if (!top) top = parOn(ten, 5, 7);
+      const tm = meanOf(ten);
+      if (bass) { /* given */ } else if (cfg.bass === 'free') {
+        bass = freeVoice(X, C, [ten, top], { lo: tm - 7, hi: tm, role: 'low', rnd, allowed: k => (edge(k) ? [X.perfect(ten[k], -7), X.perfect(ten[k], -4)] : [X.plain(ten[k].s - 2), X.perfect(ten[k], -4)]) });
       } else {
         /* strictly in turn, counted back from each end so that the fifth falls before the last note */
         bass = new Array(C.length);
         let left = 0;
         for (let k = C.length - 1; k >= 0; k--) {
-          if (C[k].end) { bass[k] = X.perfect(cf[k], -7); left = 0; continue; }
-          bass[k] = k === 0 ? X.perfect(cf[k], -7) : left % 2 === 0 ? X.perfect(cf[k], -4) : X.plain(cf[k].s - 2);
+          if (C[k].end) { bass[k] = X.perfect(ten[k], -7); left = 0; continue; }
+          bass[k] = k === 0 ? X.perfect(ten[k], -7) : left % 2 === 0 ? X.perfect(ten[k], -4) : X.plain(ten[k].s - 2);
           left++;
         }
       }
-      return more([V('Cantus', top), CF('Tenor'), V('Bassus', bass)], [cf, top, bass], cfg.nv,
-        { A: [mean - 1, mean + 6], C2: [mean + 2, mean + 8], A2: [mean - 2, mean + 4] }, (lo, hi) => chordTones(bass, lo, hi));
+      return more([R('Cantus', top), R('Tenor', ten), R('Bassus', bass)], [ten, top, bass], cfg.nv,
+        { A: [tm - 1, tm + 6], C2: [tm + 2, tm + 8], A2: [tm - 2, tm + 4] }, (lo, hi) => chordTones(bass, lo, hi));
     }
     case 't10': {
-      const top = par(9, 7);
+      /* the given voice in the bass, the cantus a tenth above; or the given voice on top and the bassus a tenth
+         beneath it (the lower Dezimensatz). The tenor is reckoned from the bassus either way. */
+      const low = layOf(cfg) === 'top' ? par(-9, -7) : cf, top = low === cf ? par(9, 7) : cf;
       /* fifth and sixth in turn, counted back from each end; a third or an octave only where both would be false
          or would bring two fifths in a row (with bass or cantus) */
       const turn = new Array(C.length);
       for (let k = C.length - 1, left = 0; k >= 0; k--) { turn[k] = left % 2; left = edge(k) ? 0 : left + 1; }
-      const choices = C.map((c, k) => (edge(k) ? [[X.perfect(cf[k], 4), 0], [X.perfect(cf[k], 7), 8], [{ ...cf[k] }, 9]]
-        : [[X.plain(cf[k].s + 5), turn[k] ? 3 : 0], [X.plain(cf[k].s + 4), turn[k] ? 0 : 3], [X.plain(cf[k].s + 2), 8], [X.perfect(cf[k], 7), 10]]));
-      const false_ = (p, k) => [cf[k], top[k]].some((o, j) => { const iv = X.interval(p, o); return iv === 'x' || (iv === '4' && j === 0); }) ? 1000 : 0;
-      const consec = (a, b, k) => [cf, top].reduce((t, v) => {
+      const choices = C.map((c, k) => (edge(k) ? [[X.perfect(low[k], 4), 0], [X.perfect(low[k], 7), 8], [{ ...low[k] }, 9]]
+        : [[X.plain(low[k].s + 5), turn[k] ? 3 : 0], [X.plain(low[k].s + 4), turn[k] ? 0 : 3], [X.plain(low[k].s + 2), 8], [X.perfect(low[k], 7), 10]]));
+      const false_ = (p, k) => [low[k], top[k]].some((o, j) => { const iv = X.interval(p, o); return iv === 'x' || (iv === '4' && j === 0); }) ? 1000 : 0;
+      const consec = (a, b, k) => [low, top].reduce((t, v) => {
         const i0 = mod(Math.abs(X.midi(a) - X.midi(v[k - 1])), 12), i1 = mod(Math.abs(X.midi(b) - X.midi(v[k])), 12);
         return t + ((i1 === 0 || i1 === 7) && i0 === i1 && a.s !== b.s && v[k - 1].s !== v[k].s ? 500 : 0);
       }, 0);
@@ -301,7 +323,7 @@ function write(cfg, C, X) {
       }
       const mid = new Array(C.length);
       for (let k = C.length - 1, j = cost.indexOf(Math.min(...cost)); k >= 0; k--) { mid[k] = choices[k][j][0]; if (k) j = back[k - 1][j]; }
-      return [V('Cantus', top), V('Tenor', mid), CF('Bassus')];
+      return [R('Cantus', top), V('Tenor', mid), R('Bassus', low)];
     }
     case 'falso': {
       /* every chord on its root: the bass lies an octave, a tenth or a twelfth under the tune */
@@ -365,7 +387,7 @@ function write(cfg, C, X) {
 function target(cfg) {
   const up = cfg.dir !== 'below';
   return { par: up ? 26 : 30, gymel: up ? 26 : 29, discant: up ? 26 : 30, syn: up ? 26 : 30, s56: 26, organum: cfg.dbl ? 27 : 30, oblique: 29, drone: 29,
-    fauxbourdon: 31, faburden: 28, t35: cfg.nv >= 5 ? 25 : 26, t10: 22, falso: 31, free: cfg.nv >= 5 ? 25 : 26,
+    fauxbourdon: 31, faburden: 28, t35: (cfg.nv >= 5 ? -1 : 0) + { top: 31, mid: 26, low: 21 }[layOf(cfg)], t10: layOf(cfg) === 'top' ? 31 : 22, falso: 31, free: cfg.nv >= 5 ? 25 : 26,
     sp2: up ? 26 : 30, sp3: up ? 26 : 30, sp4: up ? 26 : 30, canon: Math.round(27 - canonBlock(cfg).lift / 2) }[cfg.t] || 28;
 }
 

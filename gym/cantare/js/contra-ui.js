@@ -1,5 +1,5 @@
 /* The window of the Contrapunto button: choose a technique, its options, and which part is yours. */
-import { TECHNIQUES, DEFAULTS, VOICES } from './contrapunto.js';
+import { TECHNIQUES, DEFAULTS, VOICES, LAYS, layOf } from './contrapunto.js';
 import { getLang } from './i18n.js';
 
 /* English, German, French, Czech */
@@ -8,6 +8,16 @@ const W = {
   intro: ['The computer adds voices to the melody by the rule you choose, and sings them with you.', 'Der Computer fügt der Melodie nach der gewählten Regel Stimmen hinzu und singt sie mit dir.', 'L’ordinateur ajoute des voix à la mélodie selon la règle choisie et les chante avec vous.', 'Počítač k melodii podle zvoleného pravidla přidá hlasy a zpívá je s vámi.'],
   tech: ['Technique', 'Technik', 'Technique', 'Technika'],
   cf: ['Cantus firmus', 'Cantus firmus', 'Cantus firmus', 'Cantus firmus'],
+  ref: ['Reference voice', 'Bezugsstimme', 'Voix de référence', 'Referenční hlas'],
+  'ref?': ['This piece has several voices. Which one should the model be built on? It is kept, the model’s voices are written to it, and the other voices of the piece are left out.', 'Das Stück ist mehrstimmig. Auf welche Stimme soll das Modell gebaut werden? Sie bleibt, die Stimmen des Modells werden zu ihr gesetzt, die übrigen Stimmen des Stücks entfallen.', 'Cette pièce a plusieurs voix. Sur laquelle construire le modèle ? Elle est gardée, les voix du modèle s’écrivent sur elle, et les autres voix de la pièce sont omises.', 'Skladba je vícehlasá. Na kterém hlasu má model stát? Ten zůstane, hlasy modelu se k němu připíšou a ostatní hlasy skladby se vynechají.'],
+  pickref: ['Choose the reference voice first', 'Zuerst die Bezugsstimme wählen', 'Choisissez d’abord la voix de référence', 'Nejprve zvolte referenční hlas'],
+  lay: ['The given voice lies', 'Die gegebene Stimme liegt', 'La voix donnée est', 'Daný hlas leží'],
+  layTop: ['On top', 'Oben', 'En haut', 'Nahoře'], layMid: ['In the tenor', 'Im Tenor', 'Au ténor', 'V tenoru'], layLow: ['In the bass', 'Im Bass', 'À la basse', 'V basu'],
+  t10top: ['On top: tenths below (lower Dezimensatz)', 'Oben: Dezimen darunter (unterer Dezimensatz)', 'En haut : dixièmes en dessous', 'Nahoře: decimy pod ním (spodní Dezimensatz)'],
+  't10?top': ['The melody on top, the bassus a tenth beneath it (an octave at the ends), the tenor between them with the fifth and sixth above the bassus in turn: the lower Dezimensatz.', 'Melodie oben, der Bassus eine Dezime darunter (an den Enden eine Oktave), dazwischen der Tenor abwechselnd in Quinte und Sexte über dem Bassus: der untere Dezimensatz.', 'La mélodie au-dessus, la basse une dixième en dessous (une octave aux extrémités), le ténor entre les deux tour à tour à la quinte et à la sixte au-dessus de la basse.', 'Melodie nahoře, bassus o decimu níž (na koncích o oktávu), tenor mezi nimi střídavě v kvintě a sextě nad bassem: spodní Dezimensatz.'],
+  't35?top': ['The melody on top, the tenor a sixth beneath it (an octave at the ends), the bass beneath the tenor in turn a fifth and a third.', 'Melodie oben, der Tenor eine Sexte darunter (an den Enden eine Oktave), der Bass unter dem Tenor abwechselnd Quinte und Terz.', 'La mélodie au-dessus, le ténor une sixte en dessous (une octave aux extrémités), la basse sous le ténor tour à tour à la quinte et à la tierce.', 'Melodie nahoře, tenor o sextu níž (na koncích o oktávu), bas pod tenorem střídavě v kvintě a tercii.'],
+  't35?low': ['The melody in the bass, the tenor over it in turn a fifth and a third (an octave at the ends), the cantus a sixth above the tenor.', 'Melodie im Bass, der Tenor darüber abwechselnd Quinte und Terz (an den Enden eine Oktave), der Cantus eine Sexte über dem Tenor.', 'La mélodie à la basse, le ténor au-dessus tour à tour à la quinte et à la tierce (une octave aux extrémités), le cantus une sixte au-dessus du ténor.', 'Melodie v basu, tenor nad ní střídavě v kvintě a tercii (na koncích oktáva), cantus o sextu nad tenorem.'],
+  t10low: ['In the bass: tenths above', 'Im Bass: Dezimen darüber', 'À la basse : dixièmes au-dessus', 'V basu: decimy nad ním'],
   g2: ['Two voices', 'Zweistimmig', 'À deux voix', 'Dvojhlas'],
   go: ['Organum and drone', 'Organum und Bordun', 'Organum et bourdon', 'Organum a bordun'],
   g3: ['Three voices', 'Dreistimmig', 'À trois voix', 'Trojhlas'],
@@ -136,33 +146,60 @@ export function unpackContra(text) {
 
 /* ---------- the window ----------
    api: { el, pop, current(), baseVoices(), outVoices(), set(cfg), keep(), sing() } */
-let draft = { ...DEFAULTS };
+let draft = { ...DEFAULTS }, askedFor = null;
+/* where a voice of the piece lies: by its name, else by its mean pitch among the voices */
+function roleOf(base, i) {
+  const n = String(base[i].name || '');
+  if (/^(Cantus|Superius|Discantus|Soprano|Treble)/i.test(n)) return 'top';
+  if (/^Bass/i.test(n)) return 'low';
+  if (/^(Altus|Tenor|Contra|Quinta|Sexta|Vagans)/i.test(n)) return 'mid';
+  const mean = v => { const ns = v.notes.filter(x => !x.rest); return ns.reduce((t, x) => t + x.step, 0) / Math.max(1, ns.length); };
+  const m = base.map(mean), r = m.filter(x => x > m[i]).length;
+  return r === 0 ? 'top' : r === base.length - 1 ? 'low' : 'mid';
+}
 export function buildContra(api) {
   const { el, pop } = api, on = api.current();
   if (on) draft = { ...on };
   const base = api.baseVoices();
   if (draft.vi >= base.length) draft.vi = 0;
-  if (!on && base.length > 1) { const t = base.findIndex(v => /^Tenor/.test(v.name)); if (t >= 0) draft.vi = t; }
+  /* a piece of several voices: ask first which voice the model is built on (nothing is chosen for you) */
+  if (!on && base.length > 1 && askedFor !== base) { askedFor = base; draft.vi = -1; }
+  if (base.length < 2) draft.vi = 0;
+  const needVoice = !on && base.length > 1 && draft.vi < 0;
   const apply = ch => { Object.assign(draft, ch); api.set({ ...draft }); buildContra(api); };
+  const go = ch => (needVoice ? (Object.assign(draft, ch), buildContra(api)) : apply(ch));
+  /* choosing the reference voice places the model to fit it: under a cantus the new voices go below, over a bassus above */
+  const chooseVoice = i => {
+    const r = roleOf(base, i), ch = { vi: i, me: '', lay: r, dir: r === 'top' ? 'below' : 'above' };
+    if (on) apply(ch); else { Object.assign(draft, ch); buildContra(api); }
+  };
   const row = (label, ...kids) => el('div', { class: 'row' }, label ? el('label', {}, label) : '', ...kids);
   const chip = (text, pressed, fn) => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(!!pressed), onclick: fn }, text);
   const pick = (key, list) => list.map(([v, t]) => chip(t, on && draft[key] === v, () => apply({ [key]: v })));
   const toggle = key => chip(say(key), on && !!draft[key], () => apply({ [key]: on && draft[key] ? 0 : 1 }));
   const opts = TECHNIQUES[draft.t].opts, has = k => opts.includes(k);
 
-  const select = el('select', { class: 'nm-in', 'aria-label': say('tech'), onchange: e => apply({ t: e.target.value, me: '' }) },
+  const select = el('select', { class: 'nm-in', 'aria-label': say('tech'), onchange: e => go({ t: e.target.value, me: '' }) },
     on ? '' : el('option', { value: '', selected: true }, '—'),
     ...[[2, 'g2'], ['s', 'gs'], ['o', 'go'], [3, 'g3'], [4, 'g4'], ['c', 'gc']].map(([g, label]) => el('optgroup', { label: say(label) },
       ...Object.keys(TECHNIQUES).filter(k => TECHNIQUES[k].group === g).map(k => el('option', { value: k, selected: !!on && k === draft.t }, say(k))))));
 
-  const body = [el('label', {}, say('tech'), select)];
-  if (base.length > 1) body.push(el('label', {}, say('cf'), el('select', { class: 'nm-in', onchange: e => apply({ vi: +e.target.value, me: '' }) },
-    ...base.map((v, i) => el('option', { value: i, selected: i === draft.vi }, v.name || String(i + 1))))));
+  const body = [];
+  if (base.length > 1) {
+    body.push(row(say('ref'), ...base.map((v, i) => chip(v.name || String(i + 1), i === draft.vi, () => chooseVoice(i)))));
+    if (needVoice) body.push(el('p', { class: 'hint' }, say('ref?')));
+  }
+  body.push(el('label', {}, say('tech'), select));
   if (!on) body.push(el('p', { class: 'hint' }, say('intro')));
   else {
-    body.push(el('p', { class: 'hint' }, say(draft.t + '?')));
+    const lk = draft.t + '?' + (layOf(draft) || ''), hintKey = W[lk] ? lk : draft.t + '?';
+    body.push(el('p', { class: 'hint' }, say(hintKey)));
     body.push(el('details', { class: 'more' }, el('summary', {}, say('more')), el('p', {}, say(draft.t + '!'))));
     if (has('iv')) body.push(row(say('interval'), ...pick('iv', [[2, say('third')], [5, say('sixth')], [9, say('tenth')], [3, say('fourth')], [4, say('fifthI')], [7, say('octave')]])));
+    if (has('lay')) {
+      const cur = layOf(draft), L = draft.t === 't10' ? { top: say('t10top'), low: say('t10low') } : { top: say('layTop'), mid: say('layMid'), low: say('layLow') };
+      body.push(row(say('lay'), ...LAYS[draft.t].map(l => chip(L[l], cur === l, () => apply({ lay: l })))));
+    }
     if (has('dir')) body.push(row(say('place'), ...pick('dir', [['above', say('above')], ['below', say('below')]])));
     if (has('organ')) body.push(row(say('organ'), ...pick('organ', [[5, say('d5')], [4, say('d4')]])), row('', toggle('dbl')));
     if (has('nv')) body.push(row(say('voices'), ...pick('nv', (VOICES[draft.t] || [3, 4]).map(n => [n, String(n)]))));
@@ -202,7 +239,8 @@ export function buildContra(api) {
     el('button', { type: 'button', class: 'chip', onclick: () => { pop.hidden = true; api.keep(); } }, say('keep')),
     has('again') || (draft.t === 't35' && (draft.nv >= 4 || draft.bass === 'free')) ? el('button', { type: 'button', class: 'chip', onclick: () => apply({ seed: draft.seed + 1 }) }, say('again')) : '',
     el('button', { type: 'button', class: 'chip primary', onclick: () => { pop.hidden = true; api.sing(); } }, '▶ ' + say('sing'))] : [
-    el('button', { type: 'button', class: 'chip primary', onclick: () => apply({}) }, say(draft.t) + ' →')];
+    needVoice ? el('button', { type: 'button', class: 'chip primary', disabled: true }, say('pickref'))
+      : el('button', { type: 'button', class: 'chip primary', onclick: () => apply({}) }, say(draft.t) + ' →')];
   const keepScroll = pop.scrollTop;
   pop.replaceChildren(
     el('div', { class: 'clefpop-head' }, el('h3', {}, say('title')), el('button', { type: 'button', 'aria-label': say('close'), onclick: () => { pop.hidden = true; } }, '×')),
