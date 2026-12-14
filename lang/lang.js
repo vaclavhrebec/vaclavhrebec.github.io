@@ -6,12 +6,28 @@
   var LANGS = ['en', 'de', 'fr', 'cs', 'es'], IDX = { de: 0, fr: 1, cs: 2, es: 3 }, D = window.LANG_DICT || {}, ES = window.LANG_ES || {}, PAT = (window.LANG_PATTERNS || []).map(function (p) { return [new RegExp(p[0]), p[1]]; });
   var MONTHS_ES = { January: 'enero', February: 'febrero', March: 'marzo', April: 'abril', May: 'mayo', June: 'junio', July: 'julio', August: 'agosto', September: 'septiembre', October: 'octubre', November: 'noviembre', December: 'diciembre' };
   var MONTHS = { January: ['Januar', 'janvier', 'ledna'], February: ['Februar', 'février', 'února'], March: ['März', 'mars', 'března'], April: ['April', 'avril', 'dubna'], May: ['Mai', 'mai', 'května'], June: ['Juni', 'juin', 'června'], July: ['Juli', 'juillet', 'července'], August: ['August', 'août', 'srpna'], September: ['September', 'septembre', 'září'], October: ['Oktober', 'octobre', 'října'], November: ['November', 'novembre', 'listopadu'], December: ['Dezember', 'décembre', 'prosince'] };
+  /* a pattern's replacement: $1 is the captured text (a month name is translated), $T1 the captured text translated in turn,
+     $L1 a comma-separated list whose items are each translated (a capital at the start is kept) */
+  function piece(x, i) {
+    if (!x) return x;
+    var t = x.trim(), lead = x.slice(0, x.indexOf(t)), v = look(t, i);
+    if (!v && /^[A-Z]/.test(t)) { v = look(t.charAt(0).toLowerCase() + t.slice(1), i); if (v) v = v.charAt(0).toUpperCase() + v.slice(1); }
+    return lead + (v || t);
+  }
+  function fill(rep, m, i) {
+    return rep.replace(/\$([TL]?)(\d)/g, function (_, f, d) {
+      var x = m[+d]; if (x == null) return '';
+      if (f === 'T') return piece(x, i);
+      if (f === 'L') return x.split(', ').map(function (y) { return piece(y, i); }).join(', ');
+      return i === 3 ? (MONTHS_ES[x] || x) : ((MONTHS[x] && MONTHS[x][i]) || x);
+    });
+  }
   function look(key, i) {
-    if (i === 3) { var e = ES[key]; if (e) return e; var pm = (window.LANG_PATTERNS_ES || []); for (var j = 0; j < pm.length; j++) { var mm = key.match(new RegExp(pm[j][0])); if (mm) return pm[j][1].replace(/\$(\d)/g, function (_, d) { var x = mm[+d]; return MONTHS_ES[x] || x; }); } return null; }
+    if (i === 3) { var e = ES[key]; if (e) return e; var pm = (window.LANG_PATTERNS_ES || []); for (var j = 0; j < pm.length; j++) { var mm = key.match(new RegExp(pm[j][0])); if (mm) return fill(pm[j][1], mm, i); } return null; }
     var v = D[key]; if (v && v[i]) return v[i];
     for (var k = 0; k < PAT.length; k++) {
       var m = key.match(PAT[k][0]);
-      if (m && PAT[k][1][i]) return PAT[k][1][i].replace(/\$(\d)/g, function (_, d) { var x = m[+d]; return (MONTHS[x] && MONTHS[x][i]) || x; });
+      if (m && PAT[k][1][i]) return fill(PAT[k][1][i], m, i);
     }
     return null;
   }

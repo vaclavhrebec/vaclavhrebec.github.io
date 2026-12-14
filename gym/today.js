@@ -272,7 +272,7 @@
     box.appendChild(tx);
     if (window.GYM_CH) {
       var A = window.GYM_CH.all, day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
-      var c0 = A[(day * 97) % A.length], cp = el('p', 'tx ch-day');
+      var c0 = window.GYM_CH.text ? window.GYM_CH.text(A[(day * 97) % A.length], l) : A[(day * 97) % A.length], cp = el('p', 'tx ch-day');
       cp.appendChild(el('b', '', t.ch + ': ' + c0.t)); cp.appendChild(document.createTextNode(c0.d));
       box.appendChild(cp);
     }

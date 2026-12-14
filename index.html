@@ -534,14 +534,14 @@
     </div>
     <div class="videos">
       <figure class="video">
-        <button type="button" class="yt latest" data-list="UU_zDL4QhPggHWCl59YUgzVQ" aria-label="Play the latest video">
+        <button type="button" class="yt latest" data-list="UU_zDL4QhPggHWCl59YUgzVQ" aria-label="Play the latest video" data-i18n-aria>
           <span class="latest-face" aria-hidden="true"><span class="lf-ch">YouTube · @vaclavhrebec</span><span class="lf-t" data-i18n>The newest upload</span></span>
           <span class="play" aria-hidden="true"></span>
         </button>
         <figcaption><span class="vlabel" data-i18n>Latest video</span><a href="https://youtube.com/@vaclavhrebec/videos" data-i18n>All videos on YouTube</a></figcaption>
       </figure>
       <figure class="video">
-        <button type="button" class="yt" data-yt="4OJFD__HiYg" aria-label="Play video: Kyrie eleison">
+        <button type="button" class="yt" data-yt="4OJFD__HiYg" aria-label="Play video: Kyrie eleison" data-i18n-aria>
           <img src="https://i.ytimg.com/vi/4OJFD__HiYg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
           <span class="play" aria-hidden="true"></span>
         </button>
@@ -756,6 +756,7 @@ de: {
   "Basler Orgelherbst · Clarakirche, Claraplatz, Basel": "Basler Orgelherbst · Clarakirche, Claraplatz, Basel",
   "Early music course": "Kurs für Alte Musik",
   "Enlarge poster": "Plakat vergrößern",
+  "Play the latest video": "Das neueste Video abspielen", "Play video: Kyrie eleison": "Video abspielen: Kyrie eleison",
   "Enlarge programme": "Programm vergrößern",
   "Enlarge photo": "Foto vergrößern",
   "Concert of Tobias Lindner’s organ class · for the restoration of the Antegnati organ of San Giuseppe · Santa Maria del Carmine, Brescia, Italy": "Konzert der Orgelklasse von Tobias Lindner · zugunsten der Restaurierung der Antegnati-Orgel von San Giuseppe · Santa Maria del Carmine, Brescia, Italien",
@@ -858,6 +859,7 @@ fr: {
   "Basler Orgelherbst · Clarakirche, Claraplatz, Basel": "Basler Orgelherbst · Clarakirche, Claraplatz, Bâle",
   "Early music course": "Stage de musique ancienne",
   "Enlarge poster": "Agrandir l’affiche",
+  "Play the latest video": "Lire la dernière vidéo", "Play video: Kyrie eleison": "Lire la vidéo : Kyrie eleison",
   "Enlarge programme": "Agrandir le programme",
   "Enlarge photo": "Agrandir la photo",
   "Concert of Tobias Lindner’s organ class · for the restoration of the Antegnati organ of San Giuseppe · Santa Maria del Carmine, Brescia, Italy": "Concert de la classe d’orgue de Tobias Lindner · au profit de la restauration de l’orgue Antegnati de San Giuseppe · Santa Maria del Carmine, Brescia, Italie",
@@ -967,6 +969,7 @@ cs: {
   "Basler Orgelherbst · Clarakirche, Claraplatz, Basel": "Basler Orgelherbst · kostel sv. Kláry (Clarakirche), Claraplatz, Basilej",
   "Early music course": "Kurz staré hudby",
   "Enlarge poster": "Zvětšit plakát",
+  "Play the latest video": "Přehrát nejnovější video", "Play video: Kyrie eleison": "Přehrát video: Kyrie eleison",
   "Enlarge programme": "Zvětšit program",
   "Enlarge photo": "Zvětšit fotografii",
   "Concert of Tobias Lindner’s organ class · for the restoration of the Antegnati organ of San Giuseppe · Santa Maria del Carmine, Brescia, Italy": "Koncert varhanní třídy Tobiase Lindnera · ve prospěch restaurování Antegnatiho varhan v kostele San Giuseppe · Santa Maria del Carmine, Brescia, Itálie",
@@ -1077,6 +1080,7 @@ es: {
   "Basler Orgelherbst · Clarakirche, Claraplatz, Basel": "Basler Orgelherbst · Clarakirche, Claraplatz, Basilea",
   "Early music course": "Curso de música antigua",
   "Enlarge poster": "Ampliar el cartel",
+  "Play the latest video": "Reproducir el vídeo más reciente", "Play video: Kyrie eleison": "Reproducir el vídeo: Kyrie eleison",
   "Enlarge programme": "Ampliar el programa",
   "Enlarge photo": "Ampliar la foto",
   "Concert of Tobias Lindner’s organ class · for the restoration of the Antegnati organ of San Giuseppe · Santa Maria del Carmine, Brescia, Italy": "Concierto de la clase de órgano de Tobias Lindner · para la restauración del órgano Antegnati de San Giuseppe · Santa Maria del Carmine, Brescia (Italia)",
@@ -1164,7 +1168,7 @@ document.querySelectorAll('.video .yt').forEach(b => b.addEventListener('click',
   const f = document.createElement('iframe');
   const src = b.dataset.yt ? 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt : 'https://www.youtube-nocookie.com/embed/videoseries?list=' + b.dataset.list;
   f.src = src + (src.includes('?') ? '&' : '?') + 'autoplay=1&rel=0';
-  f.title = b.getAttribute('aria-label').replace(/^Play video: /, '');
+  f.title = b.getAttribute('aria-label').replace(/^[^:]*: /, '');
   f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   f.allowFullscreen = true;
   b.replaceWith(f);
@@ -1219,7 +1223,7 @@ const CONTACT_TO = 'info@vaclavhrebec.com';
       show('Sorry, the message could not be sent. Please try again later.', 'err');
       const a = document.createElement('a');
       a.href = 'mailto:' + CONTACT_TO + '?subject=' + encodeURIComponent('Website message from ' + f.name.value.trim()) + '&body=' + encodeURIComponent(f.message.value.trim());
-      a.textContent = ({de: 'Stattdessen aus Ihrer Mail-App senden', fr: 'L’envoyer plutôt depuis votre application de messagerie', cs: 'Odeslat místo toho z vaší e-mailové aplikace'})[document.documentElement.lang] || 'Send it from your email app instead';
+      a.textContent = ({de: 'Stattdessen aus Ihrer Mail-App senden', fr: 'L’envoyer plutôt depuis votre application de messagerie', cs: 'Odeslat místo toho z vaší e-mailové aplikace', es: 'Enviarlo mejor desde su programa de correo'})[document.documentElement.lang] || 'Send it from your email app instead';
       a.style.cssText = 'display:block;margin-top:6px;font-weight:600'; st.append(a);
     }
   });
