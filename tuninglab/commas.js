@@ -29,7 +29,7 @@
     s.append(svg('path', { d: `M${bx - 12} ${y + 14} L${bx} ${y - 6} L${bx + 12} ${y + 14}Z`, fill: 'var(--accent)' }));
     const lab = svg('text', { x: bx, y: y - 16, 'text-anchor': 'middle', 'font-size': 15, fill: 'var(--fg)' });
     const fr = MC.exact && Math.abs(MC.exact[1] / MC.exact[0] - MC.ratio) < 1e-12 && Number.isInteger(MC.exact[0]) && Number.isInteger(MC.exact[1]) ? [MC.exact[1], MC.exact[0]] : frac(MC.ratio); lab.textContent = fr ? fr[0] + ':' + fr[1] : MC.ratio.toFixed(4); s.append(lab);
-    mono.replaceChildren(s);
+    mono.replaceChildren(s); drawZoom();
     const c = -lg(MC.ratio), r = nearestRatio(c);
     $('#monoOut').innerHTML = t('The red part sounds {c} c above the whole string', { c: '<b>' + c.toFixed(2) + '</b>' }) + (fr ? ' (' + t('lengths') + ' ' + fr[0] + ':' + fr[1] + ', ' + t('frequencies') + ' ' + fr[1] + ':' + fr[0] + ')' : '') + ' · ≈ ' + r.a + ':' + r.b + ' ' + fmt(r.dev, 2) + ' c · ' + MC.f0.toFixed(2) + ' Hz → ' + (MC.f0 / MC.ratio).toFixed(2) + ' Hz';
     let dragging = false;
@@ -39,8 +39,80 @@
     const end = () => { if (!dragging) return; dragging = false; snap(); stopHold(); drawMono(); };
     s.addEventListener('pointerup', end); s.addEventListener('pointercancel', end);
     s.addEventListener('keydown', e => { const d = e.shiftKey ? .0005 : .005; if (e.key === 'ArrowLeft') { MC.ratio = Math.max(.25, MC.ratio - d); drawMono(); } if (e.key === 'ArrowRight') { MC.ratio = Math.min(.995, MC.ratio + d); drawMono(); } });
-    function update() { const nb = L0 + (L1 - L0) * MC.ratio; s.querySelector('path:last-of-type').setAttribute('d', `M${nb - 12} ${y + 14} L${nb} ${y - 6} L${nb + 12} ${y + 14}Z`); s.querySelectorAll('line')[s.querySelectorAll('line').length - 2].setAttribute('x2', nb); s.querySelectorAll('line')[s.querySelectorAll('line').length - 1].setAttribute('x1', nb); const f = frac(MC.ratio); lab.setAttribute('x', nb); lab.textContent = f ? f[0] + ':' + f[1] : MC.ratio.toFixed(3); if (MC.hold) MC.hold[1].set(MC.f0 / MC.ratio); }
+    function update() { const nb = L0 + (L1 - L0) * MC.ratio; s.querySelector('path:last-of-type').setAttribute('d', `M${nb - 12} ${y + 14} L${nb} ${y - 6} L${nb + 12} ${y + 14}Z`); s.querySelectorAll('line')[s.querySelectorAll('line').length - 2].setAttribute('x2', nb); s.querySelectorAll('line')[s.querySelectorAll('line').length - 1].setAttribute('x1', nb); const f = frac(MC.ratio); lab.setAttribute('x', nb); lab.textContent = f ? f[0] + ':' + f[1] : MC.ratio.toFixed(3); if (MC.hold) MC.hold[1].set(MC.f0 / MC.ratio); drawZoom(); }
   }
+  /* the magnifier: a zoomed view of the string around the bridge, drawn in real pixels so the
+     labels stay legible on a phone. Dragging it moves the bridge by the finger's distance divided by
+     the zoom, so the bridge can be set to a fraction of a cent; pinch, the wheel or the buttons zoom. */
+  const ZM = { el: $('#monoZoom'), drag: null, pts: new Map(), pinch: null };
+  MC.zoom = 16; try { const z = +localStorage.getItem('monoZoom'); if (z >= 2 && z <= 4096) MC.zoom = z; } catch (e) {}
+  const ZOOMS = [4, 16, 64, 256, 1024];
+  const gcd = (a, b) => { while (b) [a, b] = [b, a % b]; return a; };
+  function zoomBtns() {
+    $('#monoZoomBtns').replaceChildren(...ZOOMS.map(z => h('button', { type: 'button', class: 'btn ghost', 'aria-pressed': String(Math.abs(Math.log2(MC.zoom / z)) < .5), style: 'padding:.2rem .5rem;font-size:.8rem', onclick: () => setZoom(z) }, '×' + z)));
+  }
+  function setZoom(z) { MC.zoom = Math.max(2, Math.min(4096, z)); try { localStorage.setItem('monoZoom', MC.zoom); } catch (e) {} zoomBtns(); drawZoom(); }
+  function drawZoom() {
+    const box = ZM.el; if (!box) return;
+    const W = Math.max(280, Math.round(box.clientWidth || 1000)), H = 112, cx = W / 2, y = 60;
+    const k = .92 * W * MC.zoom;                          /* pixels per unit of string length */
+    const X = r => cx + (r - MC.ratio) * k;
+    const rL = Math.max(.001, MC.ratio - cx / k), rR = Math.min(.9999, MC.ratio + cx / k);
+    const cents = r => -1200 * Math.log2(r);
+    const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', height: H, style: 'display:block;cursor:ew-resize;touch-action:none', role: 'slider', 'aria-label': t('Magnified string around the bridge'), 'aria-valuenow': cents(MC.ratio).toFixed(2), tabindex: 0 });
+    s.append(svg('rect', { x: .5, y: .5, width: W - 1, height: H - 1, rx: 6, fill: 'var(--soft)', stroke: 'var(--line-strong)' }));
+    /* the cent scale above the string */
+    const cw = cents(rL) - cents(rR), steps = [.01, .02, .05, .1, .2, .5, 1, 2, 5, 10, 20, 50, 100, 200];
+    const st = steps.find(v => cw / v <= Math.max(6, W / 70)) || 200, dec = st < .1 ? 2 : st < 1 ? 1 : 0;
+    for (let c = Math.ceil(cents(rR) / st) * st; c <= cents(rL) + 1e-9; c += st) {
+      const x = X(Math.pow(2, -c / 1200));
+      s.append(svg('line', { x1: x, x2: x, y1: 18, y2: 26, stroke: 'var(--muted)' }));
+      const tx = svg('text', { x, y: 14, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--muted)' }); tx.textContent = (+c.toFixed(dec)).toFixed(dec) + ' c'; s.append(tx);
+    }
+    /* the ratios below the string: the more zoom, the more complex ratios appear */
+    const N = Math.min(600, Math.round(12 + 10 * Math.sqrt(MC.zoom))), marks = [];
+    for (let a = 2; a <= N; a++) for (let b = Math.max(1, Math.ceil(a * rL)); b <= Math.min(a - 1, Math.floor(a * rR)); b++) if (gcd(a, b) === 1) marks.push([a * b, b, a]);
+    marks.sort((p, q) => p[0] - q[0]);
+    const taken = [];
+    marks.slice(0, 400).forEach(([cx2, b, a], i) => {
+      const x = X(b / a), simple = Math.max(0, 1 - Math.log2(cx2) / Math.log2(N * N));
+      s.append(svg('line', { x1: x, x2: x, y1: y + 6, y2: y + 10 + 22 * simple, stroke: 'var(--fg)', 'stroke-opacity': .25 + .6 * simple }));
+      if (taken.every(u => Math.abs(u - x) > 46) && x > 18 && x < W - 18) { taken.push(x); const tx = svg('text', { x, y: y + 44, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--fg)', 'fill-opacity': .45 + .55 * simple }); tx.textContent = b + ':' + a; s.append(tx); }
+    });
+    /* the string and the bridge, always in the middle */
+    s.append(svg('line', { x1: Math.max(0, X(0)), x2: cx, y1: y, y2: y, stroke: 'var(--accent)', 'stroke-width': 3 }));
+    s.append(svg('line', { x1: cx, x2: Math.min(W, X(1)), y1: y, y2: y, stroke: 'var(--fg)', 'stroke-width': 2, 'stroke-opacity': .5 }));
+    s.append(svg('line', { x1: cx, x2: cx, y1: 28, y2: H - 4, stroke: 'var(--accent)', 'stroke-width': 1, 'stroke-dasharray': '2 3' }));
+    s.append(svg('path', { d: `M${cx - 9} ${y + 12} L${cx} ${y - 6} L${cx + 9} ${y + 12}Z`, fill: 'var(--accent)' }));
+    const f = frac(MC.ratio), lb = svg('text', { x: cx + 8, y: y - 10, 'font-size': 13, 'font-weight': 600, fill: 'var(--fg)' });
+    lb.textContent = cents(MC.ratio).toFixed(2) + ' c' + (f ? ' · ' + f[0] + ':' + f[1] : ''); s.append(lb);
+    box.replaceChildren(s);
+  }
+  ZM.el.addEventListener('pointerdown', e => {
+    ZM.el.setPointerCapture(e.pointerId); ZM.pts.set(e.pointerId, e.clientX);
+    if (ZM.pts.size === 2) { const v = [...ZM.pts.values()]; ZM.pinch = { d: Math.abs(v[0] - v[1]) || 1, z: MC.zoom }; ZM.drag = null; stopHold(); return; }
+    ZM.drag = { x: e.clientX, r: MC.ratio }; MC.exact = null; start();
+  });
+  ZM.el.addEventListener('pointermove', e => {
+    if (!ZM.pts.has(e.pointerId)) return; ZM.pts.set(e.pointerId, e.clientX);
+    if (ZM.pinch && ZM.pts.size === 2) { const v = [...ZM.pts.values()]; setZoom(ZM.pinch.z * (Math.abs(v[0] - v[1]) || 1) / ZM.pinch.d); return; }
+    if (!ZM.drag) return;
+    const w = ZM.el.getBoundingClientRect().width || 1;
+    MC.ratio = Math.max(.25, Math.min(.995, ZM.drag.r + (e.clientX - ZM.drag.x) / (.92 * w * MC.zoom)));
+    if (MC.hold) MC.hold[1].set(MC.f0 / MC.ratio);
+    drawMono();
+  });
+  const zEnd = e => { ZM.pts.delete(e.pointerId); if (ZM.pts.size < 2) ZM.pinch = null; if (!ZM.pts.size && ZM.drag) { ZM.drag = null; stopHold(); drawMono(); } };
+  ZM.el.addEventListener('pointerup', zEnd); ZM.el.addEventListener('pointercancel', zEnd);
+  ZM.el.addEventListener('wheel', e => { e.preventDefault(); if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { const w = ZM.el.getBoundingClientRect().width || 1; MC.ratio = Math.max(.25, Math.min(.995, MC.ratio + (e.deltaX || e.deltaY) / (.92 * w * MC.zoom))); MC.exact = null; drawMono(); } else setZoom(MC.zoom * Math.exp(-e.deltaY * .0025)); }, { passive: false });
+  ZM.el.addEventListener('keydown', e => {
+    const w = ZM.el.getBoundingClientRect().width || 1, d = (e.shiftKey ? .1 : 1) / (.92 * w * MC.zoom);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); MC.ratio = Math.max(.25, Math.min(.995, MC.ratio + (e.key === 'ArrowLeft' ? -d : d))); MC.exact = null; drawMono(); ZM.el.querySelector('svg').focus(); }
+    if (e.key === '+' || e.key === '=') setZoom(MC.zoom * 2); if (e.key === '-') setZoom(MC.zoom / 2);
+  });
+  let zRs = 0; window.addEventListener('resize', () => { cancelAnimationFrame(zRs); zRs = requestAnimationFrame(drawZoom); });
+  zoomBtns();
+
   /* the bridge snaps to a simple ratio when it is let go within 3 cents of one */
   function snap() { if (!$('#snap').checked) return; const c = -lg(MC.ratio), r = nearestRatio(c); if (Math.abs(r.dev) < 3 && r.a * r.b <= 72) MC.ratio = r.b / r.a; }
   function start() { stopHold(); if (!$('#monoDrone').checked) return; MC.hold = [tone(MC.f0, { timbre: 'strings', vol: .12 }), tone(MC.f0 / MC.ratio, { timbre: 'strings', vol: .12 })]; }
