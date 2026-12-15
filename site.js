@@ -8,7 +8,7 @@
     cs: ['Projekty', 'Kurz renesanční hudby v Rheinfeldenu', 'The Counterpoint Gym', 'The Ear Trainer', 'Atlas of Musical Style'],
     es: ['Proyectos', 'Curso de música del Renacimiento en Rheinfelden', 'The Counterpoint Gym', 'The Ear Trainer', 'Atlas of Musical Style']
   };
-  var LINKS = [['/rheinfelden2027/', 1], ['/gym/', 2], ['/ear/', 3], ['/atlas/', 4], ['/fiorire/', 'Fiorire'], ['/concordantia/', 'Concordantia'], ['/saecula/', 'Saecula']];
+  var LINKS = [['/rheinfelden2027/', 1], ['/gym/', 2], ['/ear/', 3], ['/atlas/', 4], ['/fiorire/', 'Fiorire'], ['/concordantia/', 'Concordantia'], ['/saecula/', 'Saecula'], ['/fontes/', 'Fontes']];
   function go() {
     var nav = document.querySelector('nav.sitenav, .titlebar nav');
     if (!nav || nav.querySelector('.pm')) return;
