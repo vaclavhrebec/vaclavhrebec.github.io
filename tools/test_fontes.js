@@ -1,8 +1,8 @@
 // Coverage test: every token of every reading must resolve through vocabulary + engine.
 const fs = require('fs'), path = require('path');
-const L = require('../fontes/engine.js');
+const L = require('../latinum/engine.js');
 global.window = {};
-const dir = path.join(__dirname, '..', 'fontes', 'data');
+const dir = path.join(__dirname, '..', 'latinum', 'data');
 fs.readdirSync(dir).filter(f => /^(vocab|rare).*\.js$/.test(f)).sort().forEach(f => new Function('window', fs.readFileSync(path.join(dir, f), 'utf8'))(global.window));
 new Function('window', fs.readFileSync(path.join(dir, 'texts.js'), 'utf8'))(global.window);
 const idx = new L.Index(), seen = {}; let id = 0, bad = 0;

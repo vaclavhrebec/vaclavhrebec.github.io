@@ -1,4 +1,4 @@
-/* Fontes · the Latin engine.
+/* Latinum · the Latin engine.
    From the principal parts of a word it makes every form (declensions, conjugations, participles, comparison, pronouns),
    and from a word in a text it finds the lemma and the form again. Works in the browser (window.Latin) and in Node (require).
    Spelling: u/v and i/j are written as in modern editions (v, i); comparison ignores macrons, v/u, j/i and case. */

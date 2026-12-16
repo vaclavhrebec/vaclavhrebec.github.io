@@ -1,4 +1,4 @@
-/* Fontes · pronunciation of Latin by rule.
+/* Latinum · pronunciation of Latin by rule.
    Four schools: 'cla' (restored classical, after W. S. Allen, Vox Latina), 'ecc' (ecclesiastical, Italianate),
    'ger' (German school pronunciation), 'fra' (French school pronunciation).
    The texts carry no macrons, so vowel length is not shown, and stress is computed (see stress()).

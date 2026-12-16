@@ -1,4 +1,4 @@
-/* Fontes · the application: Today, Words, Grammar, Reading, Bibliotheca, Progress.
+/* Latinum · the application: Today, Words, Grammar, Reading, Bibliotheca, Progress.
    Client-side only; progress is kept in localStorage ('fontes.v1'). */
 (function () {
   'use strict';
@@ -519,7 +519,7 @@
   /* ---------- shell and routing ---------- */
   var TABS = ['today', 'words', 'grammar', 'read', 'library', 'progress'];
   function shell() {
-    var h = '<div class="hero"><h1>Fontes</h1><p>' + esc(t('tagline')) + '</p></div><div class="tabs" role="tablist">';
+    var h = '<div class="hero"><h1>Latinum</h1><p>' + esc(t('tagline')) + '</p></div><div class="tabs" role="tablist">';
     TABS.forEach(function (k) { h += '<button role="tab" data-act="tab" data-k="' + k + '"' + (route.tab === k ? ' aria-current="page"' : '') + '>' + esc(t('tab_' + k)) + '</button>'; });
     h += '<span class="tools"><label>' + esc(t('school')) + ' <select data-act="school">' + P.SCHOOLS.map(function (s) { return '<option value="' + s + '"' + (st.set.school === s ? ' selected' : '') + '>' + esc(t('sch_' + s)) + '</option>'; }).join('') + '</select></label></span></div><div id="view"></div>';
     $('#app').innerHTML = h; VIEW = $('#view');
@@ -620,5 +620,5 @@
     setLang(l, true); parseHash();
   })();
   if ('speechSynthesis' in window) window.speechSynthesis.addEventListener('voiceschanged', function () { if (route.tab === 'progress') render(); });
-  window.Fontes = { IDX: IDX, ENT: ENT, st: function () { return st; } };
+  window.Latinum = { IDX: IDX, ENT: ENT, st: function () { return st; } };
 })();

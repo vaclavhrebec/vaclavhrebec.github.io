@@ -1,9 +1,9 @@
-/* Fontes · interface text in five languages: [en, de, fr, cs, es]. */
+/* Latinum · interface text in five languages: [en, de, fr, cs, es]. */
 (function (root) {
   'use strict';
   var IDX = { en: 0, de: 1, fr: 2, cs: 3, es: 4 };
   var S = {
-    app: ['Fontes — learn Latin from the sources', 'Fontes — Latein aus den Quellen lernen', 'Fontes — apprendre le latin aux sources', 'Fontes — latina ze zdrojů', 'Fontes — aprender latín desde las fuentes'],
+    app: ['Latinum — learn Latin from the sources', 'Latinum — Latein aus den Quellen lernen', 'Latinum — apprendre le latin aux sources', 'Latinum — latina ze zdrojů', 'Latinum — aprender latín desde las fuentes'],
     tagline: ['Ad fontes: vocabulary, grammar and real texts from antiquity, the Middle Ages and the Renaissance.', 'Ad fontes: Wortschatz, Grammatik und echte Texte aus Antike, Mittelalter und Renaissance.', 'Ad fontes : vocabulaire, grammaire et textes authentiques de l’Antiquité, du Moyen Âge et de la Renaissance.', 'Ad fontes: slovní zásoba, mluvnice a skutečné texty z antiky, středověku a renesance.', 'Ad fontes: vocabulario, gramática y textos reales de la Antigüedad, la Edad Media y el Renacimiento.'],
     tab_today: ['Today', 'Heute', 'Aujourd’hui', 'Dnes', 'Hoy'],
     tab_words: ['Words', 'Wörter', 'Mots', 'Slovíčka', 'Palabras'],
@@ -134,7 +134,7 @@
     tr_hum: ['Humanist & early modern', 'Humanismus & frühe Neuzeit', 'Humanisme & époque moderne', 'Humanismus & raný novověk', 'Humanismo y primera modernidad'],
     tr_mus: ['Music theory (TML)', 'Musiktheorie (TML)', 'Théorie musicale (TML)', 'Hudební teorie (TML)', 'Teoría musical (TML)'],
     translation: ['Translation', 'Übersetzung', 'Traduction', 'Překlad', 'Traducción'],
-    translation_note: ['English translation by Fontes; the Latin text is from the edition named below.', 'Englische Übersetzung von Fontes; der lateinische Text folgt der unten genannten Ausgabe.', 'Traduction anglaise de Fontes ; le texte latin suit l’édition indiquée ci-dessous.', 'Anglický překlad Fontes; latinský text podle níže uvedeného vydání.', 'Traducción inglesa de Fontes; el texto latino sigue la edición indicada abajo.'],
+    translation_note: ['English translation by Latinum; the Latin text is from the edition named below.', 'Englische Übersetzung von Latinum; der lateinische Text folgt der unten genannten Ausgabe.', 'Traduction anglaise de Latinum ; le texte latin suit l’édition indiquée ci-dessous.', 'Anglický překlad Latinum; latinský text podle níže uvedeného vydání.', 'Traducción inglesa de Latinum; el texto latino sigue la edición indicada abajo.'],
     source: ['Source', 'Quelle', 'Source', 'Zdroj', 'Fuente'],
     edition: ['Edition', 'Ausgabe', 'Édition', 'Vydání', 'Edición'],
     listen: ['Listen', 'Anhören', 'Écouter', 'Poslechnout', 'Escuchar'],
