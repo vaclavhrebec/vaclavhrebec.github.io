@@ -19,7 +19,7 @@
   });
   var TEXTS = window.GRC_TEXTS;
   TEXTS.forEach(function (x, i) { x.id = i; });
-  var LESSONS = window.HL;
+  var LESSONS = window.HL.map(function (x, i) { x._i = i; return x; }).sort(function (a, b) { return (a.kind === 'abc' ? 0 : 1) - (b.kind === 'abc' ? 0 : 1) || a.lv - b.lv || a._i - b._i; });
 
   /* ---------- state ---------- */
   var st = (function () {

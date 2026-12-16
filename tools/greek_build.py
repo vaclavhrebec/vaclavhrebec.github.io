@@ -110,25 +110,36 @@ for k,ss in list(by.items())[:45]:
     if n<12 or n>130: continue
     add(f'Fable {k}','Aesop, Fabulae (ed. Chambry)','Fab. '+k,ss)
 PLAN=[
- ('tlg0012.tlg001.perseus-grc1.tb.xml','Homer, Iliad','Il. ',3,0),
- ('tlg0012.tlg002.perseus-grc1.tb.xml','Homer, Odyssey','Od. ',3,0),
- ('tlg0020.tlg002.perseus-grc1.tb.xml','Hesiod, Works and Days','Op. ',2,0),
- ('tlg0013.tlg002.perseus-grc1.tb.xml','Homeric Hymn to Demeter','h.Cer. ',2,0),
- ('tlg0016.tlg001.perseus-grc1.1.tb.xml','Herodotus, Histories 1','Hdt. 1.',3,0),
- ('tlg0003.tlg001.perseus-grc1.1.tb.xml','Thucydides, Histories 1','Th. 1.',3,0),
- ('tlg0540.tlg001.perseus-grc1.tb.xml','Lysias 1, On the Murder of Eratosthenes','Lys. 1.',3,0),
- ('tlg0059.tlg001.perseus-grc1.tb.xml','Plato, Euthyphro','Pl. Euthphr. ',3,0),
- ('tlg0007.tlg004.perseus-grc1.tb.xml','Plutarch, Life of Alcibiades','Plu. Alc. ',2,0),
- ('tlg0548.tlg001.perseus-grc1.1.1.1-1.4.1.tb.xml','Apollodorus, Library','Apollod. ',2,0),
- ('tlg0543.tlg001.perseus-grc1.tb.xml','Polybius, Histories 1','Plb. 1.',2,0),
- ('tlg0011.tlg002.perseus-grc2.tb.xml','Sophocles, Antigone','S. Ant. ',2,0),
- ('tlg0085.tlg005.perseus-grc1.tb.xml','Aeschylus, Agamemnon','A. Ag. ',2,0),
+ ('tlg0012.tlg001.perseus-grc1.tb.xml','Homer, Iliad','Il. ',[70,160,320,440]),
+ ('tlg0012.tlg002.perseus-grc1.tb.xml','Homer, Odyssey','Od. ',[70,200,340,420]),
+ ('tlg0020.tlg002.perseus-grc1.tb.xml','Hesiod, Works and Days','Op. ',[60,180,300]),
+ ('tlg0013.tlg002.perseus-grc1.tb.xml','Homeric Hymn to Demeter','h.Cer. ',[80,220]),
+ ('tlg0016.tlg001.perseus-grc1.1.tb.xml','Herodotus, Histories 1','Hdt. ',[80,150,300,430]),
+ ('tlg0003.tlg001.perseus-grc1.1.tb.xml','Thucydides, Histories 1','Th. ',[80,160,300,430]),
+ ('tlg0540.tlg001.perseus-grc1.tb.xml','Lysias 1, On the Murder of Eratosthenes','Lys. 1.',[70,160,300,420]),
+ ('tlg0540.tlg014.perseus-grc1.tb.xml','Lysias 14, Against Alcibiades','Lys. 14.',[90,200,330]),
+ ('tlg0059.tlg001.perseus-grc1.tb.xml','Plato, Euthyphro','Pl. Euthphr. ',[70,160,300,420]),
+ ('tlg0007.tlg004.perseus-grc1.tb.xml','Plutarch, Life of Lycurgus','Plu. Lyc. ',[70,160,300,420]),
+ ('tlg0007.tlg015.perseus-grc1.tb.xml','Plutarch, Life of Alcibiades','Plu. Alc. ',[90,200,340,430]),
+ ('tlg0060.tlg001.perseus-grc3.11.tb.xml','Diodorus Siculus, Library 11','D.S. ',[80,170,320,440]),
+ ('tlg0548.tlg001.perseus-grc1.1.1.1-1.4.1.tb.xml','Apollodorus, Library','Apollod. ',[70,160,300]),
+ ('tlg0543.tlg001.perseus-grc1.tb.xml','Polybius, Histories 1','Plb. ',[80,160,300,420]),
+ ('tlg0011.tlg002.perseus-grc2.tb.xml','Sophocles, Antigone','S. Ant. ',[70,160,300]),
+ ('tlg0085.tlg005.perseus-grc1.tb.xml','Aeschylus, Agamemnon','A. Ag. ',[70,160,300]),
 ]
-for fn,title,pre,n,st in PLAN:
-    ss=sentences(fn)
-    for i,ch in enumerate(chunks(ss,limit=n,start=st)):
+def chunk_to(ss,target,start):
+    cur=[];n=0;i=start
+    while i<len(ss) and n<target:
+        cur.append(ss[i]);n+=len(ss[i][1]);i+=1
+    return cur,i
+import subprocess
+for fn,title,pre,sizes in PLAN:
+    ss=sentences(fn);i=0
+    for k,sz in enumerate(sizes):
+        ch,i=chunk_to(ss,sz,i)
+        if len(ch)==0 or sum(len(x[1]) for x in ch)<sz*0.6: break
         sub=ch[0][0]
-        add(f'{title} (part {i+1})',title,pre+sub if sub else title,ch)
+        add(f'{title} (part {k+1})',title,pre+sub if sub else title,ch)
 # level by median rank
 def lemrank(l): return rank.get(l)
 for t in texts:

@@ -116,6 +116,8 @@
     enc_cum: ['+ -cum “with”', '+ -cum „mit“', '+ -cum « avec »', '+ -cum „s“', '+ -cum «con»'],
     /* grammar */
     lesson: ['Lesson', 'Lektion', 'Leçon', 'Lekce', 'Lección'],
+    mc_head: ['Check yourself: choose the correct form', 'Selbsttest: Wähle die richtige Form', 'Auto-évaluation : choisissez la forme correcte', 'Test: vyberte správný tvar', 'Autoevaluación: elija la forma correcta'],
+    mark_done: ['Mark lesson as completed', 'Lektion als abgeschlossen markieren', 'Marquer la leçon comme terminée', 'Označit lekci jako dokončenou', 'Marcar la lección como completada'],
     practise: ['Practise', 'Üben', 'S’exercer', 'Procvičit', 'Practicar'],
     lesson_done: ['Completed', 'Abgeschlossen', 'Terminée', 'Dokončeno', 'Completada'],
     paradigms: ['Paradigms', 'Paradigmen', 'Paradigmes', 'Paradigmata', 'Paradigmas'],

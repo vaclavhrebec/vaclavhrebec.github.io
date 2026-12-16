@@ -4,7 +4,7 @@ const L = require('../latinum/engine.js');
 global.window = {};
 const dir = path.join(__dirname, '..', 'latinum', 'data');
 fs.readdirSync(dir).filter(f => /^(vocab|rare).*\.js$/.test(f)).sort().forEach(f => new Function('window', fs.readFileSync(path.join(dir, f), 'utf8'))(global.window));
-new Function('window', fs.readFileSync(path.join(dir, 'texts.js'), 'utf8'))(global.window);
+['texts.js','texts2.js'].forEach(f => { if (fs.existsSync(path.join(dir, f))) new Function('window', fs.readFileSync(path.join(dir, f), 'utf8'))(global.window); });
 const idx = new L.Index(), seen = {}; let id = 0, bad = 0;
 (global.window.FV || []).forEach(b => L.parseVocab(b.text, b.tier, id).forEach(e => { id++; const kk = e.pos + ':' + e.lemma; if (seen[kk]) { console.log('DUP', kk); bad++; return; } seen[kk] = 1; try { idx.add(e); } catch (err) { console.log('ERR', e.lemma, err.message); bad++; } }));
 console.log('entries', idx.entries.length);

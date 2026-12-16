@@ -26,7 +26,7 @@
   });
   var TEXTS = window.FONTES_TEXTS || [], TBYID = {};
   TEXTS.forEach(function (x) { TBYID[x.id] = x; });
-  var GRAM = window.FG || [], GBYID = {};
+  var GRAM = (window.FG || []).map(function (x, i) { x._i = i; return x; }).sort(function (a, b) { return (a.lv || ((a.gr || 1) - 1) * 5 + 1) - (b.lv || ((b.gr || 1) - 1) * 5 + 1) || a._i - b._i; }), GBYID = {};
   GRAM.forEach(function (x) { GBYID[x.id] = x; });
 
   /* ---------- state ---------- */
@@ -432,6 +432,9 @@
       });
       h += '</div>';
     }
+    if (l.mc && l.mc.length) {
+      h += '<div class="card"><h3>' + esc(t('mc_head')) + '</h3>' + l.mc.map(function (q, qi) { return '<div class="mcq" data-q="' + qi + '"><p class="lat">' + esc(q.p) + '</p>' + q.o.map(function (o, oi) { return '<button class="btn sec sm" style="margin:2px" data-act="mcans" data-id="' + l.id + '" data-q="' + qi + '" data-o="' + oi + '">' + esc(o) + '</button>'; }).join('') + '</div>'; }).join('') + '<p id="mcres" class="muted"></p></div>';
+    } else if (!l.drill) h += '<div class="card"><button class="btn" data-act="gdone" data-id="' + l.id + '"' + (st.lessons[l.id] ? ' disabled' : '') + '>' + esc(st.lessons[l.id] ? '✓' : t('mark_done')) + '</button></div>';
     if (l.drill) h += '<div class="card"><h3>' + esc(t('practise')) + '</h3><div id="quiz"><button class="btn" data-act="gstart" data-id="' + l.id + '">' + esc(t('practise')) + '</button></div></div>';
     if (i + 1 < GRAM.length) h += '<p><a class="btn sec" href="#grammar/' + GRAM[i + 1].id + '">' + esc(GRAM[i + 1].t[ix]) + ' →</a></p>';
     return h;
@@ -562,6 +565,16 @@
       case 'qpick': qpick(+d.i); break;
       case 'qcheck': qcheck(); break;
       case 'qskip': qfinish(false, esc(Q.cur.accept.join(' / '))); break;
+      case 'mcans': {
+        var ml = GBYID[d.id], mq = ml.mc[+d.q], okm = +d.o === mq.a, row = b.parentNode;
+        if (row.dataset.done) break; row.dataset.done = okm ? '1' : '0';
+        row.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === mq.a) x.style.outline = '2px solid var(--green)'; else if (k === +d.o) x.style.outline = '2px solid var(--red)'; });
+        var rows = document.querySelectorAll('.mcq'), all = true, good = 0; rows.forEach(function (r) { if (!r.dataset.done) all = false; else if (r.dataset.done === '1') good++; });
+        log(1);
+        if (all) { var pass = good >= Math.ceil(rows.length * 0.7); if (pass) { st.lessons[ml.id] = { done: true, best: good }; save(); } $('#mcres').textContent = t('score') + ': ' + good + ' / ' + rows.length + (pass ? ' ✓' : ''); }
+        break;
+      }
+      case 'gdone': st.lessons[d.id] = { done: true, best: 0 }; save(); b.disabled = true; b.textContent = '✓'; break;
       case 'gstart': {
         var l = GBYID[d.id], qs = makeDrill(l, 10);
         runQuiz($('#quiz'), { queue: qs, done: function (q) { var ok = q.score >= 8, rec = st.lessons[l.id]; log(q.total); if (ok) st.lessons[l.id] = { done: true, best: Math.max(q.score, rec ? rec.best : 0) }; save(); $('#quiz').innerHTML = '<h3>' + esc(t('score')) + ': ' + q.score + ' / ' + q.total + (ok ? ' ✓' : '') + '</h3><button class="btn" data-act="gstart" data-id="' + l.id + '">' + esc(t('again')) + '</button>'; } });
