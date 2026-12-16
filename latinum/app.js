@@ -397,7 +397,7 @@
     var h = '<div class="card">' + levelBlock() + '</div><div class="grid">';
     h += '<div class="card"><h3>' + esc(t('tab_words')) + '</h3><p>' + esc(t('due_reviews')) + ': <b>' + due + '</b><br>' + esc(t('new_words')) + ': <b>' + nw + '</b></p><a class="btn" href="#words">' + esc(t('start')) + '</a></div>';
     if (rd) h += '<div class="card"><h3>' + esc(t('today_reading')) + '</h3><p><b>' + esc(rd.title) + '</b><br><span class="muted small">' + esc(rd.author) + ' · ' + esc(rd.work) + '</span></p><a class="btn" href="#read/' + esc(rd.id) + '">' + esc(t('tab_read')) + '</a></div>';
-    if (nl) h += '<div class="card"><h3>' + esc(t('next_lesson')) + '</h3><p><b>' + esc(nl.t[FI.IDX[lang]]) + '</b></p><a class="btn" href="#grammar/' + nl.id + '">' + esc(t('tab_grammar')) + '</a></div>';
+    if (nl) h += '<div class="card"><h3>' + esc(t('next_lesson')) + '</h3><p><b>' + esc(nl.t[FI.IDX[lang]] || nl.t[0]) + '</b></p><a class="btn" href="#grammar/' + nl.id + '">' + esc(t('tab_grammar')) + '</a></div>';
     h += '</div>' + analyseCard();
     return h;
   }
@@ -416,12 +416,12 @@
     var h = '';
     if (!arg) {
       h += '<div class="card"><h2>' + esc(t('tab_grammar')) + '</h2>';
-      GRAM.forEach(function (l, i) { var d = st.lessons[l.id]; h += '<a class="tcard" href="#grammar/' + l.id + '" style="text-decoration:none;color:inherit"><span class="pill">' + esc(t('level')) + ' ' + lvlOf(l) + '</span><b>' + (i + 1) + '. ' + esc(l.t[FI.IDX[lang]]) + '</b>' + (d ? ' <span style="color:var(--green)">✓ ' + (d.best || '') + '</span>' : '') + '</a>'; });
+      GRAM.forEach(function (l, i) { var d = st.lessons[l.id]; h += '<a class="tcard" href="#grammar/' + l.id + '" style="text-decoration:none;color:inherit"><span class="pill">' + esc(t('level')) + ' ' + lvlOf(l) + '</span><b>' + (i + 1) + '. ' + esc((l.t[FI.IDX[lang]] || l.t[0])) + '</b>' + (d ? ' <span style="color:var(--green)">✓ ' + (d.best || '') + '</span>' : '') + '</a>'; });
       return h + '</div>';
     }
     var l = GBYID[arg]; if (!l) return viewGrammar('');
     var i = GRAM.indexOf(l), ix = FI.IDX[lang];
-    h += '<div class="card"><a class="small" href="#grammar">← ' + esc(t('tab_grammar')) + '</a><h2>' + (i + 1) + '. ' + esc(l.t[ix]) + '</h2><div class="lesson-body"><p>' + l.b[ix] + '</p></div></div>';
+    h += '<div class="card"><a class="small" href="#grammar">← ' + esc(t('tab_grammar')) + '</a><h2>' + (i + 1) + '. ' + esc(l.t[ix] || l.t[0]) + '</h2><div class="lesson-body"><p>' + (l.b[ix] || l.b[0]) + '</p></div></div>';
     if (l.demo && l.demo.length) {
       h += '<div class="card"><h3>' + esc(t('paradigms')) + '</h3>';
       l.demo.forEach(function (d) {
@@ -433,10 +433,10 @@
       h += '</div>';
     }
     if (l.mc && l.mc.length) {
-      h += '<div class="card"><h3>' + esc(t('mc_head')) + '</h3>' + l.mc.map(function (q, qi) { return '<div class="mcq" data-q="' + qi + '"><p class="lat">' + esc(q.p) + '</p>' + q.o.map(function (o, oi) { return '<button class="btn sec sm" style="margin:2px" data-act="mcans" data-id="' + l.id + '" data-q="' + qi + '" data-o="' + oi + '">' + esc(o) + '</button>'; }).join('') + '</div>'; }).join('') + '<p id="mcres" class="muted"></p></div>';
+      h += '<div class="card"><h3>' + esc(t('mc_head')) + '</h3>' + l.mc.map(function (q, qi) { return '<div class="mcq" data-q="' + qi + '"><p class="lat">' + esc(q.p) + '</p>' + q.o.map(function (o, oi) { return [o, oi]; }).sort(function () { return Math.random() - 0.5; }).map(function (z) { return '<button class="btn sec sm" style="margin:2px" data-act="mcans" data-id="' + l.id + '" data-q="' + qi + '" data-o="' + z[1] + '">' + esc(z[0]) + '</button>'; }).join('') + '</div>'; }).join('') + '<p id="mcres" class="muted"></p></div>';
     } else if (!l.drill) h += '<div class="card"><button class="btn" data-act="gdone" data-id="' + l.id + '"' + (st.lessons[l.id] ? ' disabled' : '') + '>' + esc(st.lessons[l.id] ? '✓' : t('mark_done')) + '</button></div>';
     if (l.drill) h += '<div class="card"><h3>' + esc(t('practise')) + '</h3><div id="quiz"><button class="btn" data-act="gstart" data-id="' + l.id + '">' + esc(t('practise')) + '</button></div></div>';
-    if (i + 1 < GRAM.length) h += '<p><a class="btn sec" href="#grammar/' + GRAM[i + 1].id + '">' + esc(GRAM[i + 1].t[ix]) + ' →</a></p>';
+    if (i + 1 < GRAM.length) h += '<p><a class="btn sec" href="#grammar/' + GRAM[i + 1].id + '">' + esc((GRAM[i + 1].t[ix] || GRAM[i + 1].t[0])) + ' →</a></p>';
     return h;
   }
   function pronDemo() {
@@ -568,7 +568,7 @@
       case 'mcans': {
         var ml = GBYID[d.id], mq = ml.mc[+d.q], okm = +d.o === mq.a, row = b.parentNode;
         if (row.dataset.done) break; row.dataset.done = okm ? '1' : '0';
-        row.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === mq.a) x.style.outline = '2px solid var(--green)'; else if (k === +d.o) x.style.outline = '2px solid var(--red)'; });
+        row.querySelectorAll('button').forEach(function (x) { x.disabled = true; var k = +x.dataset.o; if (k === mq.a) x.style.outline = '2px solid var(--green)'; else if (k === +d.o) x.style.outline = '2px solid var(--red)'; });
         var rows = document.querySelectorAll('.mcq'), all = true, good = 0; rows.forEach(function (r) { if (!r.dataset.done) all = false; else if (r.dataset.done === '1') good++; });
         log(1);
         if (all) { var pass = good >= Math.ceil(rows.length * 0.7); if (pass) { st.lessons[ml.id] = { done: true, best: good }; save(); } $('#mcres').textContent = t('score') + ': ' + good + ' / ' + rows.length + (pass ? ' ✓' : ''); }
