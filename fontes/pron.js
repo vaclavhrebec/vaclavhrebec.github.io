@@ -31,7 +31,7 @@
       if (c === 'u' && (i === 0 || !isV(w.charAt(i - 1)) ) && false) { /* u is written v in the corpus when consonantal */ }
       if (c === 'v') { u.push({ t: 'c', s: 'v' }); i++; continue; }
       if (c === 'i' && i === 0 && isV(w.charAt(1))) { u.push({ t: 'c', s: 'j', cons: true }); i++; continue; }
-      if (c === 'i' && i > 0 && /[aeou]/.test(w.charAt(i - 1)) && isV(w.charAt(i + 1))) { u.push({ t: 'c', s: 'j', cons: true }); u.push({ t: 'c', s: 'j', cons: true }); i++; continue; }
+      if (c === 'i' && i > 0 && /[aeou]/.test(w.charAt(i - 1)) && isV(w.charAt(i + 1))) { u.push({ t: 'c', s: 'j', cons: true, dbl: true }); u.push({ t: 'c', s: 'j', cons: true }); i++; continue; }
       if (!isV(c)) { u.push({ t: 'c', s: c }); i++; continue; }
       /* vowels and diphthongs */
       if (d === 'ae' || d === 'au' || (d === 'oe' && !HIATUS_OE.test(w))) { u.push({ t: 'v', s: d }); i += 2; continue; }
@@ -39,6 +39,12 @@
       if (d === 'ui' && /^(cui|hui|huic|cuique)$/.test(w) && i > 0) { u.push({ t: 'v', s: d }); i += 2; continue; }
       u.push({ t: 'v', s: c }); i++;
     }
+    /* how many letters of the (normalised) word each unit stands for */
+    var firstJ = false;
+    u.forEach(function (x, k) {
+      if (x.s === 'j') { x.len = (u[k - 1] && u[k - 1].s === 'j' && u[k - 1].len === 1 && u[k - 1].cons && x.cons && u[k - 1].dbl) ? 0 : 1; }
+      else x.len = x.s.length;
+    });
     return u;
   }
 
@@ -102,6 +108,30 @@
     var pen = sy[n - 2];
     if (heavy(pen) || penultLongByMorph(w, ana)) return n - 2;
     return n - 3;
+  }
+
+  function stressOf(sy, w, school, ana) {
+    return school === 'fra' ? sy.length - 1 : (ana && ana.enc && sy.length > 1 ? sy.length - 2 : stressIndex(sy, w, ana));
+  }
+  /* unit index of the stressed vowel (-1 for a monosyllable) */
+  function stressUnit(w, school, ana) {
+    var us = units(w), sy = syllables(us);
+    if (sy.length < 2) return { us: us, k: -1 };
+    var si = stressOf(sy, w, school, ana), n = 0, k;
+    for (var j = 0; j < si; j++) n += sy[j].length;
+    for (k = n; k < n + sy[si].length; k++) if (us[k].t === 'v') break;
+    return { us: us, k: k };
+  }
+  var ACUTE = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú', y: 'ý', A: 'Á', E: 'É', I: 'Í', O: 'Ó', U: 'Ú', Y: 'Ý' };
+  /* the word as written, with an acute accent on the stressed vowel (diphthongs: ae oe on the second letter, au eu on the first) */
+  function accent(word, school, ana) {
+    var w = norm(word); if (!w) return word;
+    if (String(word).toLowerCase().replace(/j/g, 'i') !== w) return word;
+    var r = stressUnit(w, school || 'cla', ana); if (r.k < 0) return word;
+    var off = 0; for (var i = 0; i < r.k; i++) off += r.us[i].len;
+    if (r.us[r.k].s === 'ae' || r.us[r.k].s === 'oe') off += 1;
+    var ch = word.charAt(off); if (!ACUTE[ch]) return word;
+    return word.slice(0, off) + ACUTE[ch] + word.slice(off + 1);
   }
 
   /* ---- phoneme tables ---- */
@@ -190,7 +220,7 @@
     }
     /* syllables */
     var sy = syllables(us), pos = 0, ipaSyl = [], textSyl = [];
-    var si = school === 'fra' ? sy.length - 1 : (ana && ana.enc && sy.length > 1 ? sy.length - 2 : stressIndex(sy, w, ana));
+    var si = stressOf(sy, w, school, ana);
     sy.forEach(function (g) {
       var parts = [], tx = [];
       g.forEach(function () { parts.push(out[pos]); tx.push(us[pos].s); pos++; });
@@ -203,7 +233,7 @@
 
   /* ---- respelling for a speech-synthesis voice ---- */
   var VOICE_LANG = { cla: ['la', 'it-IT', 'es-ES'], ecc: ['la', 'it-IT'], ger: ['de-DE'], fra: ['fr-FR'] };
-  function respell(word, school) {
+  function respell(word, school, ana, style) {
     var w = norm(word); if (!w) return '';
     var us = units(w);
     var o = us.map(function (x, i) {
@@ -243,7 +273,15 @@
           return 's';
         default: return s;
       }
-    }).join('');
+    });
+    if (style) {
+      var su = stressUnit(w, school, ana);
+      if (su.k >= 0 && o[su.k]) {
+        var m = { it: { a: 'à', e: 'é', i: 'ì', o: 'ó', u: 'ù' }, es: { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' } }[style];
+        if (m) o[su.k] = o[su.k].replace(/[aeiou]/, function (c) { return m[c]; });
+      }
+    }
+    o = o.join('');
     if (school === 'ecc' || school === 'cla') o = o.replace(/ti(?=[aeou])/g, school === 'ecc' ? 'zi' : 'ti');
     if (school === 'ger') o = o.replace(/ti(?=[aeou])/g, 'tsi');
     if (school === 'fra') o = o.replace(/ti(?=[aeou])/g, 'si').replace(/um$/, 'om').replace(/e$/, 'é');
@@ -261,13 +299,21 @@
   }
 
   /* speak a line (or one word) in a school; callback on end */
+  function styleFor(v) {
+    var l = v && v.lang ? v.lang.toLowerCase().replace('_', '-') : '';
+    return l.indexOf('it') === 0 ? 'it' : l.indexOf('es') === 0 ? 'es' : null;
+  }
+  function voicesNow() { return ('speechSynthesis' in window) ? (window.speechSynthesis.getVoices() || []) : []; }
   function speak(text, school, opts) {
     opts = opts || {};
     if (!('speechSynthesis' in window)) { if (opts.fail) opts.fail('nosynth'); return false; }
-    var voices = window.speechSynthesis.getVoices() || [];
-    var pv = pickVoice(school, voices);
+    var voices = voicesNow();
+    var pv = null;
+    if (opts.voiceName) { var vv = voices.filter(function (v) { return v.name === opts.voiceName; })[0]; if (vv) pv = { voice: vv, native: /^la/i.test(vv.lang) }; }
+    if (!pv) pv = pickVoice(school, voices);
     if (!pv && voices.length === 0) { /* voices load late in some browsers */ window.speechSynthesis.onvoiceschanged = function () { window.speechSynthesis.onvoiceschanged = null; speak(text, school, opts); }; return true; }
-    var words = String(text).split(/(\s+)/).map(function (t) { return /^\s+$/.test(t) ? t : (pv && pv.native ? t : respell(t, school)); }).join('');
+    var style = pv ? styleFor(pv.voice) : null;
+    var words = String(text).split(/(\s+)/).map(function (t) { return /^\s+$/.test(t) ? t : (pv && pv.native ? t : respell(t.replace(/[^A-Za-zÀ-ž]/g, ''), school, opts.ana ? opts.ana(t.replace(/[^A-Za-zÀ-ž]/g, '')) : null, style)); }).join('');
     var u = new SpeechSynthesisUtterance(words);
     if (pv) { u.voice = pv.voice; u.lang = pv.voice.lang; } else u.lang = (VOICE_LANG[school] || ['it-IT']).slice(-1)[0];
     u.rate = opts.rate || 0.85;
@@ -277,5 +323,5 @@
   }
   function stop() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
 
-  return { SCHOOLS: SCHOOLS, norm: norm, units: units, syllables: syllables, transcribe: transcribe, respell: respell, speak: speak, stop: stop, pickVoice: pickVoice };
+  return { SCHOOLS: SCHOOLS, norm: norm, units: units, syllables: syllables, transcribe: transcribe, accent: accent, voices: voicesNow, respell: respell, speak: speak, stop: stop, pickVoice: pickVoice };
 });

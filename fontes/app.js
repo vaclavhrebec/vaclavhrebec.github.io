@@ -4,8 +4,8 @@
   'use strict';
   var L = window.Latin, P = window.LatinPron, FI = window.FI, t = FI.t;
   var LANGS = ['en', 'de', 'fr', 'cs', 'es'];
-  var RANKS = ['Tiro', 'Discipulus', 'Lector', 'Interpres', 'Grammaticus', 'Litteratus', 'Doctus', 'Magister'];
-  var XPT = [0, 100, 300, 700, 1400, 2500, 4000, 6500];
+  var LEVELS = 40;
+  var BANDS = [[1, 'A1'], [8, 'A2'], [15, 'B1'], [23, 'B2'], [31, 'C1'], [37, 'C2']];
   var BOX_DAYS = [0, 1, 2, 4, 8, 16, 32, 64];
   var CASES = ['nom', 'gen', 'dat', 'acc', 'abl', 'voc'];
   var HAS_TTS = 'speechSynthesis' in window;
@@ -31,7 +31,7 @@
 
   /* ---------- state ---------- */
   var KEY = 'fontes.v1';
-  function defState() { return { v: 1, xp: 0, cards: {}, lessons: {}, reads: {}, days: {}, set: { school: 'cla', rate: 0.85, perDay: 8, deck: 'wide', mus: false, tr: true } }; }
+  function defState() { return { v: 1, xp: 0, cards: {}, lessons: {}, reads: {}, days: {}, set: { school: 'cla', rate: 0.85, perDay: 8, deck: 'full', mus: false, tr: true, stress: true, voice: '' } }; }
   function load() {
     try {
       var o = JSON.parse(localStorage.getItem(KEY));
@@ -42,9 +42,18 @@
   var st = load();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* private mode */ } }
   function dayNo(d) { d = d || new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5); }
-  function addXp(n) { st.xp += n; var k = dayNo(); st.days[k] = (st.days[k] || 0) + n; save(); }
-  function gradus() { var g = 1; for (var i = 0; i < XPT.length; i++) if (st.xp >= XPT[i]) g = i + 1; return g; }
-  function streak() { var n = dayNo(), s = 0; if (!st.days[n]) n--; while (st.days[n] > 0) { s++; n--; } return s; }
+  function log(n) { var k = dayNo(); st.days[k] = (st.days[k] || 0) + n; save(); }
+  function lvlOf(x) { return x.lv || ((x.gr || 1) - 1) * 5 + 1; }
+  function bandOf(l) { var b = BANDS[0][1]; BANDS.forEach(function (x) { if (l >= x[0]) b = x[1]; }); return b; }
+  /* the level is computed from what has been learnt (lessons done, words known, texts read), not from points */
+  function overall() {
+    var done = Object.keys(st.lessons).filter(function (k) { return st.lessons[k] && st.lessons[k].done; }).length;
+    var known = 0; for (var k in st.cards) if (st.cards[k].b >= 4) known++;
+    var tgt = Math.max(1, Math.min(5000, deckList().length));
+    var g = done / Math.max(1, GRAM.length), v = Math.min(1, known / tgt), r = Math.min(1, Object.keys(st.reads).length / Math.max(1, TEXTS.length));
+    var p = 0.4 * g + 0.4 * v + 0.2 * r, lv = Math.max(1, Math.min(LEVELS, 1 + Math.floor(p * (LEVELS - 0.001))));
+    return { p: p, level: lv, band: bandOf(lv), g: g, v: v, r: r, done: done, known: known, tgt: tgt };
+  }
 
   /* ---------- formatting ---------- */
   function gloss(e) { return e.gloss[lang] || e.gloss.en; }
@@ -99,7 +108,19 @@
     return h;
   }
   function ipaOf(word) { return P.transcribe(word, st.set.school, hintFor(ana(word))).ipa; }
-  function say(text) { P.speak(text, st.set.school, { rate: st.set.rate }); }
+  function say(text) { P.speak(text, st.set.school, { rate: st.set.rate, voiceName: st.set.voice, ana: function (w) { return hintFor(ana(w)); } }); }
+  function voiceOptions() {
+    var vs = P.voices().slice().sort(function (a, b) { return (a.lang || '').localeCompare(b.lang || '') || a.name.localeCompare(b.name); });
+    var h = '<option value="">' + esc(t('voice_auto')) + '</option>';
+    vs.forEach(function (v) { h += '<option value="' + esc(v.name) + '"' + (st.set.voice === v.name ? ' selected' : '') + '>' + esc(v.name + ' (' + v.lang + ')') + '</option>'; });
+    return h;
+  }
+  function acc(word, r) { return st.set.stress ? P.accent(word, st.set.school, hintFor(r || ana(word))) : word; }
+  function lemAcc(e) {
+    if (!st.set.stress) return e.lemma;
+    var h = {}, m = /^[vds](3i|[1-4])/.exec(e.base); if (e.pos === 'v' && m) h.verb = m[1];
+    return P.accent(e.lemma, st.set.school, h);
+  }
   function btnSay(w, label) { return HAS_TTS ? '<button class="btn sec sm" data-act="say" data-w="' + esc(w) + '" title="' + esc(t('listen')) + '">🔊' + (label ? ' ' + esc(t('listen')) : '') + '</button>' : ''; }
 
   /* ---------- paradigm tables ---------- */
@@ -175,7 +196,7 @@
     return s;
   }
   function analysisHTML(word) {
-    var r = ana(word), h = '<div class="head lat">' + esc(word) + '</div>';
+    var r = ana(word), h = '<div class="head lat">' + esc(acc(word, r)) + '</div>';
     h += '<div class="row small"><span class="ipa">/' + esc(ipaOf(word)) + '/</span>' + btnSay(word, true) + '</div>';
     if (!r.length) return h + '<p class="muted">' + esc(t('no_analysis')) + '</p>';
     L.groups(r).forEach(function (g, i) { if (i === 1) h += '<h3 class="small muted">' + esc(t('possible')) + '</h3>'; h += lemmaBlock(g); });
@@ -253,7 +274,7 @@
     var h = '<div class="muted small">' + (Q.i + 1) + ' / ' + Q.total + '</div>';
     if (q.type === 'intro') {
       var e = q.e;
-      h += '<h3>' + esc(t('new_word_intro')) + '</h3><div class="big lat">' + esc(e.lemma) + '</div><div class="row"><span class="ipa">/' + esc(ipaOf(e.lemma)) + '/</span>' + btnSay(e.lemma) + '</div>';
+      h += '<h3>' + esc(t('new_word_intro')) + '</h3><div class="big lat">' + esc(lemAcc(e)) + '</div><div class="row"><span class="ipa">/' + esc(ipaOf(e.lemma)) + '/</span>' + btnSay(e.lemma) + '</div>';
       h += '<p class="muted">' + esc(partsLine(e)) + '</p><p class="small muted">' + esc(describe(e)) + '</p><p style="font-size:1.2rem">' + esc(gloss(e)) + '</p>';
       h += '<button class="btn" data-act="qnext">' + esc(t('got_it')) + '</button>';
     } else {
@@ -286,26 +307,28 @@
   }
 
   /* ---------- word cards & session ---------- */
+  var DECK_TIERS = { core: [1, 2], wide: [1, 2, 3], freq: [1, 2, 3, 5], full: [1, 2, 3, 5, 6, 7] };
   function inDeck(e) {
-    if (e.tier > 3 || e.pos === 'part' || e.lemma === 'l') return false;
+    if (e.pos === 'part' || e.lemma === 'l') return false;
+    if ((DECK_TIERS[st.set.deck] || DECK_TIERS.full).indexOf(e.tier) < 0) return false;
     if (e.tags.indexOf('mus') >= 0 && !st.set.mus) return false;
-    if (st.set.deck === 'core' && e.tier > 2) return false;
     return true;
   }
   function ckey(e) { return e.pos + ':' + e.lemma; }
-  function deckList() { return ENT.filter(inDeck).sort(function (a, b) { return a.tier - b.tier || a.id - b.id; }); }
+  var DL = null;
+  function deckList() { var k = st.set.deck + (st.set.mus ? 'm' : ''); if (!DL || DL.k !== k) DL = { k: k, a: ENT.filter(inDeck).sort(function (a, b) { return a.tier - b.tier || a.id - b.id; }) }; return DL.a; }
   function dueList() { var n = dayNo(); return deckList().filter(function (e) { var c = st.cards[ckey(e)]; return c && c.d <= n; }).sort(function (a, b) { return st.cards[ckey(a)].d - st.cards[ckey(b)].d; }); }
   function newList(k) { return deckList().filter(function (e) { return !st.cards[ckey(e)]; }).slice(0, k); }
   function grade(e, ok, isNew) {
     var k = ckey(e), c = st.cards[k] || { b: 0, d: 0, n: 0, w: 0 };
     c.n++; if (ok) { c.b = Math.min(7, c.b + 1); c.d = dayNo() + BOX_DAYS[c.b]; } else { c.w++; c.b = Math.max(1, c.b - 2); c.d = dayNo(); }
-    st.cards[k] = c; addXp(ok ? (isNew ? 4 : 2) : 0);
+    st.cards[k] = c; log(1);
   }
   function mcWord(e, isNew) {
     var pool = deckList().filter(function (x) { return x !== e && x.pos === e.pos && gloss(x) !== gloss(e); });
     var opts = shuffle(pool).slice(0, 3).map(function (x) { return { html: esc(gloss(x)), ok: false }; });
     opts.push({ html: esc(gloss(e)), ok: true });
-    return { type: 'choice', prompt: '<div class="muted small">' + esc(t('what_means')) + '</div><div class="big lat">' + esc(e.lemma) + '</div><div class="row small"><span class="ipa">/' + esc(ipaOf(e.lemma)) + '/</span>' + btnSay(e.lemma) + '<span class="muted">' + esc(describe(e)) + '</span></div>', options: shuffle(opts), retry: true, note: esc(partsLine(e)), onAnswer: function (ok) { if (!this.tried) { this.tried = true; grade(e, ok, isNew); } }.bind({}) };
+    return { type: 'choice', prompt: '<div class="muted small">' + esc(t('what_means')) + '</div><div class="big lat">' + esc(lemAcc(e)) + '</div><div class="row small"><span class="ipa">/' + esc(ipaOf(e.lemma)) + '/</span>' + btnSay(e.lemma) + '<span class="muted">' + esc(describe(e)) + '</span></div>', options: shuffle(opts), retry: true, note: esc(partsLine(e)), onAnswer: function (ok) { if (!this.tried) { this.tried = true; grade(e, ok, isNew); } }.bind({}) };
   }
   function recallWord(e) {
     var acc = /^(n|v|adj|pron)$/.test(e.pos) ? [e.lemma] : e.parts.filter(function (x) { return x && x !== '-'; });
@@ -317,7 +340,7 @@
     fresh.forEach(function (e) { queue.push({ type: 'intro', e: e }); queue.push(mcWord(e, true)); });
     queue = queue.length ? queue : [];
     if (!queue.length) { el.innerHTML = '<p>' + esc(t('nothing_due')) + '</p>'; return; }
-    runQuiz(el, { queue: queue, total: queue.filter(function (x) { return x.type !== 'intro'; }).length, done: function (q) { addXp(5); el.innerHTML = '<h3>' + esc(t('session_done')) + '</h3><p>' + esc(t('score')) + ': ' + q.score + ' / ' + q.answered + '</p><a class="btn" href="#today">' + esc(t('tab_today')) + '</a>'; } });
+    runQuiz(el, { queue: queue, total: queue.filter(function (x) { return x.type !== 'intro'; }).length, done: function (q) { el.innerHTML = '<h3>' + esc(t('session_done')) + '</h3><p>' + esc(t('score')) + ': ' + q.score + ' / ' + q.answered + '</p><a class="btn" href="#today">' + esc(t('tab_today')) + '</a>'; } });
   }
 
   /* ---------- grammar drills ---------- */
@@ -353,15 +376,17 @@
 
   /* ---------- views ---------- */
   var VIEW, route = { tab: 'today', arg: '' };
+  function meter(label, frac, txt) { return '<div class="small" style="min-width:150px;flex:1"><div class="muted">' + esc(label) + ' · ' + esc(txt) + '</div><div class="bar"><i style="width:' + Math.round(frac * 100) + '%"></i></div></div>'; }
   function levelBlock() {
-    var g = gradus(), lo = XPT[g - 1], hi = XPT[g] || lo + 1000, pct = g >= 8 ? 100 : Math.round((st.xp - lo) / (hi - lo) * 100);
-    return '<div class="row"><div><div class="muted small">' + esc(t('gradus')) + ' ' + ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][g - 1] + '</div><div class="big">' + RANKS[g - 1] + '</div></div><div class="sp" style="min-width:140px"><div class="bar"><i style="width:' + pct + '%"></i></div><div class="small muted">' + st.xp + ' ' + esc(t('xp')) + '</div></div><div class="small muted">🔥 ' + streak() + ' ' + esc(t('streak')) + '</div></div>';
+    var o = overall();
+    return '<div class="row"><div><div class="muted small">' + esc(t('level')) + '</div><div class="big">' + o.level + ' <span class="pill">' + o.band + '</span> <span class="muted small">/ ' + LEVELS + '</span></div></div>' +
+      meter(t('prog_lessons'), o.g, o.done + ' / ' + GRAM.length) + meter(t('prog_words'), o.v, o.known + ' / ' + o.tgt) + meter(t('prog_texts'), o.r, Object.keys(st.reads).length + ' / ' + TEXTS.length) + '</div><p class="small muted" style="margin:.5rem 0 0">' + esc(t('level_note')) + '</p>';
   }
   function analyseCard() {
     return '<div class="card"><h3>' + esc(t('analyse_title')) + '</h3><form data-act="analyse" class="row"><input type="search" id="anin" placeholder="' + esc(t('analyse_ph')) + '" style="flex:1;min-width:12rem" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" type="submit">' + esc(t('analysis')) + '</button></form><div id="anres" style="margin-top:8px"></div></div>';
   }
   function readingOfDay() {
-    var g = gradus(), pool = TEXTS.filter(function (x) { return !st.reads[x.id] && Math.abs(x.gr - g) <= 1; });
+    var g = overall().level, pool = TEXTS.filter(function (x) { return !st.reads[x.id] && Math.abs(lvlOf(x) - g) <= 6; });
     if (!pool.length) pool = TEXTS.filter(function (x) { return !st.reads[x.id]; });
     if (!pool.length) pool = TEXTS;
     return pool[dayNo() % pool.length];
@@ -378,20 +403,20 @@
   }
   function viewWords() {
     var h = analyseCard();
-    h += '<div class="card"><h3>' + esc(t('tab_words')) + '</h3><div class="row"><span>' + esc(t('due_reviews')) + ': <b>' + dueList().length + '</b></span><span>' + esc(t('new_words')) + ': <b>' + newList(st.set.perDay).length + '</b></span><span class="sp"></span><label class="small">' + esc(t('deck')) + ' <select data-act="deck"><option value="core"' + (st.set.deck === 'core' ? ' selected' : '') + '>' + esc(t('deck_core')) + '</option><option value="wide"' + (st.set.deck === 'wide' ? ' selected' : '') + '>' + esc(t('deck_wide')) + '</option></select></label><label class="small"><input type="checkbox" data-act="mus"' + (st.set.mus ? ' checked' : '') + '> ' + esc(t('deck_mus')) + '</label><button class="btn" data-act="wstart">' + esc(t('start')) + '</button></div><div id="quiz" style="margin-top:12px"></div></div>';
+    h += '<div class="card"><h3>' + esc(t('tab_words')) + '</h3><div class="row"><span>' + esc(t('due_reviews')) + ': <b>' + dueList().length + '</b></span><span>' + esc(t('new_words')) + ': <b>' + newList(st.set.perDay).length + '</b></span><span class="sp"></span><label class="small">' + esc(t('deck')) + ' <select data-act="deck"><option value="core"' + (st.set.deck === 'core' ? ' selected' : '') + '>' + esc(t('deck_core')) + '</option><option value="wide"' + (st.set.deck === 'wide' ? ' selected' : '') + '>' + esc(t('deck_wide')) + '</option><option value="freq"' + (st.set.deck === 'freq' ? ' selected' : '') + '>' + esc(t('deck_freq')) + '</option><option value="full"' + (st.set.deck === 'full' ? ' selected' : '') + '>' + esc(t('deck_full')) + '</option></select></label><label class="small"><input type="checkbox" data-act="mus"' + (st.set.mus ? ' checked' : '') + '> ' + esc(t('deck_mus')) + '</label><button class="btn" data-act="wstart">' + esc(t('start')) + '</button></div><div id="quiz" style="margin-top:12px"></div></div>';
     h += '<div class="card"><h3>' + esc(t('deck')) + ' <span class="muted small">(' + deckList().length + ')</span></h3><input type="search" id="wsearch" placeholder="' + esc(t('search')) + '" style="width:100%"><div id="wlist" style="margin-top:8px"></div></div>';
     return h;
   }
   function wordList(q) {
     q = (q || '').trim().toLowerCase(); var qk = L.key(q);
-    var list = ENT.filter(function (e) { return e.tier <= 3 && e.tags.indexOf('name') < 0 && (!q || L.key(e.lemma).indexOf(qk) >= 0 || gloss(e).toLowerCase().indexOf(q) >= 0); }).slice(0, 120);
+    var list = ENT.filter(function (e) { return e.tier !== 4 && e.tier !== 9 && e.tags.indexOf('name') < 0 && (!q || L.key(e.lemma).indexOf(qk) >= 0 || gloss(e).toLowerCase().indexOf(q) >= 0); }).slice(0, 120);
     return list.map(function (e) { var c = st.cards[ckey(e)]; return '<button class="tcard" data-act="wopen" data-id="' + e.id + '"><b class="lat">' + esc(e.lemma) + '</b> <span class="muted small">' + esc(partsLine(e)) + '</span> — ' + esc(gloss(e)) + (c ? ' <span class="pill">' + c.b + '</span>' : '') + '</button>'; }).join('') || '<p class="muted">–</p>';
   }
   function viewGrammar(arg) {
     var h = '';
     if (!arg) {
       h += '<div class="card"><h2>' + esc(t('tab_grammar')) + '</h2>';
-      GRAM.forEach(function (l, i) { var d = st.lessons[l.id]; h += '<a class="tcard" href="#grammar/' + l.id + '" style="text-decoration:none;color:inherit"><span class="pill">' + esc(t('gradus')) + ' ' + l.gr + '</span><b>' + (i + 1) + '. ' + esc(l.t[FI.IDX[lang]]) + '</b>' + (d ? ' <span style="color:var(--green)">✓ ' + (d.best || '') + '</span>' : '') + '</a>'; });
+      GRAM.forEach(function (l, i) { var d = st.lessons[l.id]; h += '<a class="tcard" href="#grammar/' + l.id + '" style="text-decoration:none;color:inherit"><span class="pill">' + esc(t('level')) + ' ' + lvlOf(l) + '</span><b>' + (i + 1) + '. ' + esc(l.t[FI.IDX[lang]]) + '</b>' + (d ? ' <span style="color:var(--green)">✓ ' + (d.best || '') + '</span>' : '') + '</a>'; });
       return h + '</div>';
     }
     var l = GBYID[arg]; if (!l) return viewGrammar('');
@@ -422,20 +447,24 @@
     var h = '<div class="card"><h2>' + esc(t('curated')) + '</h2><p class="muted small">' + esc(t('translation_note')) + '</p>';
     var tr = route.track || 'all';
     h += '<div class="row" style="margin-bottom:8px">' + ['all', 'cla', 'scr', 'med', 'hum', 'mus'].map(function (k) { return '<button class="btn sec sm" data-act="track" data-k="' + k + '"' + (tr === k ? ' style="outline:2px solid var(--gold)"' : '') + '>' + esc(t(k === 'all' ? 'all_tracks' : 'tr_' + k)) + '</button>'; }).join('') + '</div>';
-    TEXTS.filter(function (x) { return tr === 'all' || x.track === tr; }).sort(function (a, b) { return a.gr - b.gr; }).forEach(function (x) {
-      h += '<a class="tcard" href="#read/' + esc(x.id) + '" style="text-decoration:none;color:inherit"><span class="pill">' + esc(t('gradus')) + ' ' + x.gr + '</span><span class="pill">' + esc(t('tr_' + x.track)) + '</span><b>' + esc(x.title) + '</b>' + (st.reads[x.id] ? ' <span style="color:var(--green)">✓</span>' : '') + '<br><span class="muted small">' + esc(x.author) + ' · ' + esc(x.work) + '</span></a>';
+    TEXTS.filter(function (x) { return tr === 'all' || x.track === tr; }).sort(function (a, b) { return lvlOf(a) - lvlOf(b); }).forEach(function (x) {
+      h += '<a class="tcard" href="#read/' + esc(x.id) + '" style="text-decoration:none;color:inherit"><span class="pill">' + esc(t('level')) + ' ' + lvlOf(x) + '</span><span class="pill">' + esc(t('tr_' + x.track)) + '</span><b>' + esc(x.title) + '</b>' + (st.reads[x.id] ? ' <span style="color:var(--green)">✓</span>' : '') + '<br><span class="muted small">' + esc(x.author) + ' · ' + esc(x.work) + '</span></a>';
     });
     return h + '</div>';
   }
   var CUR = null;
   function viewReader(x) {
     CUR = { x: x, toks: x.lines.map(function (ln) { return lineToks(ln[0]); }), sel: null };
-    var h = '<div class="card"><a class="small" href="#read">← ' + esc(t('tab_read')) + '</a><h2>' + esc(x.title) + '</h2><div class="muted small">' + esc(x.author) + ' · ' + esc(x.work) + ' · <span class="pill">' + esc(t('gradus')) + ' ' + x.gr + '</span><span class="pill">' + esc(t('tr_' + x.track)) + '</span></div>';
+    var h = '<div class="card"><a class="small" href="#read">← ' + esc(t('tab_read')) + '</a><h2>' + esc(x.title) + '</h2><div class="muted small">' + esc(x.author) + ' · ' + esc(x.work) + ' · <span class="pill">' + esc(t('level')) + ' ' + lvlOf(x) + '</span><span class="pill">' + esc(t('tr_' + x.track)) + '</span></div>';
     h += '<div class="small" style="margin-top:6px">' + esc(t('source')) + ': ' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.url.replace(/^https?:\/\//, '').slice(0, 70)) + '</a>' : '–') + '<br>' + esc(t('edition')) + ': ' + esc(x.ed || '') + '</div>';
-    h += '<div class="row" style="margin-top:10px">' + (HAS_TTS ? '<button class="btn sec sm" data-act="sayall">🔊 ' + esc(t('listen_all')) + '</button><button class="btn sec sm" data-act="saystop">■ ' + esc(t('stop')) + '</button>' : '') + '<label class="small"><input type="checkbox" data-act="trtoggle"' + (st.set.tr ? ' checked' : '') + '> ' + esc(t('show_tr')) + '</label><span class="sp"></span><button class="btn sm" data-act="markread"' + (st.reads[x.id] ? ' disabled' : '') + '>' + esc(st.reads[x.id] ? t('is_read') + ' ✓' : t('mark_read')) + '</button></div></div>';
+    h += '<div class="row" style="margin-top:10px">' + (HAS_TTS ? '<button class="btn sec sm" data-act="sayall">🔊 ' + esc(t('listen_all')) + '</button><button class="btn sec sm" data-act="saystop">■ ' + esc(t('stop')) + '</button>' : '') + '<label class="small"><input type="checkbox" data-act="trtoggle"' + (st.set.tr ? ' checked' : '') + '> ' + esc(t('show_tr')) + '</label><label class="small"><input type="checkbox" data-act="stresstoggle"' + (st.set.stress ? ' checked' : '') + '> ' + esc(t('show_stress')) + '</label><span class="sp"></span><button class="btn sm" data-act="markread"' + (st.reads[x.id] ? ' disabled' : '') + '>' + esc(st.reads[x.id] ? t('is_read') + ' ✓' : t('mark_read')) + '</button></div></div>';
     h += '<div class="reader"><div class="card text" id="rtext">';
     x.lines.forEach(function (ln, li) {
-      var k = 0, body = L.tokenize(ln[0]).map(function (tk) { return tk.w ? '<span class="w' + (CUR.toks[li][k] && !CUR.toks[li][k].r.length ? ' nf' : '') + '" data-l="' + li + '" data-k="' + (k++) + '">' + esc(tk.w) + '</span>' : esc(tk.p); }).join('');
+      var k = 0, body = L.tokenize(ln[0]).map(function (tk) {
+        if (!tk.w) return esc(tk.p);
+        var ix = k++, T = CUR.toks[li][ix];
+        return '<span class="w' + (T && !T.r.length ? ' nf' : '') + '" data-l="' + li + '" data-k="' + ix + '">' + esc(T ? acc(tk.w, T.r) : tk.w) + '</span>';
+      }).join('');
       h += '<p class="ln" data-li="' + li + '">' + (ln[2] ? '<span class="ref">' + esc(ln[2]) + '</span>' : '') + body + ' ' + (HAS_TTS ? '<button class="btn sec sm" data-act="sayline" data-l="' + li + '" title="' + esc(t('listen')) + '">🔊</button> ' : '') + '<button class="btn sec sm" data-act="lstruct" data-l="' + li + '" title="' + esc(t('structure')) + '">⎇</button>' + '<span class="tr" style="' + (st.set.tr ? '' : 'display:none') + '">' + esc(ln[1] || '') + '</span></p>';
     });
     h += '</div><div class="card panel" id="panel"><p class="muted">' + esc(t('click_word')) + '</p><p class="small muted">' + esc(t('translation_note')) + '</p></div></div>';
@@ -480,8 +509,8 @@
     h += '<div class="card"><h3>' + esc(t('prog_lessons')) + '</h3><div class="big">' + Object.keys(st.lessons).length + ' / ' + GRAM.length + '</div></div>';
     h += '<div class="card"><h3>' + esc(t('prog_texts')) + '</h3><div class="big">' + Object.keys(st.reads).length + ' / ' + TEXTS.length + '</div></div></div>';
     var n = dayNo(), vals = []; for (var i = 29; i >= 0; i--) vals.push(st.days[n - i] || 0); var mx = Math.max.apply(null, vals.concat([1]));
-    h += '<div class="card"><h3>' + esc(t('xp')) + ' · 30</h3><div class="chart">' + vals.map(function (v) { return '<i style="height:' + Math.round(v / mx * 100) + '%" title="' + v + '"></i>'; }).join('') + '</div></div>';
-    h += '<div class="card"><h3>' + esc(t('settings')) + '</h3><div class="row"><label>' + esc(t('school')) + ' <select data-act="school">' + P.SCHOOLS.map(function (s) { return '<option value="' + s + '"' + (st.set.school === s ? ' selected' : '') + '>' + esc(t('sch_' + s)) + '</option>'; }).join('') + '</select></label><label>' + esc(t('speed')) + ' <input type="range" min="0.5" max="1.2" step="0.05" value="' + st.set.rate + '" data-act="rate"></label><label>' + esc(t('per_day')) + ' <input type="number" min="3" max="30" value="' + st.set.perDay + '" data-act="perday" style="width:4.5rem"></label></div><p class="small muted">' + esc(t('sch_note')) + '</p>';
+    h += '<div class="card"><h3>' + esc(t('activity')) + ' · 30</h3><div class="chart">' + vals.map(function (v) { return '<i style="height:' + Math.round(v / mx * 100) + '%" title="' + v + '"></i>'; }).join('') + '</div></div>';
+    h += '<div class="card"><h3>' + esc(t('settings')) + '</h3><div class="row"><label>' + esc(t('school')) + ' <select data-act="school">' + P.SCHOOLS.map(function (s) { return '<option value="' + s + '"' + (st.set.school === s ? ' selected' : '') + '>' + esc(t('sch_' + s)) + '</option>'; }).join('') + '</select></label><label>' + esc(t('voice')) + ' <select data-act="voice" style="max-width:16rem">' + voiceOptions() + '</select></label><button class="btn sec sm" data-act="voicetest">🔊 ' + esc(t('test')) + '</button><label class="small"><input type="checkbox" data-act="stresstoggle"' + (st.set.stress ? ' checked' : '') + '> ' + esc(t('show_stress')) + '</label><label>' + esc(t('speed')) + ' <input type="range" min="0.5" max="1.2" step="0.05" value="' + st.set.rate + '" data-act="rate"></label><label>' + esc(t('per_day')) + ' <input type="number" min="3" max="30" value="' + st.set.perDay + '" data-act="perday" style="width:4.5rem"></label></div><p class="small muted">' + esc(t('sch_note')) + '</p><p class="small muted">' + esc(t('voice_note')) + '</p>';
     h += '<div class="row"><button class="btn sec sm" data-act="export">' + esc(t('export')) + '</button><label class="btn sec sm">' + esc(t('import')) + '<input type="file" accept="application/json" data-act="import" hidden></label><button class="btn sec sm" data-act="reset">' + esc(t('reset')) + '</button></div><p class="small muted">' + esc(t('saved_local')) + '</p></div>';
     h += '<div class="card"><h3>' + esc(t('sources_title')) + '</h3><p>' + esc(t('sources_body')) + '</p></div>';
     return h;
@@ -535,15 +564,16 @@
       case 'qskip': qfinish(false, esc(Q.cur.accept.join(' / '))); break;
       case 'gstart': {
         var l = GBYID[d.id], qs = makeDrill(l, 10);
-        runQuiz($('#quiz'), { queue: qs, done: function (q) { var ok = q.score >= 8, rec = st.lessons[l.id]; addXp(q.score * 2 + (ok && !rec ? 20 : 0)); if (ok) st.lessons[l.id] = { done: true, best: Math.max(q.score, rec ? rec.best : 0) }; save(); $('#quiz').innerHTML = '<h3>' + esc(t('score')) + ': ' + q.score + ' / ' + q.total + (ok ? ' ✓' : '') + '</h3><button class="btn" data-act="gstart" data-id="' + l.id + '">' + esc(t('again')) + '</button>'; } });
+        runQuiz($('#quiz'), { queue: qs, done: function (q) { var ok = q.score >= 8, rec = st.lessons[l.id]; log(q.total); if (ok) st.lessons[l.id] = { done: true, best: Math.max(q.score, rec ? rec.best : 0) }; save(); $('#quiz').innerHTML = '<h3>' + esc(t('score')) + ': ' + q.score + ' / ' + q.total + (ok ? ' ✓' : '') + '</h3><button class="btn" data-act="gstart" data-id="' + l.id + '">' + esc(t('again')) + '</button>'; } });
         break;
       }
       case 'track': route.track = d.k; render(); break;
+      case 'voicetest': say('Arma virumque cano, Troiae qui primus ab oris'); break;
       case 'sayall': { var x = CUR.x; say(x.lines.map(function (ln) { return ln[0]; }).join(' ')); break; }
       case 'saystop': P.stop(); break;
       case 'sayline': say(CUR.x.lines[+d.l][0]); break;
       case 'lstruct': { var li = +d.l, ov = lineOverview(CUR.toks[li]); $('#panel').innerHTML = '<h3>' + esc(t('structure')) + '</h3><p class="lat">' + esc(CUR.x.lines[li][0]) + '</p>' + (ov.length ? ov.map(function (n) { return '<div class="hint">' + esc(n) + '</div>'; }).join('') : '<p class="muted">–</p>') + '<p class="small muted">' + esc(t('structure_note')) + '</p>'; break; }
-      case 'markread': if (!st.reads[CUR.x.id]) { st.reads[CUR.x.id] = true; addXp(15); save(); b.disabled = true; b.textContent = t('is_read') + ' ✓'; } break;
+      case 'markread': if (!st.reads[CUR.x.id]) { st.reads[CUR.x.id] = true; log(5); b.disabled = true; b.textContent = t('is_read') + ' ✓'; } break;
       case 'export': { var blob = new Blob([JSON.stringify(st)], { type: 'application/json' }), u = URL.createObjectURL(blob), aa = document.createElement('a'); aa.href = u; aa.download = 'fontes-progress.json'; aa.click(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000); break; }
       case 'reset': if (confirm(t('reset_ask'))) { st = defState(); save(); render(); } break;
     }
@@ -551,6 +581,8 @@
   document.addEventListener('change', function (ev) {
     var b = ev.target, a = b.dataset && b.dataset.act; if (!a) return;
     if (a === 'school') { st.set.school = b.value; save(); render(); }
+    else if (a === 'stresstoggle') { st.set.stress = b.checked; save(); var sc = window.scrollY; render(); window.scrollTo(0, sc); }
+    else if (a === 'voice') { st.set.voice = b.value; save(); }
     else if (a === 'rate') { st.set.rate = +b.value; save(); }
     else if (a === 'perday') { st.set.perDay = Math.max(3, Math.min(30, +b.value || 8)); save(); }
     else if (a === 'deck') { st.set.deck = b.value; save(); render(); }
@@ -587,5 +619,6 @@
     if (!l) { var pref = (navigator.languages || [navigator.language || 'en']).map(function (x) { return x.slice(0, 2).toLowerCase(); }); l = pref.filter(function (x) { return ['de', 'fr', 'cs', 'es', 'sk', 'en'].indexOf(x) >= 0; })[0] || 'en'; if (l === 'sk') l = 'cs'; }
     setLang(l, true); parseHash();
   })();
+  if ('speechSynthesis' in window) window.speechSynthesis.addEventListener('voiceschanged', function () { if (route.tab === 'progress') render(); });
   window.Fontes = { IDX: IDX, ENT: ENT, st: function () { return st; } };
 })();
