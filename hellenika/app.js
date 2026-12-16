@@ -101,7 +101,7 @@
     if (route.arg) { var ls = LESSONS.filter(function (x) { return x.id === route.arg; })[0]; if (ls) return viewLesson(ls); }
     function list(kind, title) {
       return '<h3>' + esc(t(title)) + '</h3>' + LESSONS.filter(function (x) { return x.kind === kind; }).map(function (x, i) {
-        return '<button class="tcard" data-go="course/' + x.id + '"><b>' + esc(L5(x.t)) + '</b>' + (st.lessons[x.id] ? ' <span class="pill">&#10003; ' + esc(t('done')) + '</span>' : '') + '</button>';
+        return '<button class="tcard" data-go="course/' + x.id + '"><b>' + esc(L5(x.t)) + '</b>' + (x.gen ? ' <span class="pill">' + esc(t('general')) + '</span>' : '') + (st.lessons[x.id] ? ' <span class="pill">&#10003; ' + esc(t('done')) + '</span>' : '') + '</button>';
       }).join('');
     }
     return '<div class="card"><h2>' + esc(t('tab_course')) + '</h2><p class="muted">' + esc(t('course_note')) + '</p>' + list('abc', 'part_alpha') + list('gram', 'part_gram') + '</div>';
@@ -229,10 +229,13 @@
 
   /* ---------- READ ---------- */
   var SEL = null;
+  var RTOPIC = 'all';
   function viewRead() {
     if (route.arg != null && TEXTS[+route.arg]) return viewText(TEXTS[+route.arg]);
     var h = '<div class="card"><h2>' + esc(t('tab_read')) + '</h2><p class="muted">' + esc(t('reading_intro')) + '</p>';
-    TEXTS.slice().sort(function (a, b) { return a.lv - b.lv || a.id - b.id; }).forEach(function (x) {
+    var TP = ['all', 'epic', 'drama', 'hist', 'bio', 'orat', 'phil', 'myth', 'fable'];
+    h += '<div class="row wrap" style="margin-bottom:8px">' + TP.map(function (k) { var n = k === 'all' ? TEXTS.length : TEXTS.filter(function (x) { return x.k === k; }).length; return '<button class="btn sec sm" data-topic="' + k + '"' + (RTOPIC === k ? ' style="outline:2px solid var(--gold)"' : '') + '>' + esc(t('tp_' + k)) + ' (' + n + ')</button>'; }).join('') + '</div>';
+    TEXTS.slice().filter(function (x) { return RTOPIC === 'all' || x.k === RTOPIC; }).sort(function (a, b) { return a.lv - b.lv || a.id - b.id; }).forEach(function (x) {
       h += '<button class="tcard" data-go="read/' + x.id + '"><b class="gr">' + esc(x.t) + '</b> <span class="pill">' + esc(t('level')) + ' ' + x.lv + '</span>' + (st.texts[x.id] ? '<span class="pill">&#10003; ' + esc(t('read_done')) + '</span>' : '') + '<br><span class="small muted">' + esc(x.c) + ' · ' + x.n + ' ' + esc(t('words_n')) + ' · ' + Math.round(x.cov * 100) + '% ' + esc(t('covered')) + '</span></button>';
     });
     return h + '</div>';
@@ -303,6 +306,7 @@
   document.addEventListener('click', function (e) {
     var el;
     if ((el = e.target.closest('[data-go]'))) { go.apply(null, el.dataset.go.split('/')); return; }
+    if ((el = e.target.closest('[data-topic]'))) { RTOPIC = el.dataset.topic; render(); return; }
     if ((el = e.target.closest('[data-say]'))) { say(el.dataset.say); return; }
     if ((el = e.target.closest('[data-ans]'))) { answerQ(+el.dataset.ans); return; }
     if ((el = e.target.closest('[data-grade]'))) { grade(+el.dataset.grade); return; }

@@ -98,9 +98,14 @@ def chunks(sents,maxw=95,minw=40,limit=None,start=0):
     if cur and (not limit or len(res)<limit): res.append(cur)
     return res
 texts=[]
+TOPIC={'Homer':'epic','Hesiod':'epic','Homeric':'epic','Herodotus':'hist','Thucydides':'hist','Polybius':'hist','Diodorus':'hist','Plutarch':'bio','Lysias':'orat','Plato':'phil','Apollodorus':'myth','Aesop':'fable','Sophocles':'drama','Aeschylus':'drama'}
+def topic_of(src):
+    for k,v in TOPIC.items():
+        if src.startswith(k): return v
+    return 'other'
 def add(title,src,cite,ss):
     toks=[w for s in ss for w in s[1]]
-    texts.append({'t':title,'a':src,'c':cite,'s':[enc(s[1]) for s in ss]})
+    texts.append({'t':title,'a':src,'c':cite,'k':topic_of(src),'s':[enc(s[1]) for s in ss]})
 # Aesop: one fable per reading, first 40
 s=sentences('tlg0096.tlg002.opp-grc2.1-53.tb.xml')
 by=collections.OrderedDict()
@@ -110,22 +115,35 @@ for k,ss in list(by.items())[:45]:
     if n<12 or n>130: continue
     add(f'Fable {k}','Aesop, Fabulae (ed. Chambry)','Fab. '+k,ss)
 PLAN=[
- ('tlg0012.tlg001.perseus-grc1.tb.xml','Homer, Iliad','Il. ',[70,160,320,440]),
- ('tlg0012.tlg002.perseus-grc1.tb.xml','Homer, Odyssey','Od. ',[70,200,340,420]),
- ('tlg0020.tlg002.perseus-grc1.tb.xml','Hesiod, Works and Days','Op. ',[60,180,300]),
- ('tlg0013.tlg002.perseus-grc1.tb.xml','Homeric Hymn to Demeter','h.Cer. ',[80,220]),
- ('tlg0016.tlg001.perseus-grc1.1.tb.xml','Herodotus, Histories 1','Hdt. ',[80,150,300,430]),
- ('tlg0003.tlg001.perseus-grc1.1.tb.xml','Thucydides, Histories 1','Th. ',[80,160,300,430]),
+ ('tlg0012.tlg001.perseus-grc1.tb.xml','Homer, Iliad','Il. ',[70,160,320,440,120,260,400]),
+ ('tlg0012.tlg002.perseus-grc1.tb.xml','Homer, Odyssey','Od. ',[70,200,340,420,110,250,380]),
+ ('tlg0020.tlg001.perseus-grc1.tb.xml','Hesiod, Theogony','Th. ',[70,190,330,450]),
+ ('tlg0020.tlg002.perseus-grc1.tb.xml','Hesiod, Works and Days','Op. ',[60,180,300,150,380]),
+ ('tlg0013.tlg002.perseus-grc1.tb.xml','Homeric Hymn to Demeter','h.Cer. ',[80,220,150,300]),
+ ('tlg0016.tlg001.perseus-grc1.1.tb.xml','Herodotus, Histories 1','Hdt. ',[80,150,300,430,120,260,400]),
+ ('tlg0003.tlg001.perseus-grc1.1.tb.xml','Thucydides, Histories 1','Th. ',[80,160,300,430,140,280,420]),
  ('tlg0540.tlg001.perseus-grc1.tb.xml','Lysias 1, On the Murder of Eratosthenes','Lys. 1.',[70,160,300,420]),
  ('tlg0540.tlg014.perseus-grc1.tb.xml','Lysias 14, Against Alcibiades','Lys. 14.',[90,200,330]),
- ('tlg0059.tlg001.perseus-grc1.tb.xml','Plato, Euthyphro','Pl. Euthphr. ',[70,160,300,420]),
- ('tlg0007.tlg004.perseus-grc1.tb.xml','Plutarch, Life of Lycurgus','Plu. Lyc. ',[70,160,300,420]),
- ('tlg0007.tlg015.perseus-grc1.tb.xml','Plutarch, Life of Alcibiades','Plu. Alc. ',[90,200,340,430]),
- ('tlg0060.tlg001.perseus-grc3.11.tb.xml','Diodorus Siculus, Library 11','D.S. ',[80,170,320,440]),
- ('tlg0548.tlg001.perseus-grc1.1.1.1-1.4.1.tb.xml','Apollodorus, Library','Apollod. ',[70,160,300]),
- ('tlg0543.tlg001.perseus-grc1.tb.xml','Polybius, Histories 1','Plb. ',[80,160,300,420]),
- ('tlg0011.tlg002.perseus-grc2.tb.xml','Sophocles, Antigone','S. Ant. ',[70,160,300]),
- ('tlg0085.tlg005.perseus-grc1.tb.xml','Aeschylus, Agamemnon','A. Ag. ',[70,160,300]),
+ ('tlg0540.tlg015.perseus-grc1.tb.xml','Lysias 15, Against Alcibiades II','Lys. 15.',[100,250]),
+ ('tlg0540.tlg023.perseus-grc1.tb.xml','Lysias 23, Against Pancleon','Lys. 23.',[90,240]),
+ ('tlg0059.tlg001.perseus-grc1.tb.xml','Plato, Euthyphro','Pl. Euthphr. ',[70,160,300,420,130,260]),
+ ('tlg0007.tlg004.perseus-grc1.tb.xml','Plutarch, Life of Lycurgus','Plu. Lyc. ',[70,160,300,420,130,280]),
+ ('tlg0007.tlg015.perseus-grc1.tb.xml','Plutarch, Life of Alcibiades','Plu. Alc. ',[90,200,340,430,140,270]),
+ ('tlg0060.tlg001.perseus-grc3.11.tb.xml','Diodorus Siculus, Library 11','D.S. ',[80,170,320,440,120,260]),
+ ('tlg0548.tlg001.perseus-grc1.1.1.1-1.4.1.tb.xml','Apollodorus, Library','Apollod. ',[70,160,300,150,350]),
+ ('tlg0543.tlg001.perseus-grc1.tb.xml','Polybius, Histories 1','Plb. ',[80,160,300,420,130,270]),
+ ('tlg0011.tlg002.perseus-grc2.tb.xml','Sophocles, Antigone','S. Ant. ',[70,160,300,130,260]),
+ ('tlg0011.tlg004.perseus-grc1.tb.xml','Sophocles, Oedipus Tyrannus','S. OT ',[80,200,380]),
+ ('tlg0011.tlg003.perseus-grc1.tb.xml','Sophocles, Ajax','S. Aj. ',[80,220,340]),
+ ('tlg0011.tlg005.perseus-grc2.tb.xml','Sophocles, Electra','S. El. ',[80,220]),
+ ('tlg0011.tlg001.perseus-grc2.tb.xml','Sophocles, Trachiniae','S. Tr. ',[80,200]),
+ ('tlg0085.tlg005.perseus-grc1.tb.xml','Aeschylus, Agamemnon','A. Ag. ',[70,160,300,130,260]),
+ ('tlg0085.tlg002.perseus-grc2.tb.xml','Aeschylus, Persians','A. Pers. ',[80,220,360]),
+ ('tlg0085.tlg003.perseus-grc2.tb.xml','Aeschylus, Prometheus Bound','A. PV ',[80,250]),
+ ('tlg0085.tlg004.perseus-grc2.tb.xml','Aeschylus, Seven against Thebes','A. Th. ',[80,200]),
+ ('tlg0085.tlg006.perseus-grc2.tb.xml','Aeschylus, Libation Bearers','A. Ch. ',[80,220]),
+ ('tlg0085.tlg007.perseus-grc1.tb.xml','Aeschylus, Eumenides','A. Eu. ',[80,240]),
+ ('tlg0085.tlg001.perseus-grc2.tb.xml','Aeschylus, Suppliant Women','A. Supp. ',[80,200]),
 ]
 def chunk_to(ss,target,start):
     cur=[];n=0;i=start

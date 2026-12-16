@@ -416,7 +416,7 @@
     var h = '';
     if (!arg) {
       h += '<div class="card"><h2>' + esc(t('tab_grammar')) + '</h2>';
-      GRAM.forEach(function (l, i) { var d = st.lessons[l.id]; h += '<a class="tcard" href="#grammar/' + l.id + '" style="text-decoration:none;color:inherit"><span class="pill">' + esc(t('level')) + ' ' + lvlOf(l) + '</span><b>' + (i + 1) + '. ' + esc((l.t[FI.IDX[lang]] || l.t[0])) + '</b>' + (d ? ' <span style="color:var(--green)">✓ ' + (d.best || '') + '</span>' : '') + '</a>'; });
+      GRAM.forEach(function (l, i) { var d = st.lessons[l.id]; h += '<a class="tcard" href="#grammar/' + l.id + '" style="text-decoration:none;color:inherit"><span class="pill">' + esc(t('level')) + ' ' + lvlOf(l) + '</span>' + (l.gen ? '<span class="pill">' + esc(t('general')) + '</span>' : '') + '<b>' + (i + 1) + '. ' + esc((l.t[FI.IDX[lang]] || l.t[0])) + '</b>' + (d ? ' <span style="color:var(--green)">✓ ' + (d.best || '') + '</span>' : '') + '</a>'; });
       return h + '</div>';
     }
     var l = GBYID[arg]; if (!l) return viewGrammar('');
@@ -449,9 +449,9 @@
     if (arg && TBYID[arg]) return viewReader(TBYID[arg]);
     var h = '<div class="card"><h2>' + esc(t('curated')) + '</h2><p class="muted small">' + esc(t('translation_note')) + '</p>';
     var tr = route.track || 'all';
-    h += '<div class="row" style="margin-bottom:8px">' + ['all', 'cla', 'scr', 'med', 'hum', 'mus'].map(function (k) { return '<button class="btn sec sm" data-act="track" data-k="' + k + '"' + (tr === k ? ' style="outline:2px solid var(--gold)"' : '') + '>' + esc(t(k === 'all' ? 'all_tracks' : 'tr_' + k)) + '</button>'; }).join('') + '</div>';
-    TEXTS.filter(function (x) { return tr === 'all' || x.track === tr; }).sort(function (a, b) { return lvlOf(a) - lvlOf(b); }).forEach(function (x) {
-      h += '<a class="tcard" href="#read/' + esc(x.id) + '" style="text-decoration:none;color:inherit"><span class="pill">' + esc(t('level')) + ' ' + lvlOf(x) + '</span><span class="pill">' + esc(t('tr_' + x.track)) + '</span><b>' + esc(x.title) + '</b>' + (st.reads[x.id] ? ' <span style="color:var(--green)">✓</span>' : '') + '<br><span class="muted small">' + esc(x.author) + ' · ' + esc(x.work) + '</span></a>';
+    h += '<div class="row wrap" style="margin-bottom:8px">' + ['all'].concat(TOPICS).map(function (k) { return '<button class="btn sec sm" data-act="track" data-k="' + k + '"' + (tr === k ? ' style="outline:2px solid var(--gold)"' : '') + '>' + esc(t(k === 'all' ? 'all_tracks' : 'tp_' + k)) + ' (' + topicCount(k) + ')</button>'; }).join('') + '</div>';
+    TEXTS.filter(function (x) { return tr === 'all' || topicOf(x) === tr; }).sort(function (a, b) { return lvlOf(a) - lvlOf(b); }).forEach(function (x) {
+      h += '<a class="tcard" href="#read/' + esc(x.id) + '" style="text-decoration:none;color:inherit"><span class="pill">' + esc(t('level')) + ' ' + lvlOf(x) + '</span><span class="pill">' + esc(t('tp_' + topicOf(x))) + '</span><b>' + esc(x.title) + '</b>' + (st.reads[x.id] ? ' <span style="color:var(--green)">✓</span>' : '') + '<br><span class="muted small">' + esc(x.author) + ' · ' + esc(x.work) + '</span></a>';
     });
     return h + '</div>';
   }
@@ -483,8 +483,16 @@
     if (s.notes.length) h += '<h3 style="margin-top:12px">' + esc(t('structure')) + '</h3>' + s.notes.slice(0, 10).map(function (n) { return '<div class="hint">' + esc(n) + '</div>'; }).join('') + '<p class="small muted">' + esc(t('structure_note')) + '</p>';
     $('#panel').innerHTML = h;
   }
+  var TOPICS = ['hist', 'poet', 'orat', 'bible', 'fath', 'med', 'hum', 'mus'];
+  var AUTH = { Caesar: 'hist', Augustus: 'hist', Sallust: 'hist', Tacitus: 'hist', Suetonius: 'hist', Catullus: 'poet', Horace: 'poet', Virgil: 'poet', Ovid: 'poet', Martial: 'poet', Propertius: 'poet', Phaedrus: 'poet', Cicero: 'orat', Seneca: 'orat', Various: 'orat', Vulgate: 'bible', Liturgy: 'bible', Augustine: 'fath' };
+  function topicOf(x) {
+    if (x.topic) return x.topic;
+    if (AUTH[x.author]) return AUTH[x.author];
+    return x.track === 'scr' ? 'bible' : x.track === 'cla' ? 'orat' : x.track;
+  }
+  function topicCount(k) { return TEXTS.filter(function (x) { return k === 'all' || topicOf(x) === k; }).length; }
   function viewLibrary() {
-    var h = '<div class="card"><h2>' + esc(t('tml_title')) + '</h2><p class="muted">' + esc(t('tml_intro')) + '</p><div class="row"><input type="search" id="lsearch" placeholder="' + esc(t('search')) + '" style="flex:1;min-width:12rem"><select id="lcent"><option value="">' + esc(t('century')) + ': ' + esc(t('all_tracks')) + '</option></select></div><p class="small muted" id="lcount"></p><div class="scroll"><table class="lib" id="ltable"></table></div></div>';
+    var h = '<div class="card"><h2>' + esc(t('lib_topics')) + '</h2><p class="muted">' + esc(t('lib_topics_intro')) + '</p><div class="grid">' + TOPICS.map(function (k) { return '<button class="tcard" data-act="libtopic" data-k="' + k + '"><b>' + esc(t('tp_' + k)) + '</b><br><span class="muted small">' + topicCount(k) + ' ' + esc(t('tp_count')) + ' · ' + esc(t('tpd_' + k)) + '</span></button>'; }).join('') + '</div></div>' + '<div class="card"><h2>' + esc(t('tml_title')) + '</h2><p class="muted">' + esc(t('tml_intro')) + '</p><div class="row"><input type="search" id="lsearch" placeholder="' + esc(t('search')) + '" style="flex:1;min-width:12rem"><select id="lcent"><option value="">' + esc(t('century')) + ': ' + esc(t('all_tracks')) + '</option></select></div><p class="small muted" id="lcount"></p><div class="scroll"><table class="lib" id="ltable"></table></div></div>';
     h += '<div class="card"><h3>' + esc(t('curated')) + ' · ' + esc(t('tr_mus')) + '</h3>' + TEXTS.filter(function (x) { return x.track === 'mus'; }).map(function (x) { return '<a class="tcard" href="#read/' + esc(x.id) + '" style="text-decoration:none;color:inherit"><span class="pill">' + esc(t('reading_badge')) + '</span><b>' + esc(x.title) + '</b><br><span class="muted small">' + esc(x.author) + ' · ' + esc(x.work) + '</span></a>'; }).join('') + '</div>';
     return h;
   }
@@ -581,6 +589,7 @@
         break;
       }
       case 'track': route.track = d.k; render(); break;
+      case 'libtopic': route.track = d.k; if (d.k === 'mus') { var lt = document.getElementById('lsearch'); if (lt) lt.scrollIntoView(); } else location.hash = '#read'; break;
       case 'voicetest': say('Arma virumque cano, Troiae qui primus ab oris'); break;
       case 'sayall': { var x = CUR.x; say(x.lines.map(function (ln) { return ln[0]; }).join(' ')); break; }
       case 'saystop': P.stop(); break;

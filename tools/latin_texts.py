@@ -12,6 +12,8 @@ SRC = [  # file, id, author, work, track, base gradus, cite prefix, chunk sizes 
  ('tlg0031.tlg027.perseus-lat1.tb.xml', 'apoc', 'Vulgate', 'Apocalypsis', 'scr', 5, 'Apoc. ', [80, 200, 400]),
  ('phi0690.phi003.perseus-lat1.tb.xml', 'aen6', 'Virgil', 'Aeneis 6', 'cla', 7, 'Aen. ', [90, 220]),
  ('phi0959.phi006.perseus-lat1.tb.xml', 'met1', 'Ovid', 'Metamorphoses 1', 'cla', 6, 'Met. ', [90, 240, 420]),
+ ('phi1348.abo012.perseus-lat1.tb.xml', 'suet', 'Suetonius', 'Divus Augustus', 'cla', 6, 'Suet. Aug. ', [90, 240, 420]),
+ ('phi0620.phi001.perseus-lat1.tb.xml', 'prop', 'Propertius', 'Elegiae', 'cla', 7, 'Prop. ', [70, 170, 300]),
 ]
 def sentences(fn):
     t = open(T + fn, encoding='utf-8').read(); out = []
@@ -46,7 +48,7 @@ for fn, tid, au, work, track, base, pre, sizes in SRC:
         for sub, toks in cur:
             tx = join(toks)
             if re.search(r'\bu[aeio]\w*', tx): warn[tid] = warn.get(tid, 0) + 1
-            lines.append([tx, '', (pre + sub) if sub else ''])
+            lines.append([tx, '', (pre + sub.split('-')[0]) if sub else ''])
         msl = n / len(cur)
         gr = max(1, min(8, base + (1 if msl > 28 else -1 if msl < 11 else 0)))
         lv = (gr - 1) * 5 + 1 + min(4, int(msl / 8))

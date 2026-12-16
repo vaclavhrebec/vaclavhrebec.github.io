@@ -2385,22 +2385,22 @@ window.FONTES_TEXTS = (window.FONTES_TEXTS || []).concat([
 [
 "In nova fert animus mutatas dicere formas corpora;",
 "",
-"Met. 1.1-1.2"
+"Met. 1.1"
 ],
 [
 "di, coeptis (nam vos mutastis et illas) adspirate meisque prima ab origine mundi ad mea perpetuum deducite tempora carmen.",
 "",
-"Met. 1.2-1.4"
+"Met. 1.2"
 ],
 [
 "Ante mare et terras et quod tegit omnia caelum unus erat toto naturae vultus in orbe, quem dixere chaos:",
 "",
-"Met. 1.5-1.7"
+"Met. 1.5"
 ],
 [
 "Quae pater ut summa vidit Saturnius arce, ingemit et, facto nondum vulgata recenti, foeda Lycaoniae referens convivia mensae, ingentes animo et dignas Iove concipit iras,que concilium vocat:",
 "",
-"Met. 1.163-1.167"
+"Met. 1.163"
 ],
 [
 "tenuit mora nulla vocatos.",
@@ -2433,27 +2433,27 @@ window.FONTES_TEXTS = (window.FONTES_TEXTS || []).concat([
 [
 "Hac iter est superis ad magni tecta Tonantisque regalem domum.",
 "",
-"Met. 1.170-1.171"
+"Met. 1.170"
 ],
 [
 "Dextraque laeva deorum atria nobilium valvis celebrantur apertis (plebs habitat diversa locis):",
 "",
-"Met. 1.171-1.173"
+"Met. 1.171"
 ],
 [
 "hac parte potentes caelicolaeque clari suos posuere penates.",
 "",
-"Met. 1.173-1.174"
+"Met. 1.173"
 ],
 [
 "Hic locus est, quem, si verbis audacia detur, haud timeam magni dixisse Palatia caeli.",
 "",
-"Met. 1.175-1.176"
+"Met. 1.175"
 ],
 [
 "Ergo ubi marmoreo superi sedere recessu, celsior ipse locoque sceptro innixus eburno terrificam capitis concussitque terque quater caesariem, cum qua terram, mare , sidera movit.",
 "",
-"Met. 1.177-1.180"
+"Met. 1.177"
 ],
 [
 "Talibus inde modis ora indignantia solvit:",
@@ -2463,22 +2463,22 @@ window.FONTES_TEXTS = (window.FONTES_TEXTS || []).concat([
 [
 "' Non ego pro mundi regno magis anxius illa tempestate fui, qua centum quisque parabat inicere anguipedum captivo bracchia caelo.",
 "",
-"Met. 1.182-1.184"
+"Met. 1.182"
 ],
 [
 "Nam quamquam ferus hostis erat, tamen illud ab uno corpore et ex una pendebat origine bellum.",
 "",
-"Met. 1.185-1.186"
+"Met. 1.185"
 ],
 [
 "Nunc mihi, qua totum Nereus circumsonat orbem, perdendum est mortale genus:",
 "",
-"Met. 1.187-1.188"
+"Met. 1.187"
 ],
 [
 "per flumina iuro infera, sub terras Stygio labentia luco!",
 "",
-"Met. 1.188-1.189"
+"Met. 1.188"
 ],
 [
 "cuncta prius temptata:",
@@ -2488,37 +2488,37 @@ window.FONTES_TEXTS = (window.FONTES_TEXTS || []).concat([
 [
 "sed inmedicabile corpus ense recidendum est, ne pars sincera trahatur.",
 "",
-"Met. 1.190-1.191"
+"Met. 1.190"
 ],
 [
 "Sunt mihi semidei, sunt rustica numina, nymphae fauniqueque satyri et monticolae silvani: [0]",
 "",
-"Met. 1.192-1.193"
+"Met. 1.192"
 ],
 [
 "quos quoniam caeli nondum dignamur honore, quas dedimus certe terras habitare sinamus.",
 "",
-"Met. 1.194-1.195"
+"Met. 1.194"
 ],
 [
 "An satis, o superi, tutos fore creditis illos, cum mihi, qui fulmen, qui vosque habeoque rego, struxerit insidias notus feritate Lycaon? '",
 "",
-"Met. 1.196-1.198"
+"Met. 1.196"
 ],
 [
 "Confremuere omnesque studiis ardentibus ausum talia deposcunt.",
 "",
-"Met. 1.199-1.200"
+"Met. 1.199"
 ],
 [
 "Sic, cum manus inpia saevit sanguine Caesareo Romanum exstinguere nomen, attonitum tanto subitae terrore ruinae humanum genus estque totus perhorruit orbis:",
 "",
-"Met. 1.200-1.204"
+"Met. 1.200"
 ],
 [
 "Substitit ut clamor pressus gravitate regentis, Iuppiter hoc iterum sermone silentia rupit:",
 "",
-"Met. 1.207-1.208"
+"Met. 1.207"
 ]
 ],
 "long": true
@@ -2551,12 +2551,12 @@ window.FONTES_TEXTS = (window.FONTES_TEXTS || []).concat([
 [
 "quam cupiens falsam summo delabor Olympo et deus humana lustro sub imagine terras. [0]",
 "",
-"Met. 1.212-1.213"
+"Met. 1.212"
 ],
 [
 "Longa mora est, quantum noxae sit ubique repertum, enumerare:",
 "",
-"Met. 1.214-1.215"
+"Met. 1.214"
 ],
 [
 "minor fuit ipsa infamia vero.",
@@ -2566,27 +2566,27 @@ window.FONTES_TEXTS = (window.FONTES_TEXTS || []).concat([
 [
 "Maenala transieram latebris horrenda ferarum et cum Cyllene gelidi pineta Lycaei:",
 "",
-"Met. 1.216-1.217"
+"Met. 1.216"
 ],
 [
 "Arcadis hinc sedes et inhospita tecta tyranni ingredior, traherent cum sera crepuscula noctem.",
 "",
-"Met. 1.218-1.219"
+"Met. 1.218"
 ],
 [
 "Signa dedi venisse deum,que vulgus precari coeperat:",
 "",
-"Met. 1.220-1.221"
+"Met. 1.220"
 ],
 [
 "inridet primo pia vota Lycaon , mox ait ' experiar deus hic, discrimine aperto, an sit mortalis.",
 "",
-"Met. 1.221-1.223"
+"Met. 1.221"
 ],
 [
 "Nocte gravem somno necopina perdere morte me parat:",
 "",
-"Met. 1.224-1.225"
+"Met. 1.224"
 ],
 [
 "haec illi placet experientia veri.",
@@ -2596,22 +2596,22 @@ window.FONTES_TEXTS = (window.FONTES_TEXTS || []).concat([
 [
 "missi de gente Molossa obsidis unius iugulum mucrone resolvit, atque ita semineces partim ferventibus artus mollit aquis, partim subiecto torruit igni.",
 "",
-"Met. 1.226-1.229"
+"Met. 1.226"
 ],
 [
 "Quod simul inposuit mensis, ego vindice flamma in domino dignos everti tecta penates.",
 "",
-"Met. 1.230-1.231"
+"Met. 1.230"
 ],
 [
 "Territus ipse fugit,que nactus silentia ruris exululatque frustra loqui conatur:",
 "",
-"Met. 1.232-1.233"
+"Met. 1.232"
 ],
 [
 "ab ipso conligit os rabiem,que solitae cupidine caedis vertitur in pecudes et nunc quoque sanguine gaudet.",
 "",
-"Met. 1.233-1.235"
+"Met. 1.233"
 ],
 [
 "In villos abeunt vestes, in crura lacerti: [0]",
@@ -2626,7 +2626,7 @@ window.FONTES_TEXTS = (window.FONTES_TEXTS || []).concat([
 [
 "Canities eadem est, eadem violentia vultus, idem oculi lucent, eadem feritatis imago est. [0]",
 "",
-"Met. 1.238-1.239"
+"Met. 1.238"
 ],
 [
 "Occidit una domus.",
@@ -2636,7 +2636,7 @@ window.FONTES_TEXTS = (window.FONTES_TEXTS || []).concat([
 [
 "Sed non domus una perire digna fuit:",
 "",
-"Met. 1.240-1.241"
+"Met. 1.240"
 ],
 [
 "qua terra patet, fera regnat Erinys.",
@@ -2651,22 +2651,22 @@ window.FONTES_TEXTS = (window.FONTES_TEXTS || []).concat([
 [
 "Dent ocius omnes quas meruere pati (sic stat sententia) poenas.",
 "",
-"Met. 1.242-1.243"
+"Met. 1.242"
 ],
 [
 "Dicta Iovis pars voce probantque stimulos frementi adiciunt, alii partes adsensibus inplent.",
 "",
-"Met. 1.244-1.245"
+"Met. 1.244"
 ],
 [
 "Est tamen humani generis iactura dolori omnibus, et, quae sit terrae mortalibus orbae forma futura, rogant, quis sit laturus in aras tura, ne feris paret populandas tradere terras.",
 "",
-"Met. 1.246-1.249"
+"Met. 1.246"
 ],
 [
 "Talia quaerentes (sibi enim fore cetera curae) rex superum trepidare vetatque subolem priori dissimilem populo promittit origine mira.",
 "",
-"Met. 1.250-1.252"
+"Met. 1.250"
 ],
 [
 "Iamque erat in totas sparsurus fulmina terras:",
@@ -2676,12 +2676,12 @@ window.FONTES_TEXTS = (window.FONTES_TEXTS || []).concat([
 [
 "sed timuit, ne forte sacer tot ab ignibus aether conciperet flammasque longus ardesceret axis:",
 "",
-"Met. 1.254-1.255"
+"Met. 1.254"
 ],
 [
 "esse quoque in fatis reminiscitur, adfore tempus, quo mare, quo tellusque correpta regia caeli ardeat et mundi moles obsessa laboret.",
 "",
-"Met. 1.256-1.258"
+"Met. 1.256"
 ],
 [
 "Tela reponuntur manibus fabricata Cyclopum:",
@@ -2691,17 +2691,17 @@ window.FONTES_TEXTS = (window.FONTES_TEXTS || []).concat([
 [
 "poena placet diversa, genus mortale sub undis perdere et ex omni nimbos demittere caelo.",
 "",
-"Met. 1.260-1.261"
+"Met. 1.260"
 ],
 [
 "Protinus Aeoliis Aquilonem claudit in antris et quaecumque fugant inductas flamina nubesque emittit Notum.",
 "",
-"Met. 1.262-1.264"
+"Met. 1.262"
 ],
 [
 "Madidis Notus evolat alis, terribilem picea tectus caligine vultum:",
 "",
-"Met. 1.264-1.265"
+"Met. 1.264"
 ],
 [
 "barba gravis nimbis, canis fluit unda capillis; [0]",
@@ -2711,12 +2711,12 @@ window.FONTES_TEXTS = (window.FONTES_TEXTS || []).concat([
 [
 "fronte sedent nebulae, rorantque pennaeque sinus.",
 "",
-"Met. 1.267-1.268"
+"Met. 1.267"
 ],
 [
 "que Ut manu late pendentia nubila pressit, fit fragor:",
 "",
-"Met. 1.267-1.269"
+"Met. 1.267"
 ],
 [
 "hinc densi funduntur ab aethere nimbi.",
@@ -2726,7 +2726,465 @@ window.FONTES_TEXTS = (window.FONTES_TEXTS || []).concat([
 [
 "Nuntia Iunonis varios induta colores concipit Iris aquasque alimenta nubibus adfert. [0]",
 "",
-"Met. 1.270-1.271"
+"Met. 1.270"
+]
+],
+"long": true
+},
+{
+"id": "suet-1",
+"gr": 6,
+"lv": 29,
+"track": "cla",
+"author": "Suetonius",
+"work": "Divus Augustus, part 1 (103 words)",
+"title": "Gentem Octauiam Velitris praecipuam …",
+"ed": "Perseus Latin Dependency Treebank 2.1 (Perseus Digital Library / Tufts University; CC BY-SA 3.0). No English translation yet.",
+"lines": [
+[
+"Gentem Octauiam Velitris praecipuam olim fuisse multa declarant.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"nam et uicus celeberrima parte oppidi iam pridem Octauius uocabatur et ostendebatur ara Octauio consecrata, qui bello dux finitimo, cum forte Marti rem diuinam faceret, nuntiata repente hostis incursione semicruda exta rapta foco prosecuit atque ita proelium ingressus uictor redit.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"decretum etiam publicum extabat, quo cauebatur, ut in posterum quoque simili modo exta Marti redderentur reliquiaeque ad Octauios referrentur.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"ea gens a Tarquinio Prisco rege inter minores gentis adlecta in senatum, mox a Seruio Tullio in patricias traducta, procedente tempore ad plebem se contulit ac rursus magno interuallo per Diuum Iulium in patriciatum redit.",
+"",
+"Suet. Aug. 1.1"
+]
+],
+"long": true
+},
+{
+"id": "suet-2",
+"gr": 6,
+"lv": 28,
+"track": "cla",
+"author": "Suetonius",
+"work": "Divus Augustus, part 2 (256 words)",
+"title": "primus ex hac magistratum …",
+"ed": "Perseus Latin Dependency Treebank 2.1 (Perseus Digital Library / Tufts University; CC BY-SA 3.0). No English translation yet.",
+"lines": [
+[
+"primus ex hac magistratum populi suffragio cepit C. Rufus.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"is quaestorius Cn. et C. procreauit, a quibus duplex Octauiorum familia defluxit condicione diuersa, siquidem Gnaeus et deinceps ab eo reliqui omnes functi sunt honoribus summis;",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"at C. eiusque posteri, seu fortuna seu uoluntate, in equestri ordine constiterunt usque ad Augusti patrem.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"proauus Augusti secundo Punico bello stipendia in Sicilia tribunus militum fecit Aemilio Papo imperatore.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"auus municipalibus magisteriis contentus abundante patrimonio tranquillissime senuit.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"sed haec alii; scribunt",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"ipse Augustus nihil amplius quam equestri familia ortum se scribit uetere ac locuplete, et in qua primus senator pater suus fuerit.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"M. Antonius libertinum ei proauum exprobrat, restionem e pago Thurino, auum argentarium. exprobrat",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"nec quicquam ultra de paternis Augusti maioribus repperi.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"C. Octauius pater a principio aetatis et re et existimatione magna fuit, ut equidem mirer hunc quoque a nonnullis argentarium atque etiam inter diuisores operasque campestres proditum;",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"amplis enim innutritus opibus honores et adeptus est facile et egregie administrauit.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"ex praetura Macedoniam sortitus fugitiuos, residuam Spartaci et Catilinae manum, Thurinum agrum tenentis in itinere deleuit, negotio sibi in senatu extra ordinem dato.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"prouinciae praefuit non minore iustitia quam fortitudine; praefuit",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"namque Bessis ac Thracibus magno proelio fusis ita socios tractauit, ut epistulae M. Ciceronis extent, quibus Quintum fratrem eodem tempore parum secunda fama proconsulatum Asiae administrantem hortatur et monet, imitetur in promerendis sociis uicinum suum Octauium.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"decedens Macedonia, prius quam profiteri se candidatum consulatus posset, mortem obiit repentinam, superstitibus liberis Octauia maiore, quam ex Ancharia, et Octauia minore item Augusto, quos ex Atia tulerat. tulerat",
+"",
+"Suet. Aug. 1.1"
+]
+],
+"long": true
+},
+{
+"id": "suet-3",
+"gr": 6,
+"lv": 28,
+"track": "cla",
+"author": "Suetonius",
+"work": "Divus Augustus, part 3 (426 words)",
+"title": "Atia M. Atio Balbo …",
+"ed": "Perseus Latin Dependency Treebank 2.1 (Perseus Digital Library / Tufts University; CC BY-SA 3.0). No English translation yet.",
+"lines": [
+[
+"Atia M. Atio Balbo et Iulia, sorore C. Caesaris, genita est.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"Balbus, paterna stirpe Aricinus, multis in familia senatoriis imaginibus, a matre Magnum Pompeium artissimo contingebat gradu functusque honore praeturae inter uigintiuiros agrum Campanum plebi Iulia lege diuisit.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"uerum idem Antonius, despiciens etiam maternam Augusti originem, proauum eius Afri generis fuisse et modo unguentariam tabernam modo pistrinum Ariciae exercuisse obicit.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"Cassius quidem Parmensis quadam epistula non tantum ut pistoris, sed etiam ut nummulari nepotem sic taxat Augustum: nepotem",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"' materna tibi farina est ex crudissimo Ariciae pistrino:",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"hanc finxit manibus collybo decoloratis Nerulonensis mensarius. '",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"Natus est Augustus M. Tullio Cicerone , C. Antonio conss. VIIII. Kal. Octob. paulo ante solis exortum, regione Palati ad Capita bubula, ubi nunc sacrarium habet, aliquanto post quam excessit constitutum.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"nam ut senatus actis continetur, cum C. Laetorius, adulescens patricii generis, in deprecanda grauiore adulterii poena praeter aetatem atque natales hoc quoque patribus conscriptis allegaret, esse possessorem ac uelut aedituum soli, quod primum Diuus Augustus nascens attigisset, peteretque donari quasi proprio suo ac peculiari deo, decretum est ut ea pars domus consecraretur.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"nutrimentorum eius ostenditur adhuc locus in auito suburbano iuxta Velitras permodicus et cellae penuariae instar, tenetque uicinitatem opinio tamquam et natus ibi sit.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"huc introire nisi necessario et caste religio est, concepta opinione ueteri, quasi temere adeuntibus horror quidam et metus obiciatur, sed et mox confirmata.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"nam cum possessor uillae nouus seu forte seu temptandi causa cubitum se eo contulisset, euenit ut post paucissimas noctis horas exturbatus inde subita ui et incerta paene semianimis cum strato simul ante fores inueniretur.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"Infanti cognomen Thurino inditum est, in memoriam maiorum originis, uel quod regione Thurina recens eo nato pater Octauius aduersus fugitiuos rem prospere gesserat. illi",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"Thurinum cognominatum satis certa probatione tradiderim nactus puerilem imagunculam eius aeream ueterem ferreis et paene iam exolescentibus litteris hoc nomine inscriptam, quae dono a me principi data inter cubiculi Lares colitur.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"sed et a M. Antonio in epistulis per contumeliam saepe Thurinus appellatur et ipse nihil amplius quam mirari se rescribit pro obprobrio sibi prius nomen obici.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"postea Gai Caesaris et deinde Augusti cognomen assumpsit, alterum testamento maioris auunculi, alterum Munati Planci sententia, cum quibusdam censentibus Romulum appellari oportere quasi et ipsum conditorem urbis, praeualuisset, ut Augustus potius uocaretur, non tantum nouo sed etiam ampliore cognomine, quod loca quoque religiosa et in quibus augurato quid consecratur augusta dicantur, ab auctu uel ab auium gestu gustu ve, sicut etiam Ennius docet scribens: cognomen assumpsit esset",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"Augusto augurio postquam incluta condita Roma est.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"Quadrimus patrem amisit.",
+"",
+"Suet. Aug. 1.1"
+],
+[
+"duodecimum annum agens auiam Iuliam defunctam pro contione laudauit.",
+"",
+"Suet. Aug. 1.1"
+]
+],
+"long": true
+},
+{
+"id": "prop-1",
+"gr": 7,
+"lv": 32,
+"track": "cla",
+"author": "Propertius",
+"work": "Elegiae, part 1 (71 words)",
+"title": "Cynthia prima suis miserum …",
+"ed": "Perseus Latin Dependency Treebank 2.1 (Perseus Digital Library / Tufts University; CC BY-SA 3.0). No English translation yet.",
+"lines": [
+[
+"Cynthia prima suis miserum me cepit ocellis, contactum nullis ante cupidinibus.",
+"",
+"Prop. 1.1"
+],
+[
+"tum mihi constantis deiecit lumina fastus et caput impositis pressit Amor pedibus, donec me docuit Castas odisse puellas improbus, et nullo vivere consilio.",
+"",
+"Prop. 1.1"
+],
+[
+"et mihi iam toto furor hic non deficit anno, cum tamen adversos cogor habere deos.",
+"",
+"Prop. 1.1"
+],
+[
+"Milanion nullos fugiendo, Tulle, labores saevitiam durae contudit Iasidos.",
+"",
+"Prop. 1.1"
+],
+[
+"nam modo Partheniis amens errabat in antris, ibat et hirsutas ille videre feras;",
+"",
+"Prop. 1.1"
+]
+],
+"long": true
+},
+{
+"id": "prop-2",
+"gr": 7,
+"lv": 32,
+"track": "cla",
+"author": "Propertius",
+"work": "Elegiae, part 2 (172 words)",
+"title": "ille etiam Hylaei percussus …",
+"ed": "Perseus Latin Dependency Treebank 2.1 (Perseus Digital Library / Tufts University; CC BY-SA 3.0). No English translation yet.",
+"lines": [
+[
+"ille etiam Hylaei percussus vulnere rami saucius Arcadiis rupibus ingemuit.",
+"",
+"Prop. 1.1"
+],
+[
+"ergo velocem potuit domuisse puellam:",
+"",
+"Prop. 1.1"
+],
+[
+"tantum in amore preces et bene facta valent.",
+"",
+"Prop. 1.1"
+],
+[
+"in me tardus Amor non ullas cogitat artis, nec meminit notas, ut prius, ire vias.",
+"",
+"Prop. 1.1"
+],
+[
+"at vos, deductae quibus est fallacia lunae et labor in magicis sacra piare focis, en agedum dominae mentem convertite nostrae, et facite illa meo palleat ore magis!",
+"",
+"Prop. 1.1"
+],
+[
+"tunc ego crediderim vobis et sidera et amnis posse Cytaeines ducere carminibus.",
+"",
+"Prop. 1.1"
+],
+[
+"et vos, qui sero lapsum revocatis, amici, quaerite non sani pectoris auxilia.",
+"",
+"Prop. 1.1"
+],
+[
+"fortiter et ferrum saevos patiemur et ignis, sit modo libertas quae velit ira loqui.",
+"",
+"Prop. 1.1"
+],
+[
+"ferte per extremas gentis et ferte per undas, qua non ulla meum femina norit iter.",
+"",
+"Prop. 1.1"
+],
+[
+"vos remanete, quibus facili deus annuit aure, sitis et in tuto semper amore pares.",
+"",
+"Prop. 1.1"
+],
+[
+"in me nostra Venus noctes exercet amaras, et nullo vacuus tempore defit Amor.",
+"",
+"Prop. 1.1"
+],
+[
+"Hoc, moneo, vitate malum:",
+"",
+"Prop. 1.1"
+],
+[
+"sua quemque moretur cura, neque assueto mutet amore locum.",
+"",
+"Prop. 1.1"
+],
+[
+"quod si quis monitis tardas adverterit auris, heu referet quanto verba dolore mea!",
+"",
+"Prop. 1.1"
+]
+],
+"long": true
+},
+{
+"id": "prop-3",
+"gr": 7,
+"lv": 32,
+"track": "cla",
+"author": "Propertius",
+"work": "Elegiae, part 3 (301 words)",
+"title": "Quid iuvat ornato procedere, …",
+"ed": "Perseus Latin Dependency Treebank 2.1 (Perseus Digital Library / Tufts University; CC BY-SA 3.0). No English translation yet.",
+"lines": [
+[
+"Quid iuvat ornato procedere, vita, capillo et tenuis Coa veste movere sinus, aut quid Orontea crinis perfundere murra, teque peregrinis vendere muneribus, naturaeque decus mercato perdere cultu, nec sinere in propriis membra nitere bonis? iuvat",
+"",
+"Prop. 1.2"
+],
+[
+"crede mihi, non ulla tuae est medicina figurae:",
+"",
+"Prop. 1.2"
+],
+[
+"nudus Amor formae non amat artificem.",
+"",
+"Prop. 1.2"
+],
+[
+"aspice quos summittat humus formosa colores, ut veniant hederae sponte sua melius, surgat et in solis formosius arbutus antris, et sciat indocilis currere lympha vias.",
+"",
+"Prop. 1.2"
+],
+[
+"litora nativis praefulgent picta lapillis, et volucres nulla dulcius arte canunt.",
+"",
+"Prop. 1.2"
+],
+[
+"non sic Leucippis succendit Castora Phoebe, Pollucem cultu non Hilaira soror; succendit",
+"",
+"Prop. 1.2"
+],
+[
+"non, Idae et cupido quondam discordia Phoebo, Eveni patriis filia litoribus; succendit",
+"",
+"Prop. 1.2"
+],
+[
+"nec Phrygium falso traxit candore maritum avecta externis Hippodamia rotis:",
+"",
+"Prop. 1.2"
+],
+[
+"sed facies aderat nullis obnoxia gemmis, qualis Apelleis est color in tabulis.",
+"",
+"Prop. 1.2"
+],
+[
+"non illis studium vulgo conquirere amantis: fuit",
+"",
+"Prop. 1.2"
+],
+[
+"non ego nunc vereor ne sim tibi vilior istis:",
+"",
+"Prop. 1.2"
+],
+[
+"uni si qua placet, culta puella sat est;",
+"",
+"Prop. 1.2"
+],
+[
+"cum tibi praesertim Phoebus sua carmina donet Aoniamque libens Calliopea lyram, unica nec desit iucundis gratia verbis, omnia quaeque Venus, quaeque Minerva probat. donet probat",
+"",
+"Prop. 1.2"
+],
+[
+"his tu semper eris nostrae gratissima vitae, taedia dum miserae sint tibi luxuriae.",
+"",
+"Prop. 1.2"
+],
+[
+"Qualis Thesea iacuit cedente carina languida desertis Cnosia litoribus;",
+"",
+"Prop. 1.3"
+],
+[
+"qualis et accubuit primo Cepheia somno libera iam duris cotibus Andromede;",
+"",
+"Prop. 1.3"
+],
+[
+"nec minus assiduis Edonis fessa choreis qualis in herboso concidit Apidano:",
+"",
+"Prop. 1.3"
+],
+[
+"talis visa mihi mollem spirare quietem Cynthia non certis nixa caput manibus, ebria cum multo traherem vestigia Baccho, et quaterent sera nocte facem pueri.",
+"",
+"Prop. 1.3"
+],
+[
+"hanc ego, nondum etiam sensus deperditus omnis, molliter impresso conor adire toro;",
+"",
+"Prop. 1.3"
+],
+[
+"et quamvis duplici correptum ardore iuberent hac Amor hac Liber, durus uterque deus, subiecto leviter positam temptare lacerto osculaque admota sumere et arma manu, non tamen ausus eram dominae turbare quietem, expertae metuens iurgia saevitiae;",
+"",
+"Prop. 1.3"
 ]
 ],
 "long": true
