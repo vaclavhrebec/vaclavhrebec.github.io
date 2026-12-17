@@ -3,506 +3,506 @@
    free for any use with credit) and cross-checked against the Fontes morphology engine (tools/check_whitaker.js). Frequency ratings are Whitaker's
    (A–B = very frequent). English glosses are shortened from the same source; the other four languages fall back to English until translated. */
 (window.FV = window.FV || []).push({ tier: 5, text: `
-n2n|vinclum,vincli|chain, bond, fetter; imprisonment||||
-v3|abnuo,abnuere,abnui,abnuitum|refuse, decline; deny; refuse by a sign, shake head||||
-v2|coerceo,coercere,coercui,coercitum|enclose, confine; restrain, check, curb, repress||||
-v3|congero,congerere,congessi,congestum|collect, bring, get together, amass||||
-v3i|coicio,coicere,coieci,coiectum|throw, put, pile together; conclude, infer, guess||||
-n3fi|clades,cladis|defeat, reverse||||
-v3|absolvo,absolvere,absolvi,absolutum|free, release; acquit; vote for, secure acquittal||||
-n1f|pugna,pugnae|battle, fight||||
-a12|rectus,recta,rectum|right, proper; straight; honest||||
-v3i|coepio,coepere,coepi,coeptum|begin, commence, initiate; set foot on||||
-v3i|pario,parere,peperi,partum|bear; give birth to; beget, bring forth||||
-v3|adigo,adigere,adegi,adactum|drive in, to, force, impel; cast, hurl; consign||||
-a12|blandus,blanda,blandum|flattering, coaxing; charming, pleasant||||
-v2|urgeo,urgere,ursi,-|press, squeeze, bear hard, down||||
-n2n|ingenium,ingenii|nature, innate quality||||
-prep.acc|advorsus|facing, opposite, against, towards; contrary to||||
-n3n|latus,lateris|side; flank||||
-v3|circumscribo,circumscribere,circumscripsi,circumscriptum|abridge, write concise form, well-turned phrase||||
-v2|detineo,detinere,detinui,detentum|detain, hold; hold off, keep away; hold prisoner||||
-a12|notus,nota,notum|well known, familiar, notable, famous, esteemed||||
-n1f|ripa,ripae|bank||||
-n1f|ianua,ianuae|door, entrance||||
-adv|subito|suddenly, unexpectedly||||
-a12.nc|contrarius,contraria,contrarium|opposite, contrary, in contradiction; antithetical||||
-a12.nc|dubius,dubia,dubium|doubtful, dubious, uncertain; variable, dangerous||||
-v3|tendo,tendere,tetendi,tensum|stretch, spread, extend; distend||||
-a3|frequens,frequentis|crowded; numerous, full, frequented, populous||||
-n3m|odor,odoris|scent, odor, aroma, smell; hint, inkling, suggestion||||
-v3.i|defluo,defluere,defluxi,defluxum|flow, glide, run down; descend, fall||||
-a3|vehemens,vehementis|violent, severe, vehement||||
-n1f|sagitta,sagittae|arrow||||
-v3|conplecto,conplectere,conplecti,conplexum|lay hold of, grip; seize; grasp, take in, up||||
-n1f|palma,palmae|palm, width of the hand; hand; palm tree, branch||||
-v1|poto,potare,potavi,potatum|drink; drink heavily, convivially, tipple; swallow||||
-a12|imbecillus,imbecilla,imbecillum|weak, feeble; delicate; fragile||||
-a12.nc|niger,nigra,nigrum|black, dark; unlucky||||
-adv|quotiens|how often; as often as||||
-v1|penetro,penetrare,penetravi,penetratum|enter, penetrate||||
-n3m|mos,moris|custom, habit; mood, manner, fashion||||
-n4m|ambitus,ambitus|circuit, edge, extent; orbit, cycle||||
-prep.acc|adversum|facing, opposite, against, towards; contrary to||||
-v3|traho,trahere,traxi,tractum|draw, drag, haul; derive, get||||
-a12.nc|maritus,marita,maritum|nuptial; of marriage; married, wedded, united||||
-v3|decerno,decernere,decrevi,decretum|decide, settle, determine, resolve||||
-v3|adstringo,adstringere,adstrinxi,adstrictum|tie up, down, back, on, together, tightly||||
-n2n|comitium,comitii|place in Forum where comitia were held||||
-v3|benedico,benedicere,benedixi,benedictum|bless; praise; speak well of||||
-conj|igitur|therefore, so, then; consequently; accordingly||||
-v3i|adficio,adficere,adfeci,adfectum|affect, make impression; move, influence||||
-a12.nc|religiosus,religiosa,religiosum|pious, devout, religious, scrupulous; superstitious||||
-v3|capesco,capescere,capescivi,capescitum|grasp, take; undertake, manage; pursue with zeal||||
-v2|urgueo,urguere,ursi,-|spur on, urge||||
-a12.nc|sinister,sinistra,sinistrum|left, improper,adverse; inauspicious||||
-v3|pando,pandere,pandi,passum|spread out||||
-d3i|aggredior,aggredi,aggressus|approach, advance; attack, assail||||
-adv|tunc|then, thereupon, at that time||||
-n3fi|ratis,ratis|raft; ship, boat||||
-v3i|patefacio,patefacere,patefeci,patefactum|reveal, uncover, disclose, expose; bring to light||||
-n1f|fama,famae|rumor; reputation; tradition||||
-a3|segnis,segne|slow, sluggish, torpid, inactive||||
-n1f|praeda,praedae|booty, loot, spoils, plunder, prey||||
-v3|gnosco,gnoscere,gnovi,gnotum|get to know; learn, find out||||
-v3|demitto,demittere,demisi,demissum|drop, let fall; sink||||
-a12.nc|natus,nata,natum|born, arisen; made; destined||||
-n2m|taurus,tauri|bull||||
-a3|probabilis,probabile|commendable, admirable; justifiable||||
-adv|parum|too, very little, not enough, so good, insufficient||||
-a12.nc|unicus,unica,unicum|only, sole, single, singular, unique||||
-a3|atrox,atrocis|fierce, savage, bloody; heinous, cruel; severe||||
-n3fi|sors,sortis|lot, fate; oracular response||||
-n1f|gratia,gratiae|popularity, esteem, credit; partiality, favoritism||||
-v3|tollo,tollere,sustuli,sublatum|lift, raise; destroy; remove, steal||||
-a12|amicus,amica,amicum|friendly, dear, fond of; supporting, loyal, devoted||||
-a12|caecus,caeca,caecum|blind; unseeing; dark, gloomy, hidden, secret||||
-adv|aliter|otherwise, differently; in any other way||||
-v2.i|ferveo,fervere,ferbui,-|be hot; boil, burn; seethe, surge||||
-v3|adspargo,adspargere,adsparsi,adsparsum|sprinkle, strew on, splatter, splash; defile, stain||||
-n1f|gena,genae|cheeks; eyes||||
-a12|acutus,acuta,acutum|sharp, sharpened, pointed, tapering; severe; glaring||||
-v3|conrumpo,conrumpere,conrupi,conruptum|spoil, rot; taint, contaminate; damage, ruin, undo||||
-d2|intueor,intueri,intuitus|look at; consider, regard; admire||||
-v3|consulo,consulere,consului,consultum|ask information, advice of; consult, take counsel||||
-n2m|philosophus,philosophi|philosopher||||
-v3|adiungo,adiungere,adiunxi,adiunctum|add, attach, join to, add to, support; apply to||||
-v1|loco,locare,locavi,locatum|place, put, station; arrange; contract||||
-v3|prendo,prendere,prendi,prensum|catch up with; reach shore, harbor||||
-n1f|lyra,lyrae|lyre; lyric poetry, inspiration, genius||||
-a12|tardus,tarda,tardum|slow, limping; deliberate; late||||
-v3|verto,vertere,verti,versum|turn, turn around; change, alter; overthrow, destroy||||
-a3|mollis,molle|soft; flexible, supple, loose, pliant||||
-d2|tueor,tueri,tuitus|see, look at; protect, watch; uphold||||
-v1|excuso,excusare,excusavi,excusatum|excuse, justify, explain||||
-adv|frustra|in vain; for nothing, to no purpose||||
-n2n|pelagus,pelagi|sea; the open sea, the main||||
-v1|comparo,comparare,comparavi,comparatum|prepare; provide; compose||||
-n2n|tergum,tergi|back, rear; reverse, far side||||
-v1|significo,significare,significavi,significatum|signify, indicate, show||||
-v4|comperio,comperire,comperi,compertum|learn, discover, find; verify, know for certain||||
-v3|expando,expandere,expandi,expansum|spread out, expand; expound||||
-v2|horreo,horrere,horrui,-|dread, shrink from, shudder at||||
-n3n|carmen,carminis|song, music; poem, play; charm||||
-v3|adtollo,adtollere,-,-|raise, lift up, towards, to a higher position||||
-v2.i|spondeo,spondere,spepondi,sponsum|promise, give pledge, undertaking, surety||||
-a3.nc|civilis,civile|of, affecting fellow citizens; civil; legal||||
-n3n|frigus,frigoris|cold; cold weather, winter; frost||||
-a3|infelix,infelicis|unfortunate, unhappy, wretched||||
-v1|denuntio,denuntiare,denuntiavi,denuntiatum|give notice, warn, foretell||||
-a12.nc|paulus,paula,paulum|little; small||||
-v3i|percutio,percutere,percussi,percussum|beat, strike; pierce||||
-v3|neglego,neglegere,neglexi,neglectum|disregard, neglect, ignore, regard of no consequence||||
-n3f|fax,facis|torch, firebrand, fire; flame of love; torment||||
-n3f|libido,libidinis|desire, longing, wish, fancy; lust, wantonness||||
-a12|robustus,robusta,robustum|of oak; hard, firm, solid||||
-n3n|volnus,volneris|wound; mental, emotional hurt||||
-n4m|complexus,complexus|surrounding, encompassing, encircling||||
-adv|secus|otherwise; differently, in another way||||
-n1f|avena,avenae|reed, straw; shepherd's pipe, pan pipe||||
-v1|calco,calcare,calcavi,calcatum|tread, trample upon, under foot, crush||||
-n2n|relicuum,relicui|mortal remains||||
-v3.i|subcumbo,subcumbere,subcubui,subcubitum|sink, fall, lie, break down; succumb, collapse||||
-v2|careo,carere,carui,caritum|be without, absent from, devoid of, free from; miss||||
-n4m|adparatus,adparatus|preparation; instruments, equipment, supplies, stock||||
-v3i|sufficio,sufficere,suffeci,suffectum|be sufficient, suffice; stand up to||||
-v1|adsigno,adsignare,adsignavi,adsignatum|assign, distribute, allot; award, bestow; impute||||
-v1|spero,sperare,speravi,speratum|hope for; trust; look forward to||||
-n3f|mulier,mulieris|woman; wife; mistress||||
-v3|accido,accidere,accidi,-|fall upon, down, to, at or near, descend, alight||||
-v2|remaneo,remanere,remansi,remansum|stay behind; continue, remain||||
-a12|artus,arta,artum|close, firm, tight; thrifty; dense, narrow||||
-n3f|subtilitas,subtilitatis|fineness of texture, logic, detail||||
-v1|insto,instare,institi,-|pursue, threaten; approach, press hard; be close to||||
-n3m|cardo,cardinis|hinge; pole, axis; chief point, circumstance||||
-n3f|prex,precis|prayer, request||||
-a12|aeger,aegra,aegrum|sick, ill, infirm; unsound, injured||||
-v3|adduco,adducere,adduxi,adductum|lead up, to, away; bring up, to; persuade, induce||||
-v1|abundo,abundare,abundavi,abundatum|abound, have in large measure; overdo, exceed||||
-adv|alioqui|otherwise, in other, some respects; besides, else||||
-v3|averto,avertere,averti,aversum|turn away from, aside, divert, rout; disturb||||
-n3m|labos,laboris|labor, toil, exertion, effort, work||||
-v1|circumdo,circumdare,circumdedi,circumdatum|surround; envelop, post, put, place, build around||||
-n4m|lacus,lacus|basin, tank, tub; lake, pond||||
-v3|coco,cocere,coxi,coctum|cook; boil, fry, bake; burn, parch||||
-a12|barbarus,barbara,barbarum|foreign, of, used by, typical of foreigners||||
-v3|addico,addicere,addixi,addictum|be propitious; adjudge, sentence, doom; confiscate||||
-a12.nc|purpureus,purpurea,purpureum|purple, dark red||||
-v3i|praeficio,praeficere,praefeci,praefectum|put in charge, place in command||||
-v2|paeniteo,paenitere,paenitui,-|displease; regret; repent, be sorry||||
-a3.nc|silvestris,silvestre|wooded, covered with woods||||
-a12.nc|caducus,caduca,caducum|ready to fall; tottering, unsteady; falling, fallen||||
-d1|precor,precari,precatus|beg, implore, entreat; wish, pray for, to||||
-a12.nc|serenus,serena,serenum|clear, fair, bright; serene, tranquil||||
-v2|caveo,cavere,cavi,cautum|beware, avoid, take precautions, defensive action||||
-v3|intendo,intendere,intendi,intentum|hold out; stretch, strain, exert||||
-n2n|officium,officii|duty, obligation; kindness; service, office||||
-v3|compesco,compescere,compescui,-|restrain, check; quench; curb, confine, imprison||||
-n2m|episcopus,episcopi|bishop; patriarch||||
-a12|commodus,commoda,commodum|suitable, convenient, obliging; opportune, timely||||
-v3|deprehendo,deprehendere,deprehendi,deprehensum|seize, catch; catch napping, redhanded||||
-v3i|percipio,percipere,percepi,perceptum|secure, gain; perceive, learn, feel||||
-v2|adhibeo,adhibere,adhibui,adhibitum|summon, invite, bring in; consult; put, add||||
-n2n|commercium,commercii|trade, traffic, commerce||||
-adv|interim|meanwhile, in the meantime; at the same time||||
-adv|vix|hardly, scarcely, barely, only just||||
-v3i|circumspicio,circumspicere,circumspexi,circumspectum|look around, over, for, survey; inspect||||
-a3|aequalis,aequale|equal, similar; uniform, level, flat||||
-v3i|concipio,concipere,concepi,conceptum|take in, up, receive, catch; derive, draw||||
-n3fi|moles,molis|large mass; rock, boulder; heap, lump, pile, bulk||||
-n2m|morbus,morbi|sickness, illness, weakness; disease; distemper||||
-prep.acc|causa|for sake, purpose of, on account, behalf of, with a view to||||
-v1|indico,indicare,indicavi,indicatum|point out, show, indicate, expose, betray, reveal||||
-v2.i|adhaereo,adhaerere,adhaesi,adhaesum|adhere, stick, cling, cleave to; hang on||||
-v4|evenio,evenire,eveni,eventum|come out, about, forth; happen; turn out||||
-n2n|virus,viri|venom, poisonous secretion of snakes, creatures, plants||||
-n3f|conditio,conditionis|agreement, contract; terms, proposal, option||||
-a12|laetus,laeta,laetum|happy, cheerful, joyful, glad; favorable, propitious||||
-prep.acc|advorsum|facing, opposite, against, towards; contrary to||||
-v3|inrumpo,inrumpere,inrupi,inruptum|invade||||
-n1f|ala,alae|wing; upper arm, foreleg, fin; armpit||||
-a12|castus,casta,castum|pure, moral; chaste, virtuous, pious; sacred||||
-n3n|funus,funeris|burial, funeral; funeral rites; ruin||||
-v3|effundo,effundere,effudi,effusum|shed; discharge, debouch, emit; flow out, overflow||||
-prep.abl|com|with, together, jointly, along, simultaneous with, amid||||
-v1|imputo,imputare,imputavi,imputatum|charge, enter as debt, credit; take into account||||
-a12.nc|relicus,relica,relicum|rest of, remaining, available, left; surviving||||
-a12|asper,aspera,asperum|rude, unrefined||||
-v2.i|caleo,calere,calui,-|be, feel, be kept warm||||
-n2m|extremus,extremi|rear||||
-conj|itaque|and so, therefore||||
-n2n|somnium,somnii|dream, vision; fantasy, day-dream||||
-a12.nc|festus,festa,festum|festive, joyous; holiday; feast day||||
-a3|sollemnis,sollemne|solemn, ceremonial, sacred, in accordance w, religion, law||||
-v3|adgnosco,adgnoscere,adgnovi,adgnitum|recognize, realize, discern||||
-conj|namque|for and in fact, on the other hand; insomuch as||||
-v1|alieno,alienare,alienavi,alienatum|alienate, give up, lose possession, transfer by sale, estrange||||
-v2|arceo,arcere,arcui,-|ward, keep off, away; keep close, confine||||
-v3i|suscipio,suscipere,suscepi,susceptum|undertake; support; accept, receive, take up||||
-a12.nc|obvius,obvia,obvium|in the way, easy; hostile; exposed||||
-n3m|pudor,pudoris|decency, shame; sense of honor; modesty||||
-n2m|digitus,digiti|finger; toe; finger's breadth, inch||||
-v3|remitto,remittere,remisi,remissum|send back, remit; throw back, relax, diminish||||
-a12.nc|magicus,magica,magicum|magic, magical||||
-v3|circumfundo,circumfundere,circumfundi,circumfusum|pour, drape, crowd around; cause to go round, part||||
-v3|fluo,fluere,fluxi,fluxum|flow, stream; emanate, proceed from; fall gradually||||
-v4|ambio,ambire,ambivi,ambitum|go round, visit in rotation, inspect||||
-n3n|pecus,pecoris|cattle, herd, flock||||
-n3m|lapis,lapidis|stone; milestone; jewel||||
-v3.i|decedo,decedere,decessi,decessum|withdraw, retire, go off, away, depart, leave||||
-v1|declino,declinare,declinavi,declinatum|deflect, divert, turnaside, swerve, change direction, deviate, dodge||||
-v3|detraho,detrahere,detraxi,detractum|drag, pull, strip, take down, away, off; remove||||
-n1f|unda,undae|wave||||
-n4m|aestus,aestus|agitation, passion, seething; raging, boiling||||
-v3|derigo,derigere,derexi,derectum|direct, steer, guide, align, point||||
-n2n|arbiterium,arbiterii|arbitration; choice, judgment, decision; sentence||||
-v3|rumpo,rumpere,rupi,ruptum|break; destroy||||
-v3|lingo,lingere,linxi,linctum|lick; lick up||||
-v2|cohibeo,cohibere,cohibui,cohibitum|hold together, contain||||
-n3n|robus,roboris|strength, firmness, solidity; vigor, robustness||||
-n3f|aevitas,aevitatis|lifetime, age, generation; period||||
-n3m|terror,terroris|terror, panic, alarm, fear||||
-v1|tempero,temperare,temperavi,temperatum|combine, blend, temper; make mild; refrain from||||
-adv|umquam|ever, at any time||||
-a3|libens,libentis|willing, cheerful; glad, pleased||||
-adv|huc|here, to this place; to this point||||
-a3|mobilis,mobile|movable; mobile; quick, active||||
-v3|sino,sinere,sivi,situm|allow, permit||||
-adv|mane|in the morning; early in the morning||||
-n3m|turbo,turbinis|that which whirls; whirlwind, tornado; spinning top||||
-v2|retineo,retinere,retinui,retentum|hold back, restrain; uphold; delay||||
-a12|infirmus,infirma,infirmum|fragile, frail, feeble; unwell, sick, infirm||||
-v2|noceo,nocere,nocui,nocitum|harm, hurt; injure||||
-adv|coque|likewise; no less; besides, as well, also, too||||
-n1f|victoria,victoriae|victory||||
-a12|tener,tenera,tenerum|tender; soft, delicate, gentle; young, immature||||
-a12.nc|sacer,sacra,sacrum|sacred, holy, consecrated||||
-n3f|salus,salutis|health; prosperity; good wish||||
-v3i|satisfacio,satisfacere,satisfeci,satisfactum|satisfy; make amends; apologize, excuse||||
-prep.abl|ex|out of, from; by reason of; according to||||
-v3|redimo,redimere,redemi,redemptum|buy back, recover, replace by purchase; buy up||||
-n2m|angelus,angeli|angel; messenger||||
-v1|memoro,memorare,memoravi,memoratum|remember; be mindful of||||
-v4|supervenio,supervenire,superveni,superventum|come up, arrive||||
-conj|seu|or if; or||||
-n2m|angulus,anguli|angle, apex||||
-v3|gigno,gignere,genui,genitum|give birth to, bring forth, bear; beget; be born||||
-a12|verus,vera,verum|true, real, genuine, actual; properly named||||
-v2.i|cohaereo,cohaerere,cohaesi,cohaesum|stick, cling, hold, grow together, adhere; embrace||||
-n2m|cibus,cibi|food; fare, rations; nutriment, sustenance, fuel||||
-int|ecce|behold! see! look! there! here!||||
-n3n|decus,decoris|glory, splendor; honor, distinction; deeds||||
-v4|nutrio,nutrire,nutrivi,nutritum|suckle. breast feed||||
-v2|floreo,florere,florui,-|flourish, blossom, be prosperous; be in one's prime||||
-v1|adsimilo,adsimilare,adsimilavi,adsimilatum|make like; compare||||
-a12|rarus,rara,rarum|thin, scattered; few, infrequent; rare||||
-a12.nc|futurus,futura,futurum|about to be; future||||
-a12.nc|cavus,cava,cavum|hollow, excavated, hollowed out; concave; enveloping||||
-a12.nc|pius,pia,pium|conscientious; upright; faithful||||
-v3|arguo,arguere,argui,argutum|prove, argue, allege; disclose||||
-v3i|deicio,deicere,deieci,deiectum|throw, pour, jump, send, put, push, force, knock, bring down||||
-n1f|schola,scholae|school; followers of a system, teacher, subject||||
-a12.nc|necessarius,necessaria,necessarium|necessary, needed, essential, indispensable||||
-v2|impleo,implere,implevi,impletum|fill up; satisfy, fulfill; fill, finish, complete||||
-v3i|adicio,adicere,adieci,adiectum|add, increase, raise; add to; suggest||||
-n2m|clericus,clerici|clergyman, priest, cleric, clerk||||
-a12|crassus,crassa,crassum|thick, deep; thick coated; turbid, muddy||||
-n1f|nympha,nymphae|nymph; water; bride||||
-v3|animadverto,animadvertere,animadverti,animadversum|pay attention to, attend to; notice, observe||||
-n3fi|fames,famis|hunger; famine; want||||
-v3i|praecipio,praecipere,praecepi,praeceptum|take or receive in advance; anticipate; warn||||
-v3|claudo,claudere,clausi,clausum|close, shut, block up; conclude, finish||||
-a12|rotundus,rotunda,rotundum|round, circular; wheel-like; spherical, globular||||
-adv|quin|why not, in fact||||
-n2m|autumnus,autumni|autumn; autumn fruits, harvest||||
-v3|suspendo,suspendere,suspendi,suspensum|hang up, suspend||||
-n1f|tenebra,tenebrae|darkness, obscurity; night; dark corner||||
-v2|exerceo,exercere,exercui,exercitum|exercise, train, drill, practice||||
-v3|concludo,concludere,conclusi,conclusum|shut up, confine; contain, limit; close||||
-d1|meditor,meditari,meditatus|consider, contemplate, ponder; meditate, think about||||
-v1|aequo,aequare,aequavi,aequatum|level, make even, straight; equal; compare||||
-n2n|otium,otii|leisure; spare time; holiday||||
-n3f|societas,societatis|society; alliance, partnership; trading company||||
-v3|adpono,adponere,adposui,adpositum|place near, set before, on table, serve up||||
-v3.i|consido,considere,consedi,consessum|sit down, be seated; hold sessions, sit, try; alight||||
-n4m|census,census|census, registration, roll; wealth, property||||
-v3|adfigo,adfigere,adfixi,adfixum|fasten, fix, pin, attach to, annex; impress upon||||
-n3f|senectus,senectutis|old age; extreme age; senility||||
-d3i|egredior,egredi,egressus|go, march, come out; set sail; land, disembark||||
-v1|condemno,condemnare,condemnavi,condemnatum|condemn, doom, convict; find guilty; sentence||||
-n2n|damnum,damni|financial, property, physical loss, damage, injury||||
-v3|disco,discere,didici,discitum|learn; hear, get to know, become acquainted with||||
-v3|posco,poscere,poposci,-|ask, demand||||
-n2n|praemium,praemii|prize, reward; gift; recompense||||
-n2m|libellus,libelli|little, small book; memorial; petition||||
-v1.i|pecco,peccare,peccavi,peccatum|sin; do wrong, commit moral offense||||
-prep.acc|adversus|facing, opposite, against, towards; contrary to||||
-a12.nc|regius,regia,regium|royal, of a king, regal||||
-v3|resido,residere,residi,-|sit down; settle; abate||||
-conj|uti|in order that; that, so that; as, when||||
-n3f|ambitio,ambitionis|ambition||||
-v3|adscendo,adscendere,adscendi,adscensum|climb; go, climb up; mount, scale||||
-n2f|humus,humi|ground, soil, earth, land, country||||
-v3|adtribuo,adtribuere,adtribui,adtributum|assign, allot, attribute, impute to; grant, pay||||
-n4m|cursus,cursus|running; speed, zeal; charge, onrush||||
-n1f|delicia,deliciae|favorite, pet, darling, beloved||||
-a12.nc|varius,varia,varium|different; various, diverse; changing||||
-v1|regno,regnare,regnavi,regnatum|reign, rule; be king; play the lord, be master||||
-d2|mereor,mereri,meritus|earn; deserve, merit, have right; win, gain, incur||||
-n2n|periclum,pericli|danger, peril; trial, attempt; risk||||
-a12.nc|quantus,quanta,quantum|how great; how much, many||||
-a12.nc|ambiguus,ambigua,ambiguum|changeable, doubtful, ambiguous, wavering, fickle||||
-n3fi|chors,chortis|court; enclosure, yard, pen, farmyard||||
-v3|incendo,incendere,incendi,incensum|set on fire; set fire to, kindle, burn||||
-n1f|natura,naturae|nature; birth; character||||
-a3.nc|praesens,praesentis|present; at hand; existing||||
-v2|submoveo,submovere,submovi,submotum|remove; drive off, dislodge; expel||||
-adv|contra|facing, face-to-face, in the eyes; towards, up to||||
-a12.nc|caerulus,caerula,caerulum|blue, cerulean; deep, sky, greenish-blue, azure||||
-n1f|columna,columnae|column, pillar, post, prop; portico||||
-v3|permitto,permittere,permisi,permissum|let through; let go through; relinquish||||
-adv|proinde|hence, so then||||
-adv|remisse|loosely; without vehemence, passion; placidly||||
-v1|similo,similare,similavi,similatum|imitate, copy; pretend; look like||||
-n3n|cacumen,cacuminis|top, peak, summit||||
-v1|commendo,commendare,commendavi,commendatum|entrust, give in trust; commit||||
-n3m|color,coloris|color; pigment; shade, tinge||||
-n1f|sententia,sententiae|opinion, feeling, way of thinking||||
-v3.i|abscedo,abscedere,abscessi,abscessum|withdraw, depart, retire; go, pass off, away; desist||||
-v3|amitto,amittere,amisi,amissum|lose; lose by death; send away, dismiss||||
-adv|certe|surely, certainly, without doubt, really||||
-prep.acc|circa|around, on bounds of; about, near; concerning||||
-n2m|titulus,tituli|title; label; heading||||
-a3|humilis,humile|low, lowly, small, slight, base, mean, humble, obscure, poor, insignificant||||
-a12.nc|singulus,singula,singulum|apiece; every; one each, at a time||||
-n3n|agmen,agminis|stream; herd, flock, troop, crowd||||
-d4|potior,potiri,potitus|obtain, acquire; grasp; attain, reach||||
-v1|edo,edare,edidi,editum|eject, emit; put, give forth; beget||||
-n2m|lucus,luci|grove; sacred grove||||
-n2m|triumphus,triumphi|triumph, victory parade||||
-adv|quomodo|how, in what way; just as||||
-v1|aestumo,aestumare,aestumavi,aestumatum|value, assess; estimate; reckon||||
-n4m|cultus,cultus|habitation; cultivation; civilization, refinement||||
-v3|sperno,spernere,sprevi,spretum|scorn, despise, spurn||||
-a12.nc|inferus,infera,inferum|below, beneath, underneath; of hell; vile||||
-v3|adscribo,adscribere,adscripsi,adscriptum|add, state in writing, insert; appoint||||
-adv|praeterea|besides, thereafter; in addition||||
-v3|percurro,percurrere,percucurri,percursum|quickly move, run, travel, hasten, pass through, over||||
-adv|paene|nearly, almost; mostly||||
-v3|impono,imponere,imposui,impositum|impose, put upon; establish; inflict||||
-v3i|adripio,adripere,adripui,adreptum|take hold of; seize, snatch; arrest||||
-a12|sceleratus,scelerata,sceleratum|criminal, wicked; accursed; lying under a ban||||
-n4m|arcus,arcus|bow, arc, coil, arch; rainbow||||
-n3m|ardor,ardoris|fire, flame, heat; brightness, flash, gleam or color||||
-n4m|sexus,sexus|sex; sexual organs||||
-v2|optineo,optinere,optinui,optentum|get hold of; maintain; obtain||||
-v3|adscisco,adsciscere,adscivi,adscitum|adopt, assume; receive, admit, approve of, associate||||
-v1|veto,vetare,vetui,vetitum|forbid, prohibit; reject, veto; be an obstacle to||||
-a12|caldus,calda,caldum|warm, hot; fiery, lusty; eager, rash, on the spot||||
-adv|iterum|again; a second time; for the second time||||
-a3.nc|iuvenis,iuvene|youthful, young||||
-adv|maxume|especially, chiefly; certainly; most, very much||||
-a12.nc|plurimus,plurima,plurimum|most, greatest number, amount; very many||||
-v3|pango,pangere,pepigi,pactum|compose; insert, drive in, fasten; plant||||
-a12|solidus,solida,solidum|solid; same material throughout, unalloyed||||
-v1|canto,cantare,cantavi,cantatum|sing; play; recite||||
-adv|quamvis|however much; although||||
-n1f|scientia,scientiae|knowledge, science; skill||||
-n1f|corona,coronae|crown; garland, wreath; halo, ring||||
-n3f|altitudo,altitudinis|height, altitude; depth||||
-a3.nc|par,paris|equal; a match for; of equal size, rank, age||||
-v3|repeto,repetere,repetivi,repetitum|return to; get back; demand back, again||||
-n4m|ictus,ictus|blow, stroke; musical, metrical beat; measure||||
-v3|premo,premere,pressi,pressum|press, press hard, pursue; oppress; overwhelm||||
-v3|abrumpo,abrumpere,abrupi,abruptum|break; break off; tear asunder||||
-v1|inchoo,inchoare,inchoavi,inchoatum|begin, start; set going, establish||||
-d1|aspernor,aspernari,aspernatus|despise, scorn, disdain||||
-n3fi|cratis,cratis|wickerwork; bundle of brush, fascine||||
-a12|secretus,secreta,secretum|separate, apart; private, secret; remote||||
-v3|fallo,fallere,fefelli,falsum|deceive; slip by; disappoint||||
-v1|commuto,commutare,commutavi,commutatum|change; alter wholly, rearrange, replace; transform||||
-v3|contraho,contrahere,contraxi,contractum|enter into, upon relationship, agreement, business, marriage, loan, battle, deal with||||
-a3.nc|naturalis,naturale|natural, normal, typical, characteristic||||
-v3|desero,deserere,deserui,desertum|leave, depart, quit, desert||||
-a3.nc|plus,pluris|more; several. many||||
-n3n|aes,aeris|money, pay, fee, fare||||
-v1|armo,armare,armavi,armatum|equip, fit with armor; arm; strengthen||||
-a12|rapidus,rapida,rapidum|rapid, swift||||
-v1|postulo,postulare,postulavi,postulatum|demand, claim; require; ask, pray for||||
-v1|cito,citare,citavi,citatum|urge on, encourage; promote, excite; summon||||
-n2m|ramus,rami|branch, bough||||
-n2n|argumentum,argumenti|proof; evidence, fact; argument||||
-v3|accerso,accersere,accersivi,accersitum|send for, summon; indict, accuse; fetch, import||||
-a12|acerbus,acerba,acerbum|harsh, strident, bitter, sour||||
-a3.nc|grandis,grande|full-grown, grown up||||
-v3i|traicio,traicere,traieci,traiectum|transfer; transport; pierce, transfix||||
-adv|super|above, on top, over; upwards||||
-v3|adtingo,adtingere,adtigi,adtactum|touch, touch, border on; reach, arrive at, achieve||||
-a12.nc|universus,universa,universum|whole, entire; all together; all||||
-n3n|limen,liminis|threshold, entrance; lintel; house||||
-v1|mando,mandare,mandavi,mandatum|entrust, commit to one's charge, deliver over||||
-v2|pertineo,pertinere,pertinui,pertentum|reach; extend; relate to||||
-a3.nc|multiplex,multiplicis|having many twists, turns||||
-v1|propero,properare,properavi,properatum|hurry, speed up; be quick||||
-a3|subtilis,subtile|fine-spun, fine; slender, delicate, exact||||
-v2|ardeo,ardere,arsi,arsum|be on fire; burn, blaze; flash||||
-n3f|observatio,observationis|observation, attention, action of watching, taking notice||||
-v1|celebro,celebrare,celebravi,celebratum|celebrate, perform; frequent; honor, glorify||||
-a12.nc|ferus,fera,ferum|wild, savage; uncivilized; untamed||||
-v2|lateo,latere,latui,-|lie hidden, lurk; live a retired life, escape notice||||
-v1|verbero,verberare,verberavi,verberatum|beat, strike, lash||||
-a12.nc|praecipuus,praecipua,praecipuum|particular, especial||||
-v1|iuro,iurare,iuravi,iuratum|swear; call to witness; vow obedience to||||
-n3n|levamen,levaminis|alleviation, solace||||
-adv|prius|earlier, before, previously, first||||
-a12|citus,cita,citum|quick, swift, rapid||||
-v1|adplico,adplicare,adplicavi,adplicatum|connect, place near, bring into contact; land; adapt||||
-v3|ecfundo,ecfundere,ecfudi,ecfusum|pour out, away, off; allow to drain; shower||||
-v3|circuago,circuagere,circuegi,circuactum|drive, lead around; turn; wheel, revolve||||
-v1|impero,imperare,imperavi,imperatum|order, command, levy; rule||||
-n3fi|cors,cortis|cohort, tenth part of legion; armed force; band||||
-v1|apto,aptare,aptavi,aptatum|adapt, fit, apply, adjust, accommodate||||
-n3mi|orbis,orbis|circle; territory, region; sphere||||
-a12.nc|validus,valida,validum|strong, powerful; valid||||
-v3|accingo,accingere,accinxi,accinctum|gird on or about, surround; equip, provide||||
-n2n|armum,armi|arms, weapons, armor, shield; close fighting weapons||||
-n1f|flamma,flammae|flame, blaze; ardor, fire of love; object of love||||
-a12|inimicus,inimica,inimicum|unfriendly, hostile, harmful||||
-n1f|formula,formulae|shape, outline; pretty appearance||||
-n4m|comitatus,comitatus|company of soldiers, mercenaries; war band||||
-v1|vigilo,vigilare,vigilavi,vigilatum|remain awake, be awake; watch||||
-v2|admoneo,admonere,admonui,admonitum|admonish, remind, prompt; suggest, advise, raise||||
-v3|admitto,admittere,admisi,admissum|urge on, put to a gallop; let in, admit, receive||||
-v3i|perficio,perficere,perfeci,perfectum|complete, finish; execute; bring about, accomplish||||
-n3f|comparatio,comparationis|construction; material, constituent||||
-v2|abstineo,abstinere,abstinui,abstentum|withhold, keep away, clear; abstain, fast; refrain||||
-n3n|rus,ruris|country, farm||||
-a12.nc|cunctus,cuncta,cunctum|altogether, in a body; every, all, entire||||
-v1|digno,dignare,dignavi,dignatum|deem, consider, think worthy, becoming, deserving, fit||||
-v3|exsisto,exsistere,exstiti,-|step out, come forth, emerge, appear, stand out, project||||
-n2m|caelus,caeli|heaven, sky, heavens; space; air, climate, weather||||
-v3|committo,committere,commisi,commissum|bring together, unite, join, connect, attach||||
-v3|parco,parcere,peperci,parsum|forbear, refrain from; spare; show consideration||||
-v1|adligo,adligare,adligavi,adligatum|bind, fetter; bandage; hinder, impede, detain||||
-a12.nc|plerus,plera,plerum|the majority, most, very great part; about all||||
-v3|coniungo,coniungere,coniunxi,coniunctum|connect, join, yoke together; marry||||
-d3|secor,seci,secutus|follow; escort, attend, accompany||||
-n2n|telum,teli|dart, spear; weapon, javelin; bullet||||
-a12.nc|ignotus,ignota,ignotum|unknown, strange; unacquainted with, ignorant of||||
-v3.i|concurro,concurrere,concucurri,concursum|run, assemble, knock, snap together||||
-n2n|iudicium,iudicii|trial, legal action, process; court, tribunal||||
-d3i|ingredior,ingredi,ingressus|advance, walk; enter, step, go into||||
-v3|consumo,consumere,consumpsi,consumptum|burn up, destroy, kill; put end to||||
-v2.i|indulgeo,indulgere,indulsi,indultum|indulge; be indulgent, lenient, kind; grant, bestow||||
-a12.nc|fessus,fessa,fessum|tired, wearied, fatigued, exhausted||||
-n1f|herba,herbae|herb, grass||||
-n1f|turba,turbae|commotion, uproar, turmoil, tumult, disturbance||||
-adv|cum|when, at the time, on each occasion, in the situation that||||
-n3f|ops,opis|power, might; help; influence||||
-n2n|astrum,astri|star, heavenly body, planet, sun, moon||||
-a12|mundus,munda,mundum|clean, cleanly, nice, neat, elegant, delicate||||
-a12.nc|sollicitus,sollicita,sollicitum|concerned, worried||||
-n2m|murus,muri|wall, city wall||||
-v1|clamo,clamare,clamavi,clamatum|proclaim, declare; cry, shout out||||
-n2n|punctum,puncti|point; dot, spot; small hole, puncture||||
-d1|scrutor,scrutari,scrutatus|search, probe, examine carefully, thoroughly||||
-a3.nc|liberalis,liberale|honorable; courteous, well bred, gentlemanly||||
-v3|scindo,scindere,scidi,scissum|tear, split, divide; rend, cut to pieces||||
-n1f|forma,formae|form, figure, appearance; beauty; mold, pattern||||
-v1|nuntio,nuntiare,nuntiavi,nuntiatum|announce, report, bring word, give warning||||
-a12|obscurus,obscura,obscurum|dim, dark, obscure||||
-v3|prodo,prodere,prodidi,proditum|project, thrust forward||||
-v3|alo,alere,alui,alitum|feed, nourish, rear, nurse, suckle; cherish||||
-a12|candidus,candida,candidum|bright, clear, transparent; clean, spotless; lucid||||
-a12.nc|absconditus,abscondita,absconditum|hidden, secret, concealed; covert, disguised||||
-a12.nc|placidus,placida,placidum|gentle, calm, mild, peaceful, placid||||
-v3|sterno,sternere,stravi,stratum|spread, strew, scatter; lay out||||
-adv|illuc|there, thither, to that place, point||||
-v1|adprobo,adprobare,adprobavi,adprobatum|approve, commend, endorse; prove; confirm||||
-n3m|sanguis,sanguinis|blood; family||||
-conj|atque|and, as well, soon as; together with||||
-v3|traduco,traducere,traduxi,traductum|bring across, over, move, transfer; convert||||
-v1|destino,destinare,destinavi,destinatum|fix, bind, fasten down; fix, make up mind||||
-n3f|legio,legionis|legion; army||||
-v3|adpeto,adpetere,adpetivi,adpetitum|seek, grasp after, desire; assail||||
-n2m|rogus,rogi|funeral pyre||||
-v1|pugno,pugnare,pugnavi,pugnatum|fight; dispute||||
-v2|augeo,augere,auxi,auctum|increase, enlarge, augment; spread||||
-n3m|honos,honoris|honor; respect, regard; mark of esteem, reward||||
-n2n|saeculum,saeculi|age; generation, people born at a time; breed, race||||
-adv|qui|how; how so; in what way||||
-prep.abl|abs|by, from; after||||
-n1f|pinna,pinnae|feather; wing; fin||||
-n1f|custodia,custodiae|protection, safe-keeping, defense, preservation||||
-v3|nubo,nubere,nupsi,nuptum|marry, be married to||||
-n3mi|venter,ventris|stomach, womb; belly||||
-v1|vaco,vacare,vacavi,vacatum|be empty; be vacant; be idle||||
-v3|comprendo,comprendere,comprendi,comprensum|catch, seize, grasp firmly; arrest||||
-n2m|clavus,clavi|nail, spike, rivet; purple stripe on tunic||||
-adv|alte|high, on high, from above, loftily; deep, deeply||||
-n2m|nervus,nervi|sinew, muscle, nerve; hamstring; tendon||||
-d2|reor,reri,ratus|think, regard; deem; suppose, believe, reckon||||
-v3|ruo,ruere,rui,rutum|destroy, ruin, overthrow; rush on, run; fall||||
+n2n|vinclum,vincli|chain, bond, fetter; imprisonment|Fessel, Band; Gefangenschaft|chaîne, lien, entrave ; emprisonnement|řetěz, pouto, okovy; uvěznění|cadena, atadura, grillete; encarcelamiento
+v3|abnuo,abnuere,abnui,abnuitum|refuse, decline; deny; refuse by a sign, shake head|ablehnen, verweigern; verneinen; durch Wink, Kopfschütteln ablehnen|refuser, décliner ; nier ; refuser d’un signe, secouer la tête|odmítnout, zamítnout; popřít; odmítnout posunkem, zavrtět hlavou|rehusar, declinar; negar; rehusar con una seña, mover la cabeza
+v2|coerceo,coercere,coercui,coercitum|enclose, confine; restrain, check, curb, repress|einschließen, begrenzen; zügeln, hemmen, bändigen|enfermer, contenir ; réprimer, freiner, maîtriser|uzavřít, omezit; krotit, zadržet, potlačit|encerrar, confinar; reprimir, frenar, contener
+v3|congero,congerere,congessi,congestum|collect, bring, get together, amass|sammeln, zusammentragen, anhäufen|rassembler, amasser, accumuler|shromáždit, nasbírat, nahromadit|reunir, juntar, amontonar
+v3i|coicio,coicere,coieci,coiectum|throw, put, pile together; conclude, infer, guess|zusammenwerfen, aufhäufen; schließen, folgern, vermuten|jeter ensemble, entasser ; conclure, inférer, conjecturer|svrhnout, nahromadit; usuzovat, odvodit, hádat|arrojar junto, amontonar; concluir, inferir, conjeturar
+n3fi|clades,cladis|defeat, reverse|Niederlage, Unglück|défaite, revers|porážka, nezdar|derrota, revés
+v3|absolvo,absolvere,absolvi,absolutum|free, release; acquit; vote for, secure acquittal|befreien, lösen; freisprechen; für Freispruch stimmen|libérer, délier ; acquitter ; voter l’acquittement|osvobodit, zprostit; osvobodit od viny; hlasovat pro osvobození|liberar, soltar; absolver; votar por la absolución
+n1f|pugna,pugnae|battle, fight|Schlacht, Kampf|bataille, combat|bitva, boj|batalla, combate
+a12|rectus,recta,rectum|right, proper; straight; honest|recht, richtig; gerade; ehrlich|droit, correct ; rectiligne ; honnête|správný, vhodný; přímý; poctivý|recto, correcto; derecho; honesto
+v3i|coepio,coepere,coepi,coeptum|begin, commence, initiate; set foot on|beginnen, anfangen; betreten|commencer, entreprendre ; mettre le pied sur|začít, započít; vkročit na|comenzar, iniciar; pisar
+v3i|pario,parere,peperi,partum|bear; give birth to; beget, bring forth|gebären; zur Welt bringen; zeugen, hervorbringen|enfanter ; mettre au monde ; engendrer, produire|rodit; přivést na svět; zplodit, vytvořit|parir; dar a luz; engendrar, producir
+v3|adigo,adigere,adegi,adactum|drive in, to, force, impel; cast, hurl; consign|hineintreiben, zwingen, antreiben; schleudern; überantworten|pousser dans, contraindre, pousser ; lancer ; remettre|zahnat, přinutit, pohánět; vrhnout; svěřit|empujar hacia, obligar, impulsar; arrojar; entregar
+a12|blandus,blanda,blandum|flattering, coaxing; charming, pleasant|schmeichelnd, einschmeichelnd; reizend, angenehm|flatteur, caressant ; charmant, agréable|lichotivý, lákavý; půvabný, příjemný|lisonjero, halagador; encantador, agradable
+v2|urgeo,urgere,ursi,-|press, squeeze, bear hard, down|drücken, pressen, hart bedrängen, niederdrücken|presser, serrer, accabler, écraser|tlačit, svírat, těžce doléhat, stlačit|apretar, estrechar, oprimir, aplastar
+n2n|ingenium,ingenii|nature, innate quality|Natur, angeborene Eigenschaft|nature, qualité innée|povaha, vrozená vlastnost|naturaleza, cualidad innata
+prep.acc|advorsus|facing, opposite, against, towards; contrary to|gegenüber, entgegen, gegen, zu; im Gegensatz zu|en face, opposé, contre, vers ; contraire à|proti, naproti, směrem k; opačný k|frente a, opuesto, contra, hacia; contrario a
+n3n|latus,lateris|side; flank|Seite; Flanke|côté ; flanc|bok; křídlo, strana|lado; flanco
+v3|circumscribo,circumscribere,circumscripsi,circumscriptum|abridge, write concise form, well-turned phrase|einschränken, in kurze Form fassen, gut gebauter Satz|abréger, écrire sous forme concise, tournure soignée|zkrátit, vyjádřit stručně, vybroušená věta|abreviar, escribir en forma concisa, frase bien torneada
+v2|detineo,detinere,detinui,detentum|detain, hold; hold off, keep away; hold prisoner|aufhalten, festhalten; fernhalten; gefangen halten|retenir, garder ; tenir à l’écart ; garder prisonnier|zdržet, zadržet; držet stranou; držet ve vazbě|detener, retener; mantener alejado; tener preso
+a12|notus,nota,notum|well known, familiar, notable, famous, esteemed|wohlbekannt, vertraut, bemerkenswert, berühmt, angesehen|bien connu, familier, notable, célèbre, estimé|dobře známý, obeznámený, pozoruhodný, slavný, vážený|bien conocido, familiar, notable, famoso, estimado
+n1f|ripa,ripae|bank|Ufer|rive, berge|břeh|orilla, ribera
+n1f|ianua,ianuae|door, entrance|Tür, Eingang|porte, entrée|dveře, vchod|puerta, entrada
+adv|subito|suddenly, unexpectedly|plötzlich, unerwartet|soudain, de façon inattendue|náhle, nečekaně|de repente, inesperadamente
+a12.nc|contrarius,contraria,contrarium|opposite, contrary, in contradiction; antithetical|entgegengesetzt, gegenteilig, widersprechend; gegensätzlich|opposé, contraire, contradictoire ; antithétique|opačný, protikladný, odporující; protichůdný|opuesto, contrario, contradictorio; antitético
+a12.nc|dubius,dubia,dubium|doubtful, dubious, uncertain; variable, dangerous|zweifelhaft, ungewiss; schwankend, gefährlich|douteux, incertain ; variable, dangereux|pochybný, nejistý; proměnlivý, nebezpečný|dudoso, incierto; variable, peligroso
+v3|tendo,tendere,tetendi,tensum|stretch, spread, extend; distend|strecken, ausbreiten, dehnen; spannen|tendre, étendre, allonger ; distendre|natáhnout, rozprostřít, rozšířit; napnout|tender, extender, alargar; distender
+a3|frequens,frequentis|crowded; numerous, full, frequented, populous|gedrängt voll; zahlreich, voll, besucht, bevölkert|bondé ; nombreux, plein, fréquenté, peuplé|zaplněný; četný, plný, navštěvovaný, lidnatý|concurrido; numeroso, lleno, frecuentado, populoso
+n3m|odor,odoris|scent, odor, aroma, smell; hint, inkling, suggestion|Geruch, Duft, Aroma; Hauch, Ahnung, Andeutung|odeur, parfum, arôme ; soupçon, indice, suggestion|vůně, zápach, aroma; náznak, tušení, narážka|olor, aroma, fragancia; indicio, sospecha, sugerencia
+v3.i|defluo,defluere,defluxi,defluxum|flow, glide, run down; descend, fall|herabfließen, hinabgleiten, herablaufen; hinabsteigen, fallen|couler, glisser, descendre ; tomber|stékat, klouzat, plynout dolů; sestupovat, padat|fluir hacia abajo, deslizarse, descender; caer
+a3|vehemens,vehementis|violent, severe, vehement|heftig, streng, ungestüm|violent, sévère, véhément|prudký, přísný, vášnivý|violento, severo, vehemente
+n1f|sagitta,sagittae|arrow|Pfeil|flèche|šíp|flecha
+v3|conplecto,conplectere,conplecti,conplexum|lay hold of, grip; seize; grasp, take in, up|ergreifen, packen; erfassen, umfassen|saisir, empoigner ; comprendre, embrasser|uchopit, sevřít; pochopit, obsáhnout|agarrar, empuñar; asir, comprender
+n1f|palma,palmae|palm, width of the hand; hand; palm tree, branch|Handfläche, Handbreit; Hand; Palme, Zweig|paume, largeur de main ; main ; palmier, rameau|dlaň, šířka dlaně; ruka; palma, ratolest|palma, ancho de la mano; mano; palmera, rama
+v1|poto,potare,potavi,potatum|drink; drink heavily, convivially, tipple; swallow|trinken; kräftig, gesellig trinken, zechen; verschlucken|boire ; boire beaucoup, en compagnie ; avaler|pít; hodně pít, pít ve společnosti; polykat|beber; beber mucho, en compañía; tragar
+a12|imbecillus,imbecilla,imbecillum|weak, feeble; delicate; fragile|schwach, kraftlos; zart; zerbrechlich|faible, débile ; délicat ; fragile|slabý, chabý; jemný; křehký|débil, endeble; delicado; frágil
+a12.nc|niger,nigra,nigrum|black, dark; unlucky|schwarz, dunkel; unheilvoll|noir, sombre ; néfaste|černý, tmavý; nešťastný|negro, oscuro; funesto
+adv|quotiens|how often; as often as|wie oft; sooft wie|combien de fois ; aussi souvent que|kolikrát; tak často, jak|cuántas veces; tantas veces como
+v1|penetro,penetrare,penetravi,penetratum|enter, penetrate|eindringen, durchdringen|pénétrer, entrer|vstoupit, proniknout|penetrar, entrar
+n3m|mos,moris|custom, habit; mood, manner, fashion|Sitte, Gewohnheit; Stimmung, Art, Mode|coutume, habitude ; humeur, manière, mode|zvyk, obyčej; nálada, způsob, móda|costumbre, hábito; humor, modo, moda
+n4m|ambitus,ambitus|circuit, edge, extent; orbit, cycle|Umlauf, Rand, Umfang; Bahn, Kreislauf|circuit, bord, étendue ; orbite, cycle|oběh, okraj, rozsah; dráha, cyklus|circuito, borde, extensión; órbita, ciclo
+prep.acc|adversum|facing, opposite, against, towards; contrary to|gegenüber, entgegen, gegen, zu; im Gegensatz zu|en face, opposé, contre, vers ; contraire à|proti, naproti, směrem k; opačný k|frente a, opuesto, contra, hacia; contrario a
+v3|traho,trahere,traxi,tractum|draw, drag, haul; derive, get|ziehen, schleppen, schleifen; ableiten, gewinnen|tirer, traîner, haler ; dériver, obtenir|táhnout, vléci, tahat; odvodit, získat|tirar, arrastrar, remolcar; derivar, obtener
+a12.nc|maritus,marita,maritum|nuptial; of marriage; married, wedded, united|ehelich; der Ehe; verheiratet, vermählt, verbunden|nuptial ; du mariage ; marié, uni|manželský; svatební; ženatý, sezdaný, spojený|nupcial; del matrimonio; casado, unido
+v3|decerno,decernere,decrevi,decretum|decide, settle, determine, resolve|entscheiden, beilegen, bestimmen, beschließen|décider, régler, déterminer, résoudre|rozhodnout, urovnat, určit, usoudit|decidir, resolver, determinar
+v3|adstringo,adstringere,adstrinxi,adstrictum|tie up, down, back, on, together, tightly|festbinden, zusammenschnüren, fest zusammenziehen|attacher, serrer, lier étroitement|svázat, stáhnout, pevně utáhnout|atar, ceñir, apretar fuertemente
+n2n|comitium,comitii|place in Forum where comitia were held|Platz im Forum, wo die Comitien stattfanden|lieu du Forum où se tenaient les comices|místo na foru, kde se konala komicia|lugar del Foro donde se celebraban los comicios
+v3|benedico,benedicere,benedixi,benedictum|bless; praise; speak well of|segnen; loben; gut sprechen von|bénir ; louer ; dire du bien de|žehnat; chválit; mluvit dobře o|bendecir; alabar; hablar bien de
+conj|igitur|therefore, so, then; consequently; accordingly|also, daher, dann; folglich; demgemäß|donc, alors, ainsi ; par conséquent ; en conséquence|tedy, proto, pak; následkem toho; podle toho|por tanto, así, entonces; en consecuencia; por consiguiente
+v3i|adficio,adficere,adfeci,adfectum|affect, make impression; move, influence|beeinflussen, Eindruck machen; bewegen, einwirken|affecter, faire impression ; émouvoir, influencer|působit, zapůsobit; pohnout, ovlivnit|afectar, impresionar; conmover, influir
+a12.nc|religiosus,religiosa,religiosum|pious, devout, religious, scrupulous; superstitious|fromm, gottesfürchtig, religiös, gewissenhaft; abergläubisch|pieux, dévot, religieux, scrupuleux ; superstitieux|zbožný, nábožný, svědomitý; pověrčivý|piadoso, devoto, religioso, escrupuloso; supersticioso
+v3|capesco,capescere,capescivi,capescitum|grasp, take; undertake, manage; pursue with zeal|ergreifen, nehmen; unternehmen, bewältigen; eifrig verfolgen|saisir, prendre ; entreprendre, gérer ; poursuivre avec zèle|uchopit, vzít; podniknout, zvládnout; horlivě sledovat|agarrar, tomar; emprender, manejar; perseguir con celo
+v2|urgueo,urguere,ursi,-|spur on, urge|anspornen, antreiben|éperonner, presser|pobízet, pobouzet|espolear, instar
+a12.nc|sinister,sinistra,sinistrum|left, improper,adverse; inauspicious|links, unpassend, ungünstig; unheilvoll|gauche, déplacé, défavorable ; de mauvais augure|levý, nevhodný, nepříznivý; zlověstný|izquierdo, impropio, adverso; de mal agüero
+v3|pando,pandere,pandi,passum|spread out|ausbreiten|étendre, déployer|rozprostřít|extender, desplegar
+d3i|aggredior,aggredi,aggressus|approach, advance; attack, assail|sich nähern, vorrücken; angreifen, überfallen|s’approcher, avancer ; attaquer, assaillir|přiblížit se, postoupit; napadnout, zaútočit|acercarse, avanzar; atacar, asaltar
+adv|tunc|then, thereupon, at that time|dann, darauf, damals|alors, ensuite, à ce moment-là|tehdy, potom, v té době|entonces, luego, en aquel tiempo
+n3fi|ratis,ratis|raft; ship, boat|Floß; Schiff, Boot|radeau ; navire, bateau|vor; loď, člun|balsa; nave, bote
+v3i|patefacio,patefacere,patefeci,patefactum|reveal, uncover, disclose, expose; bring to light|offenbaren, aufdecken, enthüllen, bloßlegen; ans Licht bringen|révéler, découvrir, dévoiler, exposer ; mettre au jour|odhalit, zjevit, vyjevit, vystavit; vynést na světlo|revelar, descubrir, divulgar, exponer; sacar a la luz
+n1f|fama,famae|rumor; reputation; tradition|Gerücht; Ruf; Überlieferung|rumeur ; réputation ; tradition|pověst, zvěst; dobré jméno; tradice|rumor; reputación; tradición
+a3|segnis,segne|slow, sluggish, torpid, inactive|langsam, träge, schlaff, untätig|lent, indolent, engourdi, inactif|pomalý, liknavý, ochablý, nečinný|lento, perezoso, aletargado, inactivo
+n1f|praeda,praedae|booty, loot, spoils, plunder, prey|Beute, Raub, Plünderung, Jagdbeute|butin, dépouilles, pillage, proie|kořist, loupež, lup|botín, saqueo, despojos, presa
+v3|gnosco,gnoscere,gnovi,gnotum|get to know; learn, find out|kennenlernen; erfahren, herausfinden|apprendre à connaître ; apprendre, découvrir|poznat; zjistit, dozvědět se|llegar a conocer; enterarse, averiguar
+v3|demitto,demittere,demisi,demissum|drop, let fall; sink|fallen lassen, herablassen; versenken|laisser tomber, lâcher ; faire sombrer|pustit dolů, nechat spadnout; potopit|dejar caer, soltar; hundir
+a12.nc|natus,nata,natum|born, arisen; made; destined|geboren, entstanden; gemacht; bestimmt|né, issu ; fait ; destiné|narozený, vzniklý; učiněný; určený|nacido, surgido; hecho; destinado
+n2m|taurus,tauri|bull|Stier|taureau|býk|toro
+a3|probabilis,probabile|commendable, admirable; justifiable|lobenswert, bewundernswert; vertretbar|louable, admirable ; justifiable|chvályhodný, obdivuhodný; ospravedlnitelný|loable, admirable; justificable
+adv|parum|too, very little, not enough, so good, insufficient|zu wenig, sehr wenig, nicht genug, nicht gut genug, unzureichend|trop peu, très peu, pas assez, insuffisant|příliš málo, velmi málo, nedostatečně|demasiado poco, muy poco, no bastante, insuficiente
+a12.nc|unicus,unica,unicum|only, sole, single, singular, unique|einzig, allein, einzeln, einzigartig|seul, unique, singulier|jediný, osamocený, jednotlivý, jedinečný|único, solo, singular
+a3|atrox,atrocis|fierce, savage, bloody; heinous, cruel; severe|grausam, wild, blutig; abscheulich; hart|farouche, cruel, sanglant ; atroce ; sévère|krutý, divoký, krvavý; ohavný; přísný|feroz, salvaje, sangriento; atroz; severo
+n3fi|sors,sortis|lot, fate; oracular response|Los, Schicksal; Orakelspruch|sort, destin ; réponse d’oracle|los, osud; věštba|suerte, destino; respuesta de un oráculo
+n1f|gratia,gratiae|popularity, esteem, credit; partiality, favoritism|Beliebtheit, Ansehen, Kredit; Parteilichkeit, Gunst|popularité, estime, crédit ; partialité, faveur|oblíbenost, vážnost, vliv; zaujatost, přízeň|popularidad, estima, crédito; parcialidad, favoritismo
+v3|tollo,tollere,sustuli,sublatum|lift, raise; destroy; remove, steal|heben, aufheben; zerstören; entfernen, stehlen|lever, soulever ; détruire ; enlever, voler|zvednout, vyzdvihnout; zničit; odstranit, ukrást|levantar, alzar; destruir; quitar, robar
+a12|amicus,amica,amicum|friendly, dear, fond of; supporting, loyal, devoted|freundlich, lieb, zugetan; unterstützend, treu, ergeben|amical, cher, attaché ; favorable, loyal, dévoué|přátelský, drahý, oddaný; podporující, věrný|amistoso, querido, aficionado; favorable, leal, devoto
+a12|caecus,caeca,caecum|blind; unseeing; dark, gloomy, hidden, secret|blind; nicht sehend; dunkel, düster, verborgen, geheim|aveugle ; qui ne voit pas ; obscur, sombre, caché, secret|slepý; nevidoucí; temný, ponurý, skrytý, tajný|ciego; que no ve; oscuro, sombrío, oculto, secreto
+adv|aliter|otherwise, differently; in any other way|anders, verschieden; auf andere Weise|autrement, différemment ; de toute autre manière|jinak, odlišně; jiným způsobem|de otro modo, diferentemente; de cualquier otra manera
+v2.i|ferveo,fervere,ferbui,-|be hot; boil, burn; seethe, surge|heiß sein; kochen, brennen; wallen, branden|être chaud ; bouillir, brûler ; bouillonner, déferler|být horký; vřít, hořet; kypět, vzdouvat se|estar caliente; hervir, arder; bullir, surgir
+v3|adspargo,adspargere,adsparsi,adsparsum|sprinkle, strew on, splatter, splash; defile, stain|besprengen, bestreuen, bespritzen; beflecken, besudeln|asperger, répandre sur, éclabousser ; souiller, tacher|pokropit, posypat, postříkat; poskvrnit, potřísnit|rociar, esparcir sobre, salpicar; manchar, ensuciar
+n1f|gena,genae|cheeks; eyes|Wangen; Augen|joues ; yeux|tváře; oči|mejillas; ojos
+a12|acutus,acuta,acutum|sharp, sharpened, pointed, tapering; severe; glaring|scharf, geschärft, spitz, zulaufend; heftig; grell|aigu, aiguisé, pointu, effilé ; sévère ; éblouissant|ostrý, nabroušený, špičatý, zužující se; prudký; oslnivý|agudo, afilado, puntiagudo, ahusado; severo; deslumbrante
+v3|conrumpo,conrumpere,conrupi,conruptum|spoil, rot; taint, contaminate; damage, ruin, undo|verderben, faulen lassen; verunreinigen; beschädigen, ruinieren, zunichte machen|gâter, pourrir ; souiller, contaminer ; endommager, ruiner, défaire|zkazit, shnít; poskvrnit, nakazit; poškodit, zničit, zrušit|echar a perder, pudrir; contaminar; dañar, arruinar, deshacer
+d2|intueor,intueri,intuitus|look at; consider, regard; admire|ansehen; erwägen, betrachten; bewundern|regarder ; considérer, examiner ; admirer|pohlédnout na; uvažovat, zkoumat; obdivovat|mirar; considerar, examinar; admirar
+v3|consulo,consulere,consului,consultum|ask information, advice of; consult, take counsel|um Auskunft, Rat fragen; befragen, sich beraten|demander information, conseil à ; consulter, délibérer|ptát se na informace, radu; konzultovat, radit se|pedir información, consejo; consultar, deliberar
+n2m|philosophus,philosophi|philosopher|Philosoph|philosophe|filozof|filósofo
+v3|adiungo,adiungere,adiunxi,adiunctum|add, attach, join to, add to, support; apply to|hinzufügen, anfügen, verbinden mit, unterstützen; anwenden auf|ajouter, joindre à, soutenir ; appliquer à|přidat, připojit, spojit s, podpořit; použít na|añadir, unir a, apoyar; aplicar a
+v1|loco,locare,locavi,locatum|place, put, station; arrange; contract|platzieren, stellen, aufstellen; ordnen; verdingen|placer, mettre, poster ; arranger ; louer, passer contrat|umístit, postavit, rozmístit; uspořádat; dát do nájmu|colocar, poner, apostar; arreglar; contratar
+v3|prendo,prendere,prendi,prensum|catch up with; reach shore, harbor|einholen, erreichen; ans Ufer, in den Hafen gelangen|rattraper, atteindre ; gagner le rivage, le port|dostihnout, dosáhnout; dorazit ke břehu, do přístavu|alcanzar, llegar a; llegar a la orilla, al puerto
+n1f|lyra,lyrae|lyre; lyric poetry, inspiration, genius|Leier; Lyrik, Inspiration, Genie|lyre ; poésie lyrique, inspiration, génie|lyra; lyrická poezie, inspirace, genius|lira; poesía lírica, inspiración, genio
+a12|tardus,tarda,tardum|slow, limping; deliberate; late|langsam, hinkend; bedächtig; spät|lent, boiteux ; délibéré ; tardif|pomalý, kulhavý; rozvážný; pozdní|lento, cojo; deliberado; tardío
+v3|verto,vertere,verti,versum|turn, turn around; change, alter; overthrow, destroy|wenden, umdrehen; verändern; umstürzen, zerstören|tourner, retourner ; changer, modifier ; renverser, détruire|obrátit, otočit; změnit; svrhnout, zničit|volver, girar; cambiar, alterar; derribar, destruir
+a3|mollis,molle|soft; flexible, supple, loose, pliant|weich; biegsam, geschmeidig, locker, nachgiebig|mou ; flexible, souple, lâche, docile|měkký; ohebný, pružný, volný, poddajný|blando; flexible, ágil, suelto, dócil
+d2|tueor,tueri,tuitus|see, look at; protect, watch; uphold|sehen, ansehen; schützen, bewachen; aufrechterhalten|voir, regarder ; protéger, surveiller ; soutenir|vidět, pohlížet; chránit, střežit; podporovat|ver, mirar; proteger, vigilar; mantener
+v1|excuso,excusare,excusavi,excusatum|excuse, justify, explain|entschuldigen, rechtfertigen, erklären|excuser, justifier, expliquer|omluvit, ospravedlnit, vysvětlit|excusar, justificar, explicar
+adv|frustra|in vain; for nothing, to no purpose|vergeblich; umsonst, ohne Zweck|en vain ; pour rien, sans but|nadarmo; zbytečně, bezúčelně|en vano; por nada, sin propósito
+n2n|pelagus,pelagi|sea; the open sea, the main|Meer; hohe See|mer ; haute mer, large|moře; otevřené moře|mar; alta mar
+v1|comparo,comparare,comparavi,comparatum|prepare; provide; compose|vorbereiten; bereitstellen; verfassen|préparer ; fournir ; composer|připravit; opatřit; sestavit|preparar; proveer; componer
+n2n|tergum,tergi|back, rear; reverse, far side|Rücken, Rückseite; Kehrseite, andere Seite|dos, arrière ; revers, côté opposé|záda, zadní strana; rub, odvrácená strana|espalda, parte trasera; reverso, lado opuesto
+v1|significo,significare,significavi,significatum|signify, indicate, show|bezeichnen, andeuten, zeigen|signifier, indiquer, montrer|znamenat, naznačit, ukázat|significar, indicar, mostrar
+v4|comperio,comperire,comperi,compertum|learn, discover, find; verify, know for certain|erfahren, entdecken, herausfinden; überprüfen, sicher wissen|apprendre, découvrir, trouver ; vérifier, savoir avec certitude|zjistit, objevit, shledat; ověřit, vědět jistě|enterarse, descubrir, hallar; verificar, saber con certeza
+v3|expando,expandere,expandi,expansum|spread out, expand; expound|ausbreiten, erweitern; darlegen|étendre, développer ; exposer|rozprostřít, rozšířit; vyložit|extender, expandir; exponer
+v2|horreo,horrere,horrui,-|dread, shrink from, shudder at|sich entsetzen vor, zurückschrecken, schaudern|redouter, reculer devant, frémir de|děsit se, couvat se, otřásat se|temer, retroceder ante, estremecerse de
+n3n|carmen,carminis|song, music; poem, play; charm|Lied, Musik; Gedicht, Schauspiel; Zauberspruch|chant, musique ; poème, pièce ; charme|píseň, hudba; báseň, hra; kouzlo|canto, música; poema, obra; hechizo
+v3|adtollo,adtollere,-,-|raise, lift up, towards, to a higher position|erheben, hochheben, in eine höhere Lage bringen|lever, soulever, porter plus haut|zvednout, vyzdvihnout, přenést výše|levantar, alzar, elevar a una posición más alta
+v2.i|spondeo,spondere,spepondi,sponsum|promise, give pledge, undertaking, surety|versprechen, geloben, bürgen, sich verpflichten|promettre, donner sa garantie, s’engager|slíbit, dát záruku, zavázat se|prometer, dar garantía, comprometerse
+a3.nc|civilis,civile|of, affecting fellow citizens; civil; legal|die Mitbürger betreffend; bürgerlich; rechtlich|des concitoyens, civil ; légal|občanský, týkající se spoluobčanů; civilní; právní|de los conciudadanos; civil; legal
+n3n|frigus,frigoris|cold; cold weather, winter; frost|Kälte; kaltes Wetter, Winter; Frost|froid ; temps froid, hiver ; gelée|zima, chlad; studené počasí, zima; mráz|frío; tiempo frío, invierno; escarcha
+a3|infelix,infelicis|unfortunate, unhappy, wretched|unglücklich, elend, unselig|malheureux, infortuné, misérable|nešťastný, ubohý, nezdárný|desafortunado, infeliz, miserable
+v1|denuntio,denuntiare,denuntiavi,denuntiatum|give notice, warn, foretell|ankündigen, warnen, vorhersagen|annoncer, avertir, prédire|oznámit, varovat, předpovědět|notificar, advertir, predecir
+a12.nc|paulus,paula,paulum|little; small|wenig; klein|peu ; petit|málo; malý|poco; pequeño
+v3i|percutio,percutere,percussi,percussum|beat, strike; pierce|schlagen, treffen; durchbohren|frapper, battre ; transpercer|bít, udeřit; probodnout|golpear, herir; atravesar
+v3|neglego,neglegere,neglexi,neglectum|disregard, neglect, ignore, regard of no consequence|vernachlässigen, missachten, ignorieren, für unwichtig halten|négliger, mépriser, ignorer, tenir pour négligeable|zanedbat, pohrdat, ignorovat, pokládat za bezvýznamné|descuidar, desatender, ignorar, considerar sin importancia
+n3f|fax,facis|torch, firebrand, fire; flame of love; torment|Fackel, Brand, Feuer; Flamme der Liebe; Qual|torche, brandon, feu ; flamme de l’amour ; tourment|pochodeň, hořící poleno, oheň; plamen lásky; muka|antorcha, tea, fuego; llama del amor; tormento
+n3f|libido,libidinis|desire, longing, wish, fancy; lust, wantonness|Verlangen, Sehnsucht, Wunsch, Laune; Lust, Ausschweifung|désir, envie, souhait, caprice ; luxure, dérèglement|touha, žádost, přání, rozmar; chtíč, prostopášnost|deseo, anhelo, capricho; lujuria, desenfreno
+a12|robustus,robusta,robustum|of oak; hard, firm, solid|aus Eiche; hart, fest, massiv|de chêne ; dur, ferme, solide|dubový; tvrdý, pevný, masivní|de roble; duro, firme, sólido
+n3n|volnus,volneris|wound; mental, emotional hurt|Wunde; seelische Verletzung|blessure ; blessure morale, affective|rána; duševní, citové zranění|herida; herida moral, emocional
+n4m|complexus,complexus|surrounding, encompassing, encircling|umgebend, umfassend, umschließend|entourant, enveloppant, encerclant|obklopující, objímající, obkličující|rodeante, envolvente, circundante
+adv|secus|otherwise; differently, in another way|anders; auf andere Weise|autrement ; d’une autre manière|jinak; odlišným způsobem|de otro modo; de manera diferente
+n1f|avena,avenae|reed, straw; shepherd's pipe, pan pipe|Rohr, Halm; Hirtenflöte, Panflöte|roseau, paille ; chalumeau de berger, flûte de Pan|rákos, stéblo; pastýřská píšťala, Panova flétna|caña, paja; flauta de pastor, flauta de Pan
+v1|calco,calcare,calcavi,calcatum|tread, trample upon, under foot, crush|treten, zertreten, mit Füßen treten, zerdrücken|fouler, piétiner, écraser du pied|šlapat, rozšlapat, zašlapat, drtit|pisar, hollar, aplastar con los pies
+n2n|relicuum,relicui|mortal remains|sterbliche Überreste|restes mortels|pozůstatky|restos mortales
+v3.i|subcumbo,subcumbere,subcubui,subcubitum|sink, fall, lie, break down; succumb, collapse|sinken, fallen, liegen, zusammenbrechen; unterliegen, einstürzen|s’affaisser, tomber, rester étendu, s’effondrer ; succomber|klesnout, padnout, ležet, zhroutit se; podlehnout|hundirse, caer, yacer, desplomarse; sucumbir
+v2|careo,carere,carui,caritum|be without, absent from, devoid of, free from; miss|ohne sein, fehlen bei, frei sein von; vermissen|manquer de, être absent de, dépourvu de, libre de ; regretter|postrádat, chybět u, být prostý čeho; stýskat se|carecer de, estar ausente de, estar libre de; echar de menos
+n4m|adparatus,adparatus|preparation; instruments, equipment, supplies, stock|Vorbereitung; Geräte, Ausrüstung, Vorräte, Bestand|préparation ; instruments, équipement, provisions, stock|příprava; nástroje, vybavení, zásoby|preparación; instrumentos, equipo, provisiones, existencias
+v3i|sufficio,sufficere,suffeci,suffectum|be sufficient, suffice; stand up to|genügen, ausreichen; standhalten|suffire, être suffisant ; résister à|stačit, postačovat; obstát před|bastar, ser suficiente; resistir a
+v1|adsigno,adsignare,adsignavi,adsignatum|assign, distribute, allot; award, bestow; impute|zuweisen, verteilen, zuteilen; verleihen, schenken; zurechnen|assigner, distribuer, attribuer ; décerner, accorder ; imputer|přidělit, rozdělit, vyměřit; udělit, věnovat; připsat|asignar, distribuir, adjudicar; conceder, otorgar; imputar
+v1|spero,sperare,speravi,speratum|hope for; trust; look forward to|hoffen auf; vertrauen; entgegensehen|espérer ; avoir confiance ; attendre avec impatience|doufat v; důvěřovat; těšit se na|esperar; confiar; aguardar
+n3f|mulier,mulieris|woman; wife; mistress|Frau; Ehefrau; Geliebte|femme ; épouse ; maîtresse|žena; manželka; milenka|mujer; esposa; amante
+v3|accido,accidere,accidi,-|fall upon, down, to, at or near, descend, alight|herfallen, hinfallen, herabkommen, sich nähern, landen|tomber sur, tomber, descendre, atterrir|spadnout na, padnout, snést se, přistát|caer sobre, caer, descender, posarse
+v2|remaneo,remanere,remansi,remansum|stay behind; continue, remain|zurückbleiben; fortdauern, bleiben|rester en arrière ; continuer, demeurer|zůstat pozadu; setrvat, zůstat|quedarse atrás; continuar, permanecer
+a12|artus,arta,artum|close, firm, tight; thrifty; dense, narrow|eng, fest, dicht; sparsam; dicht gedrängt, schmal|étroit, ferme, serré ; économe ; dense, resserré|těsný, pevný, úzký; spořivý; hustý, úzký|estrecho, firme, apretado; frugal; denso, angosto
+n3f|subtilitas,subtilitatis|fineness of texture, logic, detail|Feinheit der Beschaffenheit, der Logik, des Details|finesse de texture, de logique, de détail|jemnost struktury, logiky, detailu|finura de textura, de lógica, de detalle
+v1|insto,instare,institi,-|pursue, threaten; approach, press hard; be close to|verfolgen, bedrohen; nahen, hart zusetzen; nahe sein|poursuivre, menacer ; approcher, presser vivement ; être proche de|pronásledovat, hrozit; blížit se, naléhat; být blízko|perseguir, amenazar; acercarse, presionar con fuerza; estar cerca de
+n3m|cardo,cardinis|hinge; pole, axis; chief point, circumstance|Türangel; Pol, Achse; Hauptpunkt, Umstand|gond ; pôle, axe ; point capital, circonstance|závěs, pant; pól, osa; hlavní bod, okolnost|gozne; polo, eje; punto principal, circunstancia
+n3f|prex,precis|prayer, request|Gebet, Bitte|prière, demande|modlitba, prosba|oración, petición
+a12|aeger,aegra,aegrum|sick, ill, infirm; unsound, injured|krank, leidend, gebrechlich; ungesund, verletzt|malade, souffrant, infirme ; malsain, blessé|nemocný, churavý, neduživý; chatrný, zraněný|enfermo, achacoso, débil; poco sano, herido
+v3|adduco,adducere,adduxi,adductum|lead up, to, away; bring up, to; persuade, induce|heranführen, hinführen, wegführen; heranbringen; überreden, bewegen|conduire vers, amener, emmener ; apporter ; persuader, induire|přivést, odvést; přinést; přesvědčit, přimět|conducir hacia, llevar, alejar; traer; persuadir, inducir
+v1|abundo,abundare,abundavi,abundatum|abound, have in large measure; overdo, exceed|Überfluss haben, reichlich besitzen; übertreiben, überschreiten|abonder, avoir en grande quantité ; exagérer, dépasser|oplývat, mít hojnost; přehánět, překročit|abundar, tener en gran medida; exagerar, exceder
+adv|alioqui|otherwise, in other, some respects; besides, else|sonst, in anderer, mancher Hinsicht; außerdem, übrigens|autrement, à d’autres égards ; d’ailleurs, sinon|jinak, v jiných, některých ohledech; kromě toho, jinak|por lo demás, en otros aspectos; además, si no
+v3|averto,avertere,averti,aversum|turn away from, aside, divert, rout; disturb|abwenden, ablenken, vertreiben, in die Flucht schlagen; stören|détourner, écarter, mettre en déroute ; troubler|odvrátit, odklonit, zahnat na útěk; rušit|apartar, desviar, poner en fuga; perturbar
+n3m|labos,laboris|labor, toil, exertion, effort, work|Arbeit, Mühe, Anstrengung, Werk|travail, peine, effort, œuvre|práce, námaha, úsilí, dílo|trabajo, esfuerzo, labor, obra
+v1|circumdo,circumdare,circumdedi,circumdatum|surround; envelop, post, put, place, build around|umgeben; umhüllen, ringsum aufstellen, setzen, bauen|entourer ; envelopper, placer, poser, bâtir autour|obklopit; zahalit, rozestavit, položit, postavit kolem|rodear; envolver, colocar, poner, construir alrededor
+n4m|lacus,lacus|basin, tank, tub; lake, pond|Becken, Trog, Wanne; See, Teich|bassin, réservoir, cuve ; lac, étang|nádrž, koryto, káď; jezero, rybník|pila, depósito, tina; lago, estanque
+v3|coco,cocere,coxi,coctum|cook; boil, fry, bake; burn, parch|kochen; sieden, braten, backen; verbrennen, dörren|cuire ; bouillir, frire, faire cuire au four ; brûler, dessécher|vařit; svařit, smažit, péct; spálit, vysušit|cocinar; hervir, freír, hornear; quemar, resecar
+a12|barbarus,barbara,barbarum|foreign, of, used by, typical of foreigners|fremd, von, bei Fremden gebräuchlich, für Fremde typisch|étranger, propre aux étrangers, typique des étrangers|cizí, užívaný cizinci, pro cizince typický|extranjero, propio de extranjeros, típico de extranjeros
+v3|addico,addicere,addixi,addictum|be propitious; adjudge, sentence, doom; confiscate|gewogen sein; zusprechen, verurteilen, verdammen; einziehen|être propice ; adjuger, condamner, vouer ; confisquer|být nakloněn; přisoudit, odsoudit, zatratit; zabavit|ser propicio; adjudicar, sentenciar, condenar; confiscar
+a12.nc|purpureus,purpurea,purpureum|purple, dark red|purpurn, dunkelrot|pourpre, rouge foncé|nachový, tmavočervený|purpúreo, rojo oscuro
+v3i|praeficio,praeficere,praefeci,praefectum|put in charge, place in command|an die Spitze stellen, das Kommando übertragen|mettre à la tête, donner le commandement|postavit do čela, svěřit velení|poner al frente, dar el mando
+v2|paeniteo,paenitere,paenitui,-|displease; regret; repent, be sorry|missfallen; bereuen; Reue empfinden, es leid tun|déplaire ; regretter ; se repentir, être désolé|nelíbit se; litovat; činit pokání, být líto|desagradar; lamentar; arrepentirse, sentir pesar
+a3.nc|silvestris,silvestre|wooded, covered with woods|bewaldet, mit Wäldern bedeckt|boisé, couvert de forêts|zalesněný, pokrytý lesy|boscoso, cubierto de bosques
+a12.nc|caducus,caduca,caducum|ready to fall; tottering, unsteady; falling, fallen|fallbereit; wankend, unsicher; fallend, gefallen|prêt à tomber ; chancelant, instable ; tombant, tombé|připravený spadnout; vratký, nejistý; padající, padlý|a punto de caer; tambaleante, inestable; que cae, caído
+d1|precor,precari,precatus|beg, implore, entreat; wish, pray for, to|bitten, anflehen, beschwören; wünschen, erbeten|supplier, implorer, conjurer ; souhaiter, prier pour|prosit, zapřísahat, snažně žádat; přát si, modlit se za|rogar, implorar, suplicar; desear, pedir por
+a12.nc|serenus,serena,serenum|clear, fair, bright; serene, tranquil|klar, heiter, hell; gelassen, ruhig|clair, serein, brillant ; paisible, tranquille|jasný, bezmračný, zářivý; poklidný, klidný|claro, sereno, brillante; apacible, tranquilo
+v2|caveo,cavere,cavi,cautum|beware, avoid, take precautions, defensive action|sich hüten, meiden, Vorsichtsmaßnahmen, Abwehr treffen|se garder, éviter, prendre des précautions, se défendre|mít se na pozoru, vyhýbat se, přijmout opatření, bránit se|guardarse, evitar, tomar precauciones, defenderse
+v3|intendo,intendere,intendi,intentum|hold out; stretch, strain, exert|ausstrecken; spannen, anspannen, anstrengen|tendre, étendre ; bander, forcer, déployer|natáhnout; napínat, namáhat|extender; tensar, esforzar, aplicar
+n2n|officium,officii|duty, obligation; kindness; service, office|Pflicht, Verpflichtung; Gefälligkeit; Dienst, Amt|devoir, obligation ; service rendu ; service, fonction|povinnost, závazek; laskavost; služba, úřad|deber, obligación; favor; servicio, cargo
+v3|compesco,compescere,compescui,-|restrain, check; quench; curb, confine, imprison|zügeln, hemmen; löschen; bändigen, einschränken, einsperren|réprimer, freiner ; éteindre ; maîtriser, confiner, emprisonner|krotit, zadržet; uhasit; držet na uzdě, omezit, uvěznit|reprimir, frenar; apagar; contener, confinar, encarcelar
+n2m|episcopus,episcopi|bishop; patriarch|Bischof; Patriarch|évêque ; patriarche|biskup; patriarcha|obispo; patriarca
+a12|commodus,commoda,commodum|suitable, convenient, obliging; opportune, timely|passend, bequem, entgegenkommend; günstig, rechtzeitig|convenable, commode, obligeant ; opportun, à propos|vhodný, pohodlný, vstřícný; příhodný, včasný|adecuado, cómodo, complaciente; oportuno, a tiempo
+v3|deprehendo,deprehendere,deprehendi,deprehensum|seize, catch; catch napping, redhanded|ergreifen, fassen; ertappen, auf frischer Tat|saisir, attraper ; surprendre, prendre sur le fait|chytit, zadržet; přistihnout, přistihnout při činu|apresar, atrapar; sorprender, coger en flagrante
+v3i|percipio,percipere,percepi,perceptum|secure, gain; perceive, learn, feel|erlangen, gewinnen; wahrnehmen, erfahren, empfinden|obtenir, gagner ; percevoir, apprendre, ressentir|získat, nabýt; vnímat, poznat, pocítit|obtener, ganar; percibir, aprender, sentir
+v2|adhibeo,adhibere,adhibui,adhibitum|summon, invite, bring in; consult; put, add|herbeirufen, einladen, hinzuziehen; zu Rate ziehen; anwenden, hinzufügen|convoquer, inviter, faire venir ; consulter ; mettre, ajouter|přivolat, pozvat, přibrat; poradit se; použít, přidat|convocar, invitar, hacer venir; consultar; poner, añadir
+n2n|commercium,commercii|trade, traffic, commerce|Handel, Verkehr, Geschäft|commerce, trafic, négoce|obchod, ruch, styk|comercio, tráfico
+adv|interim|meanwhile, in the meantime; at the same time|inzwischen, mittlerweile; zugleich|entre-temps, pendant ce temps ; en même temps|zatím, mezitím; zároveň|entretanto, mientras tanto; al mismo tiempo
+adv|vix|hardly, scarcely, barely, only just|kaum, schwerlich, gerade noch|à peine, difficilement, tout juste|sotva, stěží, jen taktak|apenas, difícilmente, a duras penas
+v3i|circumspicio,circumspicere,circumspexi,circumspectum|look around, over, for, survey; inspect|umherblicken, überblicken, Ausschau halten nach; prüfen|regarder autour, parcourir du regard, chercher des yeux ; inspecter|rozhlédnout se, přehlédnout, hledat očima; prohlédnout|mirar alrededor, pasar la vista, buscar con la mirada; inspeccionar
+a3|aequalis,aequale|equal, similar; uniform, level, flat|gleich, ähnlich; gleichmäßig, eben, flach|égal, semblable ; uniforme, plat|stejný, podobný; rovnoměrný, rovný, plochý|igual, semejante; uniforme, llano, plano
+v3i|concipio,concipere,concepi,conceptum|take in, up, receive, catch; derive, draw|aufnehmen, empfangen, auffangen; ableiten, schöpfen|prendre, recevoir, saisir ; tirer, puiser|pojmout, přijmout, zachytit; odvodit, čerpat|tomar, recibir, captar; derivar, extraer
+n3fi|moles,molis|large mass; rock, boulder; heap, lump, pile, bulk|große Masse; Fels, Felsblock; Haufen, Klumpen, Umfang|grande masse ; roc, rocher ; tas, amas, volume|velká masa; skála, balvan; hromada, shluk, objem|gran masa; roca, peñasco; montón, bulto, mole
+n2m|morbus,morbi|sickness, illness, weakness; disease; distemper|Krankheit, Leiden, Schwäche; Seuche; Unpässlichkeit|maladie, mal, faiblesse ; fléau ; indisposition|nemoc, choroba, slabost; nákaza; nevolnost|enfermedad, mal, debilidad; peste; indisposición
+prep.acc|causa|for sake, purpose of, on account, behalf of, with a view to|um … willen, zum Zweck, wegen, im Interesse, im Hinblick auf|pour l’amour de, dans le but de, à cause de, au nom de, en vue de|kvůli, za účelem, na účet, z podnětu, s ohledem na|por causa de, con el propósito de, a cuenta de, en nombre de, con vistas a
+v1|indico,indicare,indicavi,indicatum|point out, show, indicate, expose, betray, reveal|hinweisen, zeigen, angeben, aufdecken, verraten, offenbaren|indiquer, montrer, révéler, trahir, dévoiler|ukázat, naznačit, odhalit, prozradit, zjevit|señalar, mostrar, indicar, delatar, revelar
+v2.i|adhaereo,adhaerere,adhaesi,adhaesum|adhere, stick, cling, cleave to; hang on|anhaften, kleben, haften, sich klammern; sich hängen an|adhérer, coller, s’accrocher ; s’attacher à|lpět, přilnout, držet se; viset na|adherir, pegarse, aferrarse; colgar de
+v4|evenio,evenire,eveni,eventum|come out, about, forth; happen; turn out|herauskommen, hervorgehen; geschehen; ausgehen, sich erweisen|sortir, en venir à ; arriver ; tourner, aboutir|vyjít, vyplynout; stát se; dopadnout|salir, suceder; ocurrir; resultar, acabar
+n2n|virus,viri|venom, poisonous secretion of snakes, creatures, plants|Gift, giftiges Sekret von Schlangen, Tieren, Pflanzen|venin, sécrétion toxique de serpents, d’animaux, de plantes|jed, jedovatý sekret hadů, tvorů, rostlin|veneno, secreción venenosa de serpientes, animales, plantas
+n3f|conditio,conditionis|agreement, contract; terms, proposal, option|Vereinbarung, Vertrag; Bedingungen, Vorschlag, Möglichkeit|accord, contrat ; conditions, proposition, option|dohoda, smlouva; podmínky, návrh, možnost|acuerdo, contrato; condiciones, propuesta, opción
+a12|laetus,laeta,laetum|happy, cheerful, joyful, glad; favorable, propitious|glücklich, heiter, fröhlich, froh; günstig, gewogen|heureux, gai, joyeux, content ; favorable, propice|šťastný, veselý, radostný, rád; příznivý, příhodný|feliz, alegre, gozoso, contento; favorable, propicio
+prep.acc|advorsum|facing, opposite, against, towards; contrary to|gegenüber, entgegen, gegen, zu; im Gegensatz zu|en face, opposé, contre, vers ; contraire à|proti, naproti, směrem k; opačný k|frente a, opuesto, contra, hacia; contrario a
+v3|inrumpo,inrumpere,inrupi,inruptum|invade|einfallen, eindringen|envahir|vpadnout, vtrhnout|invadir
+n1f|ala,alae|wing; upper arm, foreleg, fin; armpit|Flügel; Oberarm, Vorderbein, Flosse; Achselhöhle|aile ; haut du bras, patte avant, nageoire ; aisselle|křídlo; paže, přední noha, ploutev; podpaží|ala; brazo, pata delantera, aleta; axila
+a12|castus,casta,castum|pure, moral; chaste, virtuous, pious; sacred|rein, sittlich; keusch, tugendhaft, fromm; heilig|pur, moral ; chaste, vertueux, pieux ; sacré|čistý, mravný; cudný, ctnostný, zbožný; svatý|puro, moral; casto, virtuoso, piadoso; sagrado
+n3n|funus,funeris|burial, funeral; funeral rites; ruin|Begräbnis, Bestattung; Totenfeier; Untergang|enterrement, funérailles ; rites funèbres ; ruine|pohřeb; pohřební obřady; zkáza|entierro, funeral; ritos fúnebres; ruina
+v3|effundo,effundere,effudi,effusum|shed; discharge, debouch, emit; flow out, overflow|vergießen; ausströmen lassen, ergießen, aussenden; ausfließen, überfließen|répandre ; décharger, émettre ; s’écouler, déborder|prolít; vypustit, vyvrhnout; vytékat, přetékat|derramar; descargar, emitir; fluir, desbordar
+prep.abl|com|with, together, jointly, along, simultaneous with, amid|mit, zusammen, gemeinsam, zugleich mit, inmitten|avec, ensemble, conjointement, en même temps que, parmi|s, spolu, společně, souběžně s, uprostřed|con, junto, conjuntamente, simultáneo con, entre
+v1|imputo,imputare,imputavi,imputatum|charge, enter as debt, credit; take into account|anrechnen, als Schuld, Guthaben verbuchen; berücksichtigen|imputer, inscrire en dette, en crédit ; tenir compte de|připsat, zapsat jako dluh, ve prospěch; vzít v úvahu|imputar, anotar como deuda, crédito; tener en cuenta
+a12.nc|relicus,relica,relicum|rest of, remaining, available, left; surviving|übrig, restlich, verfügbar, übrig geblieben; überlebend|restant, disponible, laissé ; survivant|zbývající, dostupný, ponechaný; přeživší|restante, disponible, sobrante; sobreviviente
+a12|asper,aspera,asperum|rude, unrefined|rau, unfein|rude, grossier|drsný, neotesaný|rudo, tosco
+v2.i|caleo,calere,calui,-|be, feel, be kept warm|warm sein, sich warm fühlen, warm gehalten werden|être chaud, se sentir au chaud, être tenu au chaud|být teplý, cítit teplo, být udržován v teple|estar caliente, sentir calor, mantenerse caliente
+n2m|extremus,extremi|rear|hintere|dernier, arrière|zadní|trasero
+conj|itaque|and so, therefore|und so, daher|et ainsi, donc|a tak, proto|y así, por lo tanto
+n2n|somnium,somnii|dream, vision; fantasy, day-dream|Traum, Vision; Phantasie, Tagtraum|rêve, vision ; fantaisie, rêverie|sen, vidění; fantazie, denní sen|sueño, visión; fantasía, ensueño
+a12.nc|festus,festa,festum|festive, joyous; holiday; feast day|festlich, freudig; Feiertag; Festtag|festif, joyeux ; jour férié ; jour de fête|slavnostní, radostný; svátek; sváteční den|festivo, alegre; día festivo; día de fiesta
+a3|sollemnis,sollemne|solemn, ceremonial, sacred, in accordance w, religion, law|feierlich, zeremoniell, heilig, gemäß Religion, Gesetz|solennel, cérémoniel, sacré, conforme à la religion, la loi|slavnostní, obřadní, svatý, v souladu s náboženstvím, zákonem|solemne, ceremonial, sagrado, conforme a la religión, la ley
+v3|adgnosco,adgnoscere,adgnovi,adgnitum|recognize, realize, discern|erkennen, einsehen, unterscheiden|reconnaître, se rendre compte, discerner|poznat, uvědomit si, rozeznat|reconocer, darse cuenta, discernir
+conj|namque|for and in fact, on the other hand; insomuch as|denn und tatsächlich, andererseits; insofern als|car en effet, d’autre part ; dans la mesure où|neboť vskutku, na druhé straně; do té míry, že|pues en efecto, por otra parte; en cuanto que
+v1|alieno,alienare,alienavi,alienatum|alienate, give up, lose possession, transfer by sale, estrange|entfremden, aufgeben, Besitz verlieren, durch Verkauf übertragen|aliéner, abandonner, perdre la possession, transférer par vente|odcizit, vzdát se, pozbýt vlastnictví, převést prodejem|enajenar, ceder, perder la posesión, transferir por venta
+v2|arceo,arcere,arcui,-|ward, keep off, away; keep close, confine|abwehren, fernhalten; eng umschließen, einsperren|écarter, tenir à distance ; tenir serré, enfermer|odrazit, držet dál; držet pohromadě, uzavřít|alejar, mantener apartado; mantener cerca, encerrar
+v3i|suscipio,suscipere,suscepi,susceptum|undertake; support; accept, receive, take up|unternehmen; unterstützen; annehmen, empfangen, aufnehmen|entreprendre ; soutenir ; accepter, recevoir, assumer|podniknout; podporovat; přijmout, převzít|emprender; apoyar; aceptar, recibir, asumir
+a12.nc|obvius,obvia,obvium|in the way, easy; hostile; exposed|im Weg, leicht erreichbar; feindlich; ausgesetzt|sur le chemin, facile d’accès ; hostile ; exposé|v cestě, snadno dostupný; nepřátelský; vystavený|al paso, accesible; hostil; expuesto
+n3m|pudor,pudoris|decency, shame; sense of honor; modesty|Anstand, Scham; Ehrgefühl; Sittsamkeit|décence, honte ; sens de l’honneur ; modestie|slušnost, stud; smysl pro čest; skromnost|decencia, vergüenza; sentido del honor; modestia
+n2m|digitus,digiti|finger; toe; finger's breadth, inch|Finger; Zehe; Fingerbreit, Zoll|doigt ; orteil ; largeur de doigt, pouce|prst; palec u nohy; šířka prstu, palec|dedo; dedo del pie; ancho de un dedo, pulgada
+v3|remitto,remittere,remisi,remissum|send back, remit; throw back, relax, diminish|zurückschicken, erlassen; zurückwerfen, lockern, mindern|renvoyer, remettre ; rejeter, relâcher, diminuer|poslat zpět, prominout; odhodit, uvolnit, zmenšit|enviar de vuelta, remitir; devolver, aflojar, disminuir
+a12.nc|magicus,magica,magicum|magic, magical|magisch, zauberisch|magique|magický, kouzelný|mágico
+v3|circumfundo,circumfundere,circumfundi,circumfusum|pour, drape, crowd around; cause to go round, part|umgießen, umhüllen, umdrängen; herumführen, teilen|verser autour, draper, se presser autour ; faire tourner, séparer|obléval, zahalit, shlukovat se kolem; přimět k oběhu, rozdělit|verter alrededor, envolver, agolparse alrededor; hacer girar, dividir
+v3|fluo,fluere,fluxi,fluxum|flow, stream; emanate, proceed from; fall gradually|fließen, strömen; ausgehen von; allmählich fallen|couler, ruisseler ; émaner, provenir de ; tomber peu à peu|téci, proudit; vycházet z; postupně padat|fluir, manar; emanar, proceder de; caer gradualmente
+v4|ambio,ambire,ambivi,ambitum|go round, visit in rotation, inspect|herumgehen, der Reihe nach besuchen, besichtigen|faire le tour, visiter à tour de rôle, inspecter|obejít, navštěvovat postupně, prohlížet|rodear, visitar por turno, inspeccionar
+n3n|pecus,pecoris|cattle, herd, flock|Vieh, Herde|bétail, troupeau|dobytek, stádo|ganado, rebaño
+n3m|lapis,lapidis|stone; milestone; jewel|Stein; Meilenstein; Edelstein|pierre ; borne milliaire ; joyau|kámen; milník; drahokam|piedra; mojón; joya
+v3.i|decedo,decedere,decessi,decessum|withdraw, retire, go off, away, depart, leave|sich zurückziehen, weggehen, abtreten, abreisen, verlassen|se retirer, s’en aller, partir, quitter|odejít, stáhnout se, odtáhnout, opustit|retirarse, irse, partir, abandonar
+v1|declino,declinare,declinavi,declinatum|deflect, divert, turnaside, swerve, change direction, deviate, dodge|ablenken, abwenden, zur Seite wenden, ausweichen, abweichen, meiden|dévier, détourner, faire un écart, changer de direction, esquiver|odchýlit, odvrátit, uhnout, změnit směr, vyhnout se|desviar, apartar, esquivar, cambiar de dirección, eludir
+v3|detraho,detrahere,detraxi,detractum|drag, pull, strip, take down, away, off; remove|herabziehen, abreißen, abnehmen, wegnehmen; entfernen|arracher, tirer, dépouiller, enlever ; ôter|stahovat, strhnout, odtáhnout; odstranit|arrastrar, tirar, quitar, despojar; remover
+n1f|unda,undae|wave|Welle|vague, onde|vlna|ola
+n4m|aestus,aestus|agitation, passion, seething; raging, boiling|Erregung, Leidenschaft, Aufwallen; Toben, Sieden|agitation, passion, bouillonnement ; déchaînement|vzrušení, vášeň, kypění; zuření, vření|agitación, pasión, hervor; furor, ebullición
+v3|derigo,derigere,derexi,derectum|direct, steer, guide, align, point|richten, lenken, steuern, ausrichten, zielen|diriger, orienter, guider, aligner, viser|nasměrovat, řídit, vést, vyrovnat, zamířit|dirigir, orientar, guiar, alinear, apuntar
+n2n|arbiterium,arbiterii|arbitration; choice, judgment, decision; sentence|Schiedsspruch; Wahl, Urteil, Entscheidung; Strafe|arbitrage ; choix, jugement, décision ; sentence|rozhodčí řízení; volba, úsudek, rozhodnutí; trest|arbitraje; elección, juicio, decisión; sentencia
+v3|rumpo,rumpere,rupi,ruptum|break; destroy|brechen; zerstören|briser, rompre ; détruire|lámat, rozbít; zničit|romper; destruir
+v3|lingo,lingere,linxi,linctum|lick; lick up|lecken; auflecken|lécher ; laper|lízat; vylízat|lamer; lamer completamente
+v2|cohibeo,cohibere,cohibui,cohibitum|hold together, contain|zusammenhalten, enthalten|tenir ensemble, contenir|držet pohromadě, obsahovat|mantener unido, contener
+n3n|robus,roboris|strength, firmness, solidity; vigor, robustness|Kraft, Festigkeit, Dichte; Stärke, Robustheit|force, fermeté, solidité ; vigueur, robustesse|síla, pevnost, hutnost; vitalita, odolnost|fuerza, firmeza, solidez; vigor, robustez
+n3f|aevitas,aevitatis|lifetime, age, generation; period|Lebenszeit, Zeitalter, Generation; Zeitraum|durée de vie, âge, génération ; période|doba života, věk, pokolení; období|vida, edad, generación; período
+n3m|terror,terroris|terror, panic, alarm, fear|Schrecken, Panik, Alarm, Furcht|terreur, panique, alarme, peur|hrůza, panika, poplach, strach|terror, pánico, alarma, miedo
+v1|tempero,temperare,temperavi,temperatum|combine, blend, temper; make mild; refrain from|mischen, vermengen, mäßigen; mild machen; sich enthalten|combiner, mêler, tempérer ; adoucir ; s’abstenir|míchat, mísit, zmírnit; učinit mírným; zdržet se|combinar, mezclar, templar; suavizar; abstenerse
+adv|umquam|ever, at any time|jemals, irgendwann|jamais, à un moment quelconque|kdy, někdy|alguna vez, en algún momento
+a3|libens,libentis|willing, cheerful; glad, pleased|bereitwillig, heiter; froh, zufrieden|volontiers, joyeux ; content, satisfait|ochotný, veselý; rád, spokojený|dispuesto, alegre; contento, satisfecho
+adv|huc|here, to this place; to this point|hierher, an diesen Ort; bis zu diesem Punkt|ici, en ce lieu ; jusqu’à ce point|sem, na toto místo; do tohoto bodu|aquí, a este lugar; hasta este punto
+a3|mobilis,mobile|movable; mobile; quick, active|beweglich; mobil; schnell, rege|mobile, mouvant ; rapide, actif|pohyblivý; mobilní; rychlý, čilý|móvil, movible; rápido, activo
+v3|sino,sinere,sivi,situm|allow, permit|erlauben, zulassen|permettre, laisser|dovolit, připustit|permitir, dejar
+adv|mane|in the morning; early in the morning|morgens; früh am Morgen|le matin ; tôt le matin|ráno; brzy ráno|por la mañana; temprano por la mañana
+n3m|turbo,turbinis|that which whirls; whirlwind, tornado; spinning top|Wirbel; Wirbelwind, Tornado; Kreisel|ce qui tourbillonne ; tourbillon, tornade ; toupie|vír; vichřice, tornádo; káča|torbellino; remolino, tornado; peonza
+v2|retineo,retinere,retinui,retentum|hold back, restrain; uphold; delay|zurückhalten, bändigen; aufrechterhalten; aufschieben|retenir, réprimer ; maintenir ; retarder|zadržet, ukrotit; podržet; zdržet|retener, reprimir; mantener; demorar
+a12|infirmus,infirma,infirmum|fragile, frail, feeble; unwell, sick, infirm|schwach, gebrechlich, kraftlos; unwohl, krank, hinfällig|fragile, frêle, faible ; indisposé, malade, infirme|křehký, chatrný, slabý; nemocný, neduživý|frágil, endeble, débil; indispuesto, enfermo, achacoso
+v2|noceo,nocere,nocui,nocitum|harm, hurt; injure|schaden, wehtun; verletzen|nuire, faire du mal ; blesser|škodit, ublížit; zranit|dañar, perjudicar; herir
+adv|coque|likewise; no less; besides, as well, also, too|ebenfalls; nicht weniger; außerdem, auch|de même ; pas moins ; en outre, aussi|rovněž; neméně; kromě toho, také|asimismo; no menos; además, también
+n1f|victoria,victoriae|victory|Sieg|victoire|vítězství|victoria
+a12|tener,tenera,tenerum|tender; soft, delicate, gentle; young, immature|zart; weich, fein, sanft; jung, unreif|tendre ; doux, délicat, gentil ; jeune, immature|něžný; měkký, jemný, mírný; mladý, nezralý|tierno; blando, delicado, suave; joven, inmaduro
+a12.nc|sacer,sacra,sacrum|sacred, holy, consecrated|heilig, geweiht|sacré, saint, consacré|svatý, posvátný, zasvěcený|sagrado, santo, consagrado
+n3f|salus,salutis|health; prosperity; good wish|Gesundheit; Wohlergehen; Glückwunsch|santé ; prospérité ; bon souhait|zdraví; blahobyt; blahopřání|salud; prosperidad; buen deseo
+v3i|satisfacio,satisfacere,satisfeci,satisfactum|satisfy; make amends; apologize, excuse|zufriedenstellen; wiedergutmachen; sich entschuldigen, rechtfertigen|satisfaire ; réparer ; s’excuser, présenter des excuses|uspokojit; napravit; omluvit se, ospravedlnit|satisfacer; reparar; disculparse, excusar
+prep.abl|ex|out of, from; by reason of; according to|aus, von; wegen; gemäß|hors de, de ; en raison de ; selon|z, ze; z důvodu; podle|de, desde; por razón de; según
+v3|redimo,redimere,redemi,redemptum|buy back, recover, replace by purchase; buy up|zurückkaufen, wiedererlangen, durch Kauf ersetzen; aufkaufen|racheter, recouvrer, remplacer par achat ; acheter en bloc|vykoupit, získat zpět, nahradit koupí; skoupit|rescatar, recuperar, reemplazar por compra; comprar en bloque
+n2m|angelus,angeli|angel; messenger|Engel; Bote|ange ; messager|anděl; posel|ángel; mensajero
+v1|memoro,memorare,memoravi,memoratum|remember; be mindful of|sich erinnern; eingedenk sein|se souvenir ; se rappeler|pamatovat si; mít na paměti|recordar; tener presente
+v4|supervenio,supervenire,superveni,superventum|come up, arrive|hinzukommen, ankommen|survenir, arriver|přijít navíc, dorazit|sobrevenir, llegar
+conj|seu|or if; or|oder wenn; oder|ou si ; ou|nebo-li, nebo jestliže; nebo|o si; o
+n2m|angulus,anguli|angle, apex|Winkel, Spitze|angle, sommet|úhel, vrchol|ángulo, vértice
+v3|gigno,gignere,genui,genitum|give birth to, bring forth, bear; beget; be born|gebären, hervorbringen, tragen; zeugen; geboren werden|donner naissance, produire, porter ; engendrer ; naître|rodit, plodit, nést; zplodit; narodit se|dar a luz, producir, llevar; engendrar; nacer
+a12|verus,vera,verum|true, real, genuine, actual; properly named|wahr, wirklich, echt, tatsächlich; zu Recht so genannt|vrai, réel, véritable, effectif ; proprement nommé|pravdivý, skutečný, pravý, faktický; vlastně pojmenovaný|verdadero, real, genuino, efectivo; propiamente llamado
+v2.i|cohaereo,cohaerere,cohaesi,cohaesum|stick, cling, hold, grow together, adhere; embrace|zusammenhängen, haften, zusammenhalten, zusammenwachsen, anhaften; umarmen|rester attaché, adhérer, tenir ensemble, croître ensemble ; embrasser|držet pohromadě, lpět, srůstat, přilnout; objímat|estar unido, adherirse, mantenerse junto, crecer junto; abrazar
+n2m|cibus,cibi|food; fare, rations; nutriment, sustenance, fuel|Nahrung, Essen; Kost, Verpflegung; Nährstoff, Brennstoff|nourriture ; régime, rations ; aliment, combustible|jídlo; strava, příděl; výživa, palivo|comida, alimento; ración, provisiones; sustento, combustible
+int|ecce|behold! see! look! there! here!|siehe! schau! da! hier!|voici ! vois ! regarde ! voilà !|hle! pohleď! tady!|¡he aquí! ¡mira! ¡ahí! ¡aquí!
+n3n|decus,decoris|glory, splendor; honor, distinction; deeds|Ruhm, Glanz; Ehre, Auszeichnung; Taten|gloire, splendeur ; honneur, distinction ; exploits|sláva, lesk; čest, vyznamenání; činy|gloria, esplendor; honor, distinción; hazañas
+v4|nutrio,nutrire,nutrivi,nutritum|suckle. breast feed|stillen, an der Brust nähren|allaiter, nourrir au sein|kojit, krmit prsem|amamantar, dar el pecho
+v2|floreo,florere,florui,-|flourish, blossom, be prosperous; be in one's prime|blühen, gedeihen, in der Blüte stehen|fleurir, prospérer, être dans la force de l’âge|kvést, vzkvétat, být v rozkvětu|florecer, prosperar, estar en la flor de la edad
+v1|adsimilo,adsimilare,adsimilavi,adsimilatum|make like; compare|ähnlich machen; vergleichen|rendre semblable ; comparer|připodobnit; srovnat|asemejar; comparar
+a12|rarus,rara,rarum|thin, scattered; few, infrequent; rare|dünn, zerstreut; wenig, selten; rar|clairsemé, dispersé ; peu nombreux ; rare|řídký, rozptýlený; nečetný, vzácný; řídce se vyskytující|ralo, disperso; escaso; raro
+a12.nc|futurus,futura,futurum|about to be; future|künftig, zukünftig|sur le point d’être ; futur|budoucí, nastávající|futuro, que va a ser
+a12.nc|cavus,cava,cavum|hollow, excavated, hollowed out; concave; enveloping|hohl, ausgehöhlt; gewölbt; umschließend|creux, évidé ; concave ; enveloppant|dutý, vyhloubený; vypouklý; obklopující|hueco, excavado; cóncavo; envolvente
+a12.nc|pius,pia,pium|conscientious; upright; faithful|gewissenhaft; rechtschaffen; treu|consciencieux ; probe ; fidèle|svědomitý; poctivý; věrný|concienzudo; recto; fiel
+v3|arguo,arguere,argui,argutum|prove, argue, allege; disclose|beweisen, behaupten, vorbringen; aufdecken|prouver, argumenter, alléguer ; dévoiler|dokazovat, tvrdit, uvádět; odhalit|probar, argüir, alegar; revelar
+v3i|deicio,deicere,deieci,deiectum|throw, pour, jump, send, put, push, force, knock, bring down|hinabwerfen, -gießen, -springen, -schicken, -stoßen, -zwingen, niederschlagen|jeter, verser, sauter, envoyer, pousser, forcer, abattre|svrhnout, shodit, srazit, přinutit, porazit|arrojar, derribar, hacer caer, forzar
+n1f|schola,scholae|school; followers of a system, teacher, subject|Schule; Anhänger eines Systems, Lehrer, Fach|école ; disciples d’un système, maître, matière|škola; stoupenci soustavy, učitel, předmět|escuela; seguidores de un sistema, maestro, materia
+a12.nc|necessarius,necessaria,necessarium|necessary, needed, essential, indispensable|notwendig, nötig, wesentlich, unentbehrlich|nécessaire, requis, essentiel, indispensable|nutný, potřebný, podstatný, nepostradatelný|necesario, preciso, esencial, indispensable
+v2|impleo,implere,implevi,impletum|fill up; satisfy, fulfill; fill, finish, complete|anfüllen; sättigen, erfüllen; vollenden|remplir ; satisfaire, accomplir ; achever|naplnit; uspokojit, splnit; dokončit|llenar; satisfacer, cumplir; completar
+v3i|adicio,adicere,adieci,adiectum|add, increase, raise; add to; suggest|hinzufügen, vermehren, erhöhen; anfügen; andeuten|ajouter, accroître, élever ; suggérer|přidat, zvýšit, zvětšit; navrhnout|añadir, aumentar, elevar; sugerir
+n2m|clericus,clerici|clergyman, priest, cleric, clerk|Geistlicher, Priester, Kleriker, Schreiber|clerc, prêtre, ecclésiastique, scribe|duchovní, kněz, klerik, písař|clérigo, sacerdote, eclesiástico, escribiente
+a12|crassus,crassa,crassum|thick, deep; thick coated; turbid, muddy|dick, tief; dick überzogen; trüb, schlammig|épais, profond ; recouvert d’une couche épaisse ; trouble, boueux|tlustý, hluboký; pokrytý silnou vrstvou; kalný, bahnitý|grueso, hondo; con capa gruesa; turbio, fangoso
+n1f|nympha,nymphae|nymph; water; bride|Nymphe; Wasser; Braut|nymphe ; eau ; fiancée|nymfa; voda; nevěsta|ninfa; agua; novia
+v3|animadverto,animadvertere,animadverti,animadversum|pay attention to, attend to; notice, observe|beachten, achtgeben auf; bemerken, wahrnehmen|prêter attention à ; remarquer, observer|dbát na, věnovat pozornost; všimnout si, pozorovat|prestar atención a; notar, observar
+n3fi|fames,famis|hunger; famine; want|Hunger; Hungersnot; Mangel|faim ; famine ; manque|hlad; hladomor; nedostatek|hambre; hambruna; escasez
+v3i|praecipio,praecipere,praecepi,praeceptum|take or receive in advance; anticipate; warn|vorher nehmen, vorwegnehmen; ermahnen, warnen|prendre ou recevoir à l’avance ; anticiper ; avertir|vzít předem; předjímat; varovat, nařídit|tomar por anticipado; anticipar; advertir
+v3|claudo,claudere,clausi,clausum|close, shut, block up; conclude, finish|schließen, zumachen, versperren; beenden, abschließen|fermer, clore, obstruer ; conclure, achever|zavřít, uzavřít, zablokovat; ukončit, dokončit|cerrar, tapar, obstruir; concluir, terminar
+a12|rotundus,rotunda,rotundum|round, circular; wheel-like; spherical, globular|rund, kreisförmig; radförmig; kugelförmig|rond, circulaire ; en forme de roue ; sphérique|kulatý, kruhový; podobný kolu; kulový|redondo, circular; con forma de rueda; esférico
+adv|quin|why not, in fact|warum nicht; tatsächlich|pourquoi pas ; en fait|proč ne; vlastně|¿por qué no?; de hecho
+n2m|autumnus,autumni|autumn; autumn fruits, harvest|Herbst; Herbstfrüchte, Ernte|automne ; fruits d’automne, récolte|podzim; podzimní plody, sklizeň|otoño; frutos de otoño, cosecha
+v3|suspendo,suspendere,suspendi,suspensum|hang up, suspend|aufhängen, schweben lassen|suspendre, accrocher|pověsit, zavěsit|suspender, colgar
+n1f|tenebra,tenebrae|darkness, obscurity; night; dark corner|Finsternis, Dunkelheit; Nacht; dunkle Ecke|ténèbres, obscurité ; nuit ; coin sombre|tma, temnota; noc; temný kout|tinieblas, oscuridad; noche; rincón oscuro
+v2|exerceo,exercere,exercui,exercitum|exercise, train, drill, practice|üben, trainieren, einüben, ausüben|exercer, entraîner, dresser, pratiquer|cvičit, trénovat, drilovat, provozovat|ejercitar, entrenar, adiestrar, practicar
+v3|concludo,concludere,conclusi,conclusum|shut up, confine; contain, limit; close|einschließen, einsperren; enthalten, begrenzen; abschließen|enfermer, confiner ; contenir, limiter ; clore|uzavřít, zavřít; obsahovat, omezit; zakončit|encerrar, confinar; contener, limitar; concluir
+d1|meditor,meditari,meditatus|consider, contemplate, ponder; meditate, think about|erwägen, betrachten, überdenken; meditieren, nachdenken über|considérer, contempler, méditer ; réfléchir à|uvažovat, zvažovat, rozjímat; přemýšlet o|considerar, contemplar, ponderar; meditar, pensar en
+v1|aequo,aequare,aequavi,aequatum|level, make even, straight; equal; compare|ebnen, gleichmachen, gerade machen; gleichstellen; vergleichen|niveler, égaliser, redresser ; égaler ; comparer|vyrovnat, zarovnat, napřímit; postavit na roveň; srovnat|nivelar, igualar, enderezar; equiparar; comparar
+n2n|otium,otii|leisure; spare time; holiday|Muße; freie Zeit; Ferien|loisir ; temps libre ; vacances|volno; volný čas; prázdniny|ocio; tiempo libre; vacaciones
+n3f|societas,societatis|society; alliance, partnership; trading company|Gesellschaft; Bündnis, Partnerschaft; Handelsgesellschaft|société ; alliance, association ; compagnie commerciale|společnost; spolek, společenství; obchodní společnost|sociedad; alianza, asociación; compañía comercial
+v3|adpono,adponere,adposui,adpositum|place near, set before, on table, serve up|danebenstellen, vorsetzen, auftischen, servieren|placer près de, servir sur la table, présenter|položit vedle, předložit, naservírovat|poner cerca, servir a la mesa
+v3.i|consido,considere,consedi,consessum|sit down, be seated; hold sessions, sit, try; alight|sich setzen, sitzen; Sitzungen abhalten, verhandeln; sich niederlassen|s’asseoir, être assis ; tenir séance, juger ; se poser|usednout, sedět; zasedat, soudit; usadit se|sentarse, estar sentado; celebrar sesiones, juzgar; posarse
+n4m|census,census|census, registration, roll; wealth, property|Zensus, Schätzung, Liste; Vermögen, Besitz|recensement, enregistrement, liste ; fortune, biens|sčítání, soupis, seznam; jmění, majetek|censo, registro, lista; riqueza, bienes
+v3|adfigo,adfigere,adfixi,adfixum|fasten, fix, pin, attach to, annex; impress upon|anheften, befestigen, anfügen, anschließen; einprägen|fixer, attacher, joindre, annexer ; imprimer dans|připevnit, přibít, připojit; vtisknout|fijar, sujetar, adjuntar, anexar; imprimir
+n3f|senectus,senectutis|old age; extreme age; senility|Alter; hohes Alter; Greisenhaftigkeit|vieillesse ; grand âge ; sénilité|stáří; vysoký věk; sešlost|vejez; edad avanzada; senilidad
+d3i|egredior,egredi,egressus|go, march, come out; set sail; land, disembark|hinausgehen, ausmarschieren, herauskommen; auslaufen; landen, an Land gehen|sortir, quitter ; mettre à la voile ; débarquer|vyjít, vytáhnout, vystoupit; vyplout; přistát, vystoupit na břeh|salir, marchar; zarpar; desembarcar
+v1|condemno,condemnare,condemnavi,condemnatum|condemn, doom, convict; find guilty; sentence|verurteilen, verdammen, schuldig sprechen; Urteil fällen|condamner, damner, déclarer coupable ; prononcer la sentence|odsoudit, zatratit, uznat vinným; vynést rozsudek|condenar, declarar culpable; sentenciar
+n2n|damnum,damni|financial, property, physical loss, damage, injury|finanzieller, materieller, körperlicher Verlust, Schaden|perte financière, matérielle, physique, dommage, préjudice|finanční, majetková, tělesná ztráta, škoda, újma|pérdida financiera, material, física, daño, perjuicio
+v3|disco,discere,didici,discitum|learn; hear, get to know, become acquainted with|lernen; hören, kennenlernen, bekannt werden|apprendre ; entendre, faire connaissance|učit se; slyšet, seznámit se|aprender; oír, llegar a conocer
+v3|posco,poscere,poposci,-|ask, demand|fordern, verlangen|demander, exiger|žádat, požadovat|pedir, exigir
+n2n|praemium,praemii|prize, reward; gift; recompense|Preis, Belohnung; Geschenk; Vergeltung|prix, récompense ; cadeau ; rétribution|cena, odměna; dar; odplata|premio, recompensa; regalo; retribución
+n2m|libellus,libelli|little, small book; memorial; petition|Büchlein; Denkschrift; Bittschrift|petit livre ; mémoire ; pétition|knížka; pamětní spis; žádost|librito; memorial; petición
+v1.i|pecco,peccare,peccavi,peccatum|sin; do wrong, commit moral offense|sündigen; Unrecht tun, sittlich fehlen|pécher ; faire le mal, commettre une faute morale|hřešit; jednat špatně, dopustit se mravního přestupku|pecar; obrar mal, cometer una ofensa moral
+prep.acc|adversus|facing, opposite, against, towards; contrary to|gegenüber, entgegen, gegen, zu; im Gegensatz zu|en face, opposé, contre, vers ; contraire à|proti, naproti, směrem k; opačný k|frente a, opuesto, contra, hacia; contrario a
+a12.nc|regius,regia,regium|royal, of a king, regal|königlich, des Königs|royal, du roi, régalien|královský, královo|real, del rey, regio
+v3|resido,residere,residi,-|sit down; settle; abate|sich niedersetzen; sich legen; nachlassen|s’asseoir ; se calmer, s’établir ; s’apaiser|usednout; usadit se; ustat|sentarse; asentarse; amainar
+conj|uti|in order that; that, so that; as, when|damit; dass; wie, als|afin que ; que, de sorte que ; comme, quand|aby; že, takže; jako, když|para que; que, de modo que; como, cuando
+n3f|ambitio,ambitionis|ambition|Ehrgeiz|ambition|ctižádost|ambición
+v3|adscendo,adscendere,adscendi,adscensum|climb; go, climb up; mount, scale|besteigen, hinaufsteigen; erklimmen|monter, gravir ; escalader|vystoupit, stoupat; vylézt|subir, ascender; escalar
+n2f|humus,humi|ground, soil, earth, land, country|Erdboden, Erde, Land|sol, terre, pays|půda, země, kraj|suelo, tierra, país
+v3|adtribuo,adtribuere,adtribui,adtributum|assign, allot, attribute, impute to; grant, pay|zuweisen, zuteilen, zuschreiben; gewähren, zahlen|assigner, attribuer, imputer ; accorder, payer|přidělit, přisoudit, připsat; poskytnout, vyplatit|asignar, atribuir, imputar; conceder, pagar
+n4m|cursus,cursus|running; speed, zeal; charge, onrush|Lauf; Eile, Eifer; Angriff, Ansturm|course ; vitesse, zèle ; charge, assaut|běh; rychlost, horlivost; útok, nápor|carrera; velocidad, celo; carga, embestida
+n1f|delicia,deliciae|favorite, pet, darling, beloved|Liebling, Schoßtier, Herzallerliebster|favori, chouchou, bien-aimé|oblíbenec, mazlíček, miláček|favorito, mimado, amado
+a12.nc|varius,varia,varium|different; various, diverse; changing|verschieden; mannigfaltig; wechselnd|différent ; divers, varié ; changeant|rozdílný; rozmanitý; proměnlivý|diferente; vario, diverso; cambiante
+v1|regno,regnare,regnavi,regnatum|reign, rule; be king; play the lord, be master|herrschen, regieren; König sein; den Herrn spielen, Meister sein|régner, gouverner ; être roi ; faire le maître|vládnout; být králem; hrát si na pána|reinar, gobernar; ser rey; hacerse el amo
+d2|mereor,mereri,meritus|earn; deserve, merit, have right; win, gain, incur|verdienen; Anspruch haben; gewinnen, sich zuziehen|gagner ; mériter, avoir droit ; obtenir, encourir|zasloužit si; mít nárok; získat, přivodit si|ganar; merecer, tener derecho; conseguir, incurrir
+n2n|periclum,pericli|danger, peril; trial, attempt; risk|Gefahr; Probe, Versuch; Wagnis|danger, péril ; épreuve, tentative ; risque|nebezpečí; zkouška, pokus; riziko|peligro; prueba, intento; riesgo
+a12.nc|quantus,quanta,quantum|how great; how much, many|wie groß; wie viel, wie viele|combien grand ; combien|jak velký; kolik|cuán grande; cuánto, cuántos
+a12.nc|ambiguus,ambigua,ambiguum|changeable, doubtful, ambiguous, wavering, fickle|veränderlich, zweifelhaft, zweideutig, schwankend, unbeständig|changeant, douteux, ambigu, hésitant, inconstant|proměnlivý, pochybný, dvojznačný, kolísavý, vrtkavý|cambiante, dudoso, ambiguo, vacilante, voluble
+n3fi|chors,chortis|court; enclosure, yard, pen, farmyard|Hof; Umzäunung, Gehege, Pferch, Gutshof|cour ; enclos, parc, bergerie, basse-cour|dvůr; ohrada, ohrazení, ovčín, statek|corral; recinto, patio, redil, corral de granja
+v3|incendo,incendere,incendi,incensum|set on fire; set fire to, kindle, burn|anzünden; in Brand setzen, entflammen, verbrennen|mettre le feu ; enflammer, allumer, brûler|zapálit; podpálit, rozněcovat, spálit|incendiar; prender fuego, encender, quemar
+n1f|natura,naturae|nature; birth; character|Natur; Geburt; Charakter|nature ; naissance ; caractère|příroda; zrození; povaha|naturaleza; nacimiento; carácter
+a3.nc|praesens,praesentis|present; at hand; existing|gegenwärtig; zur Hand; bestehend|présent ; à portée de main ; existant|přítomný; po ruce; stávající|presente; a mano; existente
+v2|submoveo,submovere,submovi,submotum|remove; drive off, dislodge; expel|entfernen; vertreiben, verdrängen; ausweisen|écarter ; chasser, déloger ; expulser|odstranit; zahnat, vypudit; vyhnat|apartar; ahuyentar, desalojar; expulsar
+adv|contra|facing, face-to-face, in the eyes; towards, up to|gegenüber, von Angesicht zu Angesicht; gegen, bis zu|en face, face à face ; vers, jusqu’à|naproti, tváří v tvář; proti, až k|enfrente, cara a cara; hacia, hasta
+a12.nc|caerulus,caerula,caerulum|blue, cerulean; deep, sky, greenish-blue, azure|blau, himmelblau; tief, himmelfarben, grünlich-blau, azur|bleu, céruléen ; profond, bleu ciel, vert-bleu, azur|modrý, blankytný; tmavý, nebeský, zelenomodrý, azurový|azul, cerúleo; profundo, celeste, verdoso, azur
+n1f|columna,columnae|column, pillar, post, prop; portico|Säule, Pfeiler, Pfosten, Stütze; Säulenhalle|colonne, pilier, poteau, appui ; portique|sloup, pilíř, kůl, opora; sloupořadí|columna, pilar, poste, puntal; pórtico
+v3|permitto,permittere,permisi,permissum|let through; let go through; relinquish|durchlassen; gehen lassen; aufgeben|laisser passer ; laisser aller ; abandonner|propustit; pustit; vzdát se|dejar pasar; dejar ir; ceder
+adv|proinde|hence, so then|daher, also dann|de là, donc|odtud, tedy|por eso, así pues
+adv|remisse|loosely; without vehemence, passion; placidly|locker; ohne Heftigkeit, Leidenschaft; gelassen|mollement ; sans véhémence, sans passion ; paisiblement|volně; bez prudkosti, vášně; klidně|flojamente; sin vehemencia, pasión; plácidamente
+v1|similo,similare,similavi,similatum|imitate, copy; pretend; look like|nachahmen, kopieren; vorgeben; ähneln|imiter, copier ; feindre ; ressembler|napodobit, kopírovat; předstírat; vypadat jako|imitar, copiar; fingir; parecerse
+n3n|cacumen,cacuminis|top, peak, summit|Spitze, Gipfel, Wipfel|sommet, cime, faîte|vrchol, špice, temeno|cima, cumbre, copa
+v1|commendo,commendare,commendavi,commendatum|entrust, give in trust; commit|anvertrauen, in Obhut geben; empfehlen|confier, remettre en dépôt ; recommander|svěřit, dát do péče; doporučit|confiar, encomendar; recomendar
+n3m|color,coloris|color; pigment; shade, tinge|Farbe; Pigment; Schattierung, Tönung|couleur ; pigment ; nuance, teinte|barva; pigment; odstín, nádech|color; pigmento; matiz, tinte
+n1f|sententia,sententiae|opinion, feeling, way of thinking|Meinung, Gefühl, Denkweise|opinion, sentiment, façon de penser|názor, pocit, způsob myšlení|opinión, sentimiento, modo de pensar
+v3.i|abscedo,abscedere,abscessi,abscessum|withdraw, depart, retire; go, pass off, away; desist|weggehen, abziehen, sich zurückziehen; vergehen; ablassen|s’éloigner, partir, se retirer ; passer ; renoncer|odejít, odtáhnout, stáhnout se; pominout; upustit|alejarse, partir, retirarse; pasar; desistir
+v3|amitto,amittere,amisi,amissum|lose; lose by death; send away, dismiss|verlieren; durch Tod verlieren; entlassen, fortschicken|perdre ; perdre par la mort ; renvoyer, congédier|ztratit; ztratit smrtí; propustit, poslat pryč|perder; perder por muerte; despedir, enviar lejos
+adv|certe|surely, certainly, without doubt, really|sicher, gewiss, ohne Zweifel, wirklich|sûrement, certainement, sans doute, vraiment|jistě, určitě, bez pochyby, vskutku|seguramente, ciertamente, sin duda, de veras
+prep.acc|circa|around, on bounds of; about, near; concerning|um, an den Grenzen von; ungefähr, nahe; betreffend|autour, aux limites de ; environ, près de ; concernant|kolem, na hranicích; asi, blízko; ohledně|alrededor, en los límites de; cerca de; acerca de
+n2m|titulus,tituli|title; label; heading|Titel; Aufschrift; Überschrift|titre ; étiquette ; en-tête|titul; štítek; nadpis|título; etiqueta; encabezamiento
+a3|humilis,humile|low, lowly, small, slight, base, mean, humble, obscure, poor, insignificant|niedrig, gering, klein, schlicht, gemein, demütig, unscheinbar, arm, unbedeutend|bas, humble, petit, léger, vil, modeste, obscur, pauvre, insignifiant|nízký, skromný, malý, nepatrný, ubohý, pokorný, neznámý, chudý, bezvýznamný|bajo, humilde, pequeño, leve, vil, modesto, oscuro, pobre, insignificante
+a12.nc|singulus,singula,singulum|apiece; every; one each, at a time|je einzeln; jeder; je einer, nacheinander|chacun ; chaque ; un à la fois|po jednom; každý; jednotlivě, postupně|cada uno; todos; uno por uno
+n3n|agmen,agminis|stream; herd, flock, troop, crowd|Strom; Herde, Zug, Schar, Menge|flot ; troupeau, colonne, foule|proud; stádo, kolona, dav|corriente; manada, columna, multitud
+d4|potior,potiri,potitus|obtain, acquire; grasp; attain, reach|erlangen, erwerben; ergreifen; erreichen|obtenir, acquérir ; saisir ; atteindre|získat, dosáhnout; uchopit; dospět|obtener, adquirir; asir; alcanzar
+v1|edo,edare,edidi,editum|eject, emit; put, give forth; beget|ausstoßen, aussenden; hervorbringen; zeugen|rejeter, émettre ; produire ; engendrer|vypustit, vydat; vytvořit; zplodit|expulsar, emitir; producir; engendrar
+n2m|lucus,luci|grove; sacred grove|Hain; heiliger Hain|bois ; bois sacré|háj; posvátný háj|bosque; bosque sagrado
+n2m|triumphus,triumphi|triumph, victory parade|Triumph, Siegeszug|triomphe, défilé de la victoire|triumf, vítězný průvod|triunfo, desfile de la victoria
+adv|quomodo|how, in what way; just as|wie, auf welche Weise; ebenso wie|comment, de quelle manière ; de même que|jak, jakým způsobem; právě jako|cómo, de qué manera; tal como
+v1|aestumo,aestumare,aestumavi,aestumatum|value, assess; estimate; reckon|schätzen, bewerten; veranschlagen; rechnen|évaluer, apprécier ; estimer ; compter|ocenit, posoudit; odhadnout; počítat|valorar, evaluar; estimar; calcular
+n4m|cultus,cultus|habitation; cultivation; civilization, refinement|Wohnung; Pflege, Anbau; Zivilisation, Bildung|habitation ; culture ; civilisation, raffinement|bydlení; pěstování; civilizace, vyspělost|habitación; cultivo; civilización, refinamiento
+v3|sperno,spernere,sprevi,spretum|scorn, despise, spurn|verschmähen, verachten, verwerfen|dédaigner, mépriser, rejeter|pohrdat, zavrhovat, odmítat|despreciar, desdeñar, rechazar
+a12.nc|inferus,infera,inferum|below, beneath, underneath; of hell; vile|unten, unterhalb, darunter; der Unterwelt; gemein|en bas, au-dessous, dessous ; de l’enfer ; vil|dole, pod, dole pod; podsvětní; podlý|abajo, debajo; del infierno; vil
+v3|adscribo,adscribere,adscripsi,adscriptum|add, state in writing, insert; appoint|hinzufügen, schriftlich festhalten, einfügen; ernennen|ajouter, consigner par écrit, insérer ; nommer|připsat, písemně uvést, vložit; jmenovat|añadir, consignar por escrito, insertar; nombrar
+adv|praeterea|besides, thereafter; in addition|außerdem, danach; zusätzlich|en outre, après cela ; de plus|kromě toho, potom; navíc|además, después; en adición
+v3|percurro,percurrere,percucurri,percursum|quickly move, run, travel, hasten, pass through, over|rasch durchlaufen, eilen, reisen, durcheilen, überfliegen|parcourir rapidement, courir, voyager, se hâter, traverser|rychle projít, běžet, cestovat, spěchat, procházet|recorrer rápidamente, correr, viajar, apresurarse, atravesar
+adv|paene|nearly, almost; mostly|fast, beinahe; meistens|presque, quasi ; surtout|téměř, skoro; většinou|casi, por poco; mayormente
+v3|impono,imponere,imposui,impositum|impose, put upon; establish; inflict|auferlegen, daraufsetzen; einsetzen, gründen; zufügen|imposer, mettre sur ; établir ; infliger|uložit, položit na; zřídit; způsobit|imponer, poner sobre; establecer; infligir
+v3i|adripio,adripere,adripui,adreptum|take hold of; seize, snatch; arrest|ergreifen; packen, an sich reißen; festnehmen|saisir ; empoigner, arracher ; arrêter|uchopit; chytit, popadnout; zatknout|asir; arrebatar; arrestar
+a12|sceleratus,scelerata,sceleratum|criminal, wicked; accursed; lying under a ban|verbrecherisch, ruchlos; verflucht; mit einem Bann belegt|criminel, scélérat ; maudit ; frappé d’interdit|zločinný, svévolný; prokletý; stižený klatbou|criminal, malvado; maldito; bajo interdicto
+n4m|arcus,arcus|bow, arc, coil, arch; rainbow|Bogen, Rundbogen, Windung, Wölbung; Regenbogen|arc, courbe, spirale, voûte ; arc-en-ciel|luk, oblouk, závit, klenba; duha|arco, curva, espiral, bóveda; arcoíris
+n3m|ardor,ardoris|fire, flame, heat; brightness, flash, gleam or color|Feuer, Flamme, Hitze; Glanz, Schimmer, Farbglut|feu, flamme, chaleur ; éclat, lueur, couleur vive|oheň, plamen, žár; lesk, záblesk, zář barvy|fuego, llama, calor; brillo, destello, color vivo
+n4m|sexus,sexus|sex; sexual organs|Geschlecht; Geschlechtsorgane|sexe ; organes sexuels|pohlaví; pohlavní orgány|sexo; órganos sexuales
+v2|optineo,optinere,optinui,optentum|get hold of; maintain; obtain|festhalten; behaupten; erlangen|saisir ; maintenir ; obtenir|držet se; udržet; získat|retener; mantener; obtener
+v3|adscisco,adsciscere,adscivi,adscitum|adopt, assume; receive, admit, approve of, associate|annehmen, sich aneignen; aufnehmen, zulassen, billigen, zugesellen|adopter, assumer ; recevoir, admettre, approuver, associer|přijmout, osvojit si; přijmout mezi sebe, schválit, přibrat|adoptar, asumir; recibir, admitir, aprobar, asociar
+v1|veto,vetare,vetui,vetitum|forbid, prohibit; reject, veto; be an obstacle to|verbieten, untersagen; ablehnen, Veto einlegen; Hindernis sein|défendre, interdire ; rejeter, opposer son veto ; faire obstacle à|zakázat; odmítnout, vetovat; být překážkou|prohibir, vedar; rechazar, vetar; ser obstáculo para
+a12|caldus,calda,caldum|warm, hot; fiery, lusty; eager, rash, on the spot|warm, heiß; feurig, hitzig; eifrig, voreilig, auf der Stelle|chaud ; ardent, fougueux ; empressé, téméraire, sur-le-champ|teplý, horký; ohnivý, bujný; horlivý, zbrklý, na místě|cálido, caliente; fogoso, ardiente; ansioso, impetuoso, en el acto
+adv|iterum|again; a second time; for the second time|wieder; zum zweiten Mal; zum zweiten Mal|de nouveau ; une deuxième fois ; pour la deuxième fois|opět; podruhé; podruhé|otra vez; una segunda vez; por segunda vez
+a3.nc|iuvenis,iuvene|youthful, young|jugendlich, jung|juvénile, jeune|mladistvý, mladý|juvenil, joven
+adv|maxume|especially, chiefly; certainly; most, very much|besonders, vor allem; gewiss; am meisten, sehr|surtout, principalement ; certainement ; le plus, beaucoup|zvláště, hlavně; jistě; nejvíce, velmi|especialmente, principalmente; ciertamente; sobre todo, mucho
+a12.nc|plurimus,plurima,plurimum|most, greatest number, amount; very many|die meisten, größte Zahl, Menge; sehr viele|le plus, le plus grand nombre, quantité ; très nombreux|nejvíce, největší počet, množství; velmi mnoho|la mayoría, el mayor número, cantidad; muchísimos
+v3|pango,pangere,pepigi,pactum|compose; insert, drive in, fasten; plant|verfassen; einfügen, einschlagen, befestigen; pflanzen|composer ; insérer, enfoncer, fixer ; planter|složit; vložit, zatlouct, upevnit; zasadit|componer; insertar, clavar, fijar; plantar
+a12|solidus,solida,solidum|solid; same material throughout, unalloyed|fest, massiv; durchgehend aus demselben Stoff, unvermischt|solide ; de même matière partout, sans alliage|pevný, plný; ze stejného materiálu, nesmíšený|sólido; del mismo material, sin aleación
+v1|canto,cantare,cantavi,cantatum|sing; play; recite|singen; spielen; vortragen|chanter ; jouer ; réciter|zpívat; hrát; recitovat|cantar; tocar; recitar
+adv|quamvis|however much; although|wie sehr auch; obwohl|autant que ; bien que|jakkoli; ačkoli|por mucho que; aunque
+n1f|scientia,scientiae|knowledge, science; skill|Wissen, Wissenschaft; Geschick|connaissance, science ; habileté|vědění, věda; dovednost|conocimiento, ciencia; habilidad
+n1f|corona,coronae|crown; garland, wreath; halo, ring|Krone; Kranz, Girlande; Heiligenschein, Ring|couronne ; guirlande, couronne de fleurs ; halo, anneau|koruna; věnec, girlanda; svatozář, kruh|corona; guirnalda, corona de flores; halo, anillo
+n3f|altitudo,altitudinis|height, altitude; depth|Höhe; Tiefe|hauteur, altitude ; profondeur|výška; hloubka|altura, altitud; profundidad
+a3.nc|par,paris|equal; a match for; of equal size, rank, age|gleich; gewachsen; von gleicher Größe, gleichem Rang, Alter|égal ; à la hauteur de ; de même taille, rang, âge|rovný; rovnocenný; stejné velikosti, hodnosti, věku|igual; a la altura de; del mismo tamaño, rango, edad
+v3|repeto,repetere,repetivi,repetitum|return to; get back; demand back, again|zurückkehren zu; zurückholen; zurückfordern, wiederfordern|retourner à ; reprendre ; réclamer|vrátit se k; získat zpět; požadovat zpět|volver a; recuperar; reclamar
+n4m|ictus,ictus|blow, stroke; musical, metrical beat; measure|Schlag, Stoß; musikalischer, metrischer Schlag; Takt|coup ; temps fort musical, métrique ; mesure|úder, rána; hudební, metrický úder; takt|golpe; tiempo musical, métrico; compás
+v3|premo,premere,pressi,pressum|press, press hard, pursue; oppress; overwhelm|drücken, fest drücken, verfolgen; bedrücken; überwältigen|presser, serrer fort, poursuivre ; opprimer ; accabler|tlačit, silně stlačit, pronásledovat; utiskovat; zdolat|apretar, oprimir, perseguir; agobiar; abrumar
+v3|abrumpo,abrumpere,abrupi,abruptum|break; break off; tear asunder|abbrechen; zerreißen; auseinanderreißen|rompre ; interrompre ; déchirer|odlomit; přetrhnout; roztrhnout|romper; interrumpir; desgarrar
+v1|inchoo,inchoare,inchoavi,inchoatum|begin, start; set going, establish|beginnen, anfangen; in Gang setzen, gründen|commencer ; mettre en train, fonder|začít, započít; uvést do chodu, založit|comenzar, iniciar; poner en marcha, fundar
+d1|aspernor,aspernari,aspernatus|despise, scorn, disdain|verachten, verschmähen, geringschätzen|mépriser, dédaigner|pohrdat, odmítat, přehlížet|despreciar, desdeñar
+n3fi|cratis,cratis|wickerwork; bundle of brush, fascine|Flechtwerk; Reisigbündel, Faschine|clayonnage ; fagot de broussailles, fascine|proutěná výplet; svazek chrastí, fašina|zarzo; haz de ramas, fajina
+a12|secretus,secreta,secretum|separate, apart; private, secret; remote|abgesondert, getrennt; privat, geheim; entlegen|séparé, à l’écart ; privé, secret ; reculé|oddělený, stranou; soukromý, tajný; odlehlý|separado, aparte; privado, secreto; remoto
+v3|fallo,fallere,fefelli,falsum|deceive; slip by; disappoint|täuschen; entgleiten; enttäuschen|tromper ; échapper ; décevoir|klamat; uniknout; zklamat|engañar; escaparse; decepcionar
+v1|commuto,commutare,commutavi,commutatum|change; alter wholly, rearrange, replace; transform|verändern; völlig umgestalten, umordnen, ersetzen; verwandeln|changer ; modifier entièrement, réarranger, remplacer ; transformer|změnit; zcela přeměnit, přeskupit, nahradit; proměnit|cambiar; alterar por completo, reordenar, reemplazar; transformar
+v3|contraho,contrahere,contraxi,contractum|enter into, upon relationship, agreement, business, marriage, loan, battle, deal with|eingehen, schließen (Beziehung, Vertrag, Geschäft, Ehe, Darlehen, Kampf), abwickeln|contracter (relation, accord, affaire, mariage, prêt, combat), traiter|uzavřít, vstoupit do (vztahu, smlouvy, obchodu, manželství, půjčky, boje), vyřídit|contraer (relación, acuerdo, negocio, matrimonio, préstamo, combate), tratar
+a3.nc|naturalis,naturale|natural, normal, typical, characteristic|natürlich, normal, typisch, charakteristisch|naturel, normal, typique, caractéristique|přirozený, normální, typický, charakteristický|natural, normal, típico, característico
+v3|desero,deserere,deserui,desertum|leave, depart, quit, desert|verlassen, weggehen, aufgeben, im Stich lassen|laisser, partir, quitter, abandonner|opustit, odejít, vzdát se, zběhnout|dejar, partir, abandonar, desertar
+a3.nc|plus,pluris|more; several. many|mehr; einige, viele|plus ; plusieurs, beaucoup|více; několik, mnoho|más; varios, muchos
+n3n|aes,aeris|money, pay, fee, fare|Geld, Lohn, Gebühr, Fahrpreis|argent, solde, honoraires, tarif|peníze, plat, poplatek, jízdné|dinero, paga, honorario, tarifa
+v1|armo,armare,armavi,armatum|equip, fit with armor; arm; strengthen|ausrüsten, mit Rüstung versehen; bewaffnen; stärken|équiper, munir d’armure ; armer ; fortifier|vybavit, opatřit zbrojí; vyzbrojit; posílit|equipar, proveer de armadura; armar; fortalecer
+a12|rapidus,rapida,rapidum|rapid, swift|rasch, schnell|rapide, vif|rychlý, hbitý|rápido, veloz
+v1|postulo,postulare,postulavi,postulatum|demand, claim; require; ask, pray for|fordern, beanspruchen; verlangen; erbitten|exiger, réclamer ; requérir ; demander, solliciter|požadovat, nárokovat; vyžadovat; žádat o|exigir, reclamar; requerir; pedir, solicitar
+v1|cito,citare,citavi,citatum|urge on, encourage; promote, excite; summon|antreiben, ermuntern; fördern, erregen; herbeirufen|presser, encourager ; promouvoir, exciter ; convoquer|pobízet, povzbuzovat; podporovat, vzrušovat; svolat|instigar, animar; promover, excitar; convocar
+n2m|ramus,rami|branch, bough|Ast, Zweig|branche, rameau|větev, snítka|rama, ramo
+n2n|argumentum,argumenti|proof; evidence, fact; argument|Beweis; Beleg, Tatsache; Argument|preuve ; témoignage, fait ; argument|důkaz; doklad, skutečnost; argument|prueba; evidencia, hecho; argumento
+v3|accerso,accersere,accersivi,accersitum|send for, summon; indict, accuse; fetch, import|holen lassen, herbeirufen; anklagen; herbeischaffen, einführen|faire venir, convoquer ; inculper, accuser ; apporter, importer|nechat přivést, svolat; obžalovat; dovézt, dovážet|mandar llamar, convocar; acusar, denunciar; traer, importar
+a12|acerbus,acerba,acerbum|harsh, strident, bitter, sour|herb, schrill, bitter, sauer|âpre, strident, amer, aigre|trpký, ostrý, hořký, kyselý|áspero, estridente, amargo, agrio
+a3.nc|grandis,grande|full-grown, grown up|ausgewachsen, erwachsen|adulte, grand|dospělý, vzrostlý|crecido, adulto
+v3i|traicio,traicere,traieci,traiectum|transfer; transport; pierce, transfix|hinüberbringen; befördern; durchbohren, durchstoßen|transférer ; transporter ; transpercer|přenést; převézt; probodnout|transferir; transportar; atravesar
+adv|super|above, on top, over; upwards|über, oberhalb, auf; aufwärts|au-dessus, sur, par-dessus ; vers le haut|nad, na, přes; vzhůru|encima, sobre, por encima; hacia arriba
+v3|adtingo,adtingere,adtigi,adtactum|touch, touch, border on; reach, arrive at, achieve|berühren; angrenzen an; erreichen, gelangen zu, erlangen|toucher, être contigu à ; atteindre, parvenir à, accomplir|dotknout se; hraničit s; dosáhnout, dorazit k, dokázat|tocar, lindar con; alcanzar, llegar a, lograr
+a12.nc|universus,universa,universum|whole, entire; all together; all|ganz, gesamt; insgesamt; alle|entier, total ; tous ensemble ; tous|celý, veškerý; dohromady; všichni|entero, total; todos juntos; todos
+n3n|limen,liminis|threshold, entrance; lintel; house|Schwelle, Eingang; Türsturz; Haus|seuil, entrée ; linteau ; maison|práh, vchod; překlad; dům|umbral, entrada; dintel; casa
+v1|mando,mandare,mandavi,mandatum|entrust, commit to one's charge, deliver over|anvertrauen, in die Obhut geben, übergeben|confier, remettre à la charge de quelqu’un, livrer|svěřit, dát do péče, odevzdat|encomendar, confiar al cargo de alguien, entregar
+v2|pertineo,pertinere,pertinui,pertentum|reach; extend; relate to|sich erstrecken; reichen; sich beziehen auf|s’étendre ; atteindre ; se rapporter à|sahat; rozkládat se; týkat se|extenderse; alcanzar; referirse a
+a3.nc|multiplex,multiplicis|having many twists, turns|vielfältig gewunden, verschlungen|multiple, aux nombreux replis, détours|mnohoběžný, mnohokrát zatočený|múltiple, de muchas vueltas, giros
+v1|propero,properare,properavi,properatum|hurry, speed up; be quick|eilen, beschleunigen; sich beeilen|se hâter, accélérer ; être rapide|spěchat, urychlit; být rychlý|apresurarse, acelerar; ser rápido
+a3|subtilis,subtile|fine-spun, fine; slender, delicate, exact|fein gesponnen, fein; schlank, zart, genau|finement tissé, fin ; mince, délicat, exact|jemný, tenký; štíhlý, útlý, přesný|finamente tejido, fino; esbelto, delicado, exacto
+v2|ardeo,ardere,arsi,arsum|be on fire; burn, blaze; flash|brennen, in Flammen stehen; lodern, aufflammen|brûler, être en feu ; flamboyer ; briller|hořet, být v plamenech; plát; zablesknout|arder, estar en llamas; resplandecer; relampaguear
+n3f|observatio,observationis|observation, attention, action of watching, taking notice|Beobachtung, Aufmerksamkeit, Wachsamkeit, Beachtung|observation, attention, action de surveiller, de remarquer|pozorování, pozornost, bdělost, všímání|observación, atención, acción de vigilar, de notar
+v1|celebro,celebrare,celebravi,celebratum|celebrate, perform; frequent; honor, glorify|feiern, begehen; häufig besuchen; ehren, verherrlichen|célébrer, accomplir ; fréquenter ; honorer, glorifier|slavit, konat; často navštěvovat; ctít, oslavovat|celebrar, realizar; frecuentar; honrar, glorificar
+a12.nc|ferus,fera,ferum|wild, savage; uncivilized; untamed|wild, ungezähmt; unzivilisiert, roh|sauvage, farouche ; non civilisé ; indompté|divoký, nezkrotný; nekulturní; neochočený|salvaje, fiero; incivilizado; indómito
+v2|lateo,latere,latui,-|lie hidden, lurk; live a retired life, escape notice|verborgen liegen, lauern; zurückgezogen leben, unbemerkt bleiben|se cacher, être aux aguets ; vivre retiré, échapper à l’attention|ležet skrytý, číhat; žít v ústraní, uniknout pozornosti|estar escondido, acechar; vivir retirado, pasar inadvertido
+v1|verbero,verberare,verberavi,verberatum|beat, strike, lash|schlagen, hauen, peitschen|battre, frapper, fouetter|bít, tlouci, šlehat|golpear, azotar, fustigar
+a12.nc|praecipuus,praecipua,praecipuum|particular, especial|besonders, vorzüglich|particulier, spécial|zvláštní, zejména|particular, especial
+v1|iuro,iurare,iuravi,iuratum|swear; call to witness; vow obedience to|schwören; zum Zeugen anrufen; Gehorsam geloben|jurer ; prendre à témoin ; jurer obéissance à|přísahat; vzývat za svědka; slíbit poslušnost|jurar; invocar como testigo; prometer obediencia
+n3n|levamen,levaminis|alleviation, solace|Linderung, Trost|soulagement, consolation|úleva, útěcha|alivio, consuelo
+adv|prius|earlier, before, previously, first|früher, vorher, zuvor, zuerst|plus tôt, avant, auparavant, d’abord|dříve, předtím, nejprve|antes, previamente, primero
+a12|citus,cita,citum|quick, swift, rapid|schnell, rasch|rapide, prompt|rychlý, hbitý|rápido, veloz
+v1|adplico,adplicare,adplicavi,adplicatum|connect, place near, bring into contact; land; adapt|verbinden, nahe heranbringen, in Berührung bringen; landen; anpassen|relier, placer près de, mettre en contact ; aborder ; adapter|spojit, přiblížit, uvést ve styk; přistát; přizpůsobit|conectar, acercar, poner en contacto; arribar; adaptar
+v3|ecfundo,ecfundere,ecfudi,ecfusum|pour out, away, off; allow to drain; shower|ausgießen, weggießen, ablaufen lassen; überschütten|verser, répandre, laisser s’écouler ; prodiguer|vylít, odlít, nechat odtéct; zasypat|verter, derramar, dejar drenar; colmar
+v3|circuago,circuagere,circuegi,circuactum|drive, lead around; turn; wheel, revolve|herumtreiben, herumführen; wenden; kreisen lassen, rotieren|conduire autour, mener en rond ; tourner ; faire tournoyer|hnát, vést kolem; obrátit; kroužit, otáčet se|conducir alrededor; girar; hacer rotar
+v1|impero,imperare,imperavi,imperatum|order, command, levy; rule|befehlen, anordnen, ausheben; herrschen|ordonner, commander, lever ; gouverner|poroučet, nařizovat, odvést; vládnout|ordenar, mandar, reclutar; gobernar
+n3fi|cors,cortis|cohort, tenth part of legion; armed force; band|Kohorte, Zehntel der Legion; Streitmacht; Schar|cohorte, dixième de légion ; force armée ; troupe|kohorta, desetina legie; ozbrojená síla; houf|cohorte, décima parte de la legión; fuerza armada; banda
+v1|apto,aptare,aptavi,aptatum|adapt, fit, apply, adjust, accommodate|anpassen, passend machen, anwenden, einstellen, einrichten|adapter, ajuster, appliquer, régler, accommoder|přizpůsobit, upravit, použít, nastavit, uzpůsobit|adaptar, ajustar, aplicar, regular, acomodar
+n3mi|orbis,orbis|circle; territory, region; sphere|Kreis; Gebiet, Gegend; Kugel|cercle ; territoire, région ; sphère|kruh; území, oblast; koule|círculo; territorio, región; esfera
+a12.nc|validus,valida,validum|strong, powerful; valid|stark, kräftig; gültig|fort, puissant ; valide|silný, mocný; platný|fuerte, poderoso; válido
+v3|accingo,accingere,accinxi,accinctum|gird on or about, surround; equip, provide|umgürten, umgeben; ausrüsten, versehen|ceindre, entourer ; équiper, munir|přepásat, obklopit; vybavit, opatřit|ceñir, rodear; equipar, proveer
+n2n|armum,armi|arms, weapons, armor, shield; close fighting weapons|Waffen, Rüstung, Schild; Nahkampfwaffen|armes, armure, bouclier ; armes de combat rapproché|zbraně, zbroj, štít; zbraně pro boj zblízka|armas, armadura, escudo; armas de combate cercano
+n1f|flamma,flammae|flame, blaze; ardor, fire of love; object of love|Flamme, Lohe; Glut, Liebesfeuer; Geliebte(r)|flamme, brasier ; ardeur, feu de l’amour ; objet d’amour|plamen, žár; vášeň, oheň lásky; předmět lásky|llama, hoguera; ardor, fuego del amor; objeto de amor
+a12|inimicus,inimica,inimicum|unfriendly, hostile, harmful|unfreundlich, feindlich, schädlich|inamical, hostile, nuisible|nepřátelský, nevlídný, škodlivý|enemigo, hostil, dañino
+n1f|formula,formulae|shape, outline; pretty appearance|Gestalt, Umriss; hübsche Erscheinung|forme, contour ; belle apparence|tvar, obrys; hezký vzhled|forma, contorno; buena apariencia
+n4m|comitatus,comitatus|company of soldiers, mercenaries; war band|Gefolge; Soldatenschar, Söldner; Kriegsschar|escorte, troupe de soldats, mercenaires ; bande de guerre|družina; vojenský oddíl, žoldnéři; válečná jednota|séquito; tropa de soldados, mercenarios; hueste
+v1|vigilo,vigilare,vigilavi,vigilatum|remain awake, be awake; watch|wach bleiben, wachen; Wache halten|rester éveillé, veiller ; monter la garde|bdít, nespat; hlídat|velar, estar despierto; vigilar
+v2|admoneo,admonere,admonui,admonitum|admonish, remind, prompt; suggest, advise, raise|ermahnen, erinnern, anregen; raten, nahelegen|avertir, rappeler, inciter ; suggérer, conseiller|napomínat, připomínat, pobízet; navrhnout, radit|amonestar, recordar, incitar; sugerir, aconsejar
+v3|admitto,admittere,admisi,admissum|urge on, put to a gallop; let in, admit, receive|antreiben, im Galopp laufen lassen; einlassen, zulassen, empfangen|exciter, mettre au galop ; laisser entrer, admettre, recevoir|pobídnout, pustit do cvalu; vpustit, připustit, přijmout|incitar, poner al galope; dejar entrar, admitir, recibir
+v3i|perficio,perficere,perfeci,perfectum|complete, finish; execute; bring about, accomplish|vollenden, beenden; ausführen; bewirken, zustande bringen|achever, terminer ; exécuter ; réaliser, accomplir|dokončit, ukončit; provést; způsobit, vykonat|completar, terminar; ejecutar; llevar a cabo, lograr
+n3f|comparatio,comparationis|construction; material, constituent|Bau, Zusammenstellung; Material, Bestandteil|construction ; matériau, constituant|stavba, sestavení; materiál, součást|construcción; material, componente
+v2|abstineo,abstinere,abstinui,abstentum|withhold, keep away, clear; abstain, fast; refrain|zurückhalten, fernhalten, frei machen; sich enthalten, fasten; unterlassen|retenir, tenir à l’écart, dégager ; s’abstenir, jeûner ; renoncer|zdržet, držet stranou; zdržet se, postit se; upustit|retener, mantener alejado; abstenerse, ayunar; renunciar
+n3n|rus,ruris|country, farm|Land, Gut|campagne, ferme|venkov, statek|campo, finca
+a12.nc|cunctus,cuncta,cunctum|altogether, in a body; every, all, entire|insgesamt, geschlossen; jeder, alle, ganz|tout ensemble, en bloc ; chaque, tous, entier|dohromady, hromadně; každý, všichni, celý|todo junto, en conjunto; cada, todos, entero
+v1|digno,dignare,dignavi,dignatum|deem, consider, think worthy, becoming, deserving, fit|für würdig halten, erachten, als passend, verdienend, tauglich ansehen|juger digne, considérer, estimer convenable, méritant, apte|pokládat za hodného, považovat za vhodné, zasluhující, způsobilé|juzgar digno, considerar apropiado, merecedor, apto
+v3|exsisto,exsistere,exstiti,-|step out, come forth, emerge, appear, stand out, project|heraustreten, hervorkommen, auftauchen, erscheinen, hervorragen, vorspringen|sortir, apparaître, émerger, se montrer, se détacher, saillir|vystoupit, vyjít, vynořit se, objevit se, vyčnívat|salir, aparecer, emerger, destacar, sobresalir
+n2m|caelus,caeli|heaven, sky, heavens; space; air, climate, weather|Himmel, Himmelsgewölbe; Raum; Luft, Klima, Wetter|ciel, cieux ; espace ; air, climat, temps|nebe, nebesa; prostor; vzduch, podnebí, počasí|cielo, firmamento; espacio; aire, clima, tiempo
+v3|committo,committere,commisi,commissum|bring together, unite, join, connect, attach|zusammenbringen, vereinen, verbinden, anknüpfen, anfügen|rassembler, unir, joindre, relier, attacher|svést dohromady, sjednotit, spojit, připojit|reunir, unir, juntar, conectar, vincular
+v3|parco,parcere,peperci,parsum|forbear, refrain from; spare; show consideration|sich enthalten, verschonen; Rücksicht zeigen|s’abstenir, renoncer à ; épargner ; ménager|zdržet se, ušetřit; ohleduplně se chovat|abstenerse, perdonar; mostrar consideración
+v1|adligo,adligare,adligavi,adligatum|bind, fetter; bandage; hinder, impede, detain|binden, fesseln; verbinden; hindern, aufhalten|lier, enchaîner ; bander ; gêner, entraver, retenir|svázat, spoutat; obvázat; překážet, zdržovat|atar, encadenar; vendar; estorbar, impedir, detener
+a12.nc|plerus,plera,plerum|the majority, most, very great part; about all|die Mehrheit, die meisten, sehr großer Teil; fast alle|la majorité, la plupart, très grande partie ; presque tous|většina, převážná část; skoro všichni|la mayoría, gran parte; casi todos
+v3|coniungo,coniungere,coniunxi,coniunctum|connect, join, yoke together; marry|verbinden, zusammenfügen, zusammenjochen; vermählen|joindre, unir, atteler ensemble ; marier|spojit, svázat, spřáhnout; oddat|unir, juntar, uncir; casar
+d3|secor,seci,secutus|follow; escort, attend, accompany|folgen; geleiten, begleiten|suivre ; escorter, accompagner|následovat; doprovázet, provázet|seguir; escoltar, acompañar
+n2n|telum,teli|dart, spear; weapon, javelin; bullet|Wurfgeschoss, Speer; Waffe, Wurfspieß; Geschoss|trait, lance ; arme, javelot ; projectile|oštěp, kopí; zbraň, dřevce; střela|dardo, lanza; arma, jabalina; proyectil
+a12.nc|ignotus,ignota,ignotum|unknown, strange; unacquainted with, ignorant of|unbekannt, fremd; nicht vertraut mit, unwissend über|inconnu, étrange ; ignorant de|neznámý, cizí; neobeznámený s, neznalý|desconocido, extraño; no familiarizado con, ignorante de
+v3.i|concurro,concurrere,concucurri,concursum|run, assemble, knock, snap together|zusammenlaufen, sich versammeln, aufeinanderprallen|accourir, s’assembler, s’entrechoquer|sbíhat se, shromáždit se, srazit se|concurrir, reunirse, chocar
+n2n|iudicium,iudicii|trial, legal action, process; court, tribunal|Prozess, Gerichtsverfahren, Rechtsstreit; Gericht, Tribunal|procès, action en justice ; cour, tribunal|soudní řízení, žaloba, proces; soud, tribunál|juicio, acción legal, proceso; corte, tribunal
+d3i|ingredior,ingredi,ingressus|advance, walk; enter, step, go into|vorrücken, schreiten; eintreten, betreten, hineingehen|avancer, marcher ; entrer, pénétrer|postupovat, kráčet; vstoupit, vejít|avanzar, caminar; entrar, penetrar
+v3|consumo,consumere,consumpsi,consumptum|burn up, destroy, kill; put end to|verbrennen, vernichten, töten; beenden|consumer, détruire, tuer ; mettre fin à|spálit, zničit, zabít; ukončit|consumir, destruir, matar; poner fin a
+v2.i|indulgeo,indulgere,indulsi,indultum|indulge; be indulgent, lenient, kind; grant, bestow|nachsichtig sein, Nachsicht üben; gütig, milde sein; gewähren, verleihen|se montrer indulgent ; être clément, bon ; accorder, octroyer|být shovívavý, mírný, laskavý; poskytnout, udělit|ser indulgente, benévolo; conceder, otorgar
+a12.nc|fessus,fessa,fessum|tired, wearied, fatigued, exhausted|müde, erschöpft, ermattet|las, fatigué, épuisé|unavený, vyčerpaný, zesláblý|cansado, fatigado, agotado
+n1f|herba,herbae|herb, grass|Kraut, Gras|herbe|bylina, tráva|hierba
+n1f|turba,turbae|commotion, uproar, turmoil, tumult, disturbance|Tumult, Aufruhr, Getümmel, Lärm, Unruhe|tumulte, vacarme, trouble, désordre|ruch, povyk, zmatek, bouře, nepokoj|alboroto, tumulto, confusión, disturbio
+adv|cum|when, at the time, on each occasion, in the situation that|als, wenn, zur Zeit, jedes Mal wenn, in dem Fall dass|quand, lorsque, chaque fois que, dans le cas où|když, v době, pokaždé když, v případě že|cuando, en el momento, cada vez que, en el caso de que
+n3f|ops,opis|power, might; help; influence|Macht, Kraft; Hilfe; Einfluss|pouvoir, force ; aide ; influence|moc, síla; pomoc; vliv|poder, fuerza; ayuda; influencia
+n2n|astrum,astri|star, heavenly body, planet, sun, moon|Stern, Himmelskörper, Planet, Sonne, Mond|astre, corps céleste, planète, soleil, lune|hvězda, nebeské těleso, planeta, slunce, měsíc|astro, cuerpo celeste, planeta, sol, luna
+a12|mundus,munda,mundum|clean, cleanly, nice, neat, elegant, delicate|sauber, rein, hübsch, nett, elegant, fein|propre, net, joli, soigné, élégant, délicat|čistý, upravený, hezký, pěkný, elegantní, jemný|limpio, aseado, bonito, pulcro, elegante, delicado
+a12.nc|sollicitus,sollicita,sollicitum|concerned, worried|besorgt, bekümmert|soucieux, inquiet|znepokojený, ustaraný|inquieto, preocupado
+n2m|murus,muri|wall, city wall|Mauer, Stadtmauer|mur, rempart|zeď, městské hradby|muro, muralla
+v1|clamo,clamare,clamavi,clamatum|proclaim, declare; cry, shout out|verkünden, erklären; rufen, ausrufen|proclamer, déclarer ; crier, s’écrier|vyhlásit, prohlásit; volat, zvolat|proclamar, declarar; gritar, exclamar
+n2n|punctum,puncti|point; dot, spot; small hole, puncture|Punkt; Tupfen, Fleck; kleines Loch, Stich|point ; tache, marque ; petit trou, piqûre|bod; tečka, skvrna; malá dírka, vpich|punto; mota, mancha; agujero pequeño, pinchazo
+d1|scrutor,scrutari,scrutatus|search, probe, examine carefully, thoroughly|durchsuchen, erforschen, gründlich untersuchen|fouiller, sonder, examiner minutieusement|prohledávat, zkoumat, důkladně prozkoumat|escudriñar, sondear, examinar a fondo
+a3.nc|liberalis,liberale|honorable; courteous, well bred, gentlemanly|ehrenhaft; zuvorkommend, wohlerzogen, edel|honorable ; courtois, bien élevé, distingué|čestný; zdvořilý, dobře vychovaný, urozený|honorable; cortés, bien educado, caballeroso
+v3|scindo,scindere,scidi,scissum|tear, split, divide; rend, cut to pieces|zerreißen, spalten, teilen; zerfetzen, zerstückeln|déchirer, fendre, diviser ; lacérer, mettre en pièces|trhat, štípat, dělit; rozdírat, rozsekat|rasgar, hender, dividir; desgarrar, despedazar
+n1f|forma,formae|form, figure, appearance; beauty; mold, pattern|Form, Gestalt, Aussehen; Schönheit; Modell, Muster|forme, figure, apparence ; beauté ; moule, modèle|tvar, podoba, vzhled; krása; forma, vzor|forma, figura, apariencia; belleza; molde, patrón
+v1|nuntio,nuntiare,nuntiavi,nuntiatum|announce, report, bring word, give warning|melden, berichten, Nachricht bringen, warnen|annoncer, rapporter, apporter la nouvelle, avertir|oznámit, hlásit, přinést zprávu, varovat|anunciar, informar, traer noticia, advertir
+a12|obscurus,obscura,obscurum|dim, dark, obscure|dunkel, finster, undeutlich|sombre, obscur|temný, nejasný, zastřený|oscuro, sombrío
+v3|prodo,prodere,prodidi,proditum|project, thrust forward|hervorragen, vorstrecken|projeter, avancer|vyčnívat, vysunout|sobresalir, proyectar
+v3|alo,alere,alui,alitum|feed, nourish, rear, nurse, suckle; cherish|nähren, ernähren, aufziehen, pflegen, stillen; hegen|nourrir, alimenter, élever, soigner, allaiter ; chérir|živit, krmit, vychovávat, ošetřovat, kojit; opatrovat|alimentar, nutrir, criar, cuidar, amamantar; apreciar
+a12|candidus,candida,candidum|bright, clear, transparent; clean, spotless; lucid|hell, klar, durchsichtig; rein, fleckenlos; deutlich|brillant, clair, transparent ; propre, sans tache ; lucide|jasný, čirý, průhledný; čistý, bez skvrny; srozumitelný|brillante, claro, transparente; limpio, inmaculado; lúcido
+a12.nc|absconditus,abscondita,absconditum|hidden, secret, concealed; covert, disguised|verborgen, geheim, versteckt; verdeckt, getarnt|caché, secret, dissimulé ; couvert, déguisé|skrytý, tajný, ukrytý; zastřený, maskovaný|oculto, secreto, escondido; encubierto, disfrazado
+a12.nc|placidus,placida,placidum|gentle, calm, mild, peaceful, placid|sanft, ruhig, mild, friedlich, gelassen|doux, calme, paisible, placide|mírný, klidný, tichý, pokojný, vyrovnaný|suave, calmo, apacible, pacífico, plácido
+v3|sterno,sternere,stravi,stratum|spread, strew, scatter; lay out|ausbreiten, streuen, verstreuen; ausbreiten|étendre, joncher, répandre ; disposer|rozprostřít, rozsypat, rozházet; rozložit|extender, esparcir, desparramar; tender
+adv|illuc|there, thither, to that place, point|dort, dorthin, an jenen Ort, Punkt|là, vers là, à cet endroit, point|tam, tamtam, na to místo, k tomu bodu|allí, hacia allí, a ese lugar, punto
+v1|adprobo,adprobare,adprobavi,adprobatum|approve, commend, endorse; prove; confirm|billigen, empfehlen, gutheißen; beweisen; bestätigen|approuver, recommander, avaliser ; prouver ; confirmer|schválit, doporučit, podpořit; dokázat; potvrdit|aprobar, recomendar, respaldar; probar; confirmar
+n3m|sanguis,sanguinis|blood; family|Blut; Familie|sang ; famille|krev; rod|sangre; familia
+conj|atque|and, as well, soon as; together with|und, sowie, sobald; zusammen mit|et, ainsi que, dès que ; avec|a, jakož, jakmile; spolu s|y, así como, tan pronto como; junto con
+v3|traduco,traducere,traduxi,traductum|bring across, over, move, transfer; convert|hinüberführen, hinüberbringen, versetzen, übertragen; bekehren|faire passer, transporter, transférer ; convertir|převést, přenést, přemístit; obrátit|conducir a través, trasladar, transferir; convertir
+v1|destino,destinare,destinavi,destinatum|fix, bind, fasten down; fix, make up mind|befestigen, binden, festmachen; festsetzen, sich entschließen|fixer, lier, attacher ; fixer, se décider|připevnit, svázat, upevnit; stanovit, rozhodnout se|fijar, atar, sujetar; determinar, decidirse
+n3f|legio,legionis|legion; army|Legion; Heer|légion ; armée|legie; vojsko|legión; ejército
+v3|adpeto,adpetere,adpetivi,adpetitum|seek, grasp after, desire; assail|erstreben, nach etwas greifen, begehren; angreifen|chercher à atteindre, convoiter, désirer ; assaillir|usilovat, sahat po, toužit; napadat|buscar, aspirar a, desear; asaltar
+n2m|rogus,rogi|funeral pyre|Scheiterhaufen|bûcher funéraire|hranice, pohřební|pira funeraria
+v1|pugno,pugnare,pugnavi,pugnatum|fight; dispute|kämpfen; streiten|combattre ; disputer|bojovat; hádat se|luchar; disputar
+v2|augeo,augere,auxi,auctum|increase, enlarge, augment; spread|vermehren, vergrößern, steigern; verbreiten|augmenter, agrandir, accroître ; répandre|zvětšit, rozšířit, zvýšit; šířit|aumentar, agrandar, acrecentar; difundir
+n3m|honos,honoris|honor; respect, regard; mark of esteem, reward|Ehre; Achtung, Rücksicht; Zeichen der Wertschätzung, Belohnung|honneur ; respect, égard ; marque d’estime, récompense|čest; úcta, ohled; projev úcty, odměna|honor; respeto, consideración; muestra de estima, recompensa
+n2n|saeculum,saeculi|age; generation, people born at a time; breed, race|Zeitalter; Generation, zu einer Zeit Geborene; Geschlecht, Rasse|siècle, âge ; génération, gens nés à une époque ; race, espèce|věk; pokolení, lidé narození v téže době; plémě, rod|siglo, edad; generación, gente nacida en una época; raza, linaje
+adv|qui|how; how so; in what way|wie; wieso; auf welche Weise|comment ; pourquoi ; de quelle manière|jak; jakpak; jakým způsobem|cómo; por qué; de qué manera
+prep.abl|abs|by, from; after|von, durch; nach|par, de ; après|od, skrz; po|por, de; después
+n1f|pinna,pinnae|feather; wing; fin|Feder; Flügel; Flosse|plume ; aile ; nageoire|pero; křídlo; ploutev|pluma; ala; aleta
+n1f|custodia,custodiae|protection, safe-keeping, defense, preservation|Schutz, Verwahrung, Verteidigung, Bewahrung|protection, garde, défense, préservation|ochrana, úschova, obrana, uchování|protección, custodia, defensa, preservación
+v3|nubo,nubere,nupsi,nuptum|marry, be married to|heiraten, verheiratet sein mit|se marier, être marié à|vdát se, být provdána za|casarse, estar casada con
+n3mi|venter,ventris|stomach, womb; belly|Bauch, Magen; Mutterleib|ventre, estomac ; matrice|břicho, žaludek; lůno|vientre, estómago; matriz
+v1|vaco,vacare,vacavi,vacatum|be empty; be vacant; be idle|leer sein; unbesetzt sein; müßig sein|être vide ; être vacant ; être oisif|být prázdný; být neobsazený; zahálet|estar vacío; estar vacante; estar ocioso
+v3|comprendo,comprendere,comprendi,comprensum|catch, seize, grasp firmly; arrest|fassen, ergreifen, fest packen; festnehmen|saisir, attraper, empoigner ; arrêter|chytit, uchopit, pevně sevřít; zatknout|atrapar, agarrar, asir con fuerza; arrestar
+n2m|clavus,clavi|nail, spike, rivet; purple stripe on tunic|Nagel, Bolzen, Niete; Purpurstreifen an der Tunika|clou, pointe, rivet ; bande de pourpre sur la tunique|hřebík, hřeb, nýt; purpurový pruh na tunice|clavo, punta, remache; franja de púrpura en la túnica
+adv|alte|high, on high, from above, loftily; deep, deeply|hoch, in der Höhe, von oben, erhaben; tief, tiefgründig|haut, en haut, d’en haut, noblement ; profond, profondément|vysoko, nahoře, shora, vznešeně; hluboko, hluboce|alto, en lo alto, desde arriba, sublimemente; hondo, profundamente
+n2m|nervus,nervi|sinew, muscle, nerve; hamstring; tendon|Sehne, Muskel, Nerv; Kniesehne; Flechse|tendon, muscle, nerf ; jarret ; tendon|šlacha, sval, nerv; podkolenní šlacha; vaz|tendón, músculo, nervio; corvejón; tendón
+d2|reor,reri,ratus|think, regard; deem; suppose, believe, reckon|denken, meinen, halten für; annehmen, glauben, rechnen|penser, estimer ; juger ; supposer, croire, compter|myslet, domnívat se; soudit; předpokládat, věřit, počítat|pensar, considerar; juzgar; suponer, creer, calcular
+v3|ruo,ruere,rui,rutum|destroy, ruin, overthrow; rush on, run; fall|zerstören, ruinieren, niederreißen; stürzen, rennen; fallen|détruire, ruiner, renverser ; se précipiter, courir ; tomber|zničit, zruinovat, svrhnout; pádit, běžet; padat|destruir, arruinar, derribar; precipitarse, correr; caer
 n4m|adspectus,adspectus|appearance, aspect, mien; act of looking||||
 n3m|clamos,clamosis|shout, outcry, protest; loud shouting, applause||||
 n1f|fuga,fugae|flight, fleeing, escape; avoidance; exile||||
