@@ -10,6 +10,8 @@
   var CASES = ['nom', 'gen', 'dat', 'acc', 'abl', 'voc'];
   var HAS_TTS = 'speechSynthesis' in window;
   var lang = 'en';
+  /* self-test texts: window.TRQ maps an English original to [de, fr, es, cs] */
+  function qt(x) { var m = window.TRQ && window.TRQ[x], k = { de: 0, fr: 1, es: 2, cs: 3 }[lang]; return m && k != null && m[k] ? m[k] : x; }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function $(s, r) { return (r || document).querySelector(s); }
@@ -433,7 +435,7 @@
       h += '</div>';
     }
     if (l.mc && l.mc.length) {
-      h += '<div class="card"><h3>' + esc(t('mc_head')) + '</h3>' + l.mc.map(function (q, qi) { return '<div class="mcq" data-q="' + qi + '"><p class="lat">' + esc(q.p) + '</p>' + q.o.map(function (o, oi) { return [o, oi]; }).sort(function () { return Math.random() - 0.5; }).map(function (z) { return '<button class="btn sec sm" style="margin:2px" data-act="mcans" data-id="' + l.id + '" data-q="' + qi + '" data-o="' + z[1] + '">' + esc(z[0]) + '</button>'; }).join('') + '</div>'; }).join('') + '<p id="mcres" class="muted"></p></div>';
+      h += '<div class="card"><h3>' + esc(t('mc_head')) + '</h3>' + l.mc.map(function (q, qi) { return '<div class="mcq" data-q="' + qi + '"><p class="lat">' + esc(qt(q.p)) + '</p>' + q.o.map(function (o, oi) { return [o, oi]; }).sort(function () { return Math.random() - 0.5; }).map(function (z) { return '<button class="btn sec sm" style="margin:2px" data-act="mcans" data-id="' + l.id + '" data-q="' + qi + '" data-o="' + z[1] + '">' + esc(qt(z[0])) + '</button>'; }).join('') + '</div>'; }).join('') + '<p id="mcres" class="muted"></p></div>';
     } else if (!l.drill) h += '<div class="card"><button class="btn" data-act="gdone" data-id="' + l.id + '"' + (st.lessons[l.id] ? ' disabled' : '') + '>' + esc(st.lessons[l.id] ? '✓' : t('mark_done')) + '</button></div>';
     if (l.drill) h += '<div class="card"><h3>' + esc(t('practise')) + '</h3><div id="quiz"><button class="btn" data-act="gstart" data-id="' + l.id + '">' + esc(t('practise')) + '</button></div></div>';
     if (i + 1 < GRAM.length) h += '<p><a class="btn sec" href="#grammar/' + GRAM[i + 1].id + '">' + esc((GRAM[i + 1].t[ix] || GRAM[i + 1].t[0])) + ' →</a></p>';

@@ -27,6 +27,8 @@
     try { var o = JSON.parse(localStorage.getItem(KEY)); if (o) for (var k in o) d[k] = o[k]; } catch (e) { /* none */ }
     return d;
   })();
+  /* quiz and table texts: window.TRQ maps an English original to [de, fr, es, cs] */
+  function qt(x) { var m = window.TRQ && window.TRQ[x], k = { de: 0, fr: 1, es: 2, cs: 3 }[lang]; return m && k != null && m[k] ? m[k] : x; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* private mode */ } }
   function logAnswer() { var d = today(); st.log[d] = (st.log[d] || 0) + 1; }
 
@@ -119,7 +121,7 @@
     else if (d && d.type === 'words') {
       h += '<div class="row">' + schoolSel() + '</div><div class="scroll"><table class="par"><tr><th>' + esc(t('col_word')) + '</th><th>IPA</th><th>Latin</th><th></th></tr>' + d.w.map(function (w) { return '<tr><td class="gr">' + esc(w) + '</td><td class="ipa">' + esc(ipa(w)) + '</td><td>' + esc(GP.translit(w)) + '</td><td><button class="btn sec sm" data-say="' + esc(w) + '">&#9658;</button></td></tr>'; }).join('') + '</table></div>';
     } else if (d && d.type === 'table') {
-      h += '<div class="scroll"><table class="par"><tr>' + d.h.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr>' + d.rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return i === 0 && d.h[0] === '' ? '<th>' + esc(c) + '</th>' : '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+      h += '<div class="scroll"><table class="par"><tr>' + d.h.map(function (x) { return '<th>' + esc(qt(x)) + '</th>'; }).join('') + '</tr>' + d.rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return i === 0 && d.h[0] === '' ? '<th>' + esc(qt(c)) + '</th>' : '<td>' + esc(qt(c)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
     }
     h += '<p class="small muted" id="nov" hidden>' + esc(t('novoice')) + '</p><p class="small muted">' + esc(t('audio_note')) + '</p></div>';
     h += '<div class="card"><h3>' + esc(t('practice')) + '</h3><div id="quiz"></div></div>';
@@ -144,7 +146,7 @@
         qs.push({ p: t('q_translit'), big: w, o: [tr].concat(dist), a: 0 });
       });
     }
-    if (ls.quiz) ls.quiz.forEach(function (q) { qs.push({ p: t('q_analyse'), big: q.f, o: q.o.slice(), a: q.a }); });
+    if (ls.quiz) ls.quiz.forEach(function (q) { qs.push({ p: t('q_analyse'), big: q.f, o: q.o.map(qt), a: q.a }); });
     return qs.map(function (q) { var right = q.o[q.a], o = shuffle(q.o); return { p: q.p, big: q.big, o: o, a: o.indexOf(right) }; });
   }
   var QZ = null;
