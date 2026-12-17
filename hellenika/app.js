@@ -70,6 +70,8 @@
     } else { add('gender', p[6]); add('cas', p[7]); add('number', p[2]); add('degree', p[8]); if (p[1] !== '-') add('person', p[1]); }
     return out.join(' · ');
   }
+  /* gloss in the interface language when window.GRC_GLOSS has one, else the English gloss */
+  function gl(e) { var m = window.GRC_GLOSS && window.GRC_GLOSS[e.l], k = { de: 0, fr: 1, cs: 2, es: 3 }[lang]; return m && k != null && m[k] ? m[k] : e.g; }
   function glossOf(lem) {
     var e = RANK[lem];
     if (e) return { g: e.g, e: e };
@@ -200,12 +202,12 @@
     for (var i = 0; i < VOC.length; i++) {
       var e = VOC[i];
       if (BR.pos && e.pos !== BR.pos) continue;
-      if (q && e.l.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().indexOf(qn) < 0 && e.g.toLowerCase().indexOf(q) < 0) continue;
+      if (q && e.l.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().indexOf(qn) < 0 && e.g.toLowerCase().indexOf(q) < 0 && gl(e).toLowerCase().indexOf(q) < 0) continue;
       res.push(e);
     }
     var show = res.slice(0, BR.n);
     box.innerHTML = '<p class="small muted">' + show.length + ' / ' + res.length + ' ' + esc(t('shown')) + '</p><div class="scroll"><table class="lib"><tr><th>#</th><th>' + esc(t('col_word')) + '</th><th>' + esc(t('col_gloss')) + '</th><th>' + esc(t('forms_attested')) + '</th></tr>' + show.map(function (e) {
-      return '<tr><td class="muted">' + e.r + '</td><td class="gr"><b>' + esc(e.l) + '</b> <span class="pill">' + esc(posName(e.pos)) + '</span><span class="ipaline ipa">' + esc(ipa(e.l)) + '</span></td><td>' + esc(e.g) + (e.u ? ' <span class="pill" title="' + esc(t('unverified')) + '">?</span>' : '') + '</td><td class="gr small">' + esc(e.f) + '</td></tr>';
+      return '<tr><td class="muted">' + e.r + '</td><td class="gr"><b>' + esc(e.l) + '</b> <span class="pill">' + esc(posName(e.pos)) + '</span><span class="ipaline ipa">' + esc(ipa(e.l)) + '</span></td><td>' + esc(gl(e)) + (e.u ? ' <span class="pill" title="' + esc(t('unverified')) + '">?</span>' : '') + '</td><td class="gr small">' + esc(e.f) + '</td></tr>';
     }).join('') + '</table></div>' + (res.length > show.length ? '<button class="btn sec" id="bmore">' + esc(t('more')) + '</button>' : '');
   }
   function viewSession() {
@@ -215,7 +217,7 @@
       '<div class="q">' + esc(e.l) + '</div><div style="text-align:center" class="ipa">' + esc(ipa(e.l)) + ' · ' + esc(GP.translit(e.l)) + '</div><p style="text-align:center">' + spk(e.l) + '</p>';
     if (!SES.shown) h += '<p style="text-align:center"><button class="btn" id="reveal">' + esc(t('reveal')) + '</button></p>';
     else {
-      h += '<div class="an"><div class="feat"><b>' + esc(e.g) + '</b> <span class="pill">' + esc(posName(e.pos)) + '</span>' + (e.u ? '<span class="pill">?</span>' : '') + '</div>' + (e.f ? '<div class="feat gr">' + esc(t('forms_attested')) + ': ' + esc(e.f) + '</div>' : '') + '<div class="feat small muted">#' + e.r + '</div></div>' +
+      h += '<div class="an"><div class="feat"><b>' + esc(gl(e)) + '</b> <span class="pill">' + esc(posName(e.pos)) + '</span>' + (e.u ? '<span class="pill">?</span>' : '') + '</div>' + (e.f ? '<div class="feat gr">' + esc(t('forms_attested')) + ': ' + esc(e.f) + '</div>' : '') + '<div class="feat small muted">#' + e.r + '</div></div>' +
         '<div class="row" style="justify-content:center"><button class="btn sec" data-grade="0">' + esc(t('grade_again')) + '</button><button class="btn" data-grade="1">' + esc(t('grade_good')) + '</button><button class="btn sec" data-grade="2">' + esc(t('grade_easy')) + '</button></div>';
     }
     return h + '<p class="small muted" id="nov" hidden>' + esc(t('novoice')) + '</p><p class="small muted">' + esc(t('audio_note')) + '</p></div>';
@@ -273,7 +275,7 @@
     deps.forEach(function (z) { mark(z[5], 'h2'); });
     var g = glossOf(tk[1]), e = g.e, h = '<div class="head gr">' + esc(tk[0]) + '</div><div class="ipa">' + esc(ipa(tk[0])) + ' · ' + esc(GP.translit(tk[0])) + '</div><p>' + spk(tk[0]) + '</p>';
     h += '<div class="an"><div class="feat muted small">' + esc(t('lemma')) + '</div><div class="feat gr"><b>' + esc(tk[1]) + '</b> <span class="pill">' + esc(posName(tk[2].charAt(0))) + '</span></div>' +
-      '<div class="feat">' + (e ? esc(e.g) + (e.u ? ' <span class="pill" title="' + esc(t('unverified')) + '">?</span>' : '') : (isName(tk[1]) ? '<i>' + esc(t('proper_name')) + '</i>' : esc(t('no_gloss')) + ' <a href="' + lsjLink(tk[1]) + '" target="_blank" rel="noopener">Perseus / LSJ</a>')) + '</div>' +
+      '<div class="feat">' + (e ? esc(gl(e)) + (e.u ? ' <span class="pill" title="' + esc(t('unverified')) + '">?</span>' : '') : (isName(tk[1]) ? '<i>' + esc(t('proper_name')) + '</i>' : esc(t('no_gloss')) + ' <a href="' + lsjLink(tk[1]) + '" target="_blank" rel="noopener">Perseus / LSJ</a>')) + '</div>' +
       (e && e.f ? '<div class="feat gr small">' + esc(t('forms_attested')) + ': ' + esc(e.f) + '</div>' : '') + '</div>';
     h += '<div class="an"><div class="feat muted small">' + esc(t('analysis')) + '</div><div class="feat">' + esc(decode(tk[2])) + '</div></div>';
     h += '<div class="an"><div class="feat muted small">' + esc(t('syntax')) + '</div><div class="feat"><b>' + esc(HI.tr(tk[3])) + '</b> <span class="muted small">(' + esc(tk[3]) + ')</span></div>' +
