@@ -249,7 +249,7 @@
       }
       switch (s) {
         case 'qu': return school === 'ger' ? 'kw' : 'cu';
-        case 'gu': return 'gu';
+        case 'gu': return (style === 'es' && nx && nx.t === 'v' && FRONT.test(nx.s)) ? 'gü' : 'gu';     /* sanguine: Spanish needs gü to sound the u */
         case 'su': return 'su';
         case 'ph': return school === 'cla' ? 'p' : 'f';
         case 'th': return 't';
@@ -257,19 +257,27 @@
         case 'x': return 'ks';
         case 'v': return school === 'cla' ? 'u' : 'v';
         case 'j': return school === 'fra' ? 'j' : 'i';
-        case 'h': return '';
-        case 'z': return school === 'ger' ? 'ts' : 'z';
+        case 'h': return (school === 'ecc' && /^(mihi|nihil)$/.test(w)) ? 'k' : '';       /* ecclesiastical: [miki], [nikil] */
+        case 'z': return school === 'ger' ? 'ts' : (style === 'es' ? 'ds' : 'z');
         case 'c':
-          if (school === 'cla') return (nx && nx.t === 'v' && /^(e|i|y|ae|oe)/.test(nx.s)) ? 'ch' : 'c';
-          if (nx && nx.t === 'v' && FRONT.test(nx.s)) return school === 'ecc' ? 'c' : (school === 'ger' ? 'z' : 's');
-          return school === 'fra' || school === 'ger' ? 'k' : (nx && nx.t === 'v' && /^(a|o|u)/.test(nx.s) ? 'c' : 'ch');
+          /* /k/ is written ch before e/i for an Italian voice (che, chi), but Spanish reads ch as [tʃ]: there it is k */
+          if (school === 'cla') return (nx && nx.t === 'v' && FRONT.test(nx.s)) ? (style === 'es' ? 'k' : 'ch') : 'c';
+          if (nx && nx.t === 'v' && FRONT.test(nx.s)) {
+            if (school === 'ecc') return (us[i - 1] && us[i - 1].s === 's' && style === 'es') ? '' : (style === 'es' ? 'ch' : 'c');   /* [tʃ]; sce/sci: [ʃ] */
+            return school === 'ger' ? 'z' : 's';
+          }
+          if (school === 'fra' || school === 'ger') return 'k';
+          return nx && nx.t === 'v' && /^(a|o|u)/.test(nx.s) ? 'c' : 'k';    /* before a consonant or at the end: k (nec -> nek, never nech) */
         case 'g':
           if (school === 'cla') return (nx && nx.t === 'v' && /^(e|i|y|ae|oe)/.test(nx.s)) ? 'gh' : 'g';
-          if (nx && nx.t === 'v' && FRONT.test(nx.s)) return school === 'ecc' ? 'g' : (school === 'fra' ? 'j' : 'g');
+          if (school === 'ecc' && style === 'es' && nx && nx.s === 'n') return 'ñ';
+          if (nx && nx.t === 'v' && FRONT.test(nx.s)) return school === 'ecc' ? (style === 'es' ? 'y' : 'g') : (school === 'fra' ? 'j' : 'g');   /* Spanish has no [dʒ]: y */
           return 'g';
+        case 'n': return (school === 'ecc' && style === 'es' && us[i - 1] && us[i - 1].s === 'g') ? '' : 'n';
         case 't': return 't';
         case 's':
-          if (school === 'cla' && us[i - 1] && us[i - 1].t === 'v' && nx && nx.t === 'v') return 'ss';
+          if (school === 'ecc' && style === 'es' && nx && nx.s === 'c' && us[i + 2] && us[i + 2].t === 'v' && FRONT.test(us[i + 2].s)) return 'sh';
+          if ((school === 'cla' || school === 'ecc') && us[i - 1] && us[i - 1].t === 'v' && nx && nx.t === 'v') return 'ss';   /* never voiced between vowels */
           return 's';
         default: return s;
       }
@@ -282,11 +290,14 @@
       }
     }
     o = o.join('');
-    if (school === 'ecc' || school === 'cla') o = o.replace(/ti(?=[aeou])/g, school === 'ecc' ? 'zi' : 'ti');
+    if (school === 'ecc') o = o.replace(/([a-z]?)ti(?=[aeou])/g, function (m, p) { return /[stx]/.test(p) ? m : p + (style === 'es' ? 'tsi' : 'zi'); });   /* gratia, but not hostia, ostium */
     if (school === 'ger') o = o.replace(/ti(?=[aeou])/g, 'tsi');
     if (school === 'fra') o = o.replace(/ti(?=[aeou])/g, 'si').replace(/um$/, 'om').replace(/e$/, 'é');
     return o;
   }
+
+  /* abbreviated first names are read out in full ("C. Iulius Caesar" -> Gaius ...) */
+  var PRAE = { 'A.': 'Aulus', 'App.': 'Appius', 'Ap.': 'Appius', 'C.': 'Gaius', 'Cn.': 'Gnaeus', 'D.': 'Decimus', 'K.': 'Kaeso', 'L.': 'Lucius', 'M.': 'Marcus', "M'.": 'Manius', 'Mam.': 'Mamercus', 'N.': 'Numerius', 'P.': 'Publius', 'Q.': 'Quintus', 'Ser.': 'Servius', 'Sex.': 'Sextus', 'Sp.': 'Spurius', 'T.': 'Titus', 'Ti.': 'Tiberius', 'Tib.': 'Tiberius' };
 
   function pickVoice(school, voices) {
     var want = VOICE_LANG[school] || ['it-IT'];
@@ -313,15 +324,23 @@
     if (!pv) pv = pickVoice(school, voices);
     if (!pv && voices.length === 0) { /* voices load late in some browsers */ window.speechSynthesis.onvoiceschanged = function () { window.speechSynthesis.onvoiceschanged = null; speak(text, school, opts); }; return true; }
     var style = pv ? styleFor(pv.voice) : null;
-    var words = String(text).split(/(\s+)/).map(function (t) { return /^\s+$/.test(t) ? t : (pv && pv.native ? t : respell(t.replace(/[^A-Za-zÀ-ž]/g, ''), school, opts.ana ? opts.ana(t.replace(/[^A-Za-zÀ-ž]/g, '')) : null, style)); }).join('');
-    var u = new SpeechSynthesisUtterance(words);
-    if (pv) { u.voice = pv.voice; u.lang = pv.voice.lang; } else u.lang = (VOICE_LANG[school] || ['it-IT']).slice(-1)[0];
+    /* the browser voice gets respelled Latin; a native Latin voice gets the text as it is */
+    function prep(chunk) {
+      return String(chunk).split(/(\s+)/).map(function (t) { t = PRAE[t] || t; return /^\s+$/.test(t) ? t : (pv && pv.native ? t : respell(t.replace(/[^A-Za-zÀ-ž]/g, ''), school, opts.ana ? opts.ana(t.replace(/[^A-Za-zÀ-ž]/g, '')) : null, style)); }).join('');
+    }
+    var lang = pv ? pv.voice.lang : (VOICE_LANG[school] || ['it-IT']).slice(-1)[0];
+    /* a passage (a string or an array of lines) is spoken clause by clause, with pauses at its punctuation (see /rhet.js) */
+    if (typeof window !== 'undefined' && window.Rhet) {
+      return window.Rhet.play(opts.items || text, { greek: false, verse: !!opts.verse, rate: opts.rate || 0.85, voice: pv ? pv.voice : null, lang: lang, prep: prep, onitem: opts.onitem, onend: opts.onend });
+    }
+    var u = new SpeechSynthesisUtterance(prep(Array.isArray(text) ? text.join(' ') : text));
+    u.lang = lang; if (pv) u.voice = pv.voice;
     u.rate = opts.rate || 0.85;
     if (opts.onend) u.onend = opts.onend;
     window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
     return true;
   }
-  function stop() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+  function stop() { if (typeof window !== 'undefined' && window.Rhet) window.Rhet.stop(); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
 
   return { SCHOOLS: SCHOOLS, norm: norm, units: units, syllables: syllables, transcribe: transcribe, accent: accent, voices: voicesNow, respell: respell, speak: speak, stop: stop, pickVoice: pickVoice };
 });

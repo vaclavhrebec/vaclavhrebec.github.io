@@ -111,6 +111,28 @@
   }
   function ipaOf(word) { return P.transcribe(word, st.set.school, hintFor(ana(word))).ipa; }
   function say(text) { P.speak(text, st.set.school, { rate: st.set.rate, voiceName: st.set.voice, ana: function (w) { return hintFor(ana(w)); } }); }
+  /* verse (poetry, hymns, short unpunctuated lines) is breathed at the end of every line; prose runs on from sentence to sentence */
+  function isVerse(x) {
+    if (x.topic === 'poet' || x.track === 'poet' || x.track === 'med') return true;
+    var n = x.lines.length, un = 0, w = 0;
+    x.lines.forEach(function (l) { if (!/[.!?:]\s*$/.test(l[0])) un++; w += l[0].split(/\s+/).length; });
+    return n > 3 && un / n > 0.5 && w / n < 12;
+  }
+  function markSpeaking(i) {
+    document.querySelectorAll('#rtext .ln.speaking').forEach(function (n) { n.classList.remove('speaking'); });
+    if (i == null) return;
+    var n = document.querySelector('#rtext .ln[data-li="' + i + '"]');
+    if (n) { n.classList.add('speaking'); try { n.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* none */ } }
+  }
+  /* read lines of the open text aloud, clause by clause, pausing at the punctuation; the line being read is highlighted */
+  function sayLines(from, to) {
+    var x = CUR.x, idx = [], i;
+    for (i = from; i <= to; i++) idx.push(i);
+    P.speak(idx.map(function (k) { return x.lines[k][0]; }), st.set.school, {
+      rate: st.set.rate, voiceName: st.set.voice, verse: isVerse(x), ana: function (w) { return hintFor(ana(w)); },
+      onitem: function (k) { markSpeaking(idx[k]); }, onend: function () { markSpeaking(null); }
+    });
+  }
   function voiceOptions() {
     var vs = P.voices().slice().sort(function (a, b) { return (a.lang || '').localeCompare(b.lang || '') || a.name.localeCompare(b.name); });
     var h = '<option value="">' + esc(t('voice_auto')) + '</option>';
@@ -485,7 +507,7 @@
     if (s.notes.length) h += '<h3 style="margin-top:12px">' + esc(t('structure')) + '</h3>' + s.notes.slice(0, 10).map(function (n) { return '<div class="hint">' + esc(n) + '</div>'; }).join('') + '<p class="small muted">' + esc(t('structure_note')) + '</p>';
     $('#panel').innerHTML = h;
   }
-  var TOPICS = ['hist', 'poet', 'orat', 'bible', 'fath', 'med', 'hum', 'mus'];
+  var TOPICS = ['hist', 'poet', 'dram', 'orat', 'bible', 'fath', 'med', 'hum', 'mus'];
   var AUTH = { Caesar: 'hist', Augustus: 'hist', Sallust: 'hist', Tacitus: 'hist', Suetonius: 'hist', Catullus: 'poet', Horace: 'poet', Virgil: 'poet', Ovid: 'poet', Martial: 'poet', Propertius: 'poet', Phaedrus: 'poet', Cicero: 'orat', Seneca: 'orat', Various: 'orat', Vulgate: 'bible', Liturgy: 'bible', Augustine: 'fath' };
   function topicOf(x) {
     if (x.topic) return x.topic;
@@ -523,7 +545,7 @@
     h += '<div class="card"><h3>' + esc(t('prog_texts')) + '</h3><div class="big">' + Object.keys(st.reads).length + ' / ' + TEXTS.length + '</div></div></div>';
     var n = dayNo(), vals = []; for (var i = 29; i >= 0; i--) vals.push(st.days[n - i] || 0); var mx = Math.max.apply(null, vals.concat([1]));
     h += '<div class="card"><h3>' + esc(t('activity')) + ' · 30</h3><div class="chart">' + vals.map(function (v) { return '<i style="height:' + Math.round(v / mx * 100) + '%" title="' + v + '"></i>'; }).join('') + '</div></div>';
-    h += '<div class="card"><h3>' + esc(t('settings')) + '</h3><div class="row"><label>' + esc(t('school')) + ' <select data-act="school">' + P.SCHOOLS.map(function (s) { return '<option value="' + s + '"' + (st.set.school === s ? ' selected' : '') + '>' + esc(t('sch_' + s)) + '</option>'; }).join('') + '</select></label><label>' + esc(t('voice')) + ' <select data-act="voice" style="max-width:16rem">' + voiceOptions() + '</select></label><button class="btn sec sm" data-act="voicetest">🔊 ' + esc(t('test')) + '</button><label class="small"><input type="checkbox" data-act="stresstoggle"' + (st.set.stress ? ' checked' : '') + '> ' + esc(t('show_stress')) + '</label><label>' + esc(t('speed')) + ' <input type="range" min="0.5" max="1.2" step="0.05" value="' + st.set.rate + '" data-act="rate"></label><label>' + esc(t('per_day')) + ' <input type="number" min="3" max="30" value="' + st.set.perDay + '" data-act="perday" style="width:4.5rem"></label></div><p class="small muted">' + esc(t('sch_note')) + '</p><p class="small muted">' + esc(t('voice_note')) + '</p>';
+    h += '<div class="card"><h3>' + esc(t('settings')) + '</h3><div class="row"><label>' + esc(t('school')) + ' <select data-act="school">' + P.SCHOOLS.map(function (s) { return '<option value="' + s + '"' + (st.set.school === s ? ' selected' : '') + '>' + esc(t('sch_' + s)) + '</option>'; }).join('') + '</select></label><label>' + esc(t('voice')) + ' <select data-act="voice" style="max-width:16rem">' + voiceOptions() + '</select></label><button class="btn sec sm" data-act="voicetest">🔊 ' + esc(t('test')) + '</button><label class="small"><input type="checkbox" data-act="stresstoggle"' + (st.set.stress ? ' checked' : '') + '> ' + esc(t('show_stress')) + '</label><label>' + esc(t('speed')) + ' <input type="range" min="0.5" max="1.2" step="0.05" value="' + st.set.rate + '" data-act="rate"></label><label>' + esc(t('per_day')) + ' <input type="number" min="3" max="30" value="' + st.set.perDay + '" data-act="perday" style="width:4.5rem"></label></div><p class="small muted">' + esc(t('sch_note')) + '</p><p class="small muted">' + esc(t('voice_note')) + '</p><p class="small muted">' + esc(t('pause_note')) + '</p>';
     h += '<div class="row"><button class="btn sec sm" data-act="export">' + esc(t('export')) + '</button><label class="btn sec sm">' + esc(t('import')) + '<input type="file" accept="application/json" data-act="import" hidden></label><button class="btn sec sm" data-act="reset">' + esc(t('reset')) + '</button></div><p class="small muted">' + esc(t('saved_local')) + '</p></div>';
     h += '<div class="card"><h3>' + esc(t('sources_title')) + '</h3><p>' + esc(t('sources_body')) + '</p></div>';
     return h;
@@ -593,9 +615,9 @@
       case 'track': route.track = d.k; render(); break;
       case 'libtopic': route.track = d.k; if (d.k === 'mus') { var lt = document.getElementById('lsearch'); if (lt) lt.scrollIntoView(); } else location.hash = '#read'; break;
       case 'voicetest': say('Arma virumque cano, Troiae qui primus ab oris'); break;
-      case 'sayall': { var x = CUR.x; say(x.lines.map(function (ln) { return ln[0]; }).join(' ')); break; }
-      case 'saystop': P.stop(); break;
-      case 'sayline': say(CUR.x.lines[+d.l][0]); break;
+      case 'sayall': sayLines(0, CUR.x.lines.length - 1); break;
+      case 'saystop': P.stop(); markSpeaking(null); break;
+      case 'sayline': sayLines(+d.l, +d.l); break;
       case 'lstruct': { var li = +d.l, ov = lineOverview(CUR.toks[li]); $('#panel').innerHTML = '<h3>' + esc(t('structure')) + '</h3><p class="lat">' + esc(CUR.x.lines[li][0]) + '</p>' + (ov.length ? ov.map(function (n) { return '<div class="hint">' + esc(n) + '</div>'; }).join('') : '<p class="muted">–</p>') + '<p class="small muted">' + esc(t('structure_note')) + '</p>'; break; }
       case 'markread': if (!st.reads[CUR.x.id]) { st.reads[CUR.x.id] = true; log(5); b.disabled = true; b.textContent = t('is_read') + ' ✓'; } break;
       case 'export': { var blob = new Blob([JSON.stringify(st)], { type: 'application/json' }), u = URL.createObjectURL(blob), aa = document.createElement('a'); aa.href = u; aa.download = 'fontes-progress.json'; aa.click(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000); break; }

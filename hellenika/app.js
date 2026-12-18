@@ -23,7 +23,7 @@
 
   /* ---------- state ---------- */
   var st = (function () {
-    var d = { school: 'att', voice: '', perDay: 10, deck: 1000, cards: {}, lessons: {}, texts: {}, log: {}, intro: {}, ipa: false };
+    var d = { school: 'att', voice: '', perDay: 10, deck: 1000, cards: {}, lessons: {}, texts: {}, log: {}, intro: {}, ipa: false, rate: 0.85 };
     try { var o = JSON.parse(localStorage.getItem(KEY)); if (o) for (var k in o) d[k] = o[k]; } catch (e) { /* none */ }
     return d;
   })();
@@ -52,7 +52,22 @@
   }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   function ipa(w) { try { return GP.ipa(w, st.school); } catch (e) { return ''; } }
-  function say(w) { var ok = GP.speak(w, { voice: st.voice }); if (!ok) { var n = $('#nov'); if (n) n.hidden = false; } }
+  function say(w) { var ok = GP.speak(w, { voice: st.voice, rate: st.rate }); if (!ok) { var n = $('#nov'); if (n) n.hidden = false; } }
+  /* the text of a treebank sentence as it is written: no space before punctuation */
+  function sentText(sent) { return sent.map(function (tk, i) { return (i === 0 || tk[2].charAt(0) === 'u' ? '' : ' ') + tk[0]; }).join(''); }
+  function markSpeaking(i) {
+    document.querySelectorAll('#txt .ln.speaking').forEach(function (n) { n.classList.remove('speaking'); });
+    if (i == null) return;
+    var n = document.querySelector('#txt .ln[data-si="' + i + '"]');
+    if (n) { n.classList.add('speaking'); try { n.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* none */ } }
+  }
+  /* read sentences from..to of the open text aloud, clause by clause; the sentence being read is highlighted */
+  function sayText(from, to) {
+    var idx = [], i;
+    for (i = from; i <= to; i++) idx.push(i);
+    var ok = GP.speak(idx.map(function (k) { return sentText(CUR.s[k]); }), { voice: st.voice, rate: st.rate, onitem: function (k) { markSpeaking(idx[k]); }, onend: function () { markSpeaking(null); } });
+    if (!ok) { var n = $('#nov'); if (n) n.hidden = false; }
+  }
   function spk(w) { return '<button class="btn sec sm" data-say="' + esc(w) + '" aria-label="' + esc(t('listen')) + '">&#9658; ' + esc(t('listen')) + '</button>'; }
   function schoolSel() {
     return '<label>' + esc(t('school')) + ' <select id="school">' + ['att', 'ery', 'mod'].map(function (s) { return '<option value="' + s + '"' + (st.school === s ? ' selected' : '') + '>' + esc(t('sch_' + s)) + '</option>'; }).join('') + '</select></label>';
@@ -237,7 +252,7 @@
   function viewRead() {
     if (route.arg != null && TEXTS[+route.arg]) return viewText(TEXTS[+route.arg]);
     var h = '<div class="card"><h2>' + esc(t('tab_read')) + '</h2><p class="muted">' + esc(t('reading_intro')) + '</p>';
-    var TP = ['all', 'epic', 'drama', 'hist', 'bio', 'orat', 'phil', 'myth', 'fable'];
+    var TP = ['all', 'epic', 'drama', 'hist', 'bio', 'orat', 'phil', 'myth', 'fable', 'symp'];
     h += '<div class="row wrap" style="margin-bottom:8px">' + TP.map(function (k) { var n = k === 'all' ? TEXTS.length : TEXTS.filter(function (x) { return x.k === k; }).length; return '<button class="btn sec sm" data-topic="' + k + '"' + (RTOPIC === k ? ' style="outline:2px solid var(--gold)"' : '') + '>' + esc(t('tp_' + k)) + ' (' + n + ')</button>'; }).join('') + '</div>';
     TEXTS.slice().filter(function (x) { return RTOPIC === 'all' || x.k === RTOPIC; }).sort(function (a, b) { return a.lv - b.lv || a.id - b.id; }).forEach(function (x) {
       h += '<button class="tcard" data-go="read/' + x.id + '"><b class="gr">' + esc(x.t) + '</b> <span class="pill">' + esc(t('level')) + ' ' + x.lv + '</span>' + (st.texts[x.id] ? '<span class="pill">&#10003; ' + esc(t('read_done')) + '</span>' : '') + '<br><span class="small muted">' + esc(x.c) + ' · ' + x.n + ' ' + esc(t('words_n')) + ' · ' + Math.round(x.cov * 100) + '% ' + esc(t('covered')) + '</span></button>';
@@ -248,20 +263,21 @@
   function viewText(x) {
     CUR = x; SEL = null;
     var h = '<div class="card"><button class="btn sec sm" data-go="read">&#8592; ' + esc(t('back')) + '</button><h2>' + esc(x.t) + '</h2><p class="small muted">' + esc(t('source')) + ': ' + esc(x.c) + ' · Perseus Ancient Greek Dependency Treebank 2.1 (CC BY-SA 3.0)</p>' +
-      '<div class="row wrap">' + schoolSel() + '<label><input type="checkbox" id="showipa"' + (st.ipa ? ' checked' : '') + '> ' + esc(t('show_ipa')) + '</label></div></div>' +
+      '<div class="row wrap">' + schoolSel() + '<label><input type="checkbox" id="showipa"' + (st.ipa ? ' checked' : '') + '> ' + esc(t('show_ipa')) + '</label></div>' +
+      '<div class="row wrap" style="margin-top:8px"><button class="btn sec sm" id="sayall">&#128266; ' + esc(t('listen_all')) + '</button><button class="btn sec sm" id="saystop">&#9632; ' + esc(t('stop')) + '</button><label class="small">' + esc(t('speed')) + ' <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="' + st.rate + '"></label></div></div>' +
       '<div class="reader"><div class="card text' + (st.ipa ? ' showipa' : '') + '" id="txt">';
     x.s.forEach(function (sent, si) {
-      h += '<p class="ln">';
+      h += '<p class="ln" data-si="' + si + '">';
       sent.forEach(function (tk) {
         var punct = tk[2].charAt(0) === 'u';
         if (punct) { h += '<span>' + esc(tk[0]) + '</span>'; return; }
         var inner = '<span class="w' + (RANK[tk[1]] ? '' : ' nf') + '" data-s="' + si + '" data-i="' + tk[5] + '">' + esc(tk[0]) + '</span>';
         h += st.ipa ? '<span class="tk">' + inner + '<span class="ipaline ipa">' + esc(ipa(tk[0])) + '</span></span> ' : inner + ' ';
       });
-      h += '</p>';
+      h += ' <button class="btn sec sm" data-says="' + si + '" title="' + esc(t('listen')) + '" aria-label="' + esc(t('listen')) + '">&#128266;</button></p>';
     });
     h += '</div><div class="card panel" id="panel"><p class="muted">' + esc(t('click_word')) + '</p></div></div>' +
-      '<div class="card"><button class="btn" id="markread" ' + (st.texts[x.id] ? 'disabled' : '') + '>' + esc(st.texts[x.id] ? '✓ ' + t('read_done') : t('mark_read')) + '</button><p class="small muted" id="nov" hidden>' + esc(t('novoice')) + '</p><p class="small muted">' + esc(t('audio_note')) + '</p></div>';
+      '<div class="card"><button class="btn" id="markread" ' + (st.texts[x.id] ? 'disabled' : '') + '>' + esc(st.texts[x.id] ? '✓ ' + t('read_done') : t('mark_read')) + '</button><p class="small muted" id="nov" hidden>' + esc(t('novoice')) + '</p><p class="small muted">' + esc(t('audio_note')) + '</p><p class="small muted">' + esc(t('pause_note')) + '</p></div>';
     return h;
   }
   function showToken(si, ti) {
@@ -293,8 +309,8 @@
       '<p class="small muted">' + esc(t('level_note')) + '</p><p class="small muted">' + bands.map(function (b) { return b[0] + ' ' + b[1] + '+'; }).join(' · ') + '</p>' +
       '<p>' + esc(t('lessons_done')) + ': <b>' + doneN(st.lessons) + ' / ' + LESSONS.length + '</b><br>' + esc(t('words_known')) + ': <b>' + known() + '</b> / ' + VOC.length + '<br>' + esc(t('texts_read')) + ': <b>' + doneN(st.texts) + ' / ' + TEXTS.length + '</b></p></div>' +
       '<div class="card"><h3>' + esc(t('activity')) + '</h3><div class="chart">' + days.map(function (n) { return '<i style="height:' + Math.max(2, Math.round(n / mx * 100)) + '%" title="' + n + '"></i>'; }).join('') + '</div></div>' +
-      '<div class="card"><h3>' + esc(t('settings')) + '</h3><div class="row wrap">' + schoolSel() + '<label>' + esc(t('voice')) + ' <select id="voice"><option value="">' + esc(t('voice_auto')) + '</option>' + GP.voices().map(function (v) { return '<option value="' + esc(v.name) + '"' + (st.voice === v.name ? ' selected' : '') + '>' + esc(v.name) + ' (' + esc(v.lang) + ')</option>'; }).join('') + '</select></label></div>' +
-      '<p class="small muted">' + esc(t('audio_note')) + '</p><p class="small muted">' + esc(t('storage_note')) + '</p><button class="btn sec" id="reset">' + esc(t('reset')) + '</button></div>' +
+      '<div class="card"><h3>' + esc(t('settings')) + '</h3><div class="row wrap">' + schoolSel() + '<label>' + esc(t('voice')) + ' <select id="voice"><option value="">' + esc(t('voice_auto')) + '</option>' + GP.voices().map(function (v) { return '<option value="' + esc(v.name) + '"' + (st.voice === v.name ? ' selected' : '') + '>' + esc(v.name) + ' (' + esc(v.lang) + ')</option>'; }).join('') + '</select></label><label>' + esc(t('speed')) + ' <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="' + st.rate + '"></label><button class="btn sec sm" data-say="Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν.">&#128266; ' + esc(t('test')) + '</button></div>' +
+      '<p class="small muted">' + esc(t('audio_note')) + '</p><p class="small muted">' + esc(t('pause_note')) + '</p><p class="small muted">' + esc(t('storage_note')) + '</p><button class="btn sec" id="reset">' + esc(t('reset')) + '</button></div>' +
       '<div class="card"><h3>' + esc(t('credits')) + '</h3><p class="small">' + L5(HI.S.credits_body) + '</p></div>';
   }
 
@@ -311,12 +327,15 @@
     var el;
     if ((el = e.target.closest('[data-go]'))) { go.apply(null, el.dataset.go.split('/')); return; }
     if ((el = e.target.closest('[data-topic]'))) { RTOPIC = el.dataset.topic; render(); return; }
+    if ((el = e.target.closest('[data-says]'))) { sayText(+el.dataset.says, +el.dataset.says); return; }
     if ((el = e.target.closest('[data-say]'))) { say(el.dataset.say); return; }
     if ((el = e.target.closest('[data-ans]'))) { answerQ(+el.dataset.ans); return; }
     if ((el = e.target.closest('[data-grade]'))) { grade(+el.dataset.grade); return; }
     if ((el = e.target.closest('.w'))) { showToken(+el.dataset.s, +el.dataset.i); return; }
     var id = e.target.id;
-    if (id === 'nextq') { QZ.i++; drawQ(); }
+    if (id === 'sayall') { sayText(0, CUR.s.length - 1); }
+    else if (id === 'saystop') { GP.stop(); markSpeaking(null); }
+    else if (id === 'nextq') { QZ.i++; drawQ(); }
     else if (id === 'again') { var ls = LESSONS.filter(function (x) { return x.id === route.arg; })[0]; startQuiz(ls); }
     else if (id === 'mark') { st.lessons[route.arg] = 1; save(); render(); }
     else if (id === 'markread') { st.texts[CUR.id] = 1; save(); e.target.disabled = true; e.target.textContent = '✓ ' + t('read_done'); }
@@ -328,6 +347,7 @@
     var id = e.target.id;
     if (id === 'school') { st.school = e.target.value; save(); render(); }
     else if (id === 'voice') { st.voice = e.target.value; save(); }
+    else if (id === 'rate') { st.rate = +e.target.value; save(); }
     else if (id === 'deck') { st.deck = +e.target.value; save(); render(); }
     else if (id === 'perday') { st.perDay = +e.target.value; save(); render(); }
     else if (id === 'bpos') { BR.pos = e.target.value; BR.n = 100; drawBrowse(); }

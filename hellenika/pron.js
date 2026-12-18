@@ -145,15 +145,21 @@
   function voices() {
     try { return (root.speechSynthesis ? root.speechSynthesis.getVoices() : []).filter(function (v) { return /^el/i.test(v.lang); }); } catch (e) { return []; }
   }
+  /* text: one string or an array of strings (sentences). Spoken clause by clause with pauses at the punctuation (see /rhet.js). */
   function speak(text, opt) {
     opt = opt || {};
     try {
       var ss = root.speechSynthesis; if (!ss) return false;
-      ss.cancel();
-      var u = new SpeechSynthesisUtterance(text.normalize('NFC'));
       var vs = voices(), v = null;
       if (opt.voice) vs.forEach(function (x) { if (x.name === opt.voice) v = x; });
       v = v || vs[0];
+      var items = (Array.isArray(text) ? text : [text]).map(function (t) { return String(t).normalize('NFC'); });
+      if (root.Rhet) {
+        root.Rhet.play(items, { greek: true, rate: opt.rate || 0.85, voice: v || null, lang: 'el-GR', onitem: opt.onitem, onend: opt.onend });
+        return !!v;
+      }
+      ss.cancel();
+      var u = new SpeechSynthesisUtterance(items.join(' '));
       u.lang = 'el-GR'; if (v) u.voice = v;
       u.rate = opt.rate || 0.85;
       if (opt.onend) u.onend = opt.onend;
@@ -161,6 +167,6 @@
       return !!v;
     } catch (e) { return false; }
   }
-  function stop() { try { root.speechSynthesis.cancel(); } catch (e) { } }
+  function stop() { try { if (root.Rhet) root.Rhet.stop(); root.speechSynthesis.cancel(); } catch (e) { } }
   root.GreekPron = { ipa: ipa, translit: translit, units: units, parse: parse, speak: speak, stop: stop, voices: voices };
 })(typeof window !== 'undefined' ? window : globalThis);
