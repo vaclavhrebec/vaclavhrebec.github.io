@@ -1,4 +1,4 @@
-# Extends hellenika/data/vocab.js to about 10,000 lemmas.
+# (First pass; since then glosses are being rewritten by hand via an ad-hoc review step.) Extends hellenika/data/vocab.js to about 10,000 lemmas.
 # New entries come from the same source as the first 4,877: lemmas of the Perseus Ancient Greek Dependency Treebank 2.1
 # (CC BY-SA 3.0), ordered by corpus frequency, with attested forms from the treebank. Glosses of the new entries are extracted
 # automatically from LSJ (Perseus / gcelano LSJ_GreekUnicode) and are therefore marked "?" (not reviewed by hand).

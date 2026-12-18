@@ -1,7 +1,7 @@
 // Hellenika: 10,000 Ancient Greek lemmas.
 // Lemma, part of speech and the attested forms come from the Ancient Greek Dependency Treebank 2.1 (Perseus; CC BY-SA 3.0).
 // Format: lemma|pos|gloss|forms|flag   (ordered by corpus frequency; line number = rank)
-// English glosses of the first 4,877 lemmas were written for this app and cross-checked against LSJ; the glosses of all later lemmas (rank 4,878 on) were extracted automatically from LSJ and are marked "?" (not reviewed by hand).
+// English glosses of the first 4,877 lemmas were written for this app and cross-checked against LSJ. For all later lemmas (rank 4,878 on) the gloss was first extracted automatically from LSJ and is being rewritten by hand, most frequent first; "?" marks a gloss not yet reviewed.
 window.GRC_VOCAB = `ὁ|l|the (definite article); he, she, it (Homeric)||
 δέ|g|but, and, on the other hand||
 καί|c|and, also, even||
@@ -4879,879 +4879,872 @@ window.GRC_VOCAB = `ὁ|l|the (definite article); he, she, it (Homeric)||
 ἐφάμιλλος|a|rivalling, matching||
 ἐξεύχομαι|v|to boast loudly, vow|pres. m/p ἐξευχόμεσθα · impf. m/p ἐξηύχου|
 ἀπιθέω|v|to fail to persuade|fut. act. ἀπιθήσει · aor. act. ἀπίθησε|?
-σπάρτη|n|rope; cord; plumbline|ἡ Σπάρτης|?
-κερδίων|a|more profitable; most cunning; crafty|κέρδιστος, κέρδιστον|?
-ὑπήκοος|a|hearkening; answering; a hearer, scholar|ὑπήκοος|?
-κρήτη|n|creta, chalk|ἡ Κρήτης|?
-δυσχρηστέω|v|to be intractable; to be in difficulties; distress|pres. act. δυσχρηστοῦσι · pres. m/p δυσχρηστούμενος|?
-λίβυον|n|wild lotus|ὁ|?
-ἀργής|n|bright, glancing; vivid; fire|ὁ|?
-λιάζομαι|v|to bend, incline; go aside, recoil, shrink; shrank|pres. m/p λιαζόμενον · impf. m/p λιάζετο · aor. m/p λιάσθη · aor. pass. λίασθεν|?
-πῶυ|n|flock|τό|?
-ἠμαθόεις|a|sandy||?
-ὁμοίιος|a|distressing; common to all; impartial||?
-ἐμμεμαώς|v|to in eager haste, eager|pf. act. ἐμμεμαὼς|?
-ἴφιος|a|fat, goodly||?
-ἁλουργής|a|by the sea; sea-purple||?
-ἐρρωμένος|d|in good health; powerful, influential, formidable||?
-φιλιππικός|a|against Philip||?
-συγκοιμάομαι|v|to be bedfellows|pres. m/p συγκοιμᾶσθαι · impf. m/p ξυνεκοιμῶντο|?
-τεσσαρεσκαιδέκατος|a|fourteenth||?
-προπομπός|a|escorting; in procession; carrying||?
-ἑλένη|n|torch; corposant, St. Elmo's fire; wicker-basket|ἡ|?
-φυγαδεύω|v|to banish; live in banishment|pres. act. φυγαδεύων · pres. m/p φυγαδευομένων · aor. act. ἐφυγάδευσαν · aor. pass. φυγαδευθέντος|?
-εὐχερής|d|inaccuracy, not squeamish||?
-φρενόω|v|to make wise, instruct, inform; will teach; to be high-minded, elated|pres. act. φρενοῦν · fut. act. φρενώσεις · aor. act. κἀφρένωσας|?
-εὐκταῖος|a|for prayer, votive; devoted||?
-μετάρσιος|a|into air; to the winds|μετάρσιος|?
-κτυπέω|v|to crash; ring, resound; rang|pres. act. κτυπέει · impf. act. ἐκτύπουν · aor. act. ἔκτυπε|?
-ἀλλόθροος|a|speaking a strange tongue; foreign; strange, alien||?
-πλήσιος|a|near, neighbouring; neighbour||?
-παιώνιος|a|belonging to Paeon; medicine, healing; healing art, medicine||?
-συμφράζομαι|v|to contrive|fut. mid. συμφράσσομαι · aor. act. συμφράξαντες · aor. mid. συμφράσσατο · pf. m/p ξυμπέφρασται|?
-ἐφυμνέω|v|to sing; after|pres. act. ἐφυμνῶν · impf. act. ἐφύμνουν · aor. act. ἐφυμνῆσαι|?
-κατηρεφής|a|covered over, vaulted, overhanging; thick-leaved||?
-προσέρπω|v|to creep; steal on, approach; that's coming|pres. act. προσέρπον · impf. act. προσεῖρπον|?
-πέτρος|n|stone; boulder; reed|ὁ πέτρου|?
-μαλερός|a|fierce, raging; fiery, glowing; fierce, violent, terrible||?
-ἀπονίναμαι|v|to have the use; mayest|aor. mid. ἀπόνητο|?
-φερέγγυος|a|giving surety; to be depended upon, trusty; capable, sufficient|φερέγγυος, φερέγγυον|?
-εὔδμητος|a|well-built||?
-ἀκαχμένος|a|sharp-edged; armed||?
-ἐναντίβιος|a|set against, hostile; face to face, against||?
-κολλητός|a|glued together, closely joined; with figures welded||?
-γναμπτός|a|curved, bent; supple, pliant; pliable||?
-δυσηχής|a|ill-sounding; giving a dull sound; bringer of great woe||?
-λακίς|n|rent, rending; ragged; tatters|ἡ|?
-βᾶρις|n|flat-bottomed boat; raft|ἡ|?
-ὀᾶ|i|woe, woe!||?
-μεθύστερος|a|living after; for posterity; after||?
-φαέθω|v|to shine; radiant; the sun|pres. act. φαέθων|?
-ὄντα|n|reality, truth; actual objects|τό|?
-λογάς|a|picked, chosen; picked men; chosen||?
-ἐπιφοιτάω|v|to come habitually; in addition; subsequent arrivals|pres. act. ἐπιφοιτῶντες · fut. act. ἐπιφοιτήσειν|?
-ὑπεκτίθεμαι|v|to bring; to a place of safety; pueros|pres. m/p ὑπεκτίθενται · impf. m/p ὑπεξετίθεντο · aor. mid. ὑπεξέθεντο|?
-ἀδελφιδέος|n|nephew; brother's son; sister's son|ὁ ἀδελφιδέου|?
-εὐτέλεια|n|having little to pay, cheapness; cheapness; cheaply|ἡ|?
-ἁγέομαι|v|to custom, prescription|impf. m/p ἡγεῖτο · aor. m/p ἡγήσατο · pf. m/p ἥγηνται|?
-σύννομος|a|feeding in herds; together; of birds that flock together||?
-καταπληκτικός|a|striking, astonishing; terrible||?
-στενωπός|a|narrow; narrow a space; narrow passage, strait|στενωπὸς, στεινωπὸς|?
-ἀφοσιόω|v|to purify from guilt; pollution; dedicate, devote|pres. act. ἀφοσιούντων · pres. m/p ἀφοσιουμένων · aor. mid. ἀφοσιώσασθαι|?
-περικτίονες|n|dwellers around, neighbours|ὁ|?
-προπίτνω|v|to fall prostrate|pres. act. προπίπτουσι · aor. act. προπεσούσης|?
-καθιππάζομαι|v|to ride down, overrun with horse; trample under foot; ride|pres. m/p καθιππάζῃ · aor. m/p καθιππάσασθε · pf. m/p καθιππάσθαι|?
-μισθόω|v|to let out for hire, farm out; offer to let; offers|impf. m/p ἐμισθοῦτο · aor. mid. ἐμισθώσαντο|?
-δυστάλας|a|most miserable||?
-πάγκλαυστος|a|most lamentable; all-tearful||?
-δύσκριτος|a|hard to discern; interpret; hard to determine, doubtful||?
-ὠμόφρων|n|savage-minded|ὁ ὠμόφρονος|?
-ἑπτάπυλος|a|with seven gates||?
-πολύπλαγκτος|a|much-wandering, wide-rouing; evermoving; much-erring||?
-ὑπέρκοπος|a|th; extravagantly, excessively; overtired, worn out||?
-εὐρώεις|a|mouldy, dank; dank, slimy||?
-ἄπιος|a|far away, far off, distant||?
-διατμήγω|v|to cut in twain; in twain|aor. act. διέτμαγον · aor. pass. διέτμαγεν|?
-στάδιος|a|standing fast and firm; close; fought hand to hand||?
-χαλκοκορυστής|a|bronze-armed, equipped with bronze||?
-στεῦμαι|v|to make as if one would . . , promise; threaten that one will; declares|pres. m/p στεῦται · impf. m/p στεῦτο|?
-ἐρίδουπος|a|resounding||?
-διαχράομαι|v|to use constantly; habitually; use|pres. m/p διαχρᾶται · fut. m/p διαχρήσεσθαι|?
-εἰστίθημι|v|to put on board; to take|aor. act. ἐσέθηκε · aor. mid. ἐσθεμένους|?
-συγκαταβαίνω|v|to go; go down together|impf. act. συγκατέβαινον · aor. act. συγκατέβα|?
-καταστρατηγέω|v|to overcome by generalship; stratagem; out-general, outwit|aor. act. καταστρατηγήσας · aor. pass. καταστρατηγηθέντες|?
-ἄνατος|a|unharmed; harmed by no; not harming, harmless||?
-διχόρροπος|d|oscillating; waveringly, doubtfully||?
-σκοπή|n|lookout-place, watchtower; observatory; look-out, watch|ἡ σκοπῆς|?
-ἀτίετος|a|unhonoured; not honouring; regarding||?
-σαγή|n|pack, baggage; scrip, wallet, knapsack; harness, furniture, equipment|ἡ|?
-μηχάνημα|n|machine; mechanical device; engine of war|τό|?
-δᾶ|i|by earth||?
-λαιός|a|left; on the left; laevus||?
-μεσημβρινός|a|belonging to noon, noontide; noonday; at noon||?
-οἴμωγμα|n|cry of lamentation, wail|τό|?
-σταλαγμός|n|dropping, dripping; the least drop|ὁ|?
-μεγασθενής|a|b|μεγασθενὴς, μεγασθενής|?
-εὐάγγελος|a|bringing good news||?
-δυσφιλής|a|hateful|δυσφιλὴς|?
-κάνθαρος|n|dung-beetle, Scarabaeus pilularius; drinking-cup|ὁ κανθάρου|?
-συνοράω|v|to make out; see, comprehend|pres. act. συνορούσης · fut. mid. συνόψεσθαι|?
-ταχυναυτέω|v|to sail fast|pres. act. ταχυναυτεῖν|?
-δυσχρηστία|n|distress; inconvenience, disadvantage|ἡ δυσχρηστίας|?
-παρακομίζω|v|to escort, convoy; carry; convey over, transport|pres. act. παρακομίζοντα · pres. m/p παρακομιζομένων · aor. pass. παρεκομίσθη|?
-ἀποθηριόω|v|to change into a beast; make quite savage; exasperate|pres. m/p ἀποθηριοῦσθαι · aor. pass. ἀποθηριωθέντων|?
-διακοσμέω|v|to divide and marshal, muster, array; order, regulate; got|pres. act. διακοσμοῦντι · impf. act. διεκόσμεον · aor. act. διεκόσμησεν · aor. mid. διεκοσμήσαντο|?
-δεξιά|n|right hand; left; the right|ἡ|?
-ἀποικίζω|v|to send away from home; to be settled in a far land; emigrate|aor. act. ἀπῴκισαν · pf. m/p ἀπῳκισμέναι|?
-ἐνενήκοντα|a|ninety||?
-χηλή|n|horse's hoof; cloven hoof; claw|ἡ|?
-ἄοκνος|a|without hesitation, resolute; pressing, present; without hesitation|ἄοκνος|?
-στέρομαι|v|to be without, lack, lose|pres. m/p στέρεται|?
-κύω|v|to conceive; to be borne in the womb|pres. act. κύειν · aor. mid. κύσατο|?
-χροιά|n|sign; skin; the body|ἡ χρόας|?
-φιλοφροσύνη|n|friendliness, kindliness; towards; friendly greetings, welcomes|ἡ φιλοφροσύνης|?
-καταχέω|v|to pour down upon, pour over; be poured over|pres. m/p καταχεομένους · impf. act. κατέχει · aor. act. κατέχευε · aor. mid. καταχεάμενος · aor. pass. κατεχύθη|?
-πομπεύω|v|to conduct, escort; carry; in procession|pres. act. πομπεύω · impf. act. ἐπόμπευον|?
-παρελαύνω|v|to past; drive|pres. act. παρελαύνω · aor. act. παρέλασσ̓|?
-κολούω|v|to cut short, dock, curtail; prune|pres. act. κολούει · fut. act. κολούσειν · aor. pass. ἐκολούσθη|?
-ἰάομαι|v|to j; heal, cure; attempt to cure, treat|impf. m/p ἰᾶτ̓ · aor. m/p ἰήσατο · fut. pf. m/p ἰήσεται|?
-πυρσός|n|firebrand, torch; fires; beacon|ὁ πυρσοῦ|?
-περίκειμαι|v|to there was|pres. m/p περίκειται · impf. m/p περίκειτο · pf. m/p περικείμενοι|?
-ἐπιορκέω|v|to swear falsely, forswear oneself; swear|pres. act. ἐπιορκοῦσιν · fut. act. ἐπιορκήσω · aor. act. ἐπιορκήσασι|?
-ἀλλοῖος|a|of another sort; kind, different; other than good|ἀλλοῖός|?
-στρουθός|n|sparrow, Fringilla domestica; ostriches; hen|ὁ|?
-καῦμα|n|burning heat; sun-heat; heat of the day|τό καύματος|?
-ὑπάγω|v|to lead; bring under; brought|pres. act. ὑπάγῃ · impf. act. ὕπαγε · aor. pass. ὑπήχθησαν|?
-ποικίλλω|v|to embroider; diversify, vary|pres. act. ποικίλλεις · impf. act. ἐποίκιλλον · aor. act. ποικίλας · pf. m/p πεποίκιλμαι|?
-ὑφαντός|a|woven; brocaded||?
-ὑποφαίνω|v|to bring to light from under; he drew; from under|pres. act. ὑποφαινούσης · impf. act. ὑπέφαιν̓ · aor. act. ὑπέφηνε|?
-ῥόδον|n|rose|τό|?
-κρηναῖος|a|of, from a spring; fountain; spring||?
-κύκνος|n|swan, Cycnus olor; minstrel, bard; swan's|ὁ κύκνου|?
-τρώγω|v|to gnaw, nibble, munch; eat; eat fruits|pres. act. τρώγων|?
-συνέχω|v|to hold; keep together, confine, secure; together|pres. m/p συνεχόμενος · impf. act. συνεῖχε · impf. m/p συνειχόμην · aor. pass. συσχεθῆναι|?
-κῆτος|n|any sea-monster; huge fish; cetacea|τό κήτεος|?
-ὕδρα|n|water-serpent; the Lernaean hydra; labour in vain|ἡ ὕδρας|?
-ὤψ|n|eye, face, countenance; the face; face|ἡ|?
-πτύω|v|to spit out; up; spit|pres. act. πτύοντα · aor. act. πτύσας|?
-παλαιστής|n|wrestler; rival, adversary; suitor|ὁ|?
-εἰσίημι|v|to sendinto; let|pres. act. εἰσιέναι · pres. m/p ἐσιέμεναι · aor. mid. εἴσεσθε|?
-γηραιός|a|aged, old|γηραιὸς|?
-διέπω|v|to manage, conduct; drove; away|pres. act. διέπουσ̓ · impf. act. δίεπε|?
-δάσκιος|a|thick-shaded, bushy||?
-φλεγέθω|v|to scorch, burn up; blaze, flare up; blaze forth, shine|pres. act. φλεγέθει|?
-νότος|n|south wind; south; south-west quarter|ὁ νότου|?
-παλίντονος|a|bent backward; back-stretched; caused by opposite tensions||?
-εὖνις|n|lacking|ὁ|?
-ἠχέω|v|to sound, ring, peal; chirp; tingle|pres. act. ἠχεῖ · impf. act. ἤχεεν · aor. act. ἤχησαν|?
-ἄχνη|n|foam, froth; exudation|ἡ|?
-παγχάλκεος|a|all-brazen|παγχάλκεος, πάγχαλκος|?
-νεαρός|a|youthful; youths; youthful spirit|νεαρὸς|?
-παλύνω|v|to strew, sprinkle; bestrew, besprinkle|pres. act. παλύνειν · impf. act. ἐπάλυνεν · aor. act. πάλυνεν|?
-οἶδμα|n|swelling, swell; with swollen waves; the sea|τό|?
-ἄροτρον|n|plough; right-handed; organs of generation|τό|?
-αἴγλη|n|the light of the sun; moon; daylight|ἡ|?
-ὄνησις|n|use, profit, advantage; a delight; advantage|ἡ ὀνήσιος|?
-ἄκοσμος|a|disorderly; that is no world; inappropriate||?
-κατασχεθεῖν|v|to hold back|aor. act. κάσχεθε|?
-ἄθυμος|a|fainthearted, spiritless; little heart; without spirit|ἄθυμος|?
-λαμπτήρ|n|stand; grate; for lighting rooms|ὁ|?
-μαίομαι|v|to pursue|pres. m/p μαιομένη · impf. m/p ἐμαίετ̓ · aor. mid. μάσσεται|?
-ἐπιπλήσσω|v|to strike; punish, chastise; rebuke|pres. act. πιπλήσσω · fut. act. ἐπιπλήξειν · aor. act. ἐπιπλῆξαι|?
-μνῆστις|n|remembrance, recollection, heed; memory, fame|ἡ|?
-οἰχνέω|v|to go, come; walk; live|pres. act. οἰχνεῖ · impf. act. οἴχνεσκε|?
-στρατόω|v|to be on a campaign, in the field|impf. m/p ἐστρατόωντο · aor. pass. στρατωθέν|?
-ἀμενηνός|a|fleeting; fleeting, feeble; feeble, weak|ἀμενηνὸς|?
-ἀνιάζω|v|to grieve, distress; to be grieved|pres. act. ἀνιάζει · impf. act. ἀνίαζον · aor. act. ἀνιάσασα|?
-κλέπτης|n|thief; cheat, knave|ὁ|?
-ἰσόω|v|to make equal; they made their; alike|pres. m/p ἰσοῦμαι · aor. act. ἰσώσας · aor. mid. ἰσώσαντο|?
-περιτέλλομαι|v|to go; come round; came round|pres. m/p περιτελλομένους · aor. mid. περιτελλομένου|?
-οἰκεύς|n|inmate of one's house; menial, servant; serf|ὁ|?
-σημάντωρ|n|driver; herdsman; subordinate officers|ὁ σημάντορος|?
-οὔπως|d|no-how, in no wise, not at all||?
-ἐγχρίμπτω|v|to strike; dash against|pres. act. ἐγχρίμπτῃ · impf. m/p ἐγχρίμπτοντο · aor. act. ἐγχρίμψας · aor. pass. ἐγχριμφθείς|?
-πολύφλοισβος|a|loud-roaring; confused||?
-ἀντίβιος|a|opposing force to force; wrangling; hostile||?
-τελήεις|a|perfect, complete; of full tale; number||?
-ὑψιβρεμέτης|n|high-thundering|ὁ|?
-ὠκύμορος|a|quickly dying, dying early; transient; bringing a quick|ὠκύμορος|?
-κυδιάνειρα|n|bringing men glory; renown; glorified by men, famous for men|ἡ|?
-ἧχι|d|where||?
-ἐνοπή|n|crying, shouting; war-cry, battle-shout; battle|ἡ ἐνοπῆς|?
-κυδαίνω|v|to give|pres. act. κυδαίνων · impf. act. κύδαινε · aor. act. κύδηνεν|?
-παναίολος|a|shot with many colours, glancing; star-spangled; manifold|παναίολος|?
-φυλακεύς|n|watching; guarding; watch and ward|ὁ|?
-ἑδριάω|v|to seat; set; sit|pres. m/p ἑδριόωνται · impf. m/p ἑδριόωντο|?
-φῆμις|n|speech, talk; place of talk; common opinion|ἡ|?
-εὐρυμέτωπος|a|broad-fronted||?
-ὀροθύνω|v|to urge|pres. act. ὀροθύνει · impf. act. ὀρόθυνεν · impf. m/p ὠροθύνετο · aor. act. ὀρόθυνεν|?
-παμφαίνω|v|to shine; beam brightly|pres. act. παμφαίνων · impf. act. πάμφαινον|?
-πτύξ|n|layer, plate; plates; fold|ἡ|?
-ποιμαίνω|v|to herd, tend; to be shepherd; act as shepherd, tend flocks|pres. act. ποιμαίνων · impf. act. ποιμαίνεσκεν · impf. m/p ποιμαίνοντο · pf. m/p πεποίμανται|?
-ἄντομαι|v|to meet|pres. m/p ἀντομένη · impf. m/p ἤντετο|?
-διαπρύσιος|a|going through, piercing; piercing into, running out into; piercing, thrilling||?
-ἱμάσσω|v|to flog; smote; smites|pres. act. ἱμάσσῃ · aor. act. ἵμασεν|?
-ἀγρότερος|a|wild; countrymen; fond of the chase, huntress||?
-ἀκήριος|a|unharmed; free from power of the Fates||?
-αὐτοκασίγνητος|n|own brother|ὁ|?
-ἄατος|a|insatiate|ἆτος|?
-ἀνδρόμεος|a|human; of man's flesh; of men||?
-ῥύσιον|n|surety, pledge; property held; seized as a pledge|τό ῥυσίου|?
-ὀδάξ|d|by biting with the teeth; biting the lips; tooth||?
-ἄλεισον|n|cup, goblet; hip-socket|τό|?
-προρέω|v|to flow forward; forth, flow amain; pour forth|pres. act. προρέουσι|?
-ὕω|v|to rain; it rains; it rained|pres. act. ὕει · pres. m/p ὕεται · impf. act. ὗε · pf. m/p ὗσαι|?
-ἰσχανάω|v|to hold back, stay; hold back, wait; to be stayed|pres. act. ἰσχανάᾳ · pres. m/p ἰσχανόωνται · impf. act. ἰσχανάασκον · impf. m/p ἰσχανόωντο|?
-δειδίσσομαι|v|to frighten, alarm; to scare|pres. m/p δειδίσσεαι · impf. m/p δειδίσσετο · fut. mid. δειδίξεται · aor. mid. δειδίξασθαι|?
-σκόλοψ|n|anything pointed; pale, stake; palisade|ὁ|?
-εὔτροχος|a|well-wheeled; smoothlyrunning; running easily||?
-αὖος|a|dry; a pole; stale||?
-νιφάς|n|snowflake; snowstorm; snow|ἡ νιφάδος|?
-ἀκόρητος|a|insatiate, unsated; undisturbed by bugs; unswept|ἀκόρητος|?
-ὀκριόεις|a|having many points; roughnesses, rugged, jagged||?
-ὁμοκλή|n|threat, reproof, rebuke; reproaches; threatening shouts|ἡ ὀμοκλῆς|?
-μυκάομαι|v|to low, bellow; rang|pres. m/p μυκώμεναι · aor. act. μύκον · pf. act. μέμυκε · plpf. act. μεμύκει|?
-ἔθειρα|n|hair; a horse's mane; horsehair crest|ἡ|?
-ἄμοτον|d|insatiably, incessantly; insatiate; continually||?
-νηπύτιος|n|little child; childish; foolish|ὁ|?
-ἅδην|d|to one's fill; to satiety; his fill||?
-ἀμέρδω|v|to deprive, bereave|pres. act. ἀμέρδει · pres. m/p ἀμέρδεαι · impf. act. ἄμερδεν · aor. act. ἄμερσε · aor. pass. ἀμερθῇς|?
-γύαλον|n|hollow; breast-; back-piece|τό γυάλοιο|?
-ἱπποδάσεια|a|bushy with horsehair||?
-ἐπιρρέπω|v|to lean towards; fall to one's lot; incline|pres. act. ἐπιρρέπει · impf. act. ρεπεν|?
-ἐφύπερθε|d|above, atop; from above; above||?
-ἀμφιχέω|v|to pour around, pour; spread over; to be poured|impf. m/p ἀμφεχέοντο · aor. act. ἀμφιχέαι · aor. mid. ἀμφέχυτ̓ · aor. pass. ἀμφεχύθη|?
-ἐλάτη|n|silver fir, Abies cephalonica; oar|ἡ ἐλάτης|?
-βουκολέω|v|to tend cattle; graze; range through the sky|pres. act. βουκολέοντι · pres. m/p βουκολούμενος · impf. act. βουκολέεσκες · impf. m/p βουκολέοντο|?
-ἀγελείη|n|driver of spoil, the forager|ἡ ἀγελείης|?
-ἀριπρεπής|a|very distin guished; very bright; conspicuous||?
-προχέω|v|to pour forth; forward|pres. act. προχέειν · impf. act. προέχει · impf. m/p προχέοντο|?
-κήλεος|a|burning; dry||?
-ὀψίγονος|a|late-born; after-born; late-born, born in one's old age|ὀψίγονός|?
-χηλός|n|large chest, coffer; coffin|ἡ χηλοῦ|?
-ὄπις|n|the vengeance; visitation; divine vengeance|ἡ ὄπιδος|?
-ἄσχετος|a|not to be checked, ungovernable; resistless; ungovernable, unmanageable|ἄσχετος, ἀάσχετον|?
-τηλεθάω|v|to luxuriant, flourishing; luxuriant|pres. act. τηλεθόωσα|?
-βόθρος|n|hole, trench; pit dug in the ground; trough|ὁ βόθρου|?
-χατίζω|v|to have need of, crave; in want; in want, needy|pres. act. χατίζει|?
-νεμεσίζομαι|v|to feel righteous indignation; to be angry|pres. m/p νεμεσίζῃ · impf. m/p νεμεσίζετο|?
-πάμπρωτος|a|the very first, first of all|πάμπρωτος|?
-προβλώσκω|v|to go; come forth, go out of the house|pres. act. προβλώσκειν · aor. act. πρόμολον|?
-τιμήεις|a|honoured, esteemed; prized, costly|τιμηέστερος, τιμήεσσα, τιμηέστατόν|?
-στιχάομαι|v|to march in rows; ranks|impf. m/p ἐστιχόωντο|?
-σηκός|n|pen, fold; den; nests|ὁ|?
-ἀπόλεμος|a|unwarlike; a woman's; unwarlike, peaceful|ἀπτόλεμος, ἀπόλεμον|?
-πέλωρον|n|portents|τό πελώρου|?
-βαθυδίνης|a|deep-eddying|βαθυδίνης|?
-ἄγη|n|wonder, amazement; envy, malice; jealousy|ἡ|?
-σίαλος|n|fat hog; fat, grease|ὁ σιάλοιο|?
-μαψίδιος|d|vain, false; useless, worthless; thoughtlessly, at random||?
-ἄλαστος|a|not to be forgotten. insufferable; inconsolably||?
-ἀμφιφορεύς|n|large jar; pitcher with two handles; cinerary urn|ὁ|?
-νηέω|v|to heap, pile up|impf. act. νήεον · aor. act. νήησαν · aor. mid. νηήσασθαι|?
-χεῦμα|n|that which is poured, stream; stream of molten; spring water|τό|?
-πύξ|d|with the fist; at boxing; by boxing||?
-ὑψόροφος|a|high-roofed, high-ceiled||?
-οἴαξ|n|handle of rudder, tiller; helm; helm of government|ὁ οἴακος|?
-κραναός|a|rocky, rugged; the people of Attica; hard||?
-αἴγειρος|n|black poplar, Populus nigra|ἡ αἰγείροιο|?
-ἔμπλεος|a|in full measure, complete|ἐνίπλειος|?
-ἀποθαυμάζω|v|to wonder much; wonder|impf. act. ἀπεθώμαζε · aor. act. ἀπεθαύμασ̓|?
-λευρός|a|smooth, level, even; smooth, polished||?
-μάσσων|a|longer; greater; too many||?
-τράγος|n|he-goat; goat; like a goat|ὁ τράγου|?
-κτέανον|n|possessions, property; property in cattle|τό|?
-φημίζω|v|to prophesy, utter; spread a report; to be slandered|aor. act. ἐφήμισεν · aor. mid. ἐφημίσω|?
-ἀπανίστημι|v|to make rise up and depart, send away; cause to depart; arise and go away, depart again|pres. m/p ἀπανίστανται · impf. m/p ἀπανίσταντο|?
-ἀλλόφυλος|a|of another tribe, foreign; settled in another nome; alien to man, wild|ἀλλόφυλός|?
-οἰκιστής|n|colonizer, founder of a city; frame constitutions; charters|ὁ|?
-ἐγκαθίστημι|v|to place|aor. act. ἐγκαταστήσας · pf. act. ἐγκαθεστάναι|?
-ἀπαξιόω|v|to disclaim as unworthy, disown; deem; unworthy|pres. act. ἀπαξιούντων · aor. act. ἀπαξιώσαντες · aor. mid. ἀπηξιώσατο|?
-ἄφρακτος|a|unfenced, unfortified, unguarded; not decked|ἄφαρκτος|?
-οἴκησις|n|the act of dwelling; inhabiting; residence|ἡ|?
-αἰγιαλός|n|sea-shore, beach; a whole beach of voting-pelbles|ὁ|?
-συνοικίζω|v|to give; in marriage|aor. act. ξυνῴκισαν · aor. pass. συνῳκίσθησαν|?
-ὑποδεής|a|somewhat deficient, inferior; lower in degree; younger||?
-ὀνομαστός|a|named, to be named; not to be named; mentioned||?
-ναυπηγός|n|shipbuilder, shipwright; p|ὁ|?
-ἐπονομάζω|v|to apply; as a name; have given the name|pres. m/p ἐπονομαζομένην · aor. act. ἐπωνόμασαν · aor. pass. ἐπωνομάσθη · pf. m/p ἐπωνομασμένην|?
-ἄτολμος|a|daring nothing, cowardly; not the heart; less boldly|ἄτολμός|?
-συμμένω|v|to hold together, keep together; hold, stand fast, continue|pres. act. συμμένειν · aor. act. ξυνέμεινεν|?
-ὑποτελής|a|subject to taxes, tributary; receiving payment||?
-πρόοιδα|v|to know beforehand; foreseen|pf. act. προειδότος · plpf. act. προῄδη|?
-ζήτησις|n|quest; searching, examining|ἡ|?
-ἐπίπονος|a|painful; toilsome, laborious; wearisome||?
-ἀρκεόντως|d|enough, abundantly; enough||?
-ἀγώνισμα|n|contest, conflict; deeds done in battle, brave deeds; feats|τό|?
-πεζομαχία|n|battle by land; fighting on foot|ἡ πεζομαχίας|?
-παραμελέω|v|to he recked little|impf. act. παρημέλουν · pf. m/p παρημελήμεθα · plpf. act. παρημελήκεε|?
-ἀντανάγω|v|to lead up against; put; to sea against|pres. m/p ἀνταναγομένας · impf. m/p ἀντανήγετο · aor. mid. ἀνταναγαγόμενοι|?
-ἀντιστρατοπεδεύω|v|to encamp over against|impf. m/p ἀντεστρατοπεδεύοντο · aor. act. ἀντιστρατοπεδεύσας · aor. mid. ἀντεστρατοπεδεύσατο|?
-ἔνσπονδος|a|included in a truce; treaty||?
-ὑπεῖπον|v|to say|aor. act. ὑπείπομεν|?
-οἰκειόω|v|to make; a kinsman; one's friend|pres. m/p οἰκειοῦταί · aor. mid. οἰκειώσασθαι|?
-μεταδίδωμι|v|to give part of, give a share; distribute; communicate|pres. act. μεταδιδόναι · fut. act. μεταδώσετε · aor. act. μεταδοῦναι|?
-παραίνεσις|n|exhortation, address; advice|ἡ|?
-ἀκοντιστής|n|darter, javelin-man|ὁ|?
-διεκπλέω|v|to sail out through; sail out|pres. act. διεκπλέοντες · aor. act. διεκπλεύσας|?
-καταφανής|a|clearly seen, in sight; an open place; manifest, evident|καταφανὴς, καταφανές|?
-κατασπάω|v|to draw, pull down; drag|pres. act. κατασπῶντα · aor. act. κατασπάσαι · aor. pass. κατεσπάσθη|?
-ἔκπλοος|n|sailing out, leaving port; way out; entrance of a harbour|ὁ|?
-εὔελπις|n|hopeful, cheerful; in good hope; hopefulness|ὁ|?
-ἀναπίπτω|v|to fall back; lay oneself back; fall back, give ground|pres. act. ἀναπίπτουσιν · impf. act. κἀνέπιπτε|?
-ἀσχολία|n|occupation, business, engagement; engagement; business|ἡ ἀσχολίας|?
-ἀντερῶ|v|to speak against, gainsay; denial shall be given|fut. act. ἀντερῶ · fut. mid. ἀντειρήσεται · pf. act. ἀντειρηκότος|?
-μηκύνω|v|to lengthen, prolong; delay, put off; spin out|pres. act. μηκύνειν · pres. m/p μηκυνόμενος · impf. m/p ἐμηκύνετο|?
-ἀπόνοια|n|loss of all sense; desperation; desperate|ἡ|?
-εὐψυχία|n|good courage, high spirit; goodness of soul|ἡ εὐψυχίας|?
-ἀμαθής|a|ignorant, stupid; unmanageable||?
-ἀνηκουστέω|v|to be unwilling to hear, disobey|pres. act. ἀνηκουστεῖν · impf. act. ἀνηκούστεέ · aor. act. ἀνηκούστησεν|?
-πηλός|n|clay, earth; clay; earth|ὁ πηλοῦ|?
-φορά|n|an act; carrying; to carry thee|ἡ φορᾶς|?
-καταλεύω|v|to stone to death; condemn to work in mines|aor. act. κατέλευσαν · aor. pass. καταλευσθέντες|?
-κατακλείω|v|to shut in, enclose; shut oneself up; shut up|aor. act. κατέκλῃσε · aor. pass. κατεκλῄσθησαν|?
-ἀνασταυρόω|v|to affix to a cross, crucify; crucify afresh|aor. act. ἀνεσταύρωσαν · aor. pass. ἀνεσταυρώθη|?
-ἑπτακόσιοι|a|seven hundred||?
-δαπανάω|v|to spend; to spend|pres. act. δαπανῶντες · aor. act. δαπανήσομεν|?
-μαλακία|n|softness; moral weakness; weakliness, sickness|ἡ μαλακίας|?
-μετονομάζω|v|to call by a new name; by a new name|aor. act. μετωνόμασεν · aor. pass. μετονομασθῆναι · pf. m/p μετωνόμασται|?
-διανοέω|v|to have in mind; to be minded, intend, purpose; meant|pres. m/p διανοεῖται · aor. pass. διανοηθεὶς|?
-χαλκίοικος|a|she who dwells in a brazen house||?
-ἐλεγεῖον|n|elegiac poem; inscription; lament, elegy|τό|?
-διάκονος|n|servant; messenger; attendant|ὁ διακόνου|?
-ἀνάστασις|n|making to stand; rise up, raising up; removal|ἡ ἀναστάσεως|?
-ἀποψύχω|v|to leave off breathing, faint, swoon; expire, die|pres. act. ἀποψύχειν · impf. m/p ἀπεψύχοντο · aor. act. ἀπέψυξεν · aor. pass. ἀποψυχθεὶς|?
-προαισθάνομαι|v|to perceive; observe beforehand; become aware of . . beforehand|pres. m/p προαισθομένων · aor. mid. προαισθόμενος|?
-εἰσπέμπω|v|to suborn; send|pres. act. ἐσπέμπει · impf. act. ἐσπέμπεσκον · aor. act. εἰσέπεμψε|?
-αὐτοσχεδιάζω|v|to act; speak offhand, extemporize; extemporize|pres. act. αὐτοσχεδιάζουσιν|?
-ἰσόψηφος|a|by an equal number of votes|ἰσόψηφος|?
-σπάνις|n|scarcity, dearth, lack; lack|ἡ|?
-ἐπιτειχίζω|v|to build a fort; stronghold on the frontier; against|pres. act. ἐπιτειχίζειν · aor. act. ἐπιτειχίσαι · aor. pass. ἐπετειχίσθη|?
-πάρεργος|a|as a mere accessory; by the way, cursorily; transiently||?
-ὑπηρεσία|n|body of rowers, ship's crew; crews; equipment|ἡ|?
-ἀμαχεί|d|without question, undoubtedly||?
-διαμάχομαι|v|to fight, contend; resist to the uttermost; exert oneself, strive earnestly|pres. m/p διαμάχεσθαι · impf. m/p διεμάχοντο|?
-ἐπικτάομαι|v|to gain; win besides; extend one's|pres. m/p ἐπικτῶμαι · fut. mid. ἐπικτήσῃ|?
-ἀνομία|n|lawlessness, lawless conduct; the negation of law|ἡ ἀνομίης|?
-νοσώδης|a|sickly, ailing; sickly condition; unwholesome, pestilential||?
-μαρτύρομαι|v|to call to witness, invoke; call|pres. act. μαρτυροῦσιν · pres. m/p μαρτύρομαι|?
-συμπάρειμι|v|to sum) to be present also; at the same time; occupy a position together|pres. act. συμπαρόντος · impf. act. συμπαρῆσαν|?
-βασίλη|n|queen, princess|ἡ|?
-αἰωρέω|v|to lift up, raise; raismg; swing|pres. m/p αἰωρουμένη · impf. m/p ᾐωρεῦντ̓|?
-ἀντιβαίνω|v|to go against, withstand, resist; with foot planted against|pres. act. ἀντιβαίνουσιν · impf. act. ἀντέβαινε · aor. act. ἀντιβῆναι|?
-οἰνόω|v|to intoxicate; get drunk; drink wine in moderation|aor. pass. οἰνωθέντες · pf. m/p ᾠνωμένος|?
-ἀφαίρεσις|n|taking away, carrying off, remoual; putting off|ἡ|?
-ἀφοράω|v|to have in view|pres. act. ἀφορῶσιν · pres. m/p ἀφορώμενος · impf. act. ἀφεώρων|?
-συμπείθω|v|to win by persuasion, persuade; join in a view; allow oneself to be persuaded|aor. act. συνέπεισε|?
-θερίζω|v|to do summer-work, mow, reap; harvest; mow down|pres. act. ζοντα · impf. act. ἐθέριζον · aor. act. θερίσας · pf. m/p τεθερισμένην|?
-ἐμπορικός|a|for commerce, mercantile; to be used in trade|ἐμπορικὸς, ἐμπορικὴ|?
-πιαίνω|v|to fatten; enrich|pres. m/p πιαινομένους · fut. act. πιανῶ · aor. act. ἐπίανέν|?
-πραότης|n|mildness, gentleness|ἡ πρᾳότητος|?
-χαριστήριος|a|for thanksgiving; thank-offering||?
-ἀπαρχή|n|banquet; firstlings; first-fruits|ἡ|?
-κυνηγέω|v|to hunt, chase; pursue, persecute|pres. act. κυνηγῶν · impf. act. ἐκυνήγουν · impf. m/p ἐκυνηγεῖτο · aor. act. κυνηγήσας|?
-ζημιόω|v|to cause loss; do damage to, penalize; to cause|fut. act. ζημιώσουσι · aor. act. ἐζημίωσαν · aor. pass. ζημιωθῆναι|?
-διαπονέω|v|to work out with labour, elaborate; cultivate, practise; exercise|pres. act. διαπονεῖν · pres. m/p διαπονουμένου · aor. act. διεπόνησεν · pf. m/p διαπεπονημένους|?
-νήφω|v|to be sober, drink no wine; to be self-controlled; to be sober and wary|pres. act. νήφουσι|?
-εὐλάβεια|n|discretion, caution; caution to preuent; caution|ἡ εὐλαβείας|?
-ἄμικτος|a|unmingled, that will not mingle; that will not blend; harmonize||?
-καταμανθάνω|v|to observe well, examine closely; look to, inspect|impf. act. κατεμάνθανον · aor. act. καταμαθόντες|?
-βάσανος|n|touchstone; the use of this as a test; test, trial of genuineness|ἡ|?
-ἕξις|n|posture; state; habit|ἡ|?
-κάλαμος|n|reed; sweet flag, Acorus Calamus; pole-reed, Arundo Donax|ὁ καλάμου|?
-ἁδρός|a|thick, stout, bulky; thick; most solid|ἁδρός|?
-πολυπραγμονέω|v|to be busy about many things; take; trouble|pres. act. πολυπραγμονεῖν · aor. act. πολυπραγμονῆσαι|?
-νωθρός|a|heavy; leisurely, gradually; making sluggish||?
-ἀντεράω|v|to love in return; rival in love; rival|pres. act. ἀντερᾶν|?
-ἐπίγραμμα|n|inscription; commemorative inscription|τό|?
-ὑπεύθυνος|a|administration; responsible|ὑπεύθυνος|?
-οὐλαμός|n|throng of warriors; a swarm; troop|ὁ|?
-διατείνω|v|to stretch to the uttermost; keep stretched out; extend|pres. act. διατεῖνον · pres. m/p διατεινομένου · aor. act. διέτεινεν · plpf. m/p διετέτατο|?
-χρηματισμός|n|decree; ordinance; business|ὁ χρηματισμοῦ|?
-ἀργία|n|want of employment; idleness, laziness; would not work|ἡ ἀργίας|?
-εὐωχία|n|good cheer, feasting; wake; festivities|ἡ|?
-ἀγοραῖος|a|guardian of popular assemblies|ἀγοραῖος|?
-διόρθωσις|n|making straight; setting straight, restoration; correction, chastisement|ἡ διορθώσεως|?
-αἱρετός|a|that may be taken; conquered; to be understood||?
-εὐαγής|a|free from pollution, pure; guiltless; chaste||?
-ἐπισκώπτω|v|to cast in one's teeth; jest, make|pres. act. ἐπισκώπτει · impf. act. ἐπέσκωπτες · aor. act. ἐπισκῶψαι|?
-νομοθετέω|v|to frame laws; frame laws for oneself; ordain by law|pres. act. νομοθετῶν · fut. act. νομοθετήσοντες · aor. act. νομοθετῆσαι · aor. pass. ἐνομοθετήθη|?
-ἐλευθέριος|a|speaking; freely giving, bountiful||?
-ἐμπρέπω|v|to be conspicuous; among|pres. act. ἐμπρέπουσαν · aor. act. ἐμπρέψαι|?
-παρατείνω|v|to stretch out along, beside; near; extend, deploy|pres. act. παρατείνει · aor. act. παρατείνας|?
-διεξέρχομαι|v|to go through, pass through; go completely through; be done|aor. act. διεξελθεῖν|?
-λύρα|n|lyre; lyric poetry; music|ἡ λύρας|?
-παλαίστρα|n|wrestling-school; school|ἡ|?
-ὑβριστικός|d|an insolent disposition; wanton, luxuriant||?
-στατήρ|n|standard coin; shekel|ὁ|?
-ὠνή|n|buying, purchasing; buying; purchase, bargain|ἡ|?
-ἐγγυητής|n|securities; those who had given security|ὁ ἐγγυητέω|?
-ἄπωθεν|d|from afar; afar; strangers, outsiders||?
-καθικνέομαι|v|to reach, touch; hast touched|aor. mid. καθίκετο|?
-διορθόω|v|to make straight; tell; aright|pres. m/p διορθοῦσθαι · aor. mid. διορθωσάμενος · pf. m/p διωρθωμένον|?
-ἐντρίβω|v|to crumble; into|pres. act. ἐντρίβουσιν · pres. m/p ἐντρίβεται · aor. act. ἐνέτριψε · aor. mid. ἐντριψάμενοι|?
-ἀσέλγεια|n|licentiousness, wanton violence; insolence; licentiousness|ἡ ἀσελγείας|?
-ἱστορικός|a|exact, precise, scientific; well-informed respecting; able to recount||?
-ἀπογράφω|v|to write off, copy; have|pres. m/p ἀπογράφεσθαι · impf. m/p ἀπεγράφετο · aor. mid. ἀπεγράψατο|?
-προσδοκέω|v|to be thought besides|aor. act. προσεδόκησεν · aor. pass. προσδοκηθέντων|?
-ἐκβιάζω|v|to force out, dislodge, expel; lay violent|pres. m/p ἐκβιαζόμενοι · aor. pass. ἐκβιασθέντες|?
-διάχρυσος|a|interwoven with gold||?
-ἐπίσημον|n|distinguishing; mark, device, badge; badge|τό ἐπισήμου|?
-δεξιόομαι|v|to greet with the right hand, welcome; canvass; to raise one's right hand|pres. m/p δεξιουμένη · fut. m/p δεξιώσεται · aor. m/p δεξιωσάμενος|?
-βλασφημέω|v|to speak profanely of sacred things; offer rash prayers; utter imprecations|pres. act. βλασφημεῖν · pres. m/p βλασφημεῖσθαι · impf. act. ἐβλασφήμουν|?
-ἀκρωτηριάζω|v|to cut off; cut the beaks off; cut off hands and feet, mutilate|impf. act. ἠκρωτηρίαζον · aor. pass. ἀκρωτηριασθέντων · pf. m/p ἠκρωτηριασμένας|?
-μύστης|n|one initiated|ὁ|?
-δεσμωτήριον|n|prison; ergastula|τό|?
-παλαμναῖος|a|one guilty of violence; murderer; one defiled by blood-guiltiness||?
-κατεῖπον|v|to speak against; give information|aor. act. κατεῖπε|?
-κατήγορος|a|accuser; prosecutor; betrayer||?
-ἀμφίβολος|a|put round, encompassing; struck; attacked on both||?
-ἀνδρώδης|a|manly|ἀνδρώδης|?
-καταράομαι|v|to curses|pres. m/p καταρῶνται · impf. m/p κατηρᾶτο · aor. mid. κατηρασάμην|?
-κατάρα|n|curse; curses; cursing|ἡ|?
-χλανίς|n|upper-garment of wool; mantle; blanket|ἡ χλανίδος|?
-χρῶμα|n|skin; colour; complexion|τό|?
-ὀπηδός|a|attendant; pursuing; following, accompanying, attending||?
-ἐντρυφάω|v|to treat haughtily|pres. act. ἐντρυφῶν · aor. act. ἐντρυφῆσαι|?
-περιφανής|d|seen all round; standing free and unattached; conspicuous, notorious||?
-ναυαρχίς|n|admiral's flagship; mistress of a fleet|ἡ ναυαρχίδος|?
-παρορμάω|v|to urge on, stimulate, incite; to be eager; has started|aor. act. παρώρμησεν|?
-λεηλατέω|v|to drive away booty; cattle; plunder, despoil|pres. act. λεηλατοῦντες · impf. act. ἐλεηλάτει · fut. act. λεηλατήσει|?
-λύτρον|n|price of release; ransom; of the ransom-money|τό|?
-μηδέπω|d|nor as yet, not as yet||?
-ὁμόσε|d|to one and the same place; to the same spot; to meet||?
-ὑπεξαιρέω|v|to take away from below; gradually; drain away|pres. act. ὑπεξαιροῦσι · pres. m/p ὑπεξαιροῦμαι · aor. act. ὑπεξελεῖν · aor. mid. ὑπεξελόμενοι|?
-ὑποκριτής|n|one who answers; interpreter; expounder|ὁ ὑποκριτοῦ|?
-ἀτύχημα|n|misfortune, miscarriage; fault of ignorance, mistake; crime|τό ἀτυχήματος|?
-ὑπομιμνήσκω|v|to put; in mind; remind|pres. act. ὑπομιμνήσκων · fut. act. ὑπομνήσουσα · aor. act. ὑπέμνησέν · aor. pass. ὑπεμνήσθην|?
-φθονερός|a|envious, jealous; grudging; enviously||?
-φιλόφρων|d|kindly disposed, friendly; kindly; kindly minded||?
-ἐπανάγω|v|to bring up; stir up, excite; exalt, elevate|aor. act. ἐπαναγαγὼν · aor. pass. ἐπαναχθεὶς|?
-παρακελεύομαι|v|to recommend; prescribe; give|pres. m/p παρακελευόμεθα · fut. m/p παρακελεύσονται|?
-τριώβολον|n|three-obol-piece, half-drachma; pay of the dicasts; jurymen|τό τριωβόλου|?
-ἄτακτος|d|not in battle-order; not at one's post; undisciplined, disorderly||?
-ψιμυθιόω|v|to paint with white lead|pres. act. ψιμυθιοῦσαν · pf. m/p ἐψιμυθιῶσθαι|?
-παραφέρω|v|to side|impf. act. παρέφερον · aor. pass. παρενεχθέντας|?
-διακριβόω|v|to portray exactly; examne; discuss minutely|aor. act. διηκρίβωσεν · pf. m/p διηκριβωμένων|?
-μεγαλοπρεπής|a|befitting a great man, magnificent||?
-προτάσσω|v|to place; post in front; put|pres. act. προτάττοντα · aor. act. προτάξας|?
-σοῦσον|n|lily; a man of Susa; the province of Susa|τό|?
-ἀνάκειμαι|v|to be laid up; to be dedicated; to be set up|pres. m/p ἀνακέαται · pres. pass. ἀνακεῖσθαι · pf. m/p ἀνακείμενον|?
-σαφηνίζω|v|to make clear; plain; determine|fut. act. σαφηνιῶ · aor. act. σαφηνίσας|?
-ἐξασκέω|v|to adorn, deck out, equip; arrange|pf. m/p ἐξησκημένους · plpf. m/p ἐξήσκηντο|?
-θυρίς|n|window; window-frame; opening|ἡ|?
-προπίνω|v|to first; take a snack before dinner|pres. act. προπίνουσιν · aor. act. προπιὼν|?
-συνουσιάζω|v|to have sexual intercourse; bring into such intercourse|pres. act. συνουσιάζωσι · impf. act. συνουσίαζεν|?
-πλέκω|v|to plait, twine; of basket-work|pres. act. πλέκεις · aor. act. ἔπλεξε · aor. mid. πλεξάμενος · aor. pass. πλεχθεὶς · pf. m/p πεπλεγμέναι|?
-διανύω|v|to finish; traverse|impf. act. διήνυον · aor. act. διήνυσεν|?
-διασκευάζω|v|to get ready, set in order; equip|pres. m/p διασκευάζεσθαι · aor. act. διασκευάσαντας · pf. m/p διεσκευασμένον|?
-κατατρέχω|v|to run down; run to land, disembark|impf. act. κατέτρεχον · aor. act. κατέδραμεν|?
-ἐμβιβάζω|v|to be put into, take|impf. act. ἐνεβίβαζε · aor. act. ἐνεβίβασέν|?
-πρύτανις|n|ruler, lord|ὁ πρυτάνεως|?
-ἁβρύνω|v|to make delicate, treat delicately; deck out; live delicately|pres. m/p ἁβρύνεται|?
-ἐφίμερος|a|desired, delightful|ἐφίμερος|?
-περόνη|n|pin; tongue of a buckle; brooch, buckle|ἡ|?
-ποικιλία|n|tapestry, weaving; pieces of embroidery; varied aspect, diversity|ἡ|?
-περισπάω|v|to draw off from around, strip off; strip bare|pres. act. περισπᾶν · aor. pass. περιεσπάσθησαν|?
-ἀκρόαμα|n|anything heard; sung; lecturers, singers|τό|?
-εὐπάθεια|n|comfort, ease; enjoyments, luxuries; enjoy oneself, make merry|ἡ|?
-ἑκκαιδέκατος|a|sixteenth||?
-φύλαρχος|n|tribunus militum; chief priest|ὁ|?
-μελαίνω|v|to blacken, make black; use an obscure; had her|impf. m/p μελαίνετ̓ · aor. pass. μελάνθησαν · pf. m/p μεμελασμένον|?
-οὐρέω|v|to make water; pass with the water|pres. act. οὐρῶν · aor. act. οὐρῆσαι|?
-δυναστεύω|v|to hold power; lordship, be powerful; influential|pres. act. δυναστεύοντας · aor. act. ἐδυνάστευσε|?
-σύγγραμμα|n|writing, written paper; written composition, book, work; systematic work|τό|?
-πληθύω|v|to become full; swell, rise|pres. act. πληθύεις · impf. act. ἐπλήθυον|?
-ἀναβιβάζω|v|to make to go up, cause to mount; uphft; mount|aor. act. ἀνεβίβασε|?
-ἀναπέμπω|v|to send up; sends forth; send up from oneself|pres. act. ἀμπέμπων · aor. act. ἀνέπεμψεν · aor. pass. ἀναπεμφθέντων|?
-σκῦλον|n|arms gained as spoils; booty, spoil, prey|τό|?
-ἔμπροσθεν|d|before, in front; the front, the foreside; forwards||?
-καταξιόω|v|to deem worthy; hold in honour|pres. act. καταξιῶ · aor. act. καταξιώσαντες · aor. mid. κατηξιώσατο · aor. pass. κατηξιώθη|?
-μετανοέω|v|to perceive afterwards; too late; concur subsequently|aor. act. μετενόησεν|?
-θυμίαμα|n|incense; fragrant stuffs; fumigations|τό|?
-διφθέρα|n|prepared hide, piece of leather; drum; of goatskin|ἡ|?
-χῖον|n|a Chian wine-jar|τό|?
-ἀναδίδωμι|v|to give up, hold up and give; deliver; give forth, send up|pres. act. ἀναδιδοῖ · impf. m/p ἀνεδίδοντο · aor. act. ἀνέδωκε · pf. m/p ἀναδεδόσθαι|?
-ἀηδής|d|distasteful, nauseous; unpleasant; disagreeable, odious||?
-ἄσωτος|a|past recovery; abandoned; spendthrift||?
-δόγμα|n|that which seems to one, opinion; belief; doctrines|τό δόγματος|?
-χθές|d|yesterday; heri, hesternus||?
-ἐκλογή|n|choice, selection; levying of troops; collection of tribute|ἡ ἐκλογῆς|?
-κατασκεύασμα|n|that which is prepared; made, work of art; apparatus|τό κατασκευάσματος|?
-καταδουλόω|v|to reduce to slavery, enslave; make a slave to oneself, enslave; enslave in mind|pres. m/p καταδουλοῦσθαι · aor. act. κατεδούλωσε · aor. mid. κατεδουλώσαντο|?
-ποιητέος|a|to be made; done; one must make||?
-συναντάω|v|to meet face to face; meet together, assemble; meet in battle|pres. act. συναντῶντας · impf. act. συναντήτην · aor. act. συναντήσαντος · aor. mid. συναντήσωνται · pf. act. συνηντηκότα|?
-τάλαρος|n|basket; baskets; wicker cage|ὁ|?
-κοιλία|n|cavity of the body; thorax with abdomen; thorax|ἡ κοιλίας|?
-ἐμφανίζω|v|to show forth, manifest, exhibit; exhibit; represent|pres. act. ἐμφανίζων · pres. m/p ἐμφανίζεσθαι · aor. act. ἐνεφάνισε|?
-σκῆψις|n|pretext, plea, excuse; excuse; plea, excuse|ἡ|?
-καλλίπυγος|n|with beautiful|ἡ Καλλιπύγου|?
-ἐπιζητέω|v|to seek after, wish for, miss; let; lack|pres. act. ἐπιζητεῖν · impf. act. ἐπεζήτει|?
-ἐοικότως|d|similarly, like; fairly||?
-ἐξαιρετός|a|removable; removable parts; taken out||?
-παραιρέω|v|to take away from, withdraw, remove; thou hast turned aside|pres. m/p παραιρούμενοι · aor. mid. παρείλετο · pf. act. παρῃρηκὼς|?
-πλάτη|n|flat; broad object; blade of an oar|ἡ|?
-συντέμνω|v|to cut down, cut short; cut out, shape; cuts short, terminates|pres. act. συντέμνουσι · aor. act. συντεμόντι|?
-προίξ|n|gift, present; with impunity|ἡ προικὸς|?
-δεκαετής|a|ten years old; lasting ten years|δεκαέτης|?
-βαθύκολπος|a|with dress falling in deep folds; with deep, full breasts; deep-bosomed||?
-κοιμίζω|v|to put to sleep; harbour for the night; still, calm|pres. act. κοιμίζει · impf. act. ἐκοίμιζεν · aor. act. ἐκοίμισε|?
-λέμβος|n|cock-boat; parasite; fishingboat|ὁ|?
-γεραρός|a|of reverend bearing, majestic; of honour; elders||?
-πτερόω|v|to furnish with feathers; wings|pres. act. πτεροῦντα · pres. m/p πτεροῦται · aor. act. πτερώσας · pf. act. ἐπτερωκυῖαι|?
-ὤκιμον|n|basil, Ocimum Basilicum|τό|?
-κενόω|v|to empty; to be emptied, made|pres. m/p κενοῦται · aor. act. κενώσας|?
-πανάθλιος|a|all-wretched||?
-ἄποπτος|a|seen; a conspicuous place|ἄποπτος|?
-δρέπω|v|to pluck; gain possession|pres. m/p δρέπεσθαι · impf. act. δρέπομεν · impf. m/p δρεπόμην · aor. act. δρέψασαι · aor. mid. δρέψασθαι|?
-κιρνάω|v|to mix; to mix the cup; flavour by mixing|pres. act. κιρνᾶσάν · impf. act. ἐκίρνα|?
-ἀστικός|a|of a city; town; country|ἀστικὸς, ἀστική, ἀστικόν|?
-ὀσφραίνομαι|v|to catch scent of, smell; at all|pres. m/p ὀσφραινόμενος · aor. mid. ὤσφροντο|?
-πυγή|n|rump, buttocks; the buttock; dance the fling|ἡ|?
-αὐτόμολος|a|going of oneself, without bidding; coming of oneself; deserter|αὐτόμολος|?
-λάκκος|n|pond; cistern, tank; pit, reservoir|ὁ Λάκκου|?
-λοιπάς|n|remainder|τό|?
-ὠφέλημα|n|a useful; things good in themselves|τό|?
-σόφισμα|n|acquired skill, method; a trick|τό|?
-ἀφύη|n|small fry|ἡ|?
-ἐπαύω|v|to shout over|aor. act. ἐπαΰσας · aor. mid. ἐπαύσατο|?
-τίγρις|n|tiger, Felis tigris|ὁ|?
-περιέπω|v|to treat, handle; treat; treat with respect|pres. act. περιέπουσαι · aor. act. περιέσπε|?
-ἐπισκέπτομαι|v|to pass in review; number|fut. m/p ἐπισκεψομένους · aor. m/p ἐπισκεψώμεθα|?
-κριτός|a|separated, picked out, chosen; choice, excellent|κριτὸς|?
-ἐξαμάω|v|to mow or reap out, finish mowing|pres. act. ἐξαμᾷ · aor. act. ἐξαμῆσαι · pf. m/p ἐξημημένος|?
-δέλτος|n|writing-tablet; the tablets; writing: letter|ἡ δέλτου|?
-διδακτός|a|taught, learnt; teaching||?
-ἐκτελευτάω|v|to bring to an end, accomplish; to bring; at last|pres. m/p ἐκτελευτᾶσθαι · fut. act. ἐκτελευτήσει · aor. act. ἐκτελευτήσας|?
-πελειάς|n|fruitpigeon, Crocopus chlorogaster|ἡ|?
-ἐκπίμπλημι|v|to fill up|aor. act. ἐξέπλησε|?
-ἀτηρός|a|hurried to ruin; baneful, mischievous||?
-δακρυρροέω|v|to melt into tears, shed tears; run with tears|pres. act. δακρυρροεῖ|?
-βλάστη|n|growth|ἡ|?
-ταύρειος|a|of bulls, oxen; cows; of bull's-hide||?
-πόρτις|n|calf, young heifer; young cow; young maiden|ἡ πόρτιος|?
-λωβητός|a|despitefully treated, outraged; insulting, abusive; baneful|λωβητὸς|?
-πόμπιμος|a|conducting, escorting, guiding; that lends escort; homesending||?
-εὐμαθής|a|ready; quick at learning; easy to learn||?
-συγκεράννυμι|v|to temper; by a mixture|aor. pass. συγκραθεὶς · pf. m/p συγκέκραμαι|?
-κρυφῇ|d|secretly, in secret||?
-κτήσιος|a|belonging to property; property; of one's own flock||?
-βόσκημα|n|that which is fed; fatted; fatted beasts, cattle|τό|?
-μυελός|n|marrow; brain; cord|ὁ|?
-λιγνύς|n|smoke; soot|ἡ λιγνύος|?
-διάστροφος|a|twisted, distorted; incorrectly||?
-γραῖα|n|old woman; old; raisins|ἡ γραίης|?
-σαφηνής|a|plain truth|σαφηνὴς|?
-ἄπαις|n|childless; without; yet children none|ἡ|?
-χρυσήλατος|a|of beaten gold||?
-ἐκκινέω|v|to put up|pres. act. ἐκκινεῖς · fut. act. κἀκκινήσεις · aor. act. ἐξεκίνησας|?
-ὀνήσιμος|a|useful, profitable, beneficial; aiding, succouring||?
-ἔνοικος|a|inhabitant||?
-ἰατήρ|n|j; surgeon; healer|ὁ ἰητῆρος|?
-ἐπεικάζω|v|to surmise, guess|pres. act. ἐπεικάζειν · aor. act. ἐπεικάσας|?
-τελειόω|v|to make perfect, complete; make perfect, complete, accomplish|pres. m/p τελειοῦσθαι · aor. act. ἐτελέωσε · aor. pass. ἐτελεώθη|?
-ἀτάομαι|v|to suffer, be in distress; loser|pres. pass. ἀτώμεσθα|?
-ταλαίφρων|n|much-enduring, wretched|ἡ|?
-συμπονέω|v|to toil; together|pres. act. ξυμπονεῖν · fut. act. ξυμπονήσεις|?
-δυσβουλία|n|ill counsel|ἡ δυσβουλίας|?
-ἀντίτυπος|a|repelled; blow and counter-blow; echoed, echoing|ἀντίτυπος|?
-νεοχμός|a|new; fresh; drastic|νεοχμὸς, νεοχμὸν|?
-ἀναστροφή|n|disorder, confusion; turning back, return; casts backward|ἡ|?
-δίψιος|a|thirsty; dry, parched; checked in their flow||?
-θεήλατος|a|driven by a god; sent; caused by a god||?
-πυρόω|v|to burn with fire, burn up; burn as a burnt sacrifice; burn on a pyre|fut. act. πυρώσων · aor. act. πυρώσας · aor. pass. πυρωθὲν|?
-ὑπέρτατος|a|uppermost, highest; above all; above all measure|ὑπέρτατος|?
-περιφραδής|d|very thoughtful, very skilful||?
-ἀρεστός|a|acceptable, pleasing; sufficient; satisfactory||?
-γύης|n|the curved piece of wood; the tree; a measure of land|ὁ|?
-φθιτός|a|the dead; liable to decrease, decline||?
-ἀναρχία|n|lack of a leader; no commander; lawlessness, anarchy|ἡ ἀναρχίας|?
-ναυτίλλομαι|v|to sail, go by sea; sail on, navigate|pres. m/p ναυτίλλεται · impf. m/p ἐναυτίλλοντο|?
-ἀκοσμέω|v|to be disorderly, offend; offend|pres. act. ἀκοσμοῦντας|?
-κατῶρυξ|n|dug out, quarried; of quarried stone; excavated, hewn out|ὁ|?
-ἔνθεος|a|possessed||?
-πάθη|n|passive state; what is done; happens|ἡ|?
-μακραίων|n|lasting long; long-lived, aged; of the immortals|ἡ|?
-ἔμπυρος|a|by the fire; used at the fire||?
-ἄμοιρος|a|without lot|ἄμοιρος|?
-προσήγορος|a|addressing, accosting; speaking; word addressing|προσήγορος, προσήγορον|?
-μαλθάσσω|v|to soften, soothe; should I soothe; with fair words|pres. act. μαλθάσσῃ · pres. m/p μαλθάσσῃ · aor. pass. μαλθαχθεῖσ̓|?
-ἐφήκω|v|to have arrived; reaches; occupies|pres. act. ἐφήκει · impf. act. ἐφῆκεν · fut. act. ἐφήξειν|?
-ἀνταῖος|a|set over against, right opposite; in front, right in the breast; opposed to, hostile, hateful||?
-ποίμνιον|n|of sheep; head of cattle|τό|?
-ἀμφίρυτος|a|flowed around, seagirt||?
-ἄφωνος|a|voiceless, dumb; unable to speak; unable to utter|ἄφωνος|?
-ἀγελαῖος|a|belonging to a herd; in herds; shoals, gregarious||?
-ἕδρανον|n|seat, abode, dwelling; rest; idleness|τό|?
-σφάγιον|n|victim, offering; slaughter, sacrifice|τό|?
-ἄτλητος|a|not to be borne, insufferable; not to be dared||?
-κριός|n|ram; battering-ram; seamonster|ὁ|?
-προσπέτομαι|v|to towards|aor. act. προσέπτα · aor. mid. προσέπτατο|?
-δέσμιος|a|binding; bound, captive|δέσμιος|?
-στέγος|n|roof; roof'; house, mansion|τό|?
-ζάλη|n|squall, storm, driving rain; storm; storms, distresses|ἡ ζάλης|?
-αἱμύλος|a|wheedling, wily||?
-ἐντολή|n|injunction, order, command; orders, commands; ordinance|ἡ|?
-ἐπῳδή|n|over; enchantment, spell|ἡ|?
-ἀμφίστημι|v|to place round; stand around; investigate|pres. m/p ἀμφίσταμαι · impf. m/p ἀμφίσταθ̓ · aor. act. ἀμφέσταν|?
-ῥυτός|a|flowing, fluid, liquid; drinking-cup; horn||?
-ἀκμαῖος|a|in full bloom, at prime, vigorous; more vigorously||?
-ἀναστενάζω|v|to didst; groan forth; groan for, lament|pres. act. ἀναστενάζει · impf. act. ἀνεστέναζες · aor. act. ἀνεστέναξεν|?
-συγκάμνω|v|to labour|pres. act. συγκάμνουσι|?
-δυσθέατος|a|hard to see||?
-πρόβλημα|n|anything thrown forward; projecting; promontory|τό|?
-ἱκετήριος|a|fit for suppliants; ad Ath||?
-ἔκκριτος|a|picked out, select; chosen; above all, eminently||?
-στεναγμός|n|sighing, groaning|ὁ|?
-ἀνδρηλατέω|v|to banish from house and home|pres. act. ἀνδρηλατεῖν · aor. act. ἠνδρηλάτησεν|?
-ἐπιστροφή|n|twisting; bending|ἡ ἐπιστροφῆς|?
-μαινάς|n|raving, frantic; mad woman|ἡ|?
-πεύκη|n|pine; stone pine, Pinus Pinea|ἡ πεύκης|?
-συνέστιος|a|sharing one's hearth; house|ξυνέστιος|?
-ἀσαφής|a|indistinct; dim, faint; uncertain, obscure||?
-βασανίζω|v|to rub upon the touch-stone; put to the test, prove; investigate scientifically|pres. act. βασανίζων · aor. act. βασανίσῃ|?
-πάλαισμα|n|bout; fall in wrestling; feats of wrestling|τό|?
-στέφος|n|crown, wreath, garland|τό|?
-κάτευγμα|n|vows; imprecations, curses; symbols of prayer|τό|?
-ἐκφοβέω|v|to alarm; to cause alarm; fright|pres. act. ἐκφοβεῖ · pres. m/p ἐκφοβεῖσθ̓|?
-ἐπιστατέω|v|to be set over|pres. act. ἐπιστατεῖ · impf. act. ἐπεστάτουν · aor. act. ἐπεστάτησαν|?
-διάτορος|a|piercing; thrilling; pierced, bored through|διάτορος|?
-διορίζω|v|to distinguish, determine, define; define; pronounce clearly|aor. act. διώρισαν|?
-ἐπιρράσσω|v|to dash against|impf. act. ἐπιρρήσσεσκον · aor. act. ἐπέρρηξ̓|?
-μήκιστος|a|tallest; greatest; longest||?
-δορύξενος|n|spear-friend; war-friend, ally|ὁ|?
-λοιβή|n|pouring; drink-offering; water|ἡ λοιβῆς|?
-πανώλης|a|all-destructive|πανώλης|?
-μοχθηρός|a|poor wretch; hardships; bad||?
-μεθέπω|v|to pursue, follow after|pres. act. μεθέπεις · impf. act. μέθεπε · fut. mid. μεθέψομαί · aor. act. μετασπών · aor. mid. μετασπόμενος|?
-πάνδυρτος|a|all-plaintive||?
-βραδύνω|v|to make slow, delay; to be delayed; loiter, delay|pres. act. βραδυνόντων · pres. m/p βραδύνεται|?
-ὀρεύς|n|mule|ὁ|?
-οὐτιδανός|a|of no account, worthless; reckless; quid|οὐτιδανὸς|?
-σκηπτοῦχος|a|bearing a staff, baton; sceptre; sceptred|σκηπτοῦχος|?
-μινυνθάδιος|a|short-lived; small|μινυνθάδιος|?
-καταρρέζω|v|to pat, stroke, caress|pres. act. καρρέζουσα · aor. act. κατέρεξεν|?
-ἐξαυδάω|v|to speak out|pres. m/p ἐξαυδωμένας|?
-ἑκατηβόλος|a|far-darting; shooting a hundred; hitting the mark at will||?
-ἐπασσύτερος|a|one after another||?
-ὀνείδειος|a|reproachful; of reproach; dishonourable||?
-παρεῖπον|v|to talk over, win over; by thy persuasions; give|aor. act. παρειπών|?
-ἐριδαίνω|v|to wrangle, quarrel; strive|pres. act. ἐριδαίνομεν · aor. mid. ἐριδήσασθαι|?
-παράφημι|v|to speak gently to, advise; persuade, appease; speak deceitfully|pres. act. παράφημι · pres. m/p παραιφάμενος|?
-δαφοινός|a|tawny; blood-reeking|δαφοινὸς|?
-στεφάνη|n|anything that surrounds; encircles; brim|ἡ στεφάνης|?
-μητίομαι|v|to devise, contrive|fut. mid. μητίσομαι · aor. mid. ἐμητίσαντο|?
-ἀσκηθής|a|unhurt, unscathed; sound, healthy; unblemished|ἀσκηθὴς|?
-συγκαλέω|v|to call to council, convoke, convene|pres. act. συγκαλῶν · aor. act. συνεκάλεσε|?
-ἄρκιος|a|to be relied on, sure, certain; hope; certain|ἄρκιος, ἄρκιον|?
-ἐπίορκος|a|sworn falsely; a false oath; falsely||?
-ἀσθμαίνω|v|to breathe hard|pres. act. ἀσθμαίνων|?
-ἀγέρωχος|a|high-minded, lordly; noble; lordly||?
-κυδοιμός|n|din of battle, uproar, hubbub; fights|ὁ κυδοιμοῦ|?
-νῶροψ|a|flashing; bright||?
-ἱδρόω|v|to sweat, perspire; shall reek with sweat|pres. act. ἱδρώοντας · fut. act. ἱδρώσει · aor. act. ἵδρωσα|?
-λιαρός|a|warm, lukewarm; warm, soft; gentle, balmy||?
-ἀγρέω|v|to take, seize; captures; take!|pres. act. ἀγρεῖ|?
-νεμεσητός|a|causing indignation; wrath, worthy of it; it is matter for indignation|νεμεσητὸς, νεμεσσητὸν|?
-ἀτέμβω|v|to maltreat; afflict, perplex; to be bereft|pres. act. ἀτέμβει · pres. m/p ἀτέμβονται|?
-πολύπυρος|a|rich in corn||?
-τηλεκλειτός|a|far-famed||?
-θεσπιδαής|a|kindled by a god; portentous||?
-προβλής|a|thrown forward, jutting out; forelands, headlands||?
-ἀκλεής|a|without fame, inglorious; prooem||?
-βόειος|a|of an ox; oxen; of ox-hide||?
-ἀλίαστος|a|not to be turned aside, unabating; undaunted|ἀλίαστος|?
-ἴχνιον|n|track, footprint; track; step|τό|?
-λαοσσόος|a|rousing; stirring the nations; to which the people flock|λαοσσόος|?
-ἕκαθεν|d|from afar; far off, far away||?
-ἀρίζηλος|a|y; conspicuous; lchn||?
-δαλός|n|fire-brand; beacon-light; meteor|ὁ δαλοῖο|?
-καρτερόθυμος|a|stronghearted; strong, mighty||?
-ἀλέω|v|to grind, bruise; ground|pres. m/p ἀλεώμεθα · aor. act. ἄλεσσαν · aor. mid. ἀλέασθαι|?
-ἔντερον|n|piece of the guts; intestines; gut|τό|?
-εὔχαλκος|a|wrought of fine brass; pointed with) brass||?
-ἀμφιπένομαι|v|to made|pres. m/p ἀμφιπένονται · impf. m/p ἀμφεπένοντο|?
-παραπείθω|v|to beguile, cajole; may cajole|aor. act. παρέπεισεν|?
-κονέω|v|to raise dust; hasten|pres. act. κοννεῖς|?
-ἅλαδε|d|into the sea||?
-πολυπῖδαξ|n|with many springs, many-fountained|ἡ πολυπίδακος|?
-ἀπολάμπω|v|to shine|impf. act. ἀπέλαμπεν · impf. m/p ἀπελάμπετο|?
-φιλομμειδής|a|laughter-loving||?
-παραλέγω|v|to pluck out superfluous hair; you have had your eyebrows plucked; sail|aor. mid. παρελέξατο|?
-ὁπλότερος|a|the younger; younger; youngest|ὁπλότερος|?
-κείω|v|to lie down; to bed; will lie|pres. act. κείω|?
-λωτός|n|fellbloom, Lotus corniculatus|ὁ λωτοῖο|?
-ὑψίκομος|a|with high-bound tresses; with lofty foliage, towering||?
-εὐφρονέων|a|with kind; prudent) mind|ἐϋφρονέων|?
-ἑτέρωθι|d|on the other side; elsewhere; else||?
-ἀμφιμάχομαι|v|to fight round; assail, besiege|pres. m/p ἀμφιμάχονται · impf. m/p ἀμφεμάχοντο|?
-βλοσυρός|a|hairy, shaggy, bristling; grim, fearful; virile, burly||?
-ἀπαμύνω|v|to keep off, ward off|impf. act. ἀπήμυνεν · impf. m/p ἀπαμύνετο · aor. mid. ἀπαμύνασθαι|?
-ἑτεραλκής|a|giving strength to the other side; inclining to the other side; was changing sides|ἑτεραλκὴς|?
-βριθύς|a|heavy||?
-ἐρεύγομαι|v|to belch out, disgorge; belch; discharge itself|pres. m/p ἐρεύγεται · impf. m/p ἐρεύγετο · aor. act. ἤρυγεν|?
-δυσχείμερος|a|wintry; stormy; bearing winter ill||?
-μῶλος|n|toil and moil; struggle between|ὁ|?
-ἀνανεύω|v|to throw the head back; make signs of refusal; deny, refuse|impf. act. ἀνένευε · aor. act. ἀνένευσε · pf. act. ἀνανενευκότας|?
-λίνον|n|anything made of flax; cord, fishingline; thread|τό λίνου|?
-ἀεικίζω|v|to treat unseemly, injure; dishonour|pres. act. ἀεικίζει · impf. act. ἀείκιζεν · fut. act. ἀεικιῶ · aor. act. ἀεικίσσωσι · aor. mid. ἀεικίσσασθαι · aor. pass. ἀεικισθήμεναι|?
-κολοιός|n|jackdaw, Corvus monedula|ὁ|?
-σχεδόθεν|d|from nigh at hand; nigh at hand, near||?
-ἕκτωρ|n|holding fast; hair-net|ὁ Ἕκτορος|?
-ἀπονόσφι|d|far apart, aloof||?
-μείλιχος|a|gentle, kind; gentleness|μείλιχος|?
-γουνός|n|high ground|ὁ|?
-ἀρτύω|v|to arrange, prepare, make ready; dress savoury; season|pres. act. ἀρτύει · impf. act. ἤρτυε · aor. act. ἤρτυσαν|?
-τανύπεπλος|a|with flowing robe; e||?
-ἀριθμέω|v|to number, count, reckon up; after numbering|impf. act. ἠρίθμεον · fut. act. ἀριθμήσει · aor. act. ἀριθμήσω · aor. pass. ἠριθμήθησαν|?
-πέταλον|n|leaf; wreath; votes|τό|?
-εὔπηκτος|a|well put together, well-built; well-moulded, compact; firm||?
-ἀλαπαδνός|a|easily exhausted; powerless, feeble|ἀλαπαδνὸς, ἀλαπαδνόν|?
-περίδρομος|a|running round, encircling; wandering, roaming; gadabout||?
-κρῖ|n|barley|τό|?
-συνάντομαι|v|to fall in with, meet; meet; that accompanies|pres. m/p συναντόμενος · impf. m/p συνήντετο|?
-ὦνος|n|price paid; purchase|ὁ|?
-συφορβός|n|swineherd|ὁ|?
-τηλεδαπός|a|from a far country; far off, distant|τηλεδαπός|?
-τανηλεγής|a|bringing long woe||?
-ἀριφραδής|a|clear, manifest; plainly; clear to the sight, bright||?
-ἠπεροπεύω|v|to cheat, cajole; seduction|pres. act. ἠπεροπεύεις · impf. act. ἠπερόπευον · aor. act. ἠπεροπεύσῃς|?
-ταλαεργός|a|bearing; enduring labour; laborious||?
-σίνομαι|v|to harm, hurt, do; harm; mischief|pres. m/p σίνεται · impf. m/p σινέσκοντο · aor. m/p σίνηαι|?
-πάσσαλος|n|peg; stakes; pale|ὁ πασσάλου|?
-πρόδομος|n|before the house|ὁ|?
-θύος|n|burnt sacrifice; a cake|τό|?
-δωτίνη|n|gift, present; as a free gift; rent in kind|ἡ|?
-ἀεργός|a|not working, idle; not working out, not doing; inert|ἀεργὸς|?
-ἐπαινός|a|awesome||?
-νήποινος|a|unavenged, without compensation||?
-φιλήρετμος|a|fond of the oar||?
-τέγος|n|roof; roof!; covered hall|τό τέγεος|?
-ἀλφηστής|n|earners; enterprising; traders|ὁ|?
-ὁπόθεν|d|whence, from what place; from whencesoever||?
-πολυήρατος|a|much-loved, very lovely||?
-πομπεύς|n|one who attends; escorts, conductor, guide; one who takes part in a procession|ὁ|?
-φιλόξενος|a|loving strangers, hospitable; of hospitality||?
-βυσσοδομεύω|v|to build in the deep; brood over; secret designs|pres. act. βυσσοδομεύων · impf. act. βυσσοδόμευον|?
-ἀλδαίνω|v|to make to grow, nourish, strengthen; she filled out; increase, multiply|pres. act. ἀλδαίνουσαν · aor. act. ἤλδανε|?
-αἱμασιά|n|wall; walls|ἡ|?
-ὀλολύζω|v|to cry with a loud voice|aor. act. ὀλόλυξαν|?
-ἅλμη|n|sea-water, brine; spray that has dried on the skin; salt incrustation|ἡ|?
-ξενία|n|hospitii causa; as a guest; friendly relation between|ἡ ξεινίης|?
-ναυτιλία|n|sailing, seamanship; voyage; ship|ἡ ναυτιλίης|?
-βαρύκτυπος|a|heavy-sounding, loud-thundering|βαρύκτυπος|?
-μεσημβρία|n|midday; noon; the South|ἡ μεσαμβρίης|?
-σάρδιον|n|the Sardian stone; carnelian; sardine|ὁ|?
-ἐπιστάζω|v|to into, instil; shed|pres. act. ἐπιστᾶσι · fut. act. ἐπιστᾶσα · fut. mid. ἐπιστάμενόν|?
-προσδέω|v|to need besides|pres. m/p προσδεόμεθά · aor. act. προσδήσας|?
-νεόγαμος|a|newly married; married early|νεόγαμός|?
-πρόναος|a|before a temple; before the great temple||?
-πολυχρόνιος|a|of olden time, ancient; of long standing; lasting for long||?
-ὁμόγλωσσος|a|speaking the same tongue||?
-θύννος|n|tunny-fish|ὁ|?
-εὐθηνέω|v|to thrive, flourish; thrive|pres. act. εὐθενεῖν · aor. pass. εὐθηνήθησαν|?
-ἐπιτυγχάνω|v|to hit the mark; light|pres. act. ἐπιτυγχάνει · aor. act. ἐπέτυχον|?
-ἐξηγητής|n|one who leads on, adviser; expounder, interpreter; spiritual director|ὁ ἐξηγητοῦ|?
-περιλείπομαι|v|to remain over, survive|impf. m/p περιελείποντο · aor. pass. περιλειφθέντα|?
-εὐεστώ|n|prosperity|ἡ|?
-ἰά|n|voice, cry|ἡ|?
-ἁμαρτάς|n|error; sin|ἡ|?
-ὁμοεθνής|a|of the same people; race; of the same kind||?
-ὀρεινός|a|mountainous, hilly; hill-country||?
-ἐνέχω|v|to hold; keep fast within; harbour|pres. m/p ἐνέχεσθαι · impf. act. ἐνεῖχε · impf. m/p ἐνείχετο · fut. mid. ἐνέξεται|?
-εὔτυκος|a|well-built; ready|εὔτυκος|?
-στρατηλατέω|v|to lead an army into the field; to be commander of, command|pres. act. στρατηλατέειν · impf. act. ἐστρατηλάτει|?
-πολιοῦχος|a|greyhaired||?
-ἔμβολος|n|linch-pin; tongue; headland|ὁ|?
-μητρόθεν|d|from one's mother; from one's mother's womb||?
-πλίνθος|n|brick; bricks|ἡ πλίνθου|?
-θρόμβος|n|lump; clot; curd|ὁ|?
-φάρσος|n|any piece cut off; severed, portion; the quarters|τό φάρσεος|?
-ἄρδω|v|to water|pres. act. ἄρδει · pres. m/p ἀρδόμενον|?
-ὀλιγωρέω|v|to esteem little; take no heed|pres. m/p ὀλιγωρεῖσθαι · impf. act. ὠλιγώρει · aor. act. ὠλιγώρησε|?
-ἀπεργασία|n|finishing off, completing; execution, workmanship; causing, producing|ἡ|?
-καραδοκέω|v|to wait to see|pres. act. καραδοκοῦντες|?
-ἐξετασμός|n|visitation|ὁ|?
-εὐρυχωρία|n|open space, free room; orifices; meatus audilorius|ἡ|?
-εὐκίνητος|a|easily moved, agile; mobile; easily moved, changeable||?
-στενοχωρία|n|want of room; the short space|ἡ|?
-παρακατέχω|v|to keep back, detain; restrain; check|pres. act. παρακατέχειν · impf. act. παρακατεῖχον · aor. act. παρακατέσχε|?
-δυσχωρία|n|rough ground; want of room; difficulty|ἡ|?
-παραγγελία|n|command; order; word of command|ἡ|?
-πλάγιος|a|placed sideways, athwart; oblique; pointing sideways||?
-διαπολεμέω|v|to carry a war through; will be at an end|pres. act. διαπολεμῇ · impf. act. διεπολέμει · aor. act. διαπολεμήσας · pf. act. διαπεπολεμηκέναι|?
-παρεκτείνω|v|to stretch out in line, deploy; into line; stretch out beside|pres. act. παρεκτείνειν · aor. act. παρεκτείνας|?
-προσκατασκευάζω|v|to furnish; prepare besides; another|pres. act. προσκατασκευάζειν · aor. act. προσκατεσκεύασε|?
-ἀπόφασις|n|sentence, decision; award; catalogue, inventory|ἡ ἀποφάσεως|?
-ἀποκομίζω|v|to carry away, escort; carry away captive; to be carried off|pres. act. ἀποκομίζειν · aor. act. ἀποκομίσαι|?
-ἐκτάσσω|v|to draw out in battle-order; draw themselves out|pres. act. ἐκτάττοντες · aor. act. ἐκταξάντων|?
-ἐπιρρώννυμι|v|to add strength to, strengthen; collect|aor. pass. ἐπερρώσθησαν|?
-σύμβουλος|n|adviser, counsellor; adviser; advise|ὁ|?
-προχειρίζω|v|to make; deliver up; taken in hand, undertaken|pres. m/p προχειρίζονται · aor. mid. προχειρισάμενοι|?
-βαρύτης|n|weight, heaviness; heaviness; troublesomeness, importunity|ἡ βαρύτητος|?
-ἀναίρεσις|n|taking up; away; undertaking|ἡ ἀναιρέσεως|?
-ἀποκαθίστημι|v|to re-establish, restore, reinstate; restore, return|aor. act. ἀποκατέστησε|?
-ξενολογέω|v|to enlist foreign troops; mercenaries|pres. act. ξενολογῶν · aor. act. ἐξενολόγησεν|?
-σύστημα|n|whole compounded of several parts; members, system; composite whole|τό συστήματος|?
-ἔντευξις|n|converse, intercourse|ἡ|?
-ὁδοιπορία|n|walking; journey by road; power of walking|ἡ ὁδοιπορίας|?
-διάλεκτος|n|discourse, conversation; discussion, debate, argument; common language, talk|ἡ|?
-εὐεργετέω|v|to be a benefactor; do good services|pres. act. εὐεργετεῖν · aor. pass. εὐεργετηθέντων|?
-συμφρονέω|v|to agree|pres. act. συμφρονεῖν · aor. act. συμφρονήσαντες|?
-ἶνις|n|son; daughter|ἡ|?
-θρέομαι|v|to cry aloud, shriek; dhreu-|pres. m/p θρέομαι|?
-ζῆνος|a|made of spelt||?
-ἄμεμπτος|a|blameless, without reproach; without blame; less blameworthy|ἄμεμπτος|?
-παλίγκοτος|a|spiteful, malignant, resentful; injurious, untoward||?
-θελκτήριος|a|enchanting, soothing; magic; that heals|θελκτήριος, θελκτηρία|?
-ἀλεύω|v|to remove, keep far away||?
-ἀνδροκμής|n|man-wearying; man-slaying|ὁ|?
-μελάγχιμος|a|black, dark; dark spots in snow||?
-ἐπωπάω|v|to observe, regard; guide, direct|pres. act. ἐπωπᾷ|?
-πολύανδρος|a|full of men, populous; many, numerous; much||?
-ἀντίδουπος|a|re-echoing||?
-προστροπή|n|turning; supplication|ἡ προστροπῆς|?
-γάνος|n|brightness, sheen; gladness, joy, pride; quickening|τό|?
-παρηγορέω|v|to address, exhort; advise, give counsel; console, comfort|pres. act. παρηγορεῖ · impf. act. παρηγόρουν|?
-ὑπέρκομπος|a|overweening, arrogant; extraordinary||?
-αἰακτός|a|lamentable; lamented; wailing, miserable|αἰακτὸς|?
-γοερός|a|mournful, distressful; wailing, lamenting|γοεδνὸς|?
-δύσβατος|a|hard to traverse, impassable; trodden in sorrow||?
-φάραγξ|n|cleft, chasm; ravine, gully; of the cave|ἡ φάραγγος|?
-πασσαλεύω|v|to peg, pin; drive in like a peg|aor. act. ἐπασσάλευσαν · pf. m/p πεπασσαλευμένος|?
-ῥέος|n|anything flowing, stream|τό|?
-ἀνήλιος|a|without sun, unsunned, sunless||?
-δύσις|n|setting of the sun; stars|ἡ|?
-συλλήβδην|d|collectively, in sum, in short||?
-δύσοιστος|a|hard to bear, insufferable||?
-φθόρος|n|pestilent fellow|ὁ|?
-ὀλολυγμός|n|loud cry; of joy; song of triumph|ὁ|?
-προσεικάζω|v|to make like, assimilate; to be like, resemble; liken, compare|pres. act. προσεικάζω · aor. act. προσῄκασεν|?
-προφήτης|n|interpreter, expounder of the will; minister; interpreter|ὁ|?
-γενέθλιος|a|belonging to one's birth; birthday||?
-αὐτοκτόνος|a|self-slaying; who slew her own children; with one's own hand|αὐτοκτόνος|?
-διανταῖος|a|extending throughout; right through||?
-νυκτίπλαγκτος|a|causing to wander by night; rousing from bed; restless, uneasy|νυκτίπλαγκτος|?
-φρυκτός|a|roasted; roast meat; fire-brand, torch|φρυκτὸς|?
-παράγγελμα|n|message transmitted; order, word of command; word of command|τό παραγγέλματος|?
-πάγη|n|anything that fixes; fastens, snare, noose|ἡ πάγης|?
-στῦλος|n|pillar; support; bearing|ὁ|?
-τιμαλφέω|v|to celebrate|pres. act. τιμαλφεῖ · pres. m/p τιμαλφούμενον|?
-μητροκτόνος|a|killing one's mother, matricidal; of a mother's murder; matricide||?
-μῦς|n|mouse; rat; field-mouse|ὁ|?
-λιμώσσω|v|to be famished, hungry|pres. act. λιμώττουσα|?
-ἀδοκίμαστος|a|not approved|ἀδοκίμαστος|?
-προκατασκευή|n|preparatory training; preparation; preface, introduction|ἡ προκατασκευῆς|?
-εὐκαιρία|n|good season, opportunity; leisure; appropriateness|ἡ εὐκαιρίας|?
-ὕπαιθρος|n|public, open; open enclosure; the open air|τό|?
-ἐπικυδής|a|glorious, distinguished; brilliant, successful; more sanguine||?
-ἐπίπεδος|a|on the ground, on the ground-floor; level, flat; on a level||?
-συννοέω|v|to think; make plans|aor. act. συννοήσαντες|?
-παρεμβάλλω|v|to put in beside; between, insert, interpose; insinuate|aor. act. παρενέβαλε · pf. act. παρεμβεβληκότος|?
-κακουργία|n|wickedness, villainy, malice; vice; malpractices|ἡ κακουργίας|?
-ἐκπρεπής|a|splendidly; more conspicuously; extraordinary||?
-ἔνδημος|a|native; at home|ἔνδημος|?
-ἐπανίστημι|v|to set up again; make to rise against; raise in revolt against|fut. mid. ἐπαναστησόμενον · aor. act. ἐπανέστησαν|?
-εἰσκομίζω|v|to bring in for oneself|aor. act. ἐσκομίσαι · aor. mid. ἐσεκομίσαντο|?
-ὠνητός|a|bought; mercenary; to be bought, that may be bought|ὠνητός, ὠνητὴ|?
-ἀφροσύνη|n|folly, thoughtlessness|ἡ ἀφροσύνης|?
-τετράς|n|the number four; the fourth dav|ἡ|?
-κατήφεια|n|dejection|ἡ|?
-τετραίνω|v|to a A; bore through, pierce, perforate; has holes in it|aor. act. τέτρηνε · pf. m/p τέτρηται|?
-ἄωρος|a|untimely, unseasonable; too late; who die untimely||?
-ἐξόπιθεν|d|behind, in rear; behind||?
-δεσπόσυνος|a|belonging to the master; lord||?
-μιαρός|a|stained; defiled with blood; dies nefastus|μιαρός, μιαρὰ|?
-γέλοιος|a|mirth-provoking, amusing; jests; comic||?
-μονογενής|a|the only member of a kin; kind; only, single|μουνογενὴς, μουνογενής|?
-παλαίω|v|to wrestle; as a wrestler|pres. act. παλαίει · impf. act. ἐπάλαιον · fut. act. παλαίσεις · aor. act. ἐπάλαισεν|?
-ὑποπίπτω|v|to fall under|pres. act. ὑποπιπτόντων · impf. act. ὑπέπιπτε · pf. act. ὑποπεπτηῶτες|?
-λαιμός|n|throat, gullet; neck|ὁ|?
-κραδαίνω|v|to swing; wave, brandish; shake|pres. m/p κραδαινομένη · aor. act. κραδᾶναι|?
-διαμετρέω|v|to measure through, measure out; off; measure|pres. act. διαμετροῦντας · impf. act. διεμέτρεον · aor. mid. διαμετρήσασθαι|?
-μᾶζα|n|barley-cake; the bread; a cake|ἡ μάζης|?
-ἐξαγγέλλω|v|to tell out, proclaim, make known; cause to be proclaimed|pres. m/p ἐξαγγέλλεται · aor. act. ἐξήγγειλε · aor. pass. ἐξαγγέλθη|?
-λυπρός|a|distressful, wretched, poor; causing pain, offensive; painful, distressing|λυπρός, λυπρή|?
+σπάρτη|n|rope, cord (made of esparto)|ἡ Σπάρτης|
+κερδίων|a|more profitable, better; shrewder|κέρδιστος, κέρδιστον|
+ὑπήκοος|a|obedient, subject; (noun) a subject|ὑπήκοος|
+δυσχρηστέω|v|to be in difficulty, be hard-pressed|pres. act. δυσχρηστοῦσι · pres. m/p δυσχρηστούμενος|
+ἀργής|a|bright, white, glittering|ὁ|
+λιάζομαι|v|to bend, swerve; shrink back, recoil|pres. m/p λιαζόμενον · impf. m/p λιάζετο · aor. m/p λιάσθη · aor. pass. λίασθεν|
+πῶυ|n|flock (of sheep)|τό|
+ἠμαθόεις|a|sandy||
+ὁμοίιος|a|common to all, impartial (of war, death)||
+ἐμμεμαώς|a|being eager, pressing on (perf. part. of ἐμμαίομαι)|pf. act. ἐμμεμαὼς|
+ἴφιος|a|fat, strong (of sheep)||
+ἁλουργής|a|sea-purple, purple-dyed||
+ἐρρωμένος|a|strong, vigorous (perf. part. of ῥώννυμι)||
+φιλιππικός|a|of Philip; (noun) a speech against Philip||
+συγκοιμάομαι|v|to sleep with, lie together|pres. m/p συγκοιμᾶσθαι · impf. m/p ξυνεκοιμῶντο|
+τεσσαρεσκαιδέκατος|a|fourteenth||
+προπομπός|a|escorting; (noun) escort, guide||
+φυγαδεύω|v|to drive into exile; (intr.) live in exile|pres. act. φυγαδεύων · pres. m/p φυγαδευομένων · aor. act. ἐφυγάδευσαν · aor. pass. φυγαδευθέντος|
+εὐχερής|a|easy to handle, compliant; unscrupulous||
+φρενόω|v|to make wise, instruct; (mid.) be minded, be proud|pres. act. φρενοῦν · fut. act. φρενώσεις · aor. act. κἀφρένωσας|
+εὐκταῖος|a|prayed for, desired; votive||
+μετάρσιος|a|raised aloft, in mid-air; lofty|μετάρσιος|
+κτυπέω|v|to crash, resound|pres. act. κτυπέει · impf. act. ἐκτύπουν · aor. act. ἔκτυπε|
+ἀλλόθροος|a|speaking another tongue; foreign||
+πλήσιος|a|near, neighbouring; (noun) neighbour||
+παιώνιος|a|healing; of Paeon (the god of healing)||
+συμφράζομαι|v|to take counsel together; devise with|fut. mid. συμφράσσομαι · aor. act. συμφράξαντες · aor. mid. συμφράσσατο · pf. m/p ξυμπέφρασται|
+ἐφυμνέω|v|to sing over, chant to|pres. act. ἐφυμνῶν · impf. act. ἐφύμνουν · aor. act. ἐφυμνῆσαι|
+κατηρεφής|a|roofed over, vaulted; overhanging||
+προσέρπω|v|to creep up to, approach stealthily|pres. act. προσέρπον · impf. act. προσεῖρπον|
+πέτρος|n|stone, rock (a detached rock)|ὁ πέτρου|
+μαλερός|a|raging, consuming (of fire); fierce||
+ἀπονίναμαι|v|to have enjoyment of, profit by|aor. mid. ἀπόνητο|
+φερέγγυος|a|trustworthy, reliable; able to pay|φερέγγυος, φερέγγυον|
+εὔδμητος|a|well-built||
+ἀκαχμένος|a|sharpened, pointed||
+ἐναντίβιος|a|opposing, hostile; face to face||
+κολλητός|a|glued together, fitted, joined||
+γναμπτός|a|curved, bent; (fig.) pliant, yielding||
+δυσηχής|a|ill-sounding, dismal||
+λακίς|n|rent, tear; rag, tatter|ἡ|
+βᾶρις|n|flat-bottomed boat, barge (esp. Egyptian)|ἡ|
+ὀᾶ|i|alas! (cry of woe)||
+μεθύστερος|a|later, coming after||
+φαέθω|v|to shine, give light|pres. act. φαέθων|
+λογάς|a|picked, chosen; (pl.) chosen men||
+ἐπιφοιτάω|v|to come repeatedly; visit, haunt|pres. act. ἐπιφοιτῶντες · fut. act. ἐπιφοιτήσειν|
+ὑπεκτίθεμαι|v|to remove secretly, send away to safety|pres. m/p ὑπεκτίθενται · impf. m/p ὑπεξετίθεντο · aor. mid. ὑπεξέθεντο|
+ἀδελφιδέος|n|nephew; brother's son; sister's son|ὁ ἀδελφιδέου|
+εὐτέλεια|n|cheapness, economy; frugality|ἡ|
+ἁγέομαι|v|to lead, guide; to think, consider (Doric for ἡγέομαι)|impf. m/p ἡγεῖτο · aor. m/p ἡγήσατο · pf. m/p ἥγηνται|
+σύννομος|a|feeding together; sharing a haunt; (noun) companion||
+καταπληκτικός|a|striking, terrifying; astonishing||
+στενωπός|a|narrow; (noun) narrow passage, alley, strait|στενωπὸς, στεινωπὸς|
+ἀφοσιόω|v|to purify, perform an expiation; (mid.) discharge a religious duty|pres. act. ἀφοσιούντων · pres. m/p ἀφοσιουμένων · aor. mid. ἀφοσιώσασθαι|
+περικτίονες|n|neighbours, dwellers around (pl.)|ὁ|
+προπίτνω|v|to fall forward; fall down before|pres. act. προπίπτουσι · aor. act. προπεσούσης|
+καθιππάζομαι|v|to ride down, trample with horse|pres. m/p καθιππάζῃ · aor. m/p καθιππάσασθε · pf. m/p καθιππάσθαι|
+μισθόω|v|to let out for hire; (mid.) to hire|impf. m/p ἐμισθοῦτο · aor. mid. ἐμισθώσαντο|
+δυστάλας|a|very wretched, unhappy||
+πάγκλαυστος|a|all-lamentable, wholly tearful||
+δύσκριτος|a|hard to decide, hard to interpret||
+ὠμόφρων|a|savage-minded, ruthless|ὁ ὠμόφρονος|
+ἑπτάπυλος|a|seven-gated||
+πολύπλαγκτος|a|much-wandering, far-roaming||
+ὑπέρκοπος|a|overweening, arrogant||
+εὐρώεις|a|mouldy, dank||
+ἄπιος|a|far away, distant||
+διατμήγω|v|to cut through, sever|aor. act. διέτμαγον · aor. pass. διέτμαγεν|
+στάδιος|a|standing firm; of close combat (hand to hand)||
+χαλκοκορυστής|a|armed in bronze, bronze-helmed||
+στεῦμαι|v|to stand as if to; threaten, promise, declare|pres. m/p στεῦται · impf. m/p στεῦτο|
+ἐρίδουπος|a|loud-crashing, thundering||
+διαχράομαι|v|to use up, consume; make away with, kill|pres. m/p διαχρᾶται · fut. m/p διαχρήσεσθαι|
+εἰστίθημι|v|to put into, place on board|aor. act. ἐσέθηκε · aor. mid. ἐσθεμένους|
+συγκαταβαίνω|v|to go down together with|impf. act. συγκατέβαινον · aor. act. συγκατέβα|
+καταστρατηγέω|v|to outwit by a stratagem, out-general|aor. act. καταστρατηγήσας · aor. pass. καταστρατηγηθέντες|
+ἄνατος|a|unharmed, unhurt||
+διχόρροπος|a|swaying both ways; wavering, undecided||
+σκοπή|n|lookout place, watchtower; watch|ἡ σκοπῆς|
+ἀτίετος|a|unhonoured||
+σαγή|n|pack, armour, equipment; harness|ἡ|
+μηχάνημα|n|contrivance, device; engine of war|τό|
+δᾶ|n|earth (Doric; in oaths)||
+λαιός|a|left, on the left||
+μεσημβρινός|a|belonging to noon, noontide; noonday; at noon||
+οἴμωγμα|n|cry of lamentation, wail|τό|
+σταλαγμός|n|dripping; a drop|ὁ|
+μεγασθενής|a|very strong, mighty|μεγασθενὴς, μεγασθενής|
+εὐάγγελος|a|bringing good news; (noun) bearer of good tidings||
+δυσφιλής|a|hateful, odious|δυσφιλὴς|
+κάνθαρος|n|dung beetle, scarab; a drinking cup|ὁ κανθάρου|
+συνοράω|v|to see together, grasp, comprehend|pres. act. συνορούσης · fut. mid. συνόψεσθαι|
+ταχυναυτέω|v|to sail swiftly|pres. act. ταχυναυτεῖν|
+δυσχρηστία|n|difficulty, distress|ἡ δυσχρηστίας|
+παρακομίζω|v|to convey past or over; escort|pres. act. παρακομίζοντα · pres. m/p παρακομιζομένων · aor. pass. παρεκομίσθη|
+ἀποθηριόω|v|to turn into a beast; (pass.) become brutal|pres. m/p ἀποθηριοῦσθαι · aor. pass. ἀποθηριωθέντων|
+διακοσμέω|v|to arrange, put in order; marshal, draw up|pres. act. διακοσμοῦντι · impf. act. διεκόσμεον · aor. act. διεκόσμησεν · aor. mid. διεκοσμήσαντο|
+δεξιά|n|right hand; the right side; (pledge)|ἡ|
+ἀποικίζω|v|to send out as colonists; (mid.) emigrate|aor. act. ἀπῴκισαν · pf. m/p ἀπῳκισμέναι|
+ἐνενήκοντα|m|ninety||
+χηλή|n|hoof; claw|ἡ|
+ἄοκνος|a|unhesitating, tireless|ἄοκνος|
+στέρομαι|v|to be deprived of, lack|pres. m/p στέρεται|
+κύω|v|to conceive, be pregnant with|pres. act. κύειν · aor. mid. κύσατο|
+χροιά|n|skin, surface of the body; colour, complexion|ἡ χρόας|
+φιλοφροσύνη|n|friendliness, kindness; friendly greeting|ἡ φιλοφροσύνης|
+καταχέω|v|to pour down over; (pass.) be poured over|pres. m/p καταχεομένους · impf. act. κατέχει · aor. act. κατέχευε · aor. mid. καταχεάμενος · aor. pass. κατεχύθη|
+πομπεύω|v|to escort in procession; march in procession|pres. act. πομπεύω · impf. act. ἐπόμπευον|
+παρελαύνω|v|to drive past; ride or march past|pres. act. παρελαύνω · aor. act. παρέλασσ̓|
+κολούω|v|to cut short, curtail; check|pres. act. κολούει · fut. act. κολούσειν · aor. pass. ἐκολούσθη|
+ἰάομαι|v|to heal, cure; remedy|impf. m/p ἰᾶτ̓ · aor. m/p ἰήσατο · fut. pf. m/p ἰήσεται|
+πυρσός|n|firebrand, torch; beacon fire|ὁ πυρσοῦ|
+περίκειμαι|v|to lie around; be placed around; be laid over|pres. m/p περίκειται · impf. m/p περίκειτο · pf. m/p περικείμενοι|
+ἐπιορκέω|v|to swear falsely, break an oath|pres. act. ἐπιορκοῦσιν · fut. act. ἐπιορκήσω · aor. act. ἐπιορκήσασι|
+ἀλλοῖος|a|of another kind, different|ἀλλοῖός|
+στρουθός|n|sparrow; (ὁ μέγας) ostrich|ὁ|
+καῦμα|n|heat, burning heat|τό καύματος|
+ὑπάγω|v|to lead under; draw on; (intr.) withdraw, go away|pres. act. ὑπάγῃ · impf. act. ὕπαγε · aor. pass. ὑπήχθησαν|
+ποικίλλω|v|to embroider; adorn, vary|pres. act. ποικίλλεις · impf. act. ἐποίκιλλον · aor. act. ποικίλας · pf. m/p πεποίκιλμαι|
+ὑφαντός|a|woven||
+ὑποφαίνω|v|to show faintly; (mid.) appear below, begin to dawn|pres. act. ὑποφαινούσης · impf. act. ὑπέφαιν̓ · aor. act. ὑπέφηνε|
+ῥόδον|n|rose|τό|
+κρηναῖος|a|of a spring, of a fountain||
+κύκνος|n|swan, Cycnus olor; minstrel, bard; swan's|ὁ κύκνου|
+τρώγω|v|to gnaw, munch; eat|pres. act. τρώγων|
+συνέχω|v|to hold together; confine, constrain, hem in|pres. m/p συνεχόμενος · impf. act. συνεῖχε · impf. m/p συνειχόμην · aor. pass. συσχεθῆναι|
+κῆτος|n|sea-monster; huge fish|τό κήτεος|
+ὕδρα|n|water-snake; the Lernaean Hydra|ἡ ὕδρας|
+ὤψ|n|eye, face, countenance|ἡ|
+πτύω|v|to spit (out)|pres. act. πτύοντα · aor. act. πτύσας|
+παλαιστής|n|wrestler; (fig.) rival|ὁ|
+εἰσίημι|v|to send in, let in|pres. act. εἰσιέναι · pres. m/p ἐσιέμεναι · aor. mid. εἴσεσθε|
+γηραιός|a|aged, old|γηραιὸς|
+διέπω|v|to manage, administer; conduct|pres. act. διέπουσ̓ · impf. act. δίεπε|
+δάσκιος|a|thickly shaded, bushy||
+φλεγέθω|v|to burn, blaze|pres. act. φλεγέθει|
+νότος|n|the south wind; the south|ὁ νότου|
+παλίντονος|a|bent back; recoiling (of a bow)||
+εὖνις|a|bereft of, deprived of (+gen.)|ὁ|
+ἠχέω|v|to sound, ring, echo|pres. act. ἠχεῖ · impf. act. ἤχεεν · aor. act. ἤχησαν|
+ἄχνη|n|foam, froth; chaff|ἡ|
+παγχάλκεος|a|all of bronze|παγχάλκεος, πάγχαλκος|
+νεαρός|a|young, youthful|νεαρὸς|
+παλύνω|v|to sprinkle, strew|pres. act. παλύνειν · impf. act. ἐπάλυνεν · aor. act. πάλυνεν|
+οἶδμα|n|swell; swelling sea|τό|
+ἄροτρον|n|plough|τό|
+αἴγλη|n|brightness, radiance; sunlight|ἡ|
+ὄνησις|n|benefit, advantage, profit|ἡ ὀνήσιος|
+ἄκοσμος|a|disorderly, unseemly||
+ἄθυμος|a|disheartened, spiritless|ἄθυμος|
+λαμπτήρ|n|torch-stand, brazier; lantern|ὁ|
+μαίομαι|v|to seek, strive after; feel for|pres. m/p μαιομένη · impf. m/p ἐμαίετ̓ · aor. mid. μάσσεται|
+ἐπιπλήσσω|v|to strike at; rebuke, reprimand|pres. act. πιπλήσσω · fut. act. ἐπιπλήξειν · aor. act. ἐπιπλῆξαι|
+μνῆστις|n|remembrance, memory|ἡ|
+οἰχνέω|v|to go, come; go about|pres. act. οἰχνεῖ · impf. act. οἴχνεσκε|
+στρατόω|v|to encamp; (mid.) be on campaign|impf. m/p ἐστρατόωντο · aor. pass. στρατωθέν|
+ἀμενηνός|a|feeble, powerless|ἀμενηνὸς|
+ἀνιάζω|v|to grieve, distress, vex|pres. act. ἀνιάζει · impf. act. ἀνίαζον · aor. act. ἀνιάσασα|
+κλέπτης|n|thief; cheat, knave|ὁ|
+ἰσόω|v|to make equal, equalize|pres. m/p ἰσοῦμαι · aor. act. ἰσώσας · aor. mid. ἰσώσαντο|
+περιτέλλομαι|v|to revolve; (of years) come round|pres. m/p περιτελλομένους · aor. mid. περιτελλομένου|
+οἰκεύς|n|member of a household; servant, slave|ὁ|
+σημάντωρ|n|leader, commander, one who gives orders|ὁ σημάντορος|
+οὔπως|d|in no way, not at all||
+ἐγχρίμπτω|v|to bring close, press against|pres. act. ἐγχρίμπτῃ · impf. m/p ἐγχρίμπτοντο · aor. act. ἐγχρίμψας · aor. pass. ἐγχριμφθείς|
+πολύφλοισβος|a|loud-roaring, resounding||
+ἀντίβιος|a|opposing, hostile||
+τελήεις|a|perfect, complete; (of sacrifices) unblemished||
+ὑψιβρεμέτης|a|high-thundering (epithet of Zeus)|ὁ|
+ὠκύμορος|a|short-lived, doomed to early death|ὠκύμορος|
+κυδιάνειρα|a|man-ennobling, giving glory to men (of battle)|ἡ|
+ἧχι|d|where||
+ἐνοπή|n|shout, cry; battle-cry|ἡ ἐνοπῆς|
+κυδαίνω|v|to glorify, exalt|pres. act. κυδαίνων · impf. act. κύδαινε · aor. act. κύδηνεν|
+παναίολος|a|all-glittering; many-coloured|παναίολος|
+φυλακεύς|n|guard, watcher|ὁ|
+ἑδριάω|v|to sit, be seated|pres. m/p ἑδριόωνται · impf. m/p ἑδριόωντο|
+φῆμις|n|voice, report, rumour|ἡ|
+εὐρυμέτωπος|a|broad-browed (of oxen)||
+ὀροθύνω|v|to rouse, urge on|pres. act. ὀροθύνει · impf. act. ὀρόθυνεν · impf. m/p ὠροθύνετο · aor. act. ὀρόθυνεν|
+παμφαίνω|v|to shine brightly, gleam|pres. act. παμφαίνων · impf. act. πάμφαινον|
+πτύξ|n|fold; layer, plate (of metal); (pl.) mountain folds|ἡ|
+ποιμαίνω|v|to tend (flocks), shepherd; rule|pres. act. ποιμαίνων · impf. act. ποιμαίνεσκεν · impf. m/p ποιμαίνοντο · pf. m/p πεποίμανται|
+ἄντομαι|v|to meet; entreat, beg (+gen.)|pres. m/p ἀντομένη · impf. m/p ἤντετο|
+διαπρύσιος|a|piercing, shrill; penetrating||
+ἱμάσσω|v|to whip, lash, flog|pres. act. ἱμάσσῃ · aor. act. ἵμασεν|
+ἀγρότερος|a|of the wild; wild, rustic (epithet of Artemis)||
+ἀκήριος|a|unharmed; (also) lifeless, spiritless||
+αὐτοκασίγνητος|n|own brother|ὁ|
+ἄατος|a|insatiate|ἆτος|
+ἀνδρόμεος|a|of a man, human||
+ῥύσιον|n|pledge, security; (pl.) booty seized as security|τό ῥυσίου|
+ὀδάξ|d|with the teeth; by biting||
+ἄλεισον|n|cup, goblet|τό|
+προρέω|v|to flow forth|pres. act. προρέουσι|
+ὕω|v|to rain; (impers.) it rains|pres. act. ὕει · pres. m/p ὕεται · impf. act. ὗε · pf. m/p ὗσαι|
+ἰσχανάω|v|to hold back, restrain; (mid.) wait|pres. act. ἰσχανάᾳ · pres. m/p ἰσχανόωνται · impf. act. ἰσχανάασκον · impf. m/p ἰσχανόωντο|
+δειδίσσομαι|v|to frighten, scare; to fear|pres. m/p δειδίσσεαι · impf. m/p δειδίσσετο · fut. mid. δειδίξεται · aor. mid. δειδίξασθαι|
+σκόλοψ|n|pointed stake, palisade; thorn|ὁ|
+εὔτροχος|a|well-wheeled, running smoothly||
+αὖος|a|dry, parched||
+νιφάς|n|snowflake; (pl.) snowfall|ἡ νιφάδος|
+ἀκόρητος|a|insatiable, unsated|ἀκόρητος|
+ὀκριόεις|a|jagged, rugged; sharp-pointed||
+ὁμοκλή|n|threatening shout; rebuke, command|ἡ ὀμοκλῆς|
+μυκάομαι|v|to bellow, low (of cattle); roar|pres. m/p μυκώμεναι · aor. act. μύκον · pf. act. μέμυκε · plpf. act. μεμύκει|
+ἔθειρα|n|hair; mane; horsehair crest|ἡ|
+ἄμοτον|d|insatiably, furiously, without ceasing||
+νηπύτιος|a|childish, foolish; (noun) child|ὁ|
+ἅδην|d|enough, to one's fill; to satiety||
+ἀμέρδω|v|to deprive, rob (of sight)|pres. act. ἀμέρδει · pres. m/p ἀμέρδεαι · impf. act. ἄμερδεν · aor. act. ἄμερσε · aor. pass. ἀμερθῇς|
+γύαλον|n|hollow; curved plate of a breastplate|τό γυάλοιο|
+ἱπποδάσεια|a|with a thick horsehair plume||
+ἐπιρρέπω|v|to incline towards; (fig.) fall to the lot of|pres. act. ἐπιρρέπει · impf. act. ρεπεν|
+ἐφύπερθε|d|above, from above||
+ἀμφιχέω|v|to pour around; (pass.) be spread around, embrace|impf. m/p ἀμφεχέοντο · aor. act. ἀμφιχέαι · aor. mid. ἀμφέχυτ̓ · aor. pass. ἀμφεχύθη|
+ἐλάτη|n|silver fir; (fig.) oar|ἡ ἐλάτης|
+βουκολέω|v|to tend cattle; (fig.) beguile|pres. act. βουκολέοντι · pres. m/p βουκολούμενος · impf. act. βουκολέεσκες · impf. m/p βουκολέοντο|
+ἀγελείη|a|driver of spoil (epithet of Athena)|ἡ ἀγελείης|
+ἀριπρεπής|a|very conspicuous, splendid||
+προχέω|v|to pour forth; (pass.) rush forth|pres. act. προχέειν · impf. act. προέχει · impf. m/p προχέοντο|
+κήλεος|a|blazing (of fire)||
+ὀψίγονος|a|late-born; (pl.) posterity|ὀψίγονός|
+χηλός|n|chest, coffer|ἡ χηλοῦ|
+ὄπις|n|(divine) vengeance, regard, heed|ἡ ὄπιδος|
+ἄσχετος|a|unrestrainable, ungovernable|ἄσχετος, ἀάσχετον|
+τηλεθάω|v|to flourish, be luxuriant|pres. act. τηλεθόωσα|
+βόθρος|n|pit, trench, hole|ὁ βόθρου|
+χατίζω|v|to need, want, crave (+gen.)|pres. act. χατίζει|
+νεμεσίζομαι|v|to feel righteous anger; be indignant at|pres. m/p νεμεσίζῃ · impf. m/p νεμεσίζετο|
+πάμπρωτος|a|very first|πάμπρωτος|
+προβλώσκω|v|to go forth, come out|pres. act. προβλώσκειν · aor. act. πρόμολον|
+τιμήεις|a|honoured; precious, costly|τιμηέστερος, τιμήεσσα, τιμηέστατόν|
+στιχάομαι|v|to march in line|impf. m/p ἐστιχόωντο|
+σηκός|n|pen, fold; enclosure; sacred precinct|ὁ|
+ἀπόλεμος|a|unwarlike, unfit for war|ἀπτόλεμος, ἀπόλεμον|
+πέλωρον|n|monster, prodigy|τό πελώρου|
+βαθυδίνης|a|deep-eddying|βαθυδίνης|
+ἄγη|n|wonder, amazement|ἡ|
+σίαλος|n|fatted pig; (also) fat|ὁ σιάλοιο|
+μαψίδιος|a|vain, reckless; (adv.) at random||
+ἄλαστος|a|unforgettable; intolerable||
+ἀμφιφορεύς|n|two-handled jar, amphora|ὁ|
+νηέω|v|to heap up, pile|impf. act. νήεον · aor. act. νήησαν · aor. mid. νηήσασθαι|
+χεῦμα|n|stream, flood|τό|
+πύξ|d|with the fist, in boxing||
+ὑψόροφος|a|high-roofed||
+οἴαξ|n|tiller, rudder handle; helm|ὁ οἴακος|
+κραναός|a|rocky, rugged||
+αἴγειρος|n|black poplar|ἡ αἰγείροιο|
+ἔμπλεος|a|full of, filled (with)|ἐνίπλειος|
+ἀποθαυμάζω|v|to marvel greatly at|impf. act. ἀπεθώμαζε · aor. act. ἀπεθαύμασ̓|
+λευρός|a|smooth, level||
+μάσσων|a|longer, greater (comparative of μακρός)||
+τράγος|n|he-goat|ὁ τράγου|
+κτέανον|n|possession, property (usually pl.)|τό|
+φημίζω|v|to speak, spread a report; give out|aor. act. ἐφήμισεν · aor. mid. ἐφημίσω|
+ἀπανίστημι|v|to make rise and depart; (intr.) rise and go away, decamp|pres. m/p ἀπανίστανται · impf. m/p ἀπανίσταντο|
+ἀλλόφυλος|a|of another tribe; foreign, alien|ἀλλόφυλός|
+οἰκιστής|n|founder of a colony|ὁ|
+ἐγκαθίστημι|v|to set in, establish in; appoint|aor. act. ἐγκαταστήσας · pf. act. ἐγκαθεστάναι|
+ἀπαξιόω|v|to deem unworthy, refuse, disdain|pres. act. ἀπαξιούντων · aor. act. ἀπαξιώσαντες · aor. mid. ἀπηξιώσατο|
+ἄφρακτος|a|unfenced, unprotected|ἄφαρκτος|
+οἴκησις|n|dwelling, habitation; the act of dwelling|ἡ|
+αἰγιαλός|n|seashore, beach|ὁ|
+συνοικίζω|v|to settle together, found jointly; join in marriage|aor. act. ξυνῴκισαν · aor. pass. συνῳκίσθησαν|
+ὑποδεής|a|somewhat lacking; inferior||
+ὀνομαστός|a|named, famous; nameable||
+ναυπηγός|n|shipbuilder, shipwright|ὁ|
+ἐπονομάζω|v|to give a name to, call by name; surname|pres. m/p ἐπονομαζομένην · aor. act. ἐπωνόμασαν · aor. pass. ἐπωνομάσθη · pf. m/p ἐπωνομασμένην|
+ἄτολμος|a|daring nothing, cowardly|ἄτολμός|
+συμμένω|v|to stay together, hold fast; remain|pres. act. συμμένειν · aor. act. ξυνέμεινεν|
+ὑποτελής|a|subject to tax, tributary||
+πρόοιδα|v|to know beforehand, foresee|pf. act. προειδότος · plpf. act. προῄδη|
+ζήτησις|n|search, inquiry; investigation|ἡ|
+ἐπίπονος|a|toilsome, laborious; painful||
+ἀρκεόντως|d|sufficiently, enough||
+ἀγώνισμα|n|contest, feat; a prize piece, performance|τό|
+πεζομαχία|n|battle on land; fighting on foot|ἡ πεζομαχίας|
+παραμελέω|v|to neglect, disregard|impf. act. παρημέλουν · pf. m/p παρημελήμεθα · plpf. act. παρημελήκεε|
+ἀντανάγω|v|to put to sea against; sail out in opposition|pres. m/p ἀνταναγομένας · impf. m/p ἀντανήγετο · aor. mid. ἀνταναγαγόμενοι|
+ἀντιστρατοπεδεύω|v|to encamp opposite, face in camp|impf. m/p ἀντεστρατοπεδεύοντο · aor. act. ἀντιστρατοπεδεύσας · aor. mid. ἀντεστρατοπεδεύσατο|
+ἔνσπονδος|a|under a truce, in treaty||
+ὑπεῖπον|v|to say in reply; suggest, hint|aor. act. ὑπείπομεν|
+οἰκειόω|v|to make one's own; win over, make a friend; (mid.) appropriate|pres. m/p οἰκειοῦταί · aor. mid. οἰκειώσασθαι|
+μεταδίδωμι|v|to give a share of; impart, communicate|pres. act. μεταδιδόναι · fut. act. μεταδώσετε · aor. act. μεταδοῦναι|
+παραίνεσις|n|exhortation, advice|ἡ|
+ἀκοντιστής|n|javelin-thrower|ὁ|
+διεκπλέω|v|to sail out through; sail through|pres. act. διεκπλέοντες · aor. act. διεκπλεύσας|
+καταφανής|a|clearly visible, manifest, evident|καταφανὴς, καταφανές|
+κατασπάω|v|to pull down, drag down|pres. act. κατασπῶντα · aor. act. κατασπάσαι · aor. pass. κατεσπάσθη|
+ἔκπλοος|n|sailing out; way out, exit|ὁ|
+εὔελπις|a|hopeful, cheerful|ὁ|
+ἀναπίπτω|v|to fall back, lie back; give way, lose heart|pres. act. ἀναπίπτουσιν · impf. act. κἀνέπιπτε|
+ἀσχολία|n|occupation, business; lack of leisure|ἡ ἀσχολίας|
+ἀντερῶ|v|to speak against, contradict|fut. act. ἀντερῶ · fut. mid. ἀντειρήσεται · pf. act. ἀντειρηκότος|
+μηκύνω|v|to lengthen, prolong; spin out|pres. act. μηκύνειν · pres. m/p μηκυνόμενος · impf. m/p ἐμηκύνετο|
+ἀπόνοια|n|loss of sense; desperation, recklessness|ἡ|
+εὐψυχία|n|good courage, high spirit|ἡ εὐψυχίας|
+ἀμαθής|a|ignorant, stupid; unlearned||
+ἀνηκουστέω|v|to refuse to hear, disobey|pres. act. ἀνηκουστεῖν · impf. act. ἀνηκούστεέ · aor. act. ἀνηκούστησεν|
+πηλός|n|clay, mud|ὁ πηλοῦ|
+φορά|n|a carrying; tribute; (fig.) rush, impulse|ἡ φορᾶς|
+καταλεύω|v|to stone to death|aor. act. κατέλευσαν · aor. pass. καταλευσθέντες|
+κατακλείω|v|to shut in, enclose, confine|aor. act. κατέκλῃσε · aor. pass. κατεκλῄσθησαν|
+ἀνασταυρόω|v|to impale, crucify|aor. act. ἀνεσταύρωσαν · aor. pass. ἀνεσταυρώθη|
+ἑπτακόσιοι|a|seven hundred||
+δαπανάω|v|to spend, use up|pres. act. δαπανῶντες · aor. act. δαπανήσομεν|
+μαλακία|n|softness; weakness, effeminacy; illness|ἡ μαλακίας|
+μετονομάζω|v|to rename, call by a new name|aor. act. μετωνόμασεν · aor. pass. μετονομασθῆναι · pf. m/p μετωνόμασται|
+διανοέω|v|to think over; (mid./pass.) intend, purpose; understand|pres. m/p διανοεῖται · aor. pass. διανοηθεὶς|
+χαλκίοικος|a|(epithet of Athena) of the bronze house||
+ἐλεγεῖον|n|elegiac couplet; elegy; (pl.) elegiac verses|τό|
+διάκονος|n|servant, attendant; minister, deacon|ὁ διακόνου|
+ἀνάστασις|n|raising up; rising; removal (of a people), resurrection|ἡ ἀναστάσεως|
+ἀποψύχω|v|to stop breathing, faint; expire|pres. act. ἀποψύχειν · impf. m/p ἀπεψύχοντο · aor. act. ἀπέψυξεν · aor. pass. ἀποψυχθεὶς|
+προαισθάνομαι|v|to perceive beforehand|pres. m/p προαισθομένων · aor. mid. προαισθόμενος|
+εἰσπέμπω|v|to send in, introduce|pres. act. ἐσπέμπει · impf. act. ἐσπέμπεσκον · aor. act. εἰσέπεμψε|
+αὐτοσχεδιάζω|v|to act or speak off-hand, improvise|pres. act. αὐτοσχεδιάζουσιν|
+ἰσόψηφος|a|with equal votes; of equal value|ἰσόψηφος|
+σπάνις|n|scarcity, want|ἡ|
+ἐπιτειχίζω|v|to fortify against; build a fort as a base against|pres. act. ἐπιτειχίζειν · aor. act. ἐπιτειχίσαι · aor. pass. ἐπετειχίσθη|
+πάρεργος|a|incidental, secondary; side-issue||
+ὑπηρεσία|n|service; crew; the rowers of a ship|ἡ|
+ἀμαχεί|d|without a battle, without a struggle||
+διαμάχομαι|v|to fight it out; contend, dispute strongly|pres. m/p διαμάχεσθαι · impf. m/p διεμάχοντο|
+ἐπικτάομαι|v|to gain in addition, acquire besides|pres. m/p ἐπικτῶμαι · fut. mid. ἐπικτήσῃ|
+ἀνομία|n|lawlessness|ἡ ἀνομίης|
+νοσώδης|a|sickly, unhealthy; unwholesome||
+μαρτύρομαι|v|to call to witness; protest, attest|pres. act. μαρτυροῦσιν · pres. m/p μαρτύρομαι|
+συμπάρειμι|v|to be present together; assist|pres. act. συμπαρόντος · impf. act. συμπαρῆσαν|
+βασίλη|n|queen, princess|ἡ|
+αἰωρέω|v|to lift, suspend; (pass.) hang, swing|pres. m/p αἰωρουμένη · impf. m/p ᾐωρεῦντ̓|
+ἀντιβαίνω|v|to go against, withstand, resist|pres. act. ἀντιβαίνουσιν · impf. act. ἀντέβαινε · aor. act. ἀντιβῆναι|
+οἰνόω|v|to make drunk; (pass.) be filled with wine|aor. pass. οἰνωθέντες · pf. m/p ᾠνωμένος|
+ἀφαίρεσις|n|taking away, removal|ἡ|
+ἀφοράω|v|to look away from; look to, observe|pres. act. ἀφορῶσιν · pres. m/p ἀφορώμενος · impf. act. ἀφεώρων|
+συμπείθω|v|to persuade, win over; join in persuading|aor. act. συνέπεισε|
+θερίζω|v|to reap, harvest; mow down|pres. act. ζοντα · impf. act. ἐθέριζον · aor. act. θερίσας · pf. m/p τεθερισμένην|
+ἐμπορικός|a|of trade, commercial; for traders|ἐμπορικὸς, ἐμπορικὴ|
+πιαίνω|v|to make fat, fatten; enrich|pres. m/p πιαινομένους · fut. act. πιανῶ · aor. act. ἐπίανέν|
+πραότης|n|mildness, gentleness|ἡ πρᾳότητος|
+χαριστήριος|a|of thanksgiving; (neut. noun) thank-offering||
+ἀπαρχή|n|first-fruits, first offering|ἡ|
+κυνηγέω|v|to hunt (with hounds); pursue|pres. act. κυνηγῶν · impf. act. ἐκυνήγουν · impf. m/p ἐκυνηγεῖτο · aor. act. κυνηγήσας|
+ζημιόω|v|to fine, punish; (pass.) suffer loss|fut. act. ζημιώσουσι · aor. act. ἐζημίωσαν · aor. pass. ζημιωθῆναι|
+διαπονέω|v|to work out laboriously; (mid.) toil, be vexed|pres. act. διαπονεῖν · pres. m/p διαπονουμένου · aor. act. διεπόνησεν · pf. m/p διαπεπονημένους|
+νήφω|v|to be sober; be self-controlled, keep a clear head|pres. act. νήφουσι|
+εὐλάβεια|n|caution, circumspection; reverence|ἡ εὐλαβείας|
+ἄμικτος|a|unmixed, unmingled; unsociable||
+καταμανθάνω|v|to observe closely; learn thoroughly; understand|impf. act. κατεμάνθανον · aor. act. καταμαθόντες|
+βάσανος|n|touchstone; test, trial; (pl.) judicial torture|ἡ|
+ἕξις|n|state, condition; habit, disposition|ἡ|
+κάλαμος|n|reed; reed pen; fishing rod|ὁ καλάμου|
+ἁδρός|a|thick, stout; (of age) full-grown, mature|ἁδρός|
+πολυπραγμονέω|v|to be a busybody, meddle; inquire into|pres. act. πολυπραγμονεῖν · aor. act. πολυπραγμονῆσαι|
+νωθρός|a|sluggish, slow, dull||
+ἀντεράω|v|to love in return; be a rival in love|pres. act. ἀντερᾶν|
+ἐπίγραμμα|n|inscription, epitaph; epigram|τό|
+ὑπεύθυνος|a|accountable, responsible; liable to account|ὑπεύθυνος|
+οὐλαμός|n|throng of warriors, crowd|ὁ|
+διατείνω|v|to stretch out, extend; (mid.) strain, exert oneself|pres. act. διατεῖνον · pres. m/p διατεινομένου · aor. act. διέτεινεν · plpf. m/p διετέτατο|
+χρηματισμός|n|business, transaction; decree|ὁ χρηματισμοῦ|
+ἀργία|n|idleness, laziness; leisure|ἡ ἀργίας|
+εὐωχία|n|feasting, good cheer|ἡ|
+ἀγοραῖος|a|of the market-place, of the agora; (pl.) market days|ἀγοραῖος|
+διόρθωσις|n|setting straight, correction, reform|ἡ διορθώσεως|
+αἱρετός|a|that may be chosen, desirable; (of persons) elected||
+εὐαγής|a|pure, free from pollution; holy||
+ἐπισκώπτω|v|to jeer at, mock, banter|pres. act. ἐπισκώπτει · impf. act. ἐπέσκωπτες · aor. act. ἐπισκῶψαι|
+νομοθετέω|v|to make laws, legislate|pres. act. νομοθετῶν · fut. act. νομοθετήσοντες · aor. act. νομοθετῆσαι · aor. pass. ἐνομοθετήθη|
+ἐλευθέριος|a|befitting a free man; generous, liberal||
+ἐμπρέπω|v|to be conspicuous in, be distinguished among|pres. act. ἐμπρέπουσαν · aor. act. ἐμπρέψαι|
+παρατείνω|v|to stretch along; extend; prolong|pres. act. παρατείνει · aor. act. παρατείνας|
+διεξέρχομαι|v|to go through, pass through; relate in full|aor. act. διεξελθεῖν|
+λύρα|n|lyre; lyric poetry|ἡ λύρας|
+παλαίστρα|n|wrestling-school, palaestra|ἡ|
+ὑβριστικός|a|insolent, wanton||
+στατήρ|n|stater (a standard coin)|ὁ|
+ὠνή|n|buying, purchase; price|ἡ|
+ἐγγυητής|n|guarantor, surety|ὁ ἐγγυητέω|
+ἄπωθεν|d|from afar, at a distance||
+καθικνέομαι|v|to reach, touch; come down upon|aor. mid. καθίκετο|
+διορθόω|v|to set straight, correct, restore|pres. m/p διορθοῦσθαι · aor. mid. διορθωσάμενος · pf. m/p διωρθωμένον|
+ἐντρίβω|v|to rub in, crumble into|pres. act. ἐντρίβουσιν · pres. m/p ἐντρίβεται · aor. act. ἐνέτριψε · aor. mid. ἐντριψάμενοι|
+ἀσέλγεια|n|licentiousness, wanton insolence|ἡ ἀσελγείας|
+ἱστορικός|a|of inquiry, historical; well-informed||
+ἀπογράφω|v|to write out, copy; register; (mid.) get oneself registered|pres. m/p ἀπογράφεσθαι · impf. m/p ἀπεγράφετο · aor. mid. ἀπεγράψατο|
+προσδοκέω|v|to expect, await|aor. act. προσεδόκησεν · aor. pass. προσδοκηθέντων|
+ἐκβιάζω|v|to force out, expel; compel|pres. m/p ἐκβιαζόμενοι · aor. pass. ἐκβιασθέντες|
+διάχρυσος|a|interwoven with gold, gilded||
+ἐπίσημον|n|distinguishing mark, badge, device|τό ἐπισήμου|
+δεξιόομαι|v|to greet with the right hand, welcome; (mid.) pledge faith|pres. m/p δεξιουμένη · fut. m/p δεξιώσεται · aor. m/p δεξιωσάμενος|
+βλασφημέω|v|to speak ill of, slander; blaspheme|pres. act. βλασφημεῖν · pres. m/p βλασφημεῖσθαι · impf. act. ἐβλασφήμουν|
+ἀκρωτηριάζω|v|to cut off the extremities of, mutilate|impf. act. ἠκρωτηρίαζον · aor. pass. ἀκρωτηριασθέντων · pf. m/p ἠκρωτηριασμένας|
+μύστης|n|one initiated (into mysteries), initiate|ὁ|
+δεσμωτήριον|n|prison|τό|
+παλαμναῖος|a|stained with blood; (noun) murderer, avenger||
+κατεῖπον|v|to speak against, denounce; declare|aor. act. κατεῖπε|
+κατήγορος|n|accuser, prosecutor||
+ἀμφίβολος|a|attacked from both sides; ambiguous, doubtful||
+ἀνδρώδης|a|manly, brave|ἀνδρώδης|
+καταράομαι|v|to curse, call down curses on|pres. m/p καταρῶνται · impf. m/p κατηρᾶτο · aor. mid. κατηρασάμην|
+κατάρα|n|curse|ἡ|
+χλανίς|n|fine woollen mantle|ἡ χλανίδος|
+χρῶμα|n|skin; colour, complexion|τό|
+ὀπηδός|n|attendant, follower||
+ἐντρυφάω|v|to revel in; treat with insolence, mock|pres. act. ἐντρυφῶν · aor. act. ἐντρυφῆσαι|
+περιφανής|a|visible all round, conspicuous; notorious||
+ναυαρχίς|a|flagship (of an admiral)|ἡ ναυαρχίδος|
+παρορμάω|v|to urge on, incite|aor. act. παρώρμησεν|
+λεηλατέω|v|to plunder, ravage|pres. act. λεηλατοῦντες · impf. act. ἐλεηλάτει · fut. act. λεηλατήσει|
+λύτρον|n|ransom, price of release|τό|
+μηδέπω|d|not yet||
+ὁμόσε|d|to the same place; to close quarters||
+ὑπεξαιρέω|v|to take away secretly; withdraw|pres. act. ὑπεξαιροῦσι · pres. m/p ὑπεξαιροῦμαι · aor. act. ὑπεξελεῖν · aor. mid. ὑπεξελόμενοι|
+ὑποκριτής|n|actor; interpreter; (later) hypocrite|ὁ ὑποκριτοῦ|
+ἀτύχημα|n|misfortune, mishap; error|τό ἀτυχήματος|
+ὑπομιμνήσκω|v|to remind; (mid.) recall|pres. act. ὑπομιμνήσκων · fut. act. ὑπομνήσουσα · aor. act. ὑπέμνησέν · aor. pass. ὑπεμνήσθην|
+φθονερός|a|envious, jealous||
+φιλόφρων|a|kindly, friendly, courteous||
+ἐπανάγω|v|to lead up; put out to sea; raise, exalt|aor. act. ἐπαναγαγὼν · aor. pass. ἐπαναχθεὶς|
+παρακελεύομαι|v|to urge, exhort, encourage|pres. m/p παρακελευόμεθα · fut. m/p παρακελεύσονται|
+τριώβολον|n|three-obol piece (jurors' daily pay)|τό τριωβόλου|
+ἄτακτος|a|disorderly, undisciplined||
+ψιμυθιόω|v|to whiten with white lead; (mid.) use white cosmetic|pres. act. ψιμυθιοῦσαν · pf. m/p ἐψιμυθιῶσθαι|
+παραφέρω|v|to carry past; bring forward; (pass.) be carried away, wander|impf. act. παρέφερον · aor. pass. παρενεχθέντας|
+διακριβόω|v|to make exact; investigate precisely|aor. act. διηκρίβωσεν · pf. m/p διηκριβωμένων|
+μεγαλοπρεπής|a|magnificent, grand, befitting greatness||
+προτάσσω|v|to place in front, put at the head; prescribe|pres. act. προτάττοντα · aor. act. προτάξας|
+ἀνάκειμαι|v|to be set up, be dedicated; lie back, recline|pres. m/p ἀνακέαται · pres. pass. ἀνακεῖσθαι · pf. m/p ἀνακείμενον|
+σαφηνίζω|v|to make clear, explain|fut. act. σαφηνιῶ · aor. act. σαφηνίσας|
+ἐξασκέω|v|to train thoroughly; adorn, equip|pf. m/p ἐξησκημένους · plpf. m/p ἐξήσκηντο|
+θυρίς|n|small door; window|ἡ|
+προπίνω|v|to drink first; drink to, toast|pres. act. προπίνουσιν · aor. act. προπιὼν|
+συνουσιάζω|v|to be together with; have intercourse with|pres. act. συνουσιάζωσι · impf. act. συνουσίαζεν|
+πλέκω|v|to plait, weave, twine; devise (plots)|pres. act. πλέκεις · aor. act. ἔπλεξε · aor. mid. πλεξάμενος · aor. pass. πλεχθεὶς · pf. m/p πεπλεγμέναι|
+διανύω|v|to accomplish, complete; traverse|impf. act. διήνυον · aor. act. διήνυσεν|
+διασκευάζω|v|to prepare, arrange, equip; (mid.) make ready|pres. m/p διασκευάζεσθαι · aor. act. διασκευάσαντας · pf. m/p διεσκευασμένον|
+κατατρέχω|v|to run down; run against, overrun|impf. act. κατέτρεχον · aor. act. κατέδραμεν|
+ἐμβιβάζω|v|to put on board; embark; put in|impf. act. ἐνεβίβαζε · aor. act. ἐνεβίβασέν|
+πρύτανις|n|ruler, chief; prytanis, presiding magistrate|ὁ πρυτάνεως|
+ἁβρύνω|v|to make delicate, adorn; (mid.) be proud, live luxuriously|pres. m/p ἁβρύνεται|
+ἐφίμερος|a|desired, lovely|ἐφίμερος|
+περόνη|n|pin, brooch; tongue of a buckle|ἡ|
+ποικιλία|n|variety, diversity; embroidery|ἡ|
+περισπάω|v|to draw off, distract; strip off|pres. act. περισπᾶν · aor. pass. περιεσπάσθησαν|
+ἀκρόαμα|n|something heard; entertainment, recital|τό|
+εὐπάθεια|n|comfort, enjoyment, luxury|ἡ|
+ἑκκαιδέκατος|a|sixteenth||
+φύλαρχος|n|tribal chief, phylarch; cavalry commander|ὁ|
+μελαίνω|v|to blacken, darken|impf. m/p μελαίνετ̓ · aor. pass. μελάνθησαν · pf. m/p μεμελασμένον|
+οὐρέω|v|to pass water, urinate|pres. act. οὐρῶν · aor. act. οὐρῆσαι|
+δυναστεύω|v|to hold power, rule; be powerful|pres. act. δυναστεύοντας · aor. act. ἐδυνάστευσε|
+σύγγραμμα|n|written work, book, treatise|τό|
+πληθύω|v|to be full, swell; increase|pres. act. πληθύεις · impf. act. ἐπλήθυον|
+ἀναβιβάζω|v|to make go up, cause to mount; put on board|aor. act. ἀνεβίβασε|
+ἀναπέμπω|v|to send up; send back|pres. act. ἀμπέμπων · aor. act. ἀνέπεμψεν · aor. pass. ἀναπεμφθέντων|
+σκῦλον|n|spoils stripped from a slain enemy; booty|τό|
+ἔμπροσθεν|d|in front, before; formerly||
+καταξιόω|v|to deem worthy, think fit|pres. act. καταξιῶ · aor. act. καταξιώσαντες · aor. mid. κατηξιώσατο · aor. pass. κατηξιώθη|
+μετανοέω|v|to change one's mind, repent; perceive afterwards|aor. act. μετενόησεν|
+θυμίαμα|n|incense; fragrant offering|τό|
+διφθέρα|n|prepared hide, leather; leather garment|ἡ|
+χῖον|n|Chian wine; Chian wine-jar|τό|
+ἀναδίδωμι|v|to give up, send up; put forth, deliver|pres. act. ἀναδιδοῖ · impf. m/p ἀνεδίδοντο · aor. act. ἀνέδωκε · pf. m/p ἀναδεδόσθαι|
+ἀηδής|a|unpleasant, disagreeable; distasteful||
+ἄσωτος|a|dissolute, profligate; spendthrift||
+δόγμα|n|opinion, decree, ordinance; doctrine|τό δόγματος|
+χθές|d|yesterday||
+ἐκλογή|n|choice, selection; levy (of troops, taxes)|ἡ ἐκλογῆς|
+κατασκεύασμα|n|something constructed; work, structure|τό κατασκευάσματος|
+καταδουλόω|v|to enslave, reduce to slavery|pres. m/p καταδουλοῦσθαι · aor. act. κατεδούλωσε · aor. mid. κατεδουλώσαντο|
+ποιητέος|a|to be done, to be made (verbal adj.)||
+συναντάω|v|to meet; meet in battle|pres. act. συναντῶντας · impf. act. συναντήτην · aor. act. συναντήσαντος · aor. mid. συναντήσωνται · pf. act. συνηντηκότα|
+τάλαρος|n|basket (esp. wicker); cheese-basket|ὁ|
+κοιλία|n|belly, abdomen; cavity of the body|ἡ κοιλίας|
+ἐμφανίζω|v|to make visible, display; inform against|pres. act. ἐμφανίζων · pres. m/p ἐμφανίζεσθαι · aor. act. ἐνεφάνισε|
+σκῆψις|n|pretext, excuse|ἡ|
+καλλίπυγος|a|with beautiful buttocks (epithet of Aphrodite)|ἡ Καλλιπύγου|
+ἐπιζητέω|v|to seek after; miss, demand|pres. act. ἐπιζητεῖν · impf. act. ἐπεζήτει|
+ἐοικότως|d|reasonably, naturally, fitly||
+ἐξαιρετός|a|taken out, picked out; set apart||
+παραιρέω|v|to take away, remove; (mid.) divert, win over|pres. m/p παραιρούμενοι · aor. mid. παρείλετο · pf. act. παρῃρηκὼς|
+πλάτη|n|flat blade; oar-blade, oar|ἡ|
+συντέμνω|v|to cut short, abridge; cut up|pres. act. συντέμνουσι · aor. act. συντεμόντι|
+προίξ|n|gift; dowry; (adv.) gratis|ἡ προικὸς|
+δεκαετής|a|ten years old; lasting ten years|δεκαέτης|
+βαθύκολπος|a|deep-bosomed (of women); with deep folds||
+κοιμίζω|v|to put to sleep, lull; (mid.) sleep|pres. act. κοιμίζει · impf. act. ἐκοίμιζεν · aor. act. ἐκοίμισε|
+λέμβος|n|small boat, skiff|ὁ|
+γεραρός|a|venerable, majestic||
+πτερόω|v|to furnish with feathers or wings|pres. act. πτεροῦντα · pres. m/p πτεροῦται · aor. act. πτερώσας · pf. act. ἐπτερωκυῖαι|
+ὤκιμον|n|basil|τό|
+κενόω|v|to empty, drain; make void|pres. m/p κενοῦται · aor. act. κενώσας|
+πανάθλιος|a|utterly wretched||
+ἄποπτος|a|seen from afar; far from sight|ἄποπτος|
+δρέπω|v|to pluck, gather|pres. m/p δρέπεσθαι · impf. act. δρέπομεν · impf. m/p δρεπόμην · aor. act. δρέψασαι · aor. mid. δρέψασθαι|
+κιρνάω|v|to mix (wine with water)|pres. act. κιρνᾶσάν · impf. act. ἐκίρνα|
+ἀστικός|a|of the city, urban; refined|ἀστικὸς, ἀστική, ἀστικόν|
+ὀσφραίνομαι|v|to smell, scent out|pres. m/p ὀσφραινόμενος · aor. mid. ὤσφροντο|
+πυγή|n|rump, buttocks|ἡ|
+αὐτόμολος|a|deserter; coming of one's own accord|αὐτόμολος|
+λάκκος|n|pit, cistern, reservoir|ὁ Λάκκου|
+λοιπάς|n|remainder, the rest (fem.)|τό|
+ὠφέλημα|n|benefit, help, advantage|τό|
+σόφισμα|n|clever device, trick; sophism|τό|
+ἀφύη|n|small fry (anchovies, sardines)|ἡ|
+ἐπαύω|v|to shout to, call upon; (also) to enjoy|aor. act. ἐπαΰσας · aor. mid. ἐπαύσατο|
+τίγρις|n|tiger|ὁ|
+περιέπω|v|to treat, handle; look after, attend to|pres. act. περιέπουσαι · aor. act. περιέσπε|
+ἐπισκέπτομαι|v|to look at, inspect, examine; consider|fut. m/p ἐπισκεψομένους · aor. m/p ἐπισκεψώμεθα|
+κριτός|a|picked out, chosen; (of a judge) judged|κριτὸς|
+ἐξαμάω|v|to mow, reap out; dig out|pres. act. ἐξαμᾷ · aor. act. ἐξαμῆσαι · pf. m/p ἐξημημένος|
+δέλτος|n|writing-tablet; letter|ἡ δέλτου|
+διδακτός|a|taught, learnt; teachable||
+ἐκτελευτάω|v|to bring to an end, accomplish; end|pres. m/p ἐκτελευτᾶσθαι · fut. act. ἐκτελευτήσει · aor. act. ἐκτελευτήσας|
+πελειάς|n|dove, wild pigeon|ἡ|
+ἐκπίμπλημι|v|to fill up, satisfy; complete|aor. act. ἐξέπλησε|
+ἀτηρός|a|baneful, mischievous, destructive||
+δακρυρροέω|v|to shed tears, weep|pres. act. δακρυρροεῖ|
+βλάστη|n|sprout, shoot, growth|ἡ|
+ταύρειος|a|of a bull; made of bull's hide||
+πόρτις|n|calf, young heifer|ἡ πόρτιος|
+λωβητός|a|outraged, disgraced; abusive|λωβητὸς|
+πόμπιμος|a|conducting, escorting||
+εὐμαθής|a|quick at learning, docile; easy to learn||
+συγκεράννυμι|v|to mix together, blend|aor. pass. συγκραθεὶς · pf. m/p συγκέκραμαι|
+κρυφῇ|d|secretly, in secret||
+κτήσιος|a|of property; (Ζεὺς κτήσιος) protector of possessions||
+βόσκημα|n|animal fed, grazing beast; (pl.) cattle|τό|
+μυελός|n|marrow; brain|ὁ|
+λιγνύς|n|smoke, soot|ἡ λιγνύος|
+διάστροφος|a|distorted, twisted; perverse||
+γραῖα|n|old woman|ἡ γραίης|
+σαφηνής|a|plain, clear|σαφηνὴς|
+ἄπαις|n|childless|ἡ|
+χρυσήλατος|a|of beaten gold||
+ἐκκινέω|v|to move out, stir up, disturb|pres. act. ἐκκινεῖς · fut. act. κἀκκινήσεις · aor. act. ἐξεκίνησας|
+ὀνήσιμος|a|useful, beneficial||
+ἔνοικος|a|dwelling in; (noun) inhabitant||
+ἰατήρ|n|healer, physician|ὁ ἰητῆρος|
+ἐπεικάζω|v|to guess, conjecture; liken|pres. act. ἐπεικάζειν · aor. act. ἐπεικάσας|
+τελειόω|v|to make perfect, complete, accomplish|pres. m/p τελειοῦσθαι · aor. act. ἐτελέωσε · aor. pass. ἐτελεώθη|
+ἀτάομαι|v|to suffer, be in distress; err|pres. pass. ἀτώμεσθα|
+ταλαίφρων|a|much-enduring, wretched|ἡ|
+συμπονέω|v|to toil together with; sympathise|pres. act. ξυμπονεῖν · fut. act. ξυμπονήσεις|
+δυσβουλία|n|ill counsel, bad judgement|ἡ δυσβουλίας|
+ἀντίτυπος|a|resisting, repelling; echoing|ἀντίτυπος|
+νεοχμός|a|new, strange, novel|νεοχμὸς, νεοχμὸν|
+ἀναστροφή|n|turning back; behaviour, conduct|ἡ|
+δίψιος|a|thirsty, parched||
+θεήλατος|a|sent by a god, god-driven||
+πυρόω|v|to burn, set on fire; (pass.) be burnt|fut. act. πυρώσων · aor. act. πυρώσας · aor. pass. πυρωθὲν|
+ὑπέρτατος|a|highest, uppermost|ὑπέρτατος|
+περιφραδής|a|very thoughtful, very careful||
+ἀρεστός|a|pleasing, acceptable||
+γύης|n|plough-beam; (also) a plot of land|ὁ|
+φθιτός|a|dead, perished (pl. the dead)||
+ἀναρχία|n|lack of a ruler; lawlessness, anarchy|ἡ ἀναρχίας|
+ναυτίλλομαι|v|to sail, travel by sea|pres. m/p ναυτίλλεται · impf. m/p ἐναυτίλλοντο|
+ἀκοσμέω|v|to be disorderly, misbehave|pres. act. ἀκοσμοῦντας|
+κατῶρυξ|a|dug into the earth; (noun) trench, pit|ὁ|
+ἔνθεος|a|inspired, possessed by a god||
+πάθη|n|suffering, experience (= πάθος)|ἡ|
+μακραίων|a|long-lived|ἡ|
+ἔμπυρος|a|in the fire; (τὰ ἔμπυρα) sacrifice by fire, divination by fire||
+ἄμοιρος|a|without a share, deprived of (+gen.)|ἄμοιρος|
+προσήγορος|a|addressing; (noun) one who addresses|προσήγορος, προσήγορον|
+μαλθάσσω|v|to soften, soothe|pres. act. μαλθάσσῃ · pres. m/p μαλθάσσῃ · aor. pass. μαλθαχθεῖσ̓|
+ἐφήκω|v|to have come to, reach; extend to|pres. act. ἐφήκει · impf. act. ἐφῆκεν · fut. act. ἐφήξειν|
+ἀνταῖος|a|set against, opposite; hostile||
+ποίμνιον|n|flock (of sheep); herd|τό|
+ἀμφίρυτος|a|sea-girt, surrounded by water||
+ἄφωνος|a|voiceless, dumb; speechless|ἄφωνος|
+ἀγελαῖος|a|of the herd; gregarious||
+ἕδρανον|n|seat, sitting place; foundation|τό|
+σφάγιον|n|sacrificial victim; (pl.) slaughter, sacrifice|τό|
+ἄτλητος|a|unbearable, insufferable||
+κριός|n|ram; battering-ram|ὁ|
+προσπέτομαι|v|to fly towards, fly to|aor. act. προσέπτα · aor. mid. προσέπτατο|
+δέσμιος|a|bound, captive; (noun) prisoner|δέσμιος|
+στέγος|n|roof; house|τό|
+ζάλη|n|squall, storm; (fig.) turmoil|ἡ ζάλης|
+αἱμύλος|a|wheedling, wily, coaxing||
+ἐντολή|n|command, order, injunction|ἡ|
+ἐπῳδή|n|incantation, spell, charm|ἡ|
+ἀμφίστημι|v|to place around; (intr.) stand around|pres. m/p ἀμφίσταμαι · impf. m/p ἀμφίσταθ̓ · aor. act. ἀμφέσταν|
+ῥυτός|a|flowing, fluid; (noun) drinking-horn||
+ἀκμαῖος|a|in full bloom, at one's prime, vigorous||
+ἀναστενάζω|v|to groan aloud, sigh deeply|pres. act. ἀναστενάζει · impf. act. ἀνεστέναζες · aor. act. ἀνεστέναξεν|
+συγκάμνω|v|to toil together with, share the labour|pres. act. συγκάμνουσι|
+δυσθέατος|a|hard to look at||
+πρόβλημα|n|something thrown forward; promontory, bulwark; problem|τό|
+ἱκετήριος|a|of suppliants; (noun) suppliant's branch||
+ἔκκριτος|a|picked out, select, choice||
+στεναγμός|n|sighing, groaning|ὁ|
+ἀνδρηλατέω|v|to drive into exile, banish|pres. act. ἀνδρηλατεῖν · aor. act. ἠνδρηλάτησεν|
+ἐπιστροφή|n|turning round; attention, regard|ἡ ἐπιστροφῆς|
+μαινάς|n|raving woman, maenad|ἡ|
+πεύκη|n|pine tree; torch|ἡ πεύκης|
+συνέστιος|a|sharing the same hearth; (noun) housemate|ξυνέστιος|
+ἀσαφής|a|unclear, obscure; uncertain||
+βασανίζω|v|to test on a touchstone; test, examine; torture|pres. act. βασανίζων · aor. act. βασανίσῃ|
+πάλαισμα|n|a wrestling-bout; a fall; wrestling trick|τό|
+στέφος|n|crown, wreath, garland|τό|
+κάτευγμα|n|prayer, vow|τό|
+ἐκφοβέω|v|to frighten away, terrify|pres. act. ἐκφοβεῖ · pres. m/p ἐκφοβεῖσθ̓|
+ἐπιστατέω|v|to be in charge of, preside over|pres. act. ἐπιστατεῖ · impf. act. ἐπεστάτουν · aor. act. ἐπεστάτησαν|
+διάτορος|a|piercing, shrill|διάτορος|
+διορίζω|v|to mark off, define, distinguish|aor. act. διώρισαν|
+ἐπιρράσσω|v|to dash against, strike at|impf. act. ἐπιρρήσσεσκον · aor. act. ἐπέρρηξ̓|
+μήκιστος|a|longest, tallest (superl. of μακρός)||
+δορύξενος|a|guest-friend won by the spear; ally|ὁ|
+λοιβή|n|libation, drink-offering|ἡ λοιβῆς|
+πανώλης|a|utterly destroying, ruinous|πανώλης|
+μοχθηρός|a|toilsome; wretched; wicked||
+μεθέπω|v|to go after, pursue; visit|pres. act. μεθέπεις · impf. act. μέθεπε · fut. mid. μεθέψομαί · aor. act. μετασπών · aor. mid. μετασπόμενος|
+πάνδυρτος|a|much-lamenting; all-plaintive||
+βραδύνω|v|to delay, be slow; hinder|pres. act. βραδυνόντων · pres. m/p βραδύνεται|
+ὀρεύς|n|mule|ὁ|
+οὐτιδανός|a|worthless, of no account|οὐτιδανὸς|
+σκηπτοῦχος|a|sceptre-bearing|σκηπτοῦχος|
+μινυνθάδιος|a|short-lived, brief|μινυνθάδιος|
+καταρρέζω|v|to stroke, caress|pres. act. καρρέζουσα · aor. act. κατέρεξεν|
+ἐξαυδάω|v|to speak out, say aloud|pres. m/p ἐξαυδωμένας|
+ἑκατηβόλος|a|far-shooting (epithet of Apollo)||
+ἐπασσύτερος|a|one close upon another, in quick succession||
+ὀνείδειος|a|reproachful, abusive||
+παρεῖπον|v|to persuade, win over by words; speak beside|aor. act. παρειπών|
+ἐριδαίνω|v|to quarrel, wrangle, contend|pres. act. ἐριδαίνομεν · aor. mid. ἐριδήσασθαι|
+παράφημι|v|to speak to, persuade; talk over|pres. act. παράφημι · pres. m/p παραιφάμενος|
+δαφοινός|a|bloody, tawny-red|δαφοινὸς|
+στεφάνη|n|that which goes round; crown, rim, brim|ἡ στεφάνης|
+μητίομαι|v|to devise, plan, contrive|fut. mid. μητίσομαι · aor. mid. ἐμητίσαντο|
+ἀσκηθής|a|unharmed, unscathed|ἀσκηθὴς|
+συγκαλέω|v|to call together, convene|pres. act. συγκαλῶν · aor. act. συνεκάλεσε|
+ἄρκιος|a|sufficient, sure, certain|ἄρκιος, ἄρκιον|
+ἐπίορκος|a|perjured; (noun) perjurer; false oath||
+ἀσθμαίνω|v|to gasp, pant|pres. act. ἀσθμαίνων|
+ἀγέρωχος|a|lordly, proud, noble||
+κυδοιμός|n|din of battle, uproar|ὁ κυδοιμοῦ|
+νῶροψ|a|flashing, gleaming (of bronze)||
+ἱδρόω|v|to sweat, perspire|pres. act. ἱδρώοντας · fut. act. ἱδρώσει · aor. act. ἵδρωσα|
+λιαρός|a|warm, mild, gentle||
+ἀγρέω|v|to seize, catch (imper. ἄγρει: come!)|pres. act. ἀγρεῖ|
+νεμεσητός|a|deserving indignation, shameful|νεμεσητὸς, νεμεσσητὸν|
+ἀτέμβω|v|to harm; deprive, cheat|pres. act. ἀτέμβει · pres. m/p ἀτέμβονται|
+πολύπυρος|a|rich in wheat||
+τηλεκλειτός|a|far-famed||
+θεσπιδαής|a|divinely blazing, mightily burning||
+προβλής|a|jutting out; (noun) headland||
+ἀκλεής|a|without fame, inglorious||
+βόειος|a|of an ox; of ox-hide||
+ἀλίαστος|a|unceasing, unrelenting|ἀλίαστος|
+ἴχνιον|n|track, footprint|τό|
+λαοσσόος|a|rousing the host (epithet of Athena, Ares)|λαοσσόος|
+ἕκαθεν|d|from afar||
+ἀρίζηλος|a|very clear, conspicuous||
+δαλός|n|firebrand, burning log|ὁ δαλοῖο|
+καρτερόθυμος|a|stout-hearted||
+ἀλέω|v|to grind (grain)|pres. m/p ἀλεώμεθα · aor. act. ἄλεσσαν · aor. mid. ἀλέασθαι|
+ἔντερον|n|intestine, gut (usually pl.)|τό|
+εὔχαλκος|a|well-wrought with bronze||
+ἀμφιπένομαι|v|to busy oneself around; attend to|pres. m/p ἀμφιπένονται · impf. m/p ἀμφεπένοντο|
+παραπείθω|v|to talk over, cajole, mislead|aor. act. παρέπεισεν|
+κονέω|v|to raise dust; hurry|pres. act. κοννεῖς|
+ἅλαδε|d|seaward, into the sea||
+πολυπῖδαξ|n|many-fountained (of Mount Ida)|ἡ πολυπίδακος|
+ἀπολάμπω|v|to shine forth, shine from|impf. act. ἀπέλαμπεν · impf. m/p ἀπελάμπετο|
+φιλομμειδής|a|laughter-loving (epithet of Aphrodite)||
+παραλέγω|v|to sail past, coast along; pluck out beside|aor. mid. παρελέξατο|
+ὁπλότερος|a|younger|ὁπλότερος|
+κείω|v|to lie down, go to rest|pres. act. κείω|
+λωτός|n|lotus (clover, or the lotus fruit)|ὁ λωτοῖο|
+ὑψίκομος|a|high-leaved, with lofty foliage||
+εὐφρονέων|a|being kindly, well-disposed|ἐϋφρονέων|
+ἑτέρωθι|d|elsewhere, on the other side||
+ἀμφιμάχομαι|v|to fight around; assail|pres. m/p ἀμφιμάχονται · impf. m/p ἀμφεμάχοντο|
+βλοσυρός|a|grim, fierce, shaggy||
+ἀπαμύνω|v|to ward off, keep off|impf. act. ἀπήμυνεν · impf. m/p ἀπαμύνετο · aor. mid. ἀπαμύνασθαι|
+ἑτεραλκής|a|giving victory to the other side; fluctuating|ἑτεραλκὴς|
+βριθύς|a|heavy||
+ἐρεύγομαι|v|to belch out, disgorge; roar|pres. m/p ἐρεύγεται · impf. m/p ἐρεύγετο · aor. act. ἤρυγεν|
+δυσχείμερος|a|wintry, stormy||
+μῶλος|n|toil of battle, struggle|ὁ|
+ἀνανεύω|v|to throw back the head; refuse, deny|impf. act. ἀνένευε · aor. act. ἀνένευσε · pf. act. ἀνανενευκότας|
+λίνον|n|flax; linen thread, fishing-line, net|τό λίνου|
+ἀεικίζω|v|to treat shamefully, maltreat|pres. act. ἀεικίζει · impf. act. ἀείκιζεν · fut. act. ἀεικιῶ · aor. act. ἀεικίσσωσι · aor. mid. ἀεικίσσασθαι · aor. pass. ἀεικισθήμεναι|
+κολοιός|n|jackdaw|ὁ|
+σχεδόθεν|d|from near at hand, close by||
+ἕκτωρ|a|holder, stay (epithet of Zeus)|ὁ Ἕκτορος|
+ἀπονόσφι|d|far away, apart||
+μείλιχος|a|gentle, kind, mild|μείλιχος|
+γουνός|n|high ground, orchard-slope|ὁ|
+ἀρτύω|v|to prepare, arrange; season|pres. act. ἀρτύει · impf. act. ἤρτυε · aor. act. ἤρτυσαν|
+τανύπεπλος|a|with long trailing robe||
+ἀριθμέω|v|to count, number; reckon up|impf. act. ἠρίθμεον · fut. act. ἀριθμήσει · aor. act. ἀριθμήσω · aor. pass. ἠριθμήθησαν|
+πέταλον|n|leaf; metal plate|τό|
+εὔπηκτος|a|well-fastened, compact||
+ἀλαπαδνός|a|weak, feeble, easily overcome|ἀλαπαδνὸς, ἀλαπαδνόν|
+περίδρομος|a|running round; wandering||
+κρῖ|n|barley|τό|
+συνάντομαι|v|to meet, encounter|pres. m/p συναντόμενος · impf. m/p συνήντετο|
+ὦνος|n|price; purchase|ὁ|
+συφορβός|n|swineherd|ὁ|
+τηλεδαπός|a|from afar, foreign|τηλεδαπός|
+τανηλεγής|a|long-stretched in death (of a corpse)||
+ἀριφραδής|a|very clear, conspicuous||
+ἠπεροπεύω|v|to deceive, cheat|pres. act. ἠπεροπεύεις · impf. act. ἠπερόπευον · aor. act. ἠπεροπεύσῃς|
+ταλαεργός|a|toiling, hard-working||
+σίνομαι|v|to harm, injure, plunder|pres. m/p σίνεται · impf. m/p σινέσκοντο · aor. m/p σίνηαι|
+πάσσαλος|n|peg, nail|ὁ πασσάλου|
+πρόδομος|n|porch, vestibule|ὁ|
+θύος|n|incense, offering of burnt sacrifice|τό|
+δωτίνη|n|gift, present|ἡ|
+ἀεργός|a|idle, not working|ἀεργὸς|
+ἐπαινός|a|dread, awesome (epithet of Persephone)||
+νήποινος|a|unpunished, unavenged||
+φιλήρετμος|a|oar-loving, seafaring||
+τέγος|n|roof; covered hall|τό τέγεος|
+ἀλφηστής|n|enterprising, industrious (of men)|ὁ|
+ὁπόθεν|d|from where, whence||
+πολυήρατος|a|much-loved, lovely||
+πομπεύς|n|escort, conductor, guide|ὁ|
+φιλόξενος|a|hospitable||
+βυσσοδομεύω|v|to devise in the depths; brood over secretly|pres. act. βυσσοδομεύων · impf. act. βυσσοδόμευον|
+ἀλδαίνω|v|to make grow, nourish; increase|pres. act. ἀλδαίνουσαν · aor. act. ἤλδανε|
+αἱμασιά|n|stone wall, enclosure|ἡ|
+ὀλολύζω|v|to cry aloud (in ritual joy or lament)|aor. act. ὀλόλυξαν|
+ἅλμη|n|sea-water, brine; salt crust|ἡ|
+ξενία|n|hospitality; guest-friendship|ἡ ξεινίης|
+ναυτιλία|n|seafaring, navigation; voyage|ἡ ναυτιλίης|
+βαρύκτυπος|a|heavy-sounding, loud-thundering|βαρύκτυπος|
+μεσημβρία|n|midday, noon; south|ἡ μεσαμβρίης|
+σάρδιον|n|sard, carnelian (a gem)|ὁ|
+ἐπιστάζω|v|to drip on, shed upon|pres. act. ἐπιστᾶσι · fut. act. ἐπιστᾶσα · fut. mid. ἐπιστάμενόν|
+προσδέω|v|to need in addition; (mid.) want besides|pres. m/p προσδεόμεθά · aor. act. προσδήσας|
+νεόγαμος|a|newly married|νεόγαμός|
+πρόναος|n|porch of a temple, vestibule||
+πολυχρόνιος|a|long-lasting; of long standing||
+ὁμόγλωσσος|a|speaking the same language||
+θύννος|n|tunny-fish|ὁ|
+εὐθηνέω|v|to thrive, flourish|pres. act. εὐθενεῖν · aor. pass. εὐθηνήθησαν|
+ἐπιτυγχάνω|v|to hit, reach; succeed in; chance upon|pres. act. ἐπιτυγχάνει · aor. act. ἐπέτυχον|
+ἐξηγητής|n|expounder, interpreter (esp. of sacred law)|ὁ ἐξηγητοῦ|
+περιλείπομαι|v|to be left over, survive|impf. m/p περιελείποντο · aor. pass. περιλειφθέντα|
+εὐεστώ|n|well-being, prosperity|ἡ|
+ἰά|n|voice, cry|ἡ|
+ἁμαρτάς|n|error, fault|ἡ|
+ὁμοεθνής|a|of the same people||
+ὀρεινός|a|mountainous, hilly||
+ἐνέχω|v|to hold in; (mid.) be entangled; bear a grudge|pres. m/p ἐνέχεσθαι · impf. act. ἐνεῖχε · impf. m/p ἐνείχετο · fut. mid. ἐνέξεται|
+εὔτυκος|a|well-made; ready|εὔτυκος|
+στρατηλατέω|v|to lead an army; be general|pres. act. στρατηλατέειν · impf. act. ἐστρατηλάτει|
+πολιοῦχος|a|city-holding, protecting the city (epithet of Athena)||
+ἔμβολος|n|wedge, peg; ship's ram, beak|ὁ|
+μητρόθεν|d|from the mother's side||
+πλίνθος|n|brick; (pl.) tile|ἡ πλίνθου|
+θρόμβος|n|clot, lump (of blood, curdled milk)|ὁ|
+φάρσος|n|piece, portion|τό φάρσεος|
+ἄρδω|v|to water, irrigate|pres. act. ἄρδει · pres. m/p ἀρδόμενον|
+ὀλιγωρέω|v|to think little of, neglect|pres. m/p ὀλιγωρεῖσθαι · impf. act. ὠλιγώρει · aor. act. ὠλιγώρησε|
+ἀπεργασία|n|completion; workmanship, execution|ἡ|
+καραδοκέω|v|to watch for, wait expectantly|pres. act. καραδοκοῦντες|
+ἐξετασμός|n|examination, review|ὁ|
+εὐρυχωρία|n|open space, room|ἡ|
+εὐκίνητος|a|easily moved; nimble; fickle||
+στενοχωρία|n|narrowness, lack of room; distress|ἡ|
+παρακατέχω|v|to hold back, detain|pres. act. παρακατέχειν · impf. act. παρακατεῖχον · aor. act. παρακατέσχε|
+δυσχωρία|n|difficult ground; difficulty of terrain|ἡ|
+παραγγελία|n|command, order; instruction|ἡ|
+πλάγιος|a|sideways, oblique; (neut.) flank||
+διαπολεμέω|v|to fight a war to the end|pres. act. διαπολεμῇ · impf. act. διεπολέμει · aor. act. διαπολεμήσας · pf. act. διαπεπολεμηκέναι|
+παρεκτείνω|v|to stretch out alongside; extend along|pres. act. παρεκτείνειν · aor. act. παρεκτείνας|
+προσκατασκευάζω|v|to prepare in addition|pres. act. προσκατασκευάζειν · aor. act. προσκατεσκεύασε|
+ἀπόφασις|n|assertion, denial; decision|ἡ ἀποφάσεως|
+ἀποκομίζω|v|to carry away, convey; (mid.) return home|pres. act. ἀποκομίζειν · aor. act. ἀποκομίσαι|
+ἐκτάσσω|v|to draw up in order; arrange|pres. act. ἐκτάττοντες · aor. act. ἐκταξάντων|
+ἐπιρρώννυμι|v|to strengthen, encourage|aor. pass. ἐπερρώσθησαν|
+σύμβουλος|n|adviser, counsellor|ὁ|
+προχειρίζω|v|to appoint; (mid.) take in hand, choose|pres. m/p προχειρίζονται · aor. mid. προχειρισάμενοι|
+βαρύτης|n|weight, heaviness; oppressiveness|ἡ βαρύτητος|
+ἀναίρεσις|n|taking up; destruction; undertaking|ἡ ἀναιρέσεως|
+ἀποκαθίστημι|v|to restore, re-establish; return|aor. act. ἀποκατέστησε|
+ξενολογέω|v|to recruit foreign troops, hire mercenaries|pres. act. ξενολογῶν · aor. act. ἐξενολόγησεν|
+σύστημα|n|organized whole, system; company, body|τό συστήματος|
+ἔντευξις|n|meeting, conversation; petition|ἡ|
+ὁδοιπορία|n|journey on foot; travel|ἡ ὁδοιπορίας|
+διάλεκτος|n|conversation, discourse; language, dialect|ἡ|
+εὐεργετέω|v|to do good to, benefit|pres. act. εὐεργετεῖν · aor. pass. εὐεργετηθέντων|
+συμφρονέω|v|to think alike, agree|pres. act. συμφρονεῖν · aor. act. συμφρονήσαντες|
+ἶνις|n|son, daughter (child)|ἡ|
+θρέομαι|v|to cry aloud, utter wails|pres. m/p θρέομαι|
+ἄμεμπτος|a|blameless, faultless|ἄμεμπτος|
+παλίγκοτος|a|bitter, resentful; recoiling in anger||
+θελκτήριος|a|charming, soothing; (noun) charm|θελκτήριος, θελκτηρία|
+ἀλεύω|v|to ward off, keep away||
+ἀνδροκμής|a|man-destroying, man-wearying|ὁ|
+μελάγχιμος|a|black, dark||
+ἐπωπάω|v|to look upon, oversee|pres. act. ἐπωπᾷ|
+πολύανδρος|a|populous, full of men||
+ἀντίδουπος|a|re-echoing, crashing in answer||
+προστροπή|n|supplication; turning to|ἡ προστροπῆς|
+γάνος|n|brightness, gladness; refreshment|τό|
+παρηγορέω|v|to console, encourage, soothe|pres. act. παρηγορεῖ · impf. act. παρηγόρουν|
+ὑπέρκομπος|a|boastful, arrogant||
+αἰακτός|a|lamented, mournful|αἰακτὸς|
+γοερός|a|mournful, tearful, plaintive|γοεδνὸς|
+δύσβατος|a|hard to traverse, impassable||
+φάραγξ|n|ravine, chasm, cleft|ἡ φάραγγος|
+πασσαλεύω|v|to peg down, fasten with pegs|aor. act. ἐπασσάλευσαν · pf. m/p πεπασσαλευμένος|
+ῥέος|n|stream, flow|τό|
+ἀνήλιος|a|sunless||
+δύσις|n|setting (of the sun); west|ἡ|
+συλλήβδην|d|in sum, collectively, in short||
+δύσοιστος|a|hard to bear, intolerable||
+φθόρος|n|ruin, destruction; corruption|ὁ|
+ὀλολυγμός|n|loud cry (of joy or lament)|ὁ|
+προσεικάζω|v|to liken, compare; (pass.) be like|pres. act. προσεικάζω · aor. act. προσῄκασεν|
+προφήτης|n|interpreter of a god's will; spokesman, prophet|ὁ|
+γενέθλιος|a|of one's birth; (neut.) birthday||
+αὐτοκτόνος|a|self-slaying; murdering one's own kin|αὐτοκτόνος|
+διανταῖος|a|right through, piercing||
+νυκτίπλαγκτος|a|wandering by night|νυκτίπλαγκτος|
+φρυκτός|a|roasted; (noun) signal-fire, beacon|φρυκτὸς|
+παράγγελμα|n|order, command; precept|τό παραγγέλματος|
+πάγη|n|snare, trap|ἡ πάγης|
+στῦλος|n|pillar, column; support|ὁ|
+τιμαλφέω|v|to honour, prize (obscure)|pres. act. τιμαλφεῖ · pres. m/p τιμαλφούμενον|
+μητροκτόνος|a|mother-killing; (noun) matricide||
+μῦς|n|mouse|ὁ|
+λιμώσσω|v|to be hungry, starve|pres. act. λιμώττουσα|
+ἀδοκίμαστος|a|untested, unapproved|ἀδοκίμαστος|
+προκατασκευή|n|advance preparation; preface|ἡ προκατασκευῆς|
+εὐκαιρία|n|opportunity, favourable moment|ἡ εὐκαιρίας|
+ὕπαιθρος|n|in the open air, outdoors|τό|
+ἐπικυδής|a|glorious, famous||
+ἐπίπεδος|a|level, flat||
+συννοέω|v|to consider together; understand; plan|aor. act. συννοήσαντες|
+παρεμβάλλω|v|to throw in beside, insert; encamp|aor. act. παρενέβαλε · pf. act. παρεμβεβληκότος|
+κακουργία|n|wrongdoing, villainy|ἡ κακουργίας|
+ἐκπρεπής|a|conspicuous, distinguished||
+ἔνδημος|a|at home; native|ἔνδημος|
+ἐπανίστημι|v|to raise up against; (intr.) rise up against|fut. mid. ἐπαναστησόμενον · aor. act. ἐπανέστησαν|
+εἰσκομίζω|v|to bring in, carry in|aor. act. ἐσκομίσαι · aor. mid. ἐσεκομίσαντο|
+ὠνητός|a|bought; for sale|ὠνητός, ὠνητὴ|
+ἀφροσύνη|n|folly, thoughtlessness|ἡ ἀφροσύνης|
+τετράς|n|the number four; the fourth day|ἡ|
+κατήφεια|n|dejection, gloom, shame|ἡ|
+τετραίνω|v|to bore through, pierce|aor. act. τέτρηνε · pf. m/p τέτρηται|
+ἄωρος|a|untimely; dying young||
+ἐξόπιθεν|d|from behind, behind||
+δεσπόσυνος|a|of the master; (noun) lord||
+μιαρός|a|stained, defiled, polluted; abominable|μιαρός, μιαρὰ|
+γέλοιος|a|laughable, comic; ridiculous||
+μονογενής|a|only-begotten, single, unique|μουνογενὴς, μουνογενής|
+παλαίω|v|to wrestle; struggle|pres. act. παλαίει · impf. act. ἐπάλαιον · fut. act. παλαίσεις · aor. act. ἐπάλαισεν|
+ὑποπίπτω|v|to fall under; submit; fall at the feet of|pres. act. ὑποπιπτόντων · impf. act. ὑπέπιπτε · pf. act. ὑποπεπτηῶτες|
+λαιμός|n|throat, gullet|ὁ|
+κραδαίνω|v|to swing, brandish, shake|pres. m/p κραδαινομένη · aor. act. κραδᾶναι|
+διαμετρέω|v|to measure out, apportion|pres. act. διαμετροῦντας · impf. act. διεμέτρεον · aor. mid. διαμετρήσασθαι|
+μᾶζα|n|barley-cake, barley bread|ἡ μάζης|
+ἐξαγγέλλω|v|to report, proclaim, announce|pres. m/p ἐξαγγέλλεται · aor. act. ἐξήγγειλε · aor. pass. ἐξαγγέλθη|
+λυπρός|a|painful, wretched; poor|λυπρός, λυπρή|
 δαί|g|what? how?||?
 κόρυμβος|n|uppermost point; high-pointed sterns; top|ὁ|?
 κίθαρις|n|playing on the cithara|ἡ|?
