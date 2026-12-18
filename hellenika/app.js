@@ -194,19 +194,28 @@
     for (var i = 0; i < D.length && r.length < left; i++) if (!st.cards[D[i].l]) r.push(D[i].l);
     return r;
   }
+  function learnedKeys() { var r = []; for (var k in st.cards) if (RANK[k]) r.push(k); return r; }
   function startSession(mode) {
-    var q = mode === 'new' ? newCards() : dueCards();
-    if (mode === 'study') q = dueCards().concat(newCards());
-    SES = { q: q.slice(0, 40), shown: false, n: 0 };
+    var q, fresh = [];
+    if (mode === 'repeat') q = shuffle((st.last || []).filter(function (k) { return RANK[k]; }));
+    else if (mode === 'practice') q = shuffle(learnedKeys().sort(function (a, b) { return (st.cards[a].b - st.cards[b].b) + (Math.random() - 0.5) * 3; }).slice(0, 25));
+    else {
+      q = mode === 'new' ? newCards() : dueCards();
+      if (mode === 'study') { fresh = newCards(); q = dueCards().concat(fresh); }
+      else if (mode === 'new') fresh = q.slice();
+      q = q.slice(0, 40); fresh = fresh.filter(function (k) { return q.indexOf(k) >= 0; });
+      if (q.length) { st.last = q.slice(); save(); }
+    }
+    SES = { q: q.slice(0, 40), shown: false, n: 0, free: mode === 'repeat' || mode === 'practice', fresh: fresh, r2: false };
   }
   function viewWords() {
-    if (route.arg === 'study' || route.arg === 'new' || route.arg === 'due') { if (!SES || route.arg !== SES.mode) { startSession(route.arg === 'due' ? 'due' : route.arg); SES.mode = route.arg; } return viewSession(); }
+    if (route.arg === 'study' || route.arg === 'new' || route.arg === 'due' || route.arg === 'repeat' || route.arg === 'practice') { if (!SES || route.arg !== SES.mode) { startSession(route.arg === 'due' ? 'due' : route.arg); SES.mode = route.arg; } return viewSession(); }
     SES = null;
     var D = deckList(), h = '<div class="card"><h2>' + esc(t('tab_words')) + '</h2><p class="muted small">' + esc(t('words_note')) + '</p><div class="row wrap">' +
-      '<label>' + esc(t('deck')) + ' <select id="deck">' + [[1000, 'deck_core'], [2500, 'deck_mid'], [VOC.length, 'deck_all']].map(function (x) { return '<option value="' + x[0] + '"' + (st.deck === x[0] ? ' selected' : '') + '>' + esc(t(x[1])) + '</option>'; }).join('') + '</select></label>' +
+      '<label>' + esc(t('deck')) + ' <select id="deck">' + [[1000, 'deck_core'], [2500, 'deck_mid'], [5000, 'deck_5k'], [VOC.length, 'deck_all']].map(function (x) { return '<option value="' + x[0] + '"' + (st.deck === x[0] ? ' selected' : '') + '>' + esc(t(x[1])) + '</option>'; }).join('') + '</select></label>' +
       '<label>' + esc(t('per_day')) + ' <select id="perday">' + [5, 10, 15, 20, 30, 50].map(function (n) { return '<option' + (st.perDay === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label></div>' +
       '<p>' + esc(t('due_reviews')) + ': <b>' + dueCards().length + '</b> · ' + esc(t('new_words')) + ': <b>' + newCards().length + '</b> · ' + esc(t('words_known')) + ': <b>' + known() + '</b></p>' +
-      '<button class="btn" data-go="words/study">' + esc(t('study_new')) + ' / ' + esc(t('study_due')) + '</button></div>';
+      '<div class="row wrap"><button class="btn" data-go="words/study">' + esc(t('study_new')) + ' / ' + esc(t('study_due')) + '</button><button class="btn sec" data-go="words/repeat"' + ((st.last || []).length ? '' : ' disabled') + '>' + esc(t('repeat_last')) + '</button><button class="btn sec" data-go="words/practice"' + (learnedKeys().length ? '' : ' disabled') + '>' + esc(t('practise_learned')) + ' (' + learnedKeys().length + ')</button></div></div>';
     h += '<div class="card"><h3>' + esc(t('browse')) + '</h3><div class="row wrap"><input type="search" id="bq" placeholder="' + esc(t('search')) + '" value="' + esc(BR.q) + '"><select id="bpos"><option value="">' + esc(t('all_pos')) + '</option>' + 'nvadlpcrgm'.split('').map(function (p) { return '<option value="' + p + '"' + (BR.pos === p ? ' selected' : '') + '>' + esc(posName(p)) + '</option>'; }).join('') + '</select></div><div id="blist"></div></div>';
     setTimeout(drawBrowse, 0);
     return h;
@@ -226,9 +235,10 @@
     }).join('') + '</table></div>' + (res.length > show.length ? '<button class="btn sec" id="bmore">' + esc(t('more')) + '</button>' : '');
   }
   function viewSession() {
-    if (!SES.q.length) { return '<div class="card"><p class="big">' + esc(t('session_done')) + '</p><p class="muted">' + esc(t('nothing_due')) + '</p><button class="btn" data-go="words">' + esc(t('back')) + '</button></div>'; }
+    if (!SES.q.length && SES.fresh && SES.fresh.length && !SES.r2) { SES.r2 = true; SES.q = shuffle(SES.fresh); SES.shown = false; }
+    if (!SES.q.length) { return '<div class="card"><p class="big">' + esc(t('session_done')) + '</p><p class="muted">' + esc(t('nothing_due')) + '</p><div class="row wrap"><button class="btn" data-go="words/repeat"' + ((st.last || []).length ? '' : ' disabled') + '>' + esc(t('repeat_last')) + '</button><button class="btn sec" data-go="words/practice"' + (learnedKeys().length ? '' : ' disabled') + '>' + esc(t('practise_learned')) + '</button><button class="btn sec" data-go="words">' + esc(t('back')) + '</button></div></div>'; }
     var l = SES.q[0], e = RANK[l], isNew = !st.cards[l];
-    var h = '<div class="card"><button class="btn sec sm" data-go="words">&#8592; ' + esc(t('back')) + '</button> <span class="muted small"> ' + SES.q.length + '</span><div class="row wrap" style="margin-top:8px">' + schoolSel() + '</div>' +
+    var h = '<div class="card"><button class="btn sec sm" data-go="words">&#8592; ' + esc(t('back')) + '</button> <span class="muted small"> ' + SES.q.length + (SES.r2 ? ' · ' + esc(t('round_two')) : '') + '</span><div class="row wrap" style="margin-top:8px">' + schoolSel() + '</div>' +
       '<div class="q">' + esc(e.l) + '</div><div style="text-align:center" class="ipa">' + esc(ipa(e.l)) + ' · ' + esc(GP.translit(e.l)) + '</div><p style="text-align:center">' + spk(e.l) + '</p>';
     if (!SES.shown) h += '<p style="text-align:center"><button class="btn" id="reveal">' + esc(t('reveal')) + '</button></p>';
     else {
@@ -239,6 +249,7 @@
   }
   function grade(g) {
     var l = SES.q.shift(), d = today(), c = st.cards[l];
+    if (SES.free || SES.r2) { logAnswer(); if (g === 0) SES.q.push(l); SES.shown = false; save(); render(); return; }
     if (!c) { c = st.cards[l] = { b: 0, d: d }; st.intro[d] = (st.intro[d] || 0) + 1; }
     logAnswer();
     if (g === 0) { c.b = 1; c.d = d; SES.q.push(l); }

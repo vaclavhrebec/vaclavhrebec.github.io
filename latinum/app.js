@@ -295,7 +295,7 @@
     var q = Q.queue.shift(), el = Q.el;
     if (!q) { Q.cfg.done(Q); return; }
     Q.cur = q; Q.tries = 0;
-    var h = '<div class="muted small">' + (Q.i + 1) + ' / ' + Q.total + '</div>';
+    var h = '<div class="muted small">' + (Q.i + 1) + ' / ' + Q.total + (q.label ? ' · <span class="pill">' + esc(q.label) + '</span>' : '') + '</div>';
     if (q.type === 'intro') {
       var e = q.e;
       h += '<h3>' + esc(t('new_word_intro')) + '</h3><div class="big lat">' + esc(lemAcc(e)) + '</div><div class="row"><span class="ipa">/' + esc(ipaOf(e.lemma)) + '/</span>' + btnSay(e.lemma) + '</div>';
@@ -313,7 +313,7 @@
   function qfinish(ok, shown) {
     var q = Q.cur; if (q.done) return; q.done = true; Q.i++; Q.answered++; if (ok) Q.score++;
     if (q.onAnswer) q.onAnswer(ok);
-    if (!ok && q.retry && !q.retried) { var c = Object.assign({}, q, { retried: true, done: false, onAnswer: null }); Q.queue.push(c); Q.total++; }
+    if (!ok && q.retry && (!q.retried || q.until)) { var c = Object.assign({}, q, { retried: true, done: false, onAnswer: null, options: q.options ? shuffle(q.options) : q.options }); Q.queue.push(c); Q.total++; }
     var fb = $('#qfb', Q.el);
     fb.innerHTML = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + esc(ok ? t('correct') : t('wrong')) + '</b>' + (shown ? ' ' + esc(t('answer_is')) + ' <span class="lat">' + shown + '</span>' : '') + (q.note ? '<div class="small muted">' + q.note + '</div>' : '') + '</div><button class="btn" data-act="qnext">' + esc(t('next')) + '</button>';
     $('[data-act=qnext]', fb).focus();
@@ -348,23 +348,64 @@
     c.n++; if (ok) { c.b = Math.min(7, c.b + 1); c.d = dayNo() + BOX_DAYS[c.b]; } else { c.w++; c.b = Math.max(1, c.b - 2); c.d = dayNo(); }
     st.cards[k] = c; log(1);
   }
-  function mcWord(e, isNew) {
+  function mcWord(e, isNew, noGrade) {
     var pool = deckList().filter(function (x) { return x !== e && x.pos === e.pos && gloss(x) !== gloss(e); });
     var opts = shuffle(pool).slice(0, 3).map(function (x) { return { html: esc(gloss(x)), ok: false }; });
     opts.push({ html: esc(gloss(e)), ok: true });
-    return { type: 'choice', prompt: '<div class="muted small">' + esc(t('what_means')) + '</div><div class="big lat">' + esc(lemAcc(e)) + '</div><div class="row small"><span class="ipa">/' + esc(ipaOf(e.lemma)) + '/</span>' + btnSay(e.lemma) + '<span class="muted">' + esc(describe(e)) + '</span></div>', options: shuffle(opts), retry: true, note: esc(partsLine(e)), onAnswer: function (ok) { if (!this.tried) { this.tried = true; grade(e, ok, isNew); } }.bind({}) };
+    return { type: 'choice', prompt: '<div class="muted small">' + esc(t('what_means')) + '</div><div class="big lat">' + esc(lemAcc(e)) + '</div><div class="row small"><span class="ipa">/' + esc(ipaOf(e.lemma)) + '/</span>' + btnSay(e.lemma) + '<span class="muted">' + esc(describe(e)) + '</span></div>', options: shuffle(opts), retry: true, note: esc(partsLine(e)), onAnswer: function (ok) { if (!this.tried) { this.tried = true; if (!noGrade) grade(e, ok, isNew); } }.bind({}) };
   }
-  function recallWord(e) {
+  function recallWord(e, noGrade) {
     var acc = /^(n|v|adj|pron)$/.test(e.pos) ? [e.lemma] : e.parts.filter(function (x) { return x && x !== '-'; });
-    return { type: 'type', prompt: '<div class="muted small">' + esc(t('type_latin')) + ' · <span class="pill">' + esc(t('pos_' + e.pos)) + '</span></div><div class="big">' + esc(gloss(e)) + '</div>', accept: acc, retry: true, note: esc(partsLine(e)), onAnswer: function (ok) { if (!this.tried) { this.tried = true; grade(e, ok, false); } }.bind({}) };
+    return { type: 'type', prompt: '<div class="muted small">' + esc(t('type_latin')) + ' · <span class="pill">' + esc(t('pos_' + e.pos)) + '</span></div><div class="big">' + esc(gloss(e)) + '</div>', accept: acc, retry: true, note: esc(partsLine(e)), onAnswer: function (ok) { if (!this.tried) { this.tried = true; if (!noGrade) grade(e, ok, false); } }.bind({}) };
   }
-  function wordsSession(el) {
-    var due = dueList().slice(0, 25), fresh = newList(st.set.perDay), queue = [];
-    due.forEach(function (e) { var c = st.cards[ckey(e)]; queue.push(c.b >= 3 && Math.random() < 0.7 ? recallWord(e) : mcWord(e, false)); });
-    fresh.forEach(function (e) { queue.push({ type: 'intro', e: e }); queue.push(mcWord(e, true)); });
-    queue = queue.length ? queue : [];
-    if (!queue.length) { el.innerHTML = '<p>' + esc(t('nothing_due')) + '</p>'; return; }
-    runQuiz(el, { queue: queue, total: queue.filter(function (x) { return x.type !== 'intro'; }).length, done: function (q) { el.innerHTML = '<h3>' + esc(t('session_done')) + '</h3><p>' + esc(t('score')) + ': ' + q.score + ' / ' + q.answered + '</p><a class="btn" href="#today">' + esc(t('tab_today')) + '</a>'; } });
+  /* reverse question: meaning shown, pick the Latin word */
+  function revWord(e) {
+    var pool = deckList().filter(function (x) { return x !== e && x.pos === e.pos && x.lemma !== e.lemma; });
+    var opts = shuffle(pool).slice(0, 3).map(function (x) { return { html: esc(lemAcc(x)), ok: false }; });
+    opts.push({ html: esc(lemAcc(e)), ok: true });
+    return { type: 'choice', prompt: '<div class="muted small">' + esc(t('which_latin')) + ' · <span class="pill">' + esc(t('pos_' + e.pos)) + '</span></div><div class="big">' + esc(gloss(e)) + '</div>', options: shuffle(opts), retry: true, until: true, note: esc(partsLine(e)) };
+  }
+  /* second round: the same words again, shuffled, each asked until it is right */
+  function roundTwo(words, noGrade) {
+    return shuffle(words).map(function (e, i) {
+      var q = (i % 2 && /^(n|v|adj|pron)$/.test(e.pos)) ? recallWord(e, true) : revWord(e);
+      q.until = true; q.label = t('round_two'); return q;
+    });
+  }
+  function learnedList() { return deckList().filter(function (e) { return st.cards[ckey(e)]; }); }
+  function sessionEnd(q, el) {
+    var h = '<h3>' + esc(t('session_done')) + '</h3><p>' + esc(t('score')) + ': ' + q.score + ' / ' + q.answered + '</p><div class="row wrap">';
+    if (st.last && st.last.length) h += '<button class="btn" data-act="wrepeat">' + esc(t('repeat_last')) + '</button>';
+    if (learnedList().length) h += '<button class="btn sec" data-act="wpractice">' + esc(t('practise_learned')) + '</button>';
+    h += '<a class="btn sec" href="#today">' + esc(t('tab_today')) + '</a></div>';
+    el.innerHTML = h;
+  }
+  function wordsSession(el, mode) {
+    var queue = [], words = [];
+    if (mode === 'repeat') {
+      words = (st.last || []).map(function (k) { return ENT.filter(function (e) { return ckey(e) === k; })[0]; }).filter(Boolean);
+      roundTwo(words).forEach(function (q) { queue.push(q); });
+      shuffle(words).forEach(function (e) { var q = mcWord(e, false, true); q.until = true; queue.push(q); });
+      queue = shuffle(queue);
+    } else if (mode === 'practice') {
+      var lr = learnedList().sort(function (a, b) { var ca = st.cards[ckey(a)], cb = st.cards[ckey(b)]; return (ca.b - cb.b) + (Math.random() - 0.5) * 3; });
+      words = lr.slice(0, 20);
+      shuffle(words).forEach(function (e) { var c = st.cards[ckey(e)], q = (c.b >= 3 && Math.random() < 0.5) ? recallWord(e, true) : (Math.random() < 0.5 ? mcWord(e, false, true) : revWord(e)); q.until = true; queue.push(q); });
+    } else {
+      var due = dueList().slice(0, 25), fresh = newList(st.set.perDay);
+      due.forEach(function (e) { var c = st.cards[ckey(e)]; queue.push(c.b >= 3 && Math.random() < 0.7 ? recallWord(e) : mcWord(e, false)); });
+      /* round one: every new word is shown, confirmed ("got it"), then asked once */
+      fresh.forEach(function (e) { queue.push({ type: 'intro', e: e }); queue.push(mcWord(e, true)); });
+      /* round two: all new words together again, shuffled, until each one is right */
+      roundTwo(fresh).forEach(function (q) { queue.push(q); });
+      words = due.concat(fresh);
+      st.last = words.map(ckey); save();
+    }
+    if (!queue.length) {
+      el.innerHTML = '<p>' + esc(t(learnedList().length ? 'nothing_due' : 'nothing_yet')) + '</p>' + (learnedList().length ? '<div class="row wrap"><button class="btn" data-act="wpractice">' + esc(t('practise_learned')) + '</button>' + (st.last && st.last.length ? '<button class="btn sec" data-act="wrepeat">' + esc(t('repeat_last')) + '</button>' : '') + '</div>' : '');
+      return;
+    }
+    runQuiz(el, { queue: queue, total: queue.filter(function (x) { return x.type !== 'intro'; }).length, done: function (q) { sessionEnd(q, el); } });
   }
 
   /* ---------- grammar drills ---------- */
@@ -427,7 +468,7 @@
   }
   function viewWords() {
     var h = analyseCard();
-    h += '<div class="card"><h3>' + esc(t('tab_words')) + '</h3><div class="row"><span>' + esc(t('due_reviews')) + ': <b>' + dueList().length + '</b></span><span>' + esc(t('new_words')) + ': <b>' + newList(st.set.perDay).length + '</b></span><span class="sp"></span><label class="small">' + esc(t('deck')) + ' <select data-act="deck"><option value="core"' + (st.set.deck === 'core' ? ' selected' : '') + '>' + esc(t('deck_core')) + '</option><option value="wide"' + (st.set.deck === 'wide' ? ' selected' : '') + '>' + esc(t('deck_wide')) + '</option><option value="freq"' + (st.set.deck === 'freq' ? ' selected' : '') + '>' + esc(t('deck_freq')) + '</option><option value="full"' + (st.set.deck === 'full' ? ' selected' : '') + '>' + esc(t('deck_full')) + '</option></select></label><label class="small"><input type="checkbox" data-act="mus"' + (st.set.mus ? ' checked' : '') + '> ' + esc(t('deck_mus')) + '</label><button class="btn" data-act="wstart">' + esc(t('start')) + '</button></div><div id="quiz" style="margin-top:12px"></div></div>';
+    h += '<div class="card"><h3>' + esc(t('tab_words')) + '</h3><div class="row"><span>' + esc(t('due_reviews')) + ': <b>' + dueList().length + '</b></span><span>' + esc(t('new_words')) + ': <b>' + newList(st.set.perDay).length + '</b></span><span class="sp"></span><label class="small">' + esc(t('deck')) + ' <select data-act="deck"><option value="core"' + (st.set.deck === 'core' ? ' selected' : '') + '>' + esc(t('deck_core')) + '</option><option value="wide"' + (st.set.deck === 'wide' ? ' selected' : '') + '>' + esc(t('deck_wide')) + '</option><option value="freq"' + (st.set.deck === 'freq' ? ' selected' : '') + '>' + esc(t('deck_freq')) + '</option><option value="full"' + (st.set.deck === 'full' ? ' selected' : '') + '>' + esc(t('deck_full')) + '</option></select></label><label class="small"><input type="checkbox" data-act="mus"' + (st.set.mus ? ' checked' : '') + '> ' + esc(t('deck_mus')) + '</label><button class="btn" data-act="wstart">' + esc(t('start')) + '</button></div><div class="row wrap" style="margin-top:8px"><button class="btn sec" data-act="wrepeat"' + (st.last && st.last.length ? '' : ' disabled') + '>' + esc(t('repeat_last')) + '</button><button class="btn sec" data-act="wpractice"' + (learnedList().length ? '' : ' disabled') + '>' + esc(t('practise_learned')) + ' (' + learnedList().length + ')</button></div><div id="quiz" style="margin-top:12px"></div></div>';
     h += '<div class="card"><h3>' + esc(t('deck')) + ' <span class="muted small">(' + deckList().length + ')</span></h3><input type="search" id="wsearch" placeholder="' + esc(t('search')) + '" style="width:100%"><div id="wlist" style="margin-top:8px"></div></div>';
     return h;
   }
@@ -593,6 +634,8 @@
       case 'wopen': { var e2 = BYID[d.id]; $('#wlist').innerHTML = '<div class="card">' + lemmaBlock({ e: e2, fs: [] }).replace('<div class="forms"', '<div class="forms"') + '<button class="btn sec sm" data-act="wback">←</button></div>'; $('#wlist .forms').innerHTML = paradigm(e2); break; }
       case 'wback': $('#wlist').innerHTML = wordList($('#wsearch').value); break;
       case 'wstart': wordsSession($('#quiz')); break;
+      case 'wrepeat': wordsSession($('#quiz') || b.parentNode.parentNode, 'repeat'); break;
+      case 'wpractice': wordsSession($('#quiz') || b.parentNode.parentNode, 'practice'); break;
       case 'qnext': pump(); break;
       case 'qpick': qpick(+d.i); break;
       case 'qcheck': qcheck(); break;
@@ -603,9 +646,10 @@
         row.querySelectorAll('button').forEach(function (x) { x.disabled = true; var k = +x.dataset.o; if (k === mq.a) x.style.outline = '2px solid var(--green)'; else if (k === +d.o) x.style.outline = '2px solid var(--red)'; });
         var rows = document.querySelectorAll('.mcq'), all = true, good = 0; rows.forEach(function (r) { if (!r.dataset.done) all = false; else if (r.dataset.done === '1') good++; });
         log(1);
-        if (all) { var pass = good >= Math.ceil(rows.length * 0.7); if (pass) { st.lessons[ml.id] = { done: true, best: good }; save(); } $('#mcres').textContent = t('score') + ': ' + good + ' / ' + rows.length + (pass ? ' ✓' : ''); }
+        if (all) { var pass = good >= Math.ceil(rows.length * 0.7); if (pass) { st.lessons[ml.id] = { done: true, best: good }; save(); } $('#mcres').innerHTML = esc(t('score') + ': ' + good + ' / ' + rows.length + (pass ? ' ✓' : '')) + ' <button class="btn sec sm" data-act="gagain">' + esc(t('again')) + '</button>'; }
         break;
       }
+      case 'gagain': render(); break;
       case 'gdone': st.lessons[d.id] = { done: true, best: 0 }; save(); b.disabled = true; b.textContent = '✓'; break;
       case 'gstart': {
         var l = GBYID[d.id], qs = makeDrill(l, 10);
