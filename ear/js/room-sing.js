@@ -443,5 +443,10 @@
     },
     leave() { stopAll(); micStop(); root = null; if (draw._ro) draw._ro.disconnect(); }
   });
-  E.sing = { _f: undefined, gen, params, yin, state: () => ({ i: st.i, state: st.state, level: cfg.level, notes: st.mel && st.mel.notes.length, held: st.held, hints: st.hints }), mel: () => st.mel };
+  /* the microphone, for the other singing rooms (room-singquiz.js): open it (returns '' or a message), close it, read one pitch */
+  const sharedMic = {
+    open: async () => { const ok = await micStart(); const m = st.msg; st.msg = ''; return ok ? '' : (m || 'No microphone could be opened.'); },
+    close: micStop, listen, lost: micLost, on: micOn
+  };
+  E.sing = { _f: undefined, mic: sharedMic, gen, params, yin, state: () => ({ i: st.i, state: st.state, level: cfg.level, notes: st.mel && st.mel.notes.length, held: st.held, hints: st.hints }), mel: () => st.mel };
 })();
