@@ -11,7 +11,6 @@ n1f|Sicilia,Siciliae|Sicily|||||name
 n2m|Antoninus,Antonini|Antoninus (emperor)|||||name
 n1f|Graecia,Graeciae|Greece|||||name
 n3m|Hannibal,Hannibalis|Hannibal (Carthaginian general)|||||name
-n2m|Claudius,Claudii|Claudius; a Roman family name|||||name
 n2m|Tiberius,Tiberii|Tiberius (emperor)|||||name
 n3m|Cicero,Ciceronis|Cicero (Marcus Tullius Cicero)|||||name
 n1f|Africa,Africae|Africa (the Roman province; the continent)|||||name
@@ -19,6 +18,7 @@ n2m|Marcus,Marci|Marcus (Roman first name)|||||name
 n1f.pl|Athenae,Athenarum|Athens|||||name
 n2m|Oceanus,Oceani|Ocean; Oceanus (Titan of the sea)|||||name
 n1f|Hispania,Hispaniae|Spain (Hispania)|||||name
+n3m|Scipiones,Scipionis|Scipiones (proper name)|||||name
 a12|Stoicus,Stoica,Stoicum|Stoic|||||name
 n2m|Helvetius,Helvetii|a Helvetian|||||name
 n1m|Sulla,Sullae|Sulla (Lucius Cornelius Sulla)|||||name
@@ -30,6 +30,7 @@ n3m|Mars,Martis|Mars (god of war); war|||||name
 n2m|Lucius,Lucii|Lucius (Roman first name)|||||name
 n2m|Phoebus,Phoebi|Phoebus (Apollo)|||||name
 n2m|Marcellus,Marcelli|Marcellus (Roman family name)|||||name
+n2m|Claudius,Claudii|Claudius; a Roman family name|||||name
 n2m|Iulius,Iulii|Julius; a Roman family name|||||name
 a3.nc|Carthaginiensis,Carthaginiense|Carthaginian|||||name
 n3m|Hasdrubal,Hasdrubalis|Hasdrubal (Carthaginian general)|||||name
@@ -42,13 +43,13 @@ n3m|Piso,Pisonis|Piso (Roman family name)|||||name
 n1f|Etruria,Etruriae|Etruria|||||name
 n2m|Lacedaemonius,Lacedaemonii|a Spartan|||||name
 a12|Punicus,Punica,Punicum|Punic, Carthaginian|||||name
-n2m|Fuluius,Fuluii|Fuluius (proper name)|||||name
 n2m|Heliogabalus,Heliogabali|Heliogabalus, Elagabalus (emperor)|||||name
 n2m|Hortensius,Hortensii|Hortensius (Roman orator)|||||name
 n2m|Philippus,Philippi|Philip (of Macedon)|||||name
 n2m|Gaius,Gaii|Gaius (Roman first name)|||||name
 n2m|Hadrianus,Hadriani|Hadrian (emperor)|||||name
 n2m|Germanicus,Germanici|Germanicus|||||name
+n3m|Plato,Platonis|Plato (Greek philosopher)|||||name
 n2m|Epicurus,Epicuri|Epicurus (Greek philosopher)|||||name
 n2m|Flaccus,Flacci|Flaccus (Roman family name)|||||name
 n2m|Traianus,Traiani|Trajan (emperor)|||||name
@@ -58,6 +59,7 @@ n2m|Postumus,Postumi|Postumus (Roman cognomen)|||||name
 n1f|Macedonia,Macedoniae|Macedonia|||||name
 n2m.pl|Sequani,Sequanorum|the Sequani (a Gallic people)|||||name
 a12|Africanus,Africana,Africanum|African; (cognomen) Africanus|||||name
+n2m|Rhenus,Rheni|the Rhine|||||name
 n2m|Lentulus,Lentuli|Lentulus (Roman family name)|||||name
 n1f|Livia,Liviae|Livia|||||name
 n4m|Iesus,Iesus|Jesus|||||name
@@ -78,23 +80,22 @@ n3m|Lar,Laris|a Lar (household god)|||||name
 n1m|Numida,Numidae|a Numidian|||||name
 n2m|Gallienus,Gallieni|Gallienus (emperor)|||||name
 n3f|Ceres,Cereris|Ceres (goddess of grain)|||||name
-n2m|Rhenus,Rheni|the Rhine|||||name
 n2m|Theophrastus,Theophrasti|Theophrastus (Greek philosopher)|||||name
 n2m|Roscius,Roscii|Roscius (Sextus Roscius; the actor Roscius)|||||name
+n2n|Scipium,Scipii|Scipium (proper name)|||||name
 a12|Etruscus,Etrusca,Etruscum|Etruscan|||||name
-n2m|Octauius,Octauii|Octauius (proper name)|||||name
 n2m|Atticus,Attici|Atticus (Titus Pomponius Atticus)|||||name
 n2m|Rhodanus,Rhodani|the Rhône|||||name
 n2m|Drusus,Drusi|Drusus (Roman family name)|||||name
 n2n|Palatium,Palatii|the Palatine Hill|||||name
 n1m|Agrippa,Agrippae|Agrippa|||||name
-n3m|Plato,Platonis|Plato (Greek philosopher)|||||name
 n2m|Tarquinius,Tarquinii|Tarquinius, Tarquin (Roman king)|||||name
 a12|Troianus,Troiana,Troianum|Trojan|||||name
 a12|Siculus,Sicula,Siculum|Sicilian|||||name
 a12|Sabinus,Sabina,Sabinum|Sabine|||||name
 n2m|Gracchus,Gracchi|Gracchus (Tiberius or Gaius Gracchus)|||||name
 n2m|Gordianus,Gordiani|Gordian (emperor)|||||name
+n2m|Torquatus,Torquati|Torquatus (proper name)|||||name
 n3m|Themistocles,Themistoclis|Themistocles (Athenian statesman)|||||name
 n2m|Aemilius,Aemilii|Aemilius; a Roman family name|||||name
 n2m|Bacchus,Bacchi|Bacchus (god of wine)|||||name
@@ -118,6 +119,7 @@ n1m|Cotta,Cottae|Cotta (Roman family name)|||||name
 n2m|Metellus,Metelli|Metellus (Roman family name)|||||name
 n1m|Scaevola,Scaevolae|Scaevola (Roman family name)|||||name
 n3m|Miltiades,Miltiadis|Miltiades (Athenian general)|||||name
+n2m|Octauius,Octauii|Octauius (proper name)|||||name
 n2m|Caecilius,Caecilii|Caecilius (proper name)|||||name
 n1f|Thracia,Thraciae|Thrace|||||name
 n3m|Hector,Hectoris|Hector|||||name
@@ -126,11 +128,11 @@ n3m|Ligur,Liguris|Ligur (proper name)|||||name
 n2n|Aegyptum,Aegypti|Egypt|||||name
 n2n|Tartarum,Tartari|the underworld, Tartarus|||||name
 n1m|Iugurtha,Iugurthae|Jugurtha (Numidian king)|||||name
-n2m|Quintus,Quinti|Quintus (Roman first name)|||||name
 n2m|Antiochus,Antiochi|Antiochus|||||name
 n2m.pl|Haedui,Haeduorum|the Aedui (a Gallic people)|||||name
 n3m|Atheniensies,Atheniensiis|Atheniensies (proper name)|||||name
 a12|Persicus,Persica,Persicum|Persian|||||name
+n2m|Clodius,Clodii|Clodius (proper name)|||||name
 n1m|Sarmata,Sarmatae|a Sarmatian|||||name
 n2m|Parthus,Parthi|a Parthian|||||name
 n1f|Sardinia,Sardiniae|Sardinia|||||name
@@ -161,6 +163,7 @@ n1f|Hibernia,Hiberniae|Ireland (Hibernia)|||||name
 n1f|Alcumena,Alcumenae|Alcmena (mother of Hercules)|||||name
 n1f|Octavia,Octaviae|Octavia|||||name
 n2m.pl|Bruttii,Bruttiorum|the Bruttii (people of southern Italy)|||||name
+n2n|Fuluium,Fuluii|Fuluium (proper name)|||||name
 n1m|Dolabella,Dolabellae|Dolabella (Roman family name)|||||name
 n2m|Aulus,Auli|Aulus (Roman first name)|||||name
 n2m|Menander,Menandri|Menander (Greek comic poet)|||||name
@@ -169,15 +172,16 @@ n1m|Pansa,Pansae|Pansa (Roman family name)|||||name
 n3m.pl|Veientes,Veientium|the people of Veii|||||name
 n2m|Tityrus,Tityri|Tityrus (shepherd in Virgil)|||||name
 n3m|Parmeno,Parmenonis|Parmeno (slave name in Terence)|||||name
+n4m|Uenus,Uenus|Uenus (proper name)|||||name
 a12|Atheniensis,Atheniense|Athenian|||||name
 a12|Gallicus,Gallica,Gallicum|Gallic, of Gaul|||||name
-n2m|Iunius,Iunii|Iunius (proper name)|||||name
 a12|Alexandrinus,Alexandrina,Alexandrinum|of Alexandria|||||name
 n2m|Argus,Argi|Argus (the hundred-eyed giant)|||||name
 n2m|Catullus,Catulli|Catullus (Roman poet)|||||name
 n2m|Livius,Livii|Livy; Livius (Roman family name)|||||name
 n2m|Democritus,Democriti|Democritus (Greek philosopher)|||||name
 n1f|Diana,Dianae|Diana (goddess of the hunt)|||||name
+n3m|Uener,Ueneris|Uener (proper name)|||||name
 n2n|Scottum,Scotti|Scottum (proper name)|||||name
 n3m.pl|Phryges,Phrygum|the Phrygians|||||name
 a12|Socraticus,Socratica,Socraticum|Socratic|||||name
@@ -205,8 +209,6 @@ n2m|Euandrus,Euandri|Evander|||||name
 n2m|Nereus,Nerei|Nereus (sea god)|||||name
 n1f|Vesta,Vestae|Vesta (goddess of the hearth)|||||name
 n1f|Cynthia,Cynthiae|Cynthia (Propertius' beloved; Diana)|||||name
-n2m|Marius,Marii|Marius (proper name)|||||name
-n2m|Clodius,Clodii|Clodius (proper name)|||||name
 n1f|Campania,Campaniae|Campania|||||name
 n1f|Antiochia,Antiochiae|Antioch|||||name
 n1f|Medea,Medeae|Medea|||||name
@@ -227,7 +229,6 @@ n2f|Corinthus,Corinthi|Corinth|||||name
 n2m|Tiberinus,Tiberini|Tiberinus (the Tiber, its god)|||||name
 n2m|Flaminius,Flaminii|Flaminius (proper name)|||||name
 n2m|Sempronius,Sempronii|Sempronius (proper name)|||||name
-n2m|Seruilius,Seruilii|Seruilius (proper name)|||||name
 n2m|Sestius,Sestii|Sestius (proper name)|||||name
 n1f|Utica,Uticae|Utica (city in North Africa)|||||name
 n1f|Aetna,Aetnae|Etna (the volcano)|||||name
@@ -237,13 +238,13 @@ n3m|Ioannes,Ioannis|John|||||name
 n1m|Cinna,Cinnae|Cinna (Roman family name)|||||name
 n1m|Satana,Satanae|Satan|||||name
 n2m|Publius,Publii|Publius (Roman first name)|||||name
-n2m|Cassius,Cassii|Cassius; a Roman family name|||||name
 n2m|Zephyrus,Zephyri|Zephyrus (the west wind)|||||name
 n2m|Uiiius,Uiiii|Uiiius (proper name)|||||name
 n2m|Annius,Annii|Annius (proper name)|||||name
 n1f|Apulia,Apuliae|Apulia|||||name
 n3f|Thetis,Thetidis|Thetis (sea nymph, mother of Achilles)|||||name
 n2m|Tullius,Tullii|Tullius (proper name)|||||name
+n2m|Iunius,Iunii|Iunius (proper name)|||||name
 n1f|Bithynia,Bithyniae|Bithynia|||||name
 n1f|Lycia,Lyciae|Lycia|||||name
 n1m|Esaia,Esaiae|Isaiah|||||name
@@ -259,6 +260,7 @@ n3m|Laterens,Laterensis|Laterens (proper name)|||||name
 n3m.pl|Samnites,Samnitium|the Samnites|||||name
 n2m|Aelius,Aelii|Aelius (proper name)|||||name
 n3m|Ian,Ianis|Ian (proper name)|||||name
+n2m|Satyrus,Satyri|Satyrus (proper name)|||||name
 n2m|Graius,Graii|Graius (proper name)|||||name
 n1f|Borea,Boreae|Borea (proper name)|||||name
 n3m|Uestal,Uestalis|Uestal (proper name)|||||name
@@ -276,7 +278,6 @@ n2n|Domitianum,Domitiani|Domitianum (proper name)|||||name
 n2n|Thurinum,Thurini|Thurinum (proper name)|||||name
 n2m|Postumius,Postumii|Postumius (proper name)|||||name
 n2m|Ponticus,Pontici|Ponticus (proper name)|||||name
-n2m|Rutilius,Rutilii|Rutilius (proper name)|||||name
 n2m|Uinius,Uinii|Uinius (proper name)|||||name
 n3m|Lauinies,Lauiniis|Lauinies (proper name)|||||name
 n3m|Macedones,Macedonis|Macedones (proper name)|||||name
@@ -284,6 +285,7 @@ n2m|Cluentius,Cluentii|Cluentius (proper name)|||||name
 n1f|Israa,Israae|Israa (proper name)|||||name
 n3m|Chremes,Chremetis|Chremes (character in Terence)|||||name
 n3m.pl|Lacones,Laconum|the Spartans, Laconians|||||name
+n2m|Cassius,Cassii|Cassius; a Roman family name|||||name
 n2n|Iulianum,Iuliani|Iulianum (proper name)|||||name
 n2m|Afrus,Afri|Afrus (proper name)|||||name
 n2m|Herennius,Herennii|Herennius (proper name)|||||name
@@ -292,6 +294,7 @@ n2m|Appius,Appii|Appius (proper name)|||||name
 n2m|Flamininus,Flaminini|Flamininus (proper name)|||||name
 n2m|Eutropius,Eutropii|Eutropius (proper name)|||||name
 n2m|Manlius,Manlii|Manlius (proper name)|||||name
+n2m|Triarius,Triarii|Triarius (proper name)|||||name
 n1f|Laeca,Laecae|Laeca (proper name)|||||name
 n1f|Pythagora,Pythagorae|Pythagora (proper name)|||||name
 n3m|Karthaginiens,Karthaginiensis|Karthaginiens (proper name)|||||name
@@ -299,7 +302,6 @@ n3m|Cannens,Cannensis|Cannens (proper name)|||||name
 n3m|Amphitruones,Amphitruonis|Amphitruones (proper name)|||||name
 n2n|Apollonium,Apollonii|Apollonium (proper name)|||||name
 n2n|Ulpium,Ulpii|Ulpium (proper name)|||||name
-n2m|Hirtius,Hirtii|Hirtius (proper name)|||||name
 n2m|Licinius,Licinii|Licinius (proper name)|||||name
 n2m|Baebius,Baebii|Baebius (proper name)|||||name
 n2m|Siluius,Siluii|Siluius (proper name)|||||name
@@ -313,6 +315,7 @@ n3m|Epicurees,Epicureis|Epicurees (proper name)|||||name
 n3m|Aborigines,Aboriginis|Aborigines (proper name)|||||name
 n2n|Mercurium,Mercurii|Mercurium (proper name)|||||name
 n3m|Quirities,Quiritiis|Quirities (proper name)|||||name
+n3m|Quirites,Quiritis|Quirites (proper name)|||||name
 n3m|Anglor,Angloris|Anglor (proper name)|||||name
 n2n|Stilichum,Stilichi|Stilichum (proper name)|||||name
 n4m|Furius,Furius|Furius (proper name)|||||name
@@ -332,6 +335,7 @@ n3f|Vesta,Vestae|Vesta (goddess of the hearth)|||||name
 n3m.pl|Brittones,Brittonum|the Britons|||||name
 a12|Latinus,Latina,Latinum|Latin|||||name
 a12|Romanus,Romana,Romanum|Roman|||||name
+n2m|Quintus,Quinti|Quintus (Roman first name)|||||name
 n2m|Cicero,Ciceronis|Cicero (Marcus Tullius Cicero)|||||name
 n2m|Iesus,Iesu|Jesus|||||name
 n2f|Aegyptus,Aegypti|Egypt|||||name
@@ -343,8 +347,8 @@ n3m|Lycaon,Lycaonis|Lycaon (proper name)|||||name
 n3m|Quirinal,Quirinalis|Quirinal (proper name)|||||name
 n2n|Olympium,Olympii|Olympium (proper name)|||||name
 n2m|Ualentinianus,Ualentiniani|Ualentinianus (proper name)|||||name
+n1f|Murena,Murenae|Murena (proper name)|||||name
 n1f|Camena,Camenae|Camena (proper name)|||||name
-n1f|Demea,Demeae|Demea (proper name)|||||name
 n2n|Arcadium,Arcadii|Arcadium (proper name)|||||name
 n2n|Chersonesum,Chersonesi|Chersonesum (proper name)|||||name
 n2n|Rutulum,Rutuli|Rutulum (proper name)|||||name
@@ -355,6 +359,7 @@ n2n|Arrianum,Arriani|Arrianum (proper name)|||||name
 n2n|Theodosium,Theodosii|Theodosium (proper name)|||||name
 n2m|Pomponius,Pomponii|Pomponius (proper name)|||||name
 n2m|Thalassius,Thalassii|Thalassius (proper name)|||||name
+n2m|Marius,Marii|Marius (proper name)|||||name
 n2m|Fannius,Fannii|Fannius (proper name)|||||name
 n2m|Pierius,Pierii|Pierius (proper name)|||||name
 n2m|Arcturus,Arcturi|Arcturus (proper name)|||||name
@@ -374,6 +379,7 @@ n3m|Tarentes,Tarentis|Tarentes (proper name)|||||name
 n3m|Aristomenes,Aristomenis|Aristomenes (proper name)|||||name
 n2n|Caesareum,Caesarei|Caesareum (proper name)|||||name
 n2n|Hiberum,Hiberi|Hiberum (proper name)|||||name
+n2n|Rutilium,Rutilii|Rutilium (proper name)|||||name
 n2n|Tusculanum,Tusculani|Tusculanum (proper name)|||||name
 n2n|Bassum,Bassi|Bassum (proper name)|||||name
 n4m|Seius,Seius|Seius (proper name)|||||name
@@ -389,7 +395,6 @@ n3m|Praenestes,Praenestis|Praenestes (proper name)|||||name
 n3m|Olympices,Olympicis|Olympices (proper name)|||||name
 n3m|Danaes,Danais|Danaes (proper name)|||||name
 n3m|Libyaes,Libyais|Libyaes (proper name)|||||name
-n3m|Ex,Exis|Ex (proper name)|||||name
 n2n|Honorium,Honorii|Honorium (proper name)|||||name
 n2n|Amphitruum,Amphitrui|Amphitruum (proper name)|||||name
 n3m|Dion,Dionis|Dion (proper name)|||||name
@@ -414,6 +419,7 @@ n2m|Uerginius,Uerginii|Uerginius (proper name)|||||name
 n2m|Proculus,Proculi|Proculus (proper name)|||||name
 n2m|Sicinius,Sicinii|Sicinius (proper name)|||||name
 n2m|Pythius,Pythii|Pythius (proper name)|||||name
+n2m|Porcius,Porcii|Porcius (proper name)|||||name
 n2m|Uictorinus,Uictorini|Uictorinus (proper name)|||||name
 n1f|Edona,Edonae|Edona (proper name)|||||name
 n1f|Uelia,Ueliae|Uelia (proper name)|||||name
@@ -451,6 +457,7 @@ n1f|Aeacida,Aeacidae|Aeacida (proper name)|||||name
 n3m|Diuiciaces,Diuiciacis|Diuiciaces (proper name)|||||name
 n3m|Uarrones,Uarronis|Uarrones (proper name)|||||name
 n3m|Ephes,Ephesis|Ephes (proper name)|||||name
+n3m|Triuiaes,Triuiais|Triuiaes (proper name)|||||name
 n3m|Xerx,Xerxis|Xerx (proper name)|||||name
 n3m|Mithridates,Mithridatis|Mithridates (proper name)|||||name
 n3m|Salinator,Salinatoris|Salinator (proper name)|||||name
@@ -464,17 +471,20 @@ n3m|Marones,Maronis|Marones (proper name)|||||name
 n3m|Samnites,Samnitis|Samnites (proper name)|||||name
 n3m|Cenomanes,Cenomanis|Cenomanes (proper name)|||||name
 n2n|Haeduum,Haedui|Haeduum (proper name)|||||name
+n2n|Hirtium,Hirtii|Hirtium (proper name)|||||name
 n2n|Atium,Atii|Atium (proper name)|||||name
 n2n|Pharnabazum,Pharnabazi|Pharnabazum (proper name)|||||name
 n2n|Arulenum,Aruleni|Arulenum (proper name)|||||name
 n2n|Threicium,Threicii|Threicium (proper name)|||||name
 n2n|Paulinum,Paulini|Paulinum (proper name)|||||name
+n2n|Seruilium,Seruilii|Seruilium (proper name)|||||name
 n2n|Actiacum,Actiaci|Actiacum (proper name)|||||name
 n2n|Ahenobarbum,Ahenobarbi|Ahenobarbum (proper name)|||||name
 n2n|Thessalum,Thessali|Thessalum (proper name)|||||name
 n2n|Aesculapium,Aesculapii|Aesculapium (proper name)|||||name
 n2n|Seruianum,Seruiani|Seruianum (proper name)|||||name
 n2n|Atratinum,Atratini|Atratinum (proper name)|||||name
+n2n|Nilum,Nili|Nilum (proper name)|||||name
 n2n|Macedonicum,Macedonici|Macedonicum (proper name)|||||name
 n2n|Boium,Boii|Boium (proper name)|||||name
 n2n|Ceionium,Ceionii|Ceionium (proper name)|||||name
@@ -497,9 +507,9 @@ n2m|Thebanus,Thebani|Thebanus (proper name)|||||name
 n2m|Faustulus,Faustuli|Faustulus (proper name)|||||name
 n2m|Carpetanus,Carpetani|Carpetanus (proper name)|||||name
 n2m|Arretius,Arretii|Arretius (proper name)|||||name
+n2m|Uarus,Uari|Uarus (proper name)|||||name
 n2m|Gallius,Gallii|Gallius (proper name)|||||name
 n2m|Platonicus,Platonici|Platonicus (proper name)|||||name
-n2m|Opimius,Opimii|Opimius (proper name)|||||name
 n2m|Argolicus,Argolici|Argolicus (proper name)|||||name
 n2m|Aristippus,Aristippi|Aristippus (proper name)|||||name
 n2m|Aetolus,Aetoli|Aetolus (proper name)|||||name
@@ -528,12 +538,10 @@ n3m|Antemnates,Antemnatis|Antemnates (proper name)|||||name
 n3m|Olcades,Olcadis|Olcades (proper name)|||||name
 n3m|Saguntes,Saguntis|Saguntes (proper name)|||||name
 n3m|Ionies,Ioniis|Ionies (proper name)|||||name
-n3m|Uener,Ueneris|Uener (proper name)|||||name
 n3m|Daemones,Daemonis|Daemones (proper name)|||||name
 n3m|Apennines,Apenninis|Apennines (proper name)|||||name
 n3m|Saleies,Saleiis|Saleies (proper name)|||||name
 n3m|Chremes,Chremis|Chremes (proper name)|||||name
-n3m|Peries,Periis|Peries (proper name)|||||name
 n3m|Pseudol,Pseudolis|Pseudol (proper name)|||||name
 n3m|Adaes,Adais|Adaes (proper name)|||||name
 n3m|Moys,Moysis|Moys (proper name)|||||name
@@ -639,6 +647,7 @@ n3m|Eleuther,Eleutheris|Eleuther (proper name)|||||name
 n3m|Britannes,Britannis|Britannes (proper name)|||||name
 n3m|Friniates,Friniatis|Friniates (proper name)|||||name
 n3m|Thyestes,Thyestis|Thyestes (proper name)|||||name
+n3m|Stator,Statoris|Stator (proper name)|||||name
 n3m|Oppianices,Oppianicis|Oppianices (proper name)|||||name
 n3m|Euripides,Euripidis|Euripides (proper name)|||||name
 n3m|Sophocl,Sophoclis|Sophocl (proper name)|||||name
@@ -658,6 +667,7 @@ n2n|Tusculum,Tusculi|Tusculum (proper name)|||||name
 n2n|Cinnanum,Cinnani|Cinnanum (proper name)|||||name
 n2n|Quintilium,Quintilii|Quintilium (proper name)|||||name
 n2n|Silanum,Silani|Silanum (proper name)|||||name
+n2n|Mannum,Manni|Mannum (proper name)|||||name
 n2n|Thermum,Thermi|Thermum (proper name)|||||name
 n2n|Isauricum,Isaurici|Isauricum (proper name)|||||name
 n2n|Lycum,Lyci|Lycum (proper name)|||||name
@@ -681,7 +691,6 @@ n2n|Anactorium,Anactorii|Anactorium (proper name)|||||name
 n2n|Eoum,Eoi|Eoum (proper name)|||||name
 n4m|Titius,Titius|Titius (proper name)|||||name
 n4m|Cyrus,Cyrus|Cyrus (proper name)|||||name
-n4m|Aquilius,Aquilius|Aquilius (proper name)|||||name
 n4m|Acilius,Acilius|Acilius (proper name)|||||name
 n4m|Naeuius,Naeuius|Naeuius (proper name)|||||name
 n4m|Antilochus,Antilochus|Antilochus (proper name)|||||name
@@ -699,7 +708,6 @@ n4m|Orpheus,Orpheus|Orpheus (proper name)|||||name
 n4m|Iudaicus,Iudaicus|Iudaicus (proper name)|||||name
 n2m|Pisistratus,Pisistrati|Pisistratus (proper name)|||||name
 n2m|Arruntius,Arruntii|Arruntius (proper name)|||||name
-n2m|Asinius,Asinii|Asinius (proper name)|||||name
 n2m|Appuleius,Appuleii|Appuleius (proper name)|||||name
 n2m|Sardus,Sardi|Sardus (proper name)|||||name
 n2m|Delius,Delii|Delius (proper name)|||||name
@@ -742,10 +750,10 @@ n2m|Diphilus,Diphili|Diphilus (proper name)|||||name
 n2m|Maeonius,Maeonii|Maeonius (proper name)|||||name
 n2m|Sidonius,Sidonii|Sidonius (proper name)|||||name
 n2m|Attalus,Attali|Attalus (proper name)|||||name
+n2m|Petrus,Petri|Petrus (proper name)|||||name
 n2m|Epidaurius,Epidaurii|Epidaurius (proper name)|||||name
 n2m|Maximianus,Maximiani|Maximianus (proper name)|||||name
 n2m|Uargunteius,Uargunteii|Uargunteius (proper name)|||||name
-n2m|Porcius,Porcii|Porcius (proper name)|||||name
 n2m|Pyrrhus,Pyrrhi|Pyrrhus (proper name)|||||name
 n2m|Quinctius,Quinctii|Quinctius (proper name)|||||name
 n2m|Tiberianus,Tiberiani|Tiberianus (proper name)|||||name
@@ -828,7 +836,6 @@ n3m|Caer,Caeris|Caer (proper name)|||||name
 n3m|Troianiques,Troianiquis|Troianiques (proper name)|||||name
 n3m|Narniens,Narniensis|Narniens (proper name)|||||name
 n3m|Maurices,Mauricis|Maurices (proper name)|||||name
-n3m|Cupidinesques,Cupidinesquis|Cupidinesques (proper name)|||||name
 n3m|Rhodumques,Rhodumquis|Rhodumques (proper name)|||||name
 n3m|Myrto,Myrtois|Myrto (proper name)|||||name
 n3m|Massices,Massicis|Massices (proper name)|||||name
@@ -838,19 +845,21 @@ n3m|Iliaes,Iliais|Iliaes (proper name)|||||name
 n3m|Memmiadaes,Memmiadais|Memmiadaes (proper name)|||||name
 n3m|Memmes,Memmis|Memmes (proper name)|||||name
 n3m|Aulides,Aulidis|Aulides (proper name)|||||name
-n3m|Triuiaes,Triuiais|Triuiaes (proper name)|||||name
 n3m|Iphianassaes,Iphianassais|Iphianassaes (proper name)|||||name
+n3m|Rimar,Rimaris|Rimar (proper name)|||||name
 n3m|Pompeiumques,Pompeiumquis|Pompeiumques (proper name)|||||name
+n3m|Perfacil,Perfacilis|Perfacil (proper name)|||||name
 n3m|Uocontior,Uocontioris|Uocontior (proper name)|||||name
 n3m|Hadrumetes,Hadrumetis|Hadrumetes (proper name)|||||name
 n3m|Karthaginiensies,Karthaginiensiis|Karthaginiensies (proper name)|||||name
 n3m|Eryces,Erycis|Eryces (proper name)|||||name
+n3m|Propinquitates,Propinquitatis|Propinquitates (proper name)|||||name
 n3m|Tissaphernes,Tissaphernis|Tissaphernes (proper name)|||||name
 n3m|Caeninens,Caeninensis|Caeninens (proper name)|||||name
 n3m|Crustumines,Crustuminis|Crustumines (proper name)|||||name
 n3m|Caeninensies,Caeninensiis|Caeninensies (proper name)|||||name
+n3m|Sospitaes,Sospitais|Sospitaes (proper name)|||||name
 n3m|Drusoques,Drusoquis|Drusoques (proper name)|||||name
-n3m|Uxories,Uxoriis|Uxories (proper name)|||||name
 n3m|Alpies,Alpiis|Alpies (proper name)|||||name
 n3m|Philippens,Philippensis|Philippens (proper name)|||||name
 n3m|Gordies,Gordiis|Gordies (proper name)|||||name
@@ -881,15 +890,14 @@ n3m|Polliones,Pollionis|Polliones (proper name)|||||name
 n3m|Cilices,Cilicis|Cilices (proper name)|||||name
 n3m|Mero,Merois|Mero (proper name)|||||name
 n3m|Ehes,Ehis|Ehes (proper name)|||||name
+n3m|Her,Heris|Her (proper name)|||||name
 n3m|Naupactes,Naupactis|Naupactes (proper name)|||||name
 n3m|Philocomasies,Philocomasiis|Philocomasies (proper name)|||||name
 n3m|Primumdes,Primumdis|Primumdes (proper name)|||||name
 n3m|Calydones,Calydonis|Calydones (proper name)|||||name
-n3m|Exites,Exitis|Exites (proper name)|||||name
-n3m|Abies,Abiis|Abies (proper name)|||||name
 n3m|Easdes,Easdis|Easdes (proper name)|||||name
-n3m|Iniuries,Iniuriis|Iniuries (proper name)|||||name
 n3m|Philoties,Philotiis|Philoties (proper name)|||||name
+n3m|Adspices,Adspicis|Adspices (proper name)|||||name
 n3m|Stilichones,Stilichonis|Stilichones (proper name)|||||name
 n3m|Assyriaes,Assyriais|Assyriaes (proper name)|||||name
 n3m|Euaes,Euais|Euaes (proper name)|||||name
@@ -898,20 +906,22 @@ n2n|Lacum,Laci|Lacum (proper name)|||||name
 n2n|Petronium,Petronii|Petronium (proper name)|||||name
 n2n|Apidanum,Apidani|Apidanum (proper name)|||||name
 n2n|Cytorium,Cytorii|Cytorium (proper name)|||||name
+n2n|Corum,Cori|Corum (proper name)|||||name
 n2n|Lemannum,Lemanni|Lemannum (proper name)|||||name
 n2n|Karthagum,Karthagi|Karthagum (proper name)|||||name
 n2n|Peloponnesum,Peloponnesi|Peloponnesum (proper name)|||||name
 n2n|Caracallum,Caracalli|Caracallum (proper name)|||||name
 n2n|Caninium,Caninii|Caninium (proper name)|||||name
+n2n|Saepenumerum,Saepenumeri|Saepenumerum (proper name)|||||name
 n2n|Lethaeum,Lethaei|Lethaeum (proper name)|||||name
 n2n|Hectoreum,Hectorei|Hectoreum (proper name)|||||name
 n2n|Clium,Clii|Clium (proper name)|||||name
+n2n|Apportum,Apporti|Apportum (proper name)|||||name
 n2n|Carthagum,Carthagi|Carthagum (proper name)|||||name
 n2n|Hrenum,Hreni|Hrenum (proper name)|||||name
 n2n|Brettum,Bretti|Brettum (proper name)|||||name
 n2n|Purpurium,Purpurii|Purpurium (proper name)|||||name
 n2n|Diadumenum,Diadumeni|Diadumenum (proper name)|||||name
-n2n|Transeum,Transei|Transeum (proper name)|||||name
 n2n|Trinummum,Trinummi|Trinummum (proper name)|||||name
 n2n|Palaestrium,Palaestrii|Palaestrium (proper name)|||||name
 n2n|Ehum,Ehi|Ehum (proper name)|||||name
@@ -929,11 +939,11 @@ n4m|Pontius,Pontius|Pontius (proper name)|||||name
 n4m|Lollius,Lollius|Lollius (proper name)|||||name
 n4m|Urbicus,Urbicus|Urbicus (proper name)|||||name
 n4m|Ianus,Ianus|Ianus (proper name)|||||name
-n4m|Uilius,Uilius|Uilius (proper name)|||||name
 n4m|Dardanus,Dardanus|Dardanus (proper name)|||||name
 n4m|Sergius,Sergius|Sergius (proper name)|||||name
 n4m|Quinctilius,Quinctilius|Quinctilius (proper name)|||||name
 n4m|Grabatulus,Grabatulus|Grabatulus (proper name)|||||name
+n2m|Arctus,Arcti|Arctus (proper name)|||||name
 n2m|Iasidus,Iasidi|Iasidus (proper name)|||||name
 n2m|Moriturus,Morituri|Moriturus (proper name)|||||name
 n2m|Indus,Indi|Indus (proper name)|||||name
@@ -1034,6 +1044,7 @@ n1f|Tapura,Tapurae|Tapura (proper name)|||||name
 n1f|Thymonda,Thymondae|Thymonda (proper name)|||||name
 n1f|Mentora,Mentorae|Mentora (proper name)|||||name
 n1f|Rhea,Rheae|Rhea (proper name)|||||name
+n1f|Italica,Italicae|Italica (proper name)|||||name
 n1f|Orienua,Orienuae|Orienua (proper name)|||||name
 n1f|Scirona,Scironae|Scirona (proper name)|||||name
 n1f|Ariobarzana,Ariobarzanae|Ariobarzana (proper name)|||||name
@@ -1059,7 +1070,6 @@ n1f|Ueraniola,Ueraniolae|Ueraniola (proper name)|||||name
 n1f|Fabulla,Fabullae|Fabulla (proper name)|||||name
 n1f|Tritonida,Tritonidae|Tritonida (proper name)|||||name
 n1f|Falerna,Falernae|Falerna (proper name)|||||name
-n1f|Indica,Indicae|Indica (proper name)|||||name
 n1f|Calchanta,Calchantae|Calchanta (proper name)|||||name
 n1f|Silona,Silonae|Silona (proper name)|||||name
 n1f|Ganymeda,Ganymedae|Ganymeda (proper name)|||||name
@@ -1094,6 +1104,7 @@ n1f|Mathona,Mathonae|Mathona (proper name)|||||name
 n1f|Uenusina,Uenusinae|Uenusina (proper name)|||||name
 n1f|Heraclea,Heracleae|Heraclea (proper name)|||||name
 n1f|Diomedea,Diomedeae|Diomedea (proper name)|||||name
+n1f|Lucusta,Lucustae|Lucusta (proper name)|||||name
 n1f|Gyara,Gyarae|Gyara (proper name)|||||name
 n1f|Lucensa,Lucensae|Lucensa (proper name)|||||name
 n1f|Argiletana,Argiletanae|Argiletana (proper name)|||||name
@@ -1130,11 +1141,14 @@ n1f|Lucita,Lucitae|Lucita (proper name)|||||name
 n1f|Aegyptia,Aegyptiae|Aegyptia (proper name)|||||name
 n1f|Chrysippea,Chrysippeae|Chrysippea (proper name)|||||name
 n1f|Cluacina,Cluacinae|Cluacina (proper name)|||||name
+n1f|Anna,Annae|Anna (proper name)|||||name
 n1f|Scylla,Scyllae|Scylla (proper name)|||||name
 n1f|Palatina,Palatinae|Palatina (proper name)|||||name
+n1f|Querna,Quernae|Querna (proper name)|||||name
 n1f|Sarra,Sarrae|Sarra (proper name)|||||name
 n1f|Tulliana,Tullianae|Tulliana (proper name)|||||name
 n1f|Phalara,Phalarae|Phalara (proper name)|||||name
+n1f|Allia,Alliae|Allia (proper name)|||||name
 n1f|Diagora,Diagorae|Diagora (proper name)|||||name
 n1f|Protagora,Protagorae|Protagora (proper name)|||||name
 n1f|Cirtensa,Cirtensae|Cirtensa (proper name)|||||name
@@ -1202,6 +1216,7 @@ n1f|Numqua,Numquae|Numqua (proper name)|||||name
 n1f|Aha,Ahae|Aha (proper name)|||||name
 n1f|Alcedonia,Alcedoniae|Alcedonia (proper name)|||||name
 n1f|Casina,Casinae|Casina (proper name)|||||name
+n1f|Coena,Coenae|Coena (proper name)|||||name
 n1f|Phasma,Phasmae|Phasma (proper name)|||||name
 n1f|Samia,Samiae|Samia (proper name)|||||name
 n1f|Caria,Cariae|Caria (proper name)|||||name
@@ -1248,6 +1263,7 @@ n1f|Luca,Lucae|Luca (proper name)|||||name
 n1f|Hieroboa,Hieroboae|Hieroboa (proper name)|||||name
 n1f|Primordiala,Primordialae|Primordiala (proper name)|||||name
 n1f|Noa,Noae|Noa (proper name)|||||name
+n1f|Sina,Sinae|Sina (proper name)|||||name
 n1f|Lacaena,Lacaenae|Lacaena (proper name)|||||name
 n1f|Deitata,Deitatae|Deitata (proper name)|||||name
 n3m|Andebrogies,Andebrogiis|Andebrogies (proper name)|||||name
@@ -1259,10 +1275,11 @@ n3m|Atrebates,Atrebatis|Atrebates (proper name)|||||name
 n3m|Atuatucor,Atuatucoris|Atuatucor (proper name)|||||name
 n3m|Tuberones,Tuberonis|Tuberones (proper name)|||||name
 n3m|Acties,Actiis|Acties (proper name)|||||name
-n3m|Chalcidicaques,Chalcidicaquis|Chalcidicaques (proper name)|||||name
+n3m|Zmyrnaes,Zmyrnais|Zmyrnaes (proper name)|||||name
 n3m|Cecropidaes,Cecropidais|Cecropidaes (proper name)|||||name
 n3m|Pasiphaes,Pasiphais|Pasiphaes (proper name)|||||name
 n3m|Icar,Icaris|Icar (proper name)|||||name
+n3m|Triuiaeques,Triuiaequis|Triuiaeques (proper name)|||||name
 n3m|Deiphobes,Deiphobis|Deiphobes (proper name)|||||name
 n3m|Excis,Excisis|Excis (proper name)|||||name
 n3m|Cyclopes,Cyclopis|Cyclopes (proper name)|||||name
@@ -1301,7 +1318,6 @@ n3m|Atyes,Atyis|Atyes (proper name)|||||name
 n3m|Capyes,Capyis|Capyes (proper name)|||||name
 n3m|Romular,Romularis|Romular (proper name)|||||name
 n3m|Aristophanaes,Aristophanais|Aristophanaes (proper name)|||||name
-n3m|Comes,Comis|Comes (proper name)|||||name
 n3m|Arrionillaes,Arrionillais|Arrionillaes (proper name)|||||name
 n3m|Amastr,Amastris|Amastr (proper name)|||||name
 n3m|Cytor,Cytoris|Cytor (proper name)|||||name
@@ -1415,6 +1431,7 @@ n3m|Collatinoques,Collatinoquis|Collatinoques (proper name)|||||name
 n3m|Tusciques,Tusciquis|Tusciques (proper name)|||||name
 n3m|Ueientes,Ueientis|Ueientes (proper name)|||||name
 n3m|Xantippes,Xantippis|Xantippes (proper name)|||||name
+n3m|Plemines,Pleminis|Plemines (proper name)|||||name
 n3m|Pyrr,Pyrris|Pyrr (proper name)|||||name
 n3m|Locrens,Locrensis|Locrens (proper name)|||||name
 n3m|Ueientanaes,Ueientanais|Ueientanaes (proper name)|||||name
@@ -1442,10 +1459,12 @@ n3m|Atheniensiumques,Atheniensiumquis|Atheniensiumques (proper name)|||||name
 n3m|Cratippes,Cratippis|Cratippes (proper name)|||||name
 n3m|Erill,Erillis|Erill (proper name)|||||name
 n3m|Themistoclesques,Themistoclesquis|Themistoclesques (proper name)|||||name
+n3m|Opimies,Opimiis|Opimies (proper name)|||||name
 n3m|Graecisques,Graecisquis|Graecisques (proper name)|||||name
 n3m|Marcellines,Marcellinis|Marcellines (proper name)|||||name
 n3m|Hypsaees,Hypsaeis|Hypsaees (proper name)|||||name
 n3m|Caesonies,Caesoniis|Caesonies (proper name)|||||name
+n3m|Aquilies,Aquiliis|Aquilies (proper name)|||||name
 n3m|Saufeies,Saufeiis|Saufeies (proper name)|||||name
 n3m|Quintil,Quintilis|Quintil (proper name)|||||name
 n3m|Hermes,Hermis|Hermes (proper name)|||||name
@@ -1453,6 +1472,7 @@ n3m|Chaereaes,Chaereais|Chaereaes (proper name)|||||name
 n3m|Herculanes,Herculanis|Herculanes (proper name)|||||name
 n3m|Seruilianes,Seruilianis|Seruilianes (proper name)|||||name
 n3m|Dissertationes,Dissertationis|Dissertationes (proper name)|||||name
+n3m|Sicines,Sicinis|Sicines (proper name)|||||name
 n3m|Caryates,Caryatis|Caryates (proper name)|||||name
 n3m|Caryaties,Caryatiis|Caryaties (proper name)|||||name
 n3m|Hippocrates,Hippocratis|Hippocrates (proper name)|||||name
@@ -1461,8 +1481,8 @@ n3m|Xxxues,Xxxuis|Xxxues (proper name)|||||name
 n3m|Crantor,Crantoris|Crantor (proper name)|||||name
 n3m|Sirenumues,Sirenumuis|Sirenumues (proper name)|||||name
 n3m|Maeoniumques,Maeoniumquis|Maeoniumques (proper name)|||||name
-n3m|Femoreques,Femorequis|Femoreques (proper name)|||||name
 n3m|Deliaces,Deliacis|Deliaces (proper name)|||||name
+n3m|Zmaragdes,Zmaragdis|Zmaragdes (proper name)|||||name
 n3m|Absinties,Absintiis|Absinties (proper name)|||||name
 n3m|Osces,Oscis|Osces (proper name)|||||name
 n3m|Sil,Silis|Sil (proper name)|||||name
@@ -1471,6 +1491,7 @@ n3m|Fabianes,Fabianis|Fabianes (proper name)|||||name
 n3m|Tiberinaques,Tiberinaquis|Tiberinaques (proper name)|||||name
 n3m|Argiues,Argiuis|Argiues (proper name)|||||name
 n3m|Oilees,Oileis|Oilees (proper name)|||||name
+n3m|Intonuer,Intonueris|Intonuer (proper name)|||||name
 n3m|Tydides,Tydidis|Tydides (proper name)|||||name
 n3m|Ilionees,Ilioneis|Ilionees (proper name)|||||name
 n3m|Aletes,Aletis|Aletes (proper name)|||||name
@@ -1495,7 +1516,6 @@ n3m|Nabataeaques,Nabataeaquis|Nabataeaques (proper name)|||||name
 n3m|Persidaques,Persidaquis|Persidaques (proper name)|||||name
 n3m|Stygiisques,Stygiisquis|Stygiisques (proper name)|||||name
 n3m|Pierides,Pieridis|Pierides (proper name)|||||name
-n3m|Lunauitques,Lunauitquis|Lunauitques (proper name)|||||name
 n3m|Penelopes,Penelopis|Penelopes (proper name)|||||name
 n3m|Rhesumques,Rhesumquis|Rhesumques (proper name)|||||name
 n3m|Dolonaques,Dolonaquis|Dolonaques (proper name)|||||name
@@ -1517,7 +1537,6 @@ n3m|Lugudunens,Lugudunensis|Lugudunens (proper name)|||||name
 n3m|Floral,Floralis|Floral (proper name)|||||name
 n3m|Floraes,Florais|Floraes (proper name)|||||name
 n3m|Palladiumques,Palladiumquis|Palladiumques (proper name)|||||name
-n3m|Inlaes,Inlaesis|Inlaes (proper name)|||||name
 n3m|Maronillaes,Maronillais|Maronillaes (proper name)|||||name
 n3m|Pupes,Pupis|Pupes (proper name)|||||name
 n3m|Teanes,Teanis|Teanes (proper name)|||||name
@@ -1545,6 +1564,7 @@ n3m|Dirces,Dircis|Dirces (proper name)|||||name
 n3m|Thetes,Thetis|Thetes (proper name)|||||name
 n3m|Pythagorices,Pythagoricis|Pythagorices (proper name)|||||name
 n3m|Colchor,Colchoris|Colchor (proper name)|||||name
+n3m|Quidnes,Quidnis|Quidnes (proper name)|||||name
 n3m|Naes,Nais|Naes (proper name)|||||name
 n3m|Lippientes,Lippientis|Lippientes (proper name)|||||name
 n3m|Anytes,Anytis|Anytes (proper name)|||||name
@@ -1722,6 +1742,9 @@ n3m|Nilotices,Niloticis|Nilotices (proper name)|||||name
 n3m|Attides,Attidis|Attides (proper name)|||||name
 n3m|Aethiopes,Aethiopis|Aethiopes (proper name)|||||name
 n3m|Antichthones,Antichthonis|Antichthones (proper name)|||||name
+n3m|Proclamar,Proclamaris|Proclamar (proper name)|||||name
+n3m|Fetor,Fetoris|Fetor (proper name)|||||name
+n3m|Demeaes,Demeais|Demeaes (proper name)|||||name
 n3m|Hecal,Hecalis|Hecal (proper name)|||||name
 n3m|Melaes,Melais|Melaes (proper name)|||||name
 n3m|Bumbomachides,Bumbomachidis|Bumbomachides (proper name)|||||name
@@ -1729,8 +1752,8 @@ n3m|Clutomistaridysarchides,Clutomistaridysarchidis|Clutomistaridysarchides (pro
 n3m|Pyrgopolynices,Pyrgopolynicis|Pyrgopolynices (proper name)|||||name
 n3m|Palaestriones,Palaestrionis|Palaestriones (proper name)|||||name
 n3m|Periplectomenes,Periplectomenis|Periplectomenes (proper name)|||||name
-n3m|Occis,Occisis|Occis (proper name)|||||name
 n3m|Isticines,Isticinis|Isticines (proper name)|||||name
+n3m|Peculios,Peculiosis|Peculios (proper name)|||||name
 n3m|Acheruntes,Acheruntis|Acheruntes (proper name)|||||name
 n3m|Magar,Magaris|Magar (proper name)|||||name
 n3m|Phoenicies,Phoeniciis|Phoenicies (proper name)|||||name
@@ -1742,8 +1765,6 @@ n3m|Piraees,Piraeis|Piraees (proper name)|||||name
 n3m|Clerumeno,Clerumenois|Clerumeno (proper name)|||||name
 n3m|Chalines,Chalinis|Chalines (proper name)|||||name
 n3m|Colaces,Colacis|Colaces (proper name)|||||name
-n3m|Peristes,Peristis|Peristes (proper name)|||||name
-n3m|Funambul,Funambulis|Funambul (proper name)|||||name
 n3m|Iliscines,Iliscinis|Iliscines (proper name)|||||name
 n3m|Scirtes,Scirtis|Scirtes (proper name)|||||name
 n3m|Iaber,Iaberis|Iaber (proper name)|||||name
@@ -1799,6 +1820,7 @@ n3m|Parthosques,Parthosquis|Parthosques (proper name)|||||name
 n3m|Encelades,Enceladis|Encelades (proper name)|||||name
 n3m|Anapes,Anapis|Anapes (proper name)|||||name
 n3m|Gildones,Gildonis|Gildones (proper name)|||||name
+n3m|Persides,Persidis|Persides (proper name)|||||name
 n3m|Tyriaques,Tyriaquis|Tyriaques (proper name)|||||name
 n3m|Alanes,Alanis|Alanes (proper name)|||||name
 n3m|Chunor,Chunoris|Chunor (proper name)|||||name
@@ -1823,6 +1845,7 @@ n3m|Haeccines,Haeccinis|Haeccines (proper name)|||||name
 n3m|Romulees,Romuleis|Romulees (proper name)|||||name
 n3m|Romulides,Romulidis|Romulides (proper name)|||||name
 n2n|Censonnum,Censonni|Censonnum (proper name)|||||name
+n2n|Asinium,Asinii|Asinium (proper name)|||||name
 n2n|Ualgium,Ualgii|Ualgium (proper name)|||||name
 n2n|Othum,Othi|Othum (proper name)|||||name
 n2n|Cingonium,Cingonii|Cingonium (proper name)|||||name
@@ -1867,7 +1890,6 @@ n2n|Amphiaraum,Amphiarai|Amphiaraum (proper name)|||||name
 n2n|Tithonum,Tithoni|Tithonum (proper name)|||||name
 n2n|Aristum,Aristi|Aristum (proper name)|||||name
 n2n|Palicanum,Palicani|Palicanum (proper name)|||||name
-n2n|Dextrum,Dextri|Dextrum (proper name)|||||name
 n2n|Minidium,Minidii|Minidium (proper name)|||||name
 n2n|Plataicum,Plataici|Plataicum (proper name)|||||name
 n2n|Uarrum,Uarri|Uarrum (proper name)|||||name
@@ -1875,6 +1897,7 @@ n2n|Babylonicum,Babylonici|Babylonicum (proper name)|||||name
 n2n|Samum,Sami|Samum (proper name)|||||name
 n2n|Iapetum,Iapeti|Iapetum (proper name)|||||name
 n2n|Clarium,Clarii|Clarium (proper name)|||||name
+n2n|Pedum,Pedi|Pedum (proper name)|||||name
 n2n|Euclium,Euclii|Euclium (proper name)|||||name
 n2n|Menaechmum,Menaechmi|Menaechmum (proper name)|||||name
 n2n|Hegium,Hegii|Hegium (proper name)|||||name
@@ -1952,9 +1975,7 @@ n4m|Thurinus,Thurinus|Thurinus (proper name)|||||name
 n4m|Cloelius,Cloelius|Cloelius (proper name)|||||name
 n4m|Bibaculus,Bibaculus|Bibaculus (proper name)|||||name
 n4m|Mezentius,Mezentius|Mezentius (proper name)|||||name
-n4m|Coimus,Coimus|Coimus (proper name)|||||name
 n4m|Aufidus,Aufidus|Aufidus (proper name)|||||name
-n4m|Umidius,Umidius|Umidius (proper name)|||||name
 n4m|Nammeius,Nammeius|Nammeius (proper name)|||||name
 n4m|Uerucloetius,Uerucloetius|Uerucloetius (proper name)|||||name
 n4m|Considius,Considius|Considius (proper name)|||||name
@@ -1967,7 +1988,6 @@ n4m|Trebonius,Trebonius|Trebonius (proper name)|||||name
 n4m|Garutianus,Garutianus|Garutianus (proper name)|||||name
 n4m|Aquinus,Aquinus|Aquinus (proper name)|||||name
 n4m|Cluuius,Cluuius|Cluuius (proper name)|||||name
-n4m|Flauius,Flauius|Flauius (proper name)|||||name
 n4m|Graecinus,Graecinus|Graecinus (proper name)|||||name
 n4m|Uettius,Uettius|Uettius (proper name)|||||name
 n4m|Bolanus,Bolanus|Bolanus (proper name)|||||name
@@ -2008,10 +2028,8 @@ n4m|Chrestianus,Chrestianus|Chrestianus (proper name)|||||name
 n4m|Prometheus,Prometheus|Prometheus (proper name)|||||name
 n4m|Lucinianus,Lucinianus|Lucinianus (proper name)|||||name
 n4m|Lupicinus,Lupicinus|Lupicinus (proper name)|||||name
-n4m|Petrus,Petrus|Petrus (proper name)|||||name
 n4m|Gaudentius,Gaudentius|Gaudentius (proper name)|||||name
 n4m|Sirius,Sirius|Sirius (proper name)|||||name
-n4m|Curtius,Curtius|Curtius (proper name)|||||name
 n4m|Trasimenus,Trasimenus|Trasimenus (proper name)|||||name
 n4m|Theodorus,Theodorus|Theodorus (proper name)|||||name
 n4m|Cyrenaeus,Cyrenaeus|Cyrenaeus (proper name)|||||name
@@ -2032,7 +2050,6 @@ n4m|Trogus,Trogus|Trogus (proper name)|||||name
 n4m|Theoclius,Theoclius|Theoclius (proper name)|||||name
 n4m|Ulpius,Ulpius|Ulpius (proper name)|||||name
 n4m|Homollus,Homollus|Homollus (proper name)|||||name
-n4m|Curiatius,Curiatius|Curiatius (proper name)|||||name
 n4m|Placentinus,Placentinus|Placentinus (proper name)|||||name
 n4m|Magnificentius,Magnificentius|Magnificentius (proper name)|||||name
 n4m|Gellius,Gellius|Gellius (proper name)|||||name
@@ -2111,6 +2128,7 @@ n2m|Isiacus,Isiaci|Isiacus (proper name)|||||name
 n2m|Tethyus,Tethyi|Tethyus (proper name)|||||name
 n2m|Sperchius,Sperchii|Sperchius (proper name)|||||name
 n2m|Argous,Argoi|Argous (proper name)|||||name
+n2m|Semiferus,Semiferi|Semiferus (proper name)|||||name
 n2m|Ualentinus,Ualentini|Ualentinus (proper name)|||||name
 n2m|Prodicus,Prodici|Prodicus (proper name)|||||name
 n2m|Pharisaeus,Pharisaei|Pharisaeus (proper name)|||||name

@@ -76,7 +76,7 @@
     deck_mid: ['Frequent (first 2,500)', 'Häufig (die ersten 2500)', 'Fréquents (les 2500 premiers)', 'Časté (prvních 2500)', 'Frecuentes (las primeras 2500)'],
     rev_only: ['Only words with reviewed meanings', 'Nur Wörter mit geprüften Bedeutungen', 'Seulement les mots au sens vérifié', 'Jen slova s ověřenými významy', 'Solo palabras con significado revisado'],
     deck_5k: ['Frequent (first 5,000)', 'Häufig (die ersten 5000)', 'Fréquents (les 5000 premiers)', 'Časté (prvních 5000)', 'Frecuentes (las primeras 5000)'],
-    deck_all: ['All (about 10,000)', 'Alle (ca. 10 000)', 'Tous (env. 10 000)', 'Všechna (asi 10 000)', 'Todas (unas 10 000)'],
+    deck_all: ['All (about 12,500; the rarest with ? meanings from LSJ)', 'Alle (ca. 12.500; die seltensten mit ?-Bedeutungen aus LSJ)', 'Tous (env. 12 500 ; les plus rares avec sens ? du LSJ)', 'Všechna (asi 12 500; nejvzácnější s významy ? z LSJ)', 'Todas (unas 12 500; las más raras con sentidos ? del LSJ)'],
     deck: ['Word list', 'Wortliste', 'Liste de mots', 'Seznam slov', 'Lista de palabras'],
     per_day: ['New words per day', 'Neue Wörter pro Tag', 'Nouveaux mots par jour', 'Nová slovíčka denně', 'Palabras nuevas al día'],
     reveal: ['Show meaning', 'Bedeutung zeigen', 'Montrer le sens', 'Ukázat význam', 'Mostrar significado'],
