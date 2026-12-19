@@ -1,0 +1,55 @@
+/* Latinum · English translations of readings, line by line (window.FONTES_TR: reading id → one English line for each Latin line). Written for this app. */
+window.FONTES_TR = Object.assign(window.FONTES_TR || {}, {
+'cat-1': [
+'To whom shall I give my charming new little book,',
+'just polished with dry pumice?',
+'To you, Cornelius; for you used to think',
+'my trifles were worth something,',
+'already then, when you alone of the Italians dared',
+'to set out all history in three volumes —',
+'learned ones, by Jupiter, and laborious!',
+'So take for yourself this little book, whatever it is,',
+'such as it is; and may it, O patron virgin,',
+'last on for more than one age.',
+'Sparrow, darling of my girl,',
+'with whom she plays, whom she holds in her lap,'],
+'prop-1': [
+'Cynthia was the first to take wretched me captive with her eyes, though I had been touched by no desires before.',
+'Then Love cast down my look of steady pride and pressed my head beneath his feet, until he taught me, the cruel one, to hate chaste girls and to live with no plan at all.',
+'And this madness has not left me now for a whole year, though I am forced to have the gods against me.',
+'Milanion, by shunning no labours, Tullus, broke the cruelty of hard-hearted Iasis.',
+'For at one time he wandered distraught in the Parthenian caves, and went to look at the shaggy wild beasts;'],
+'phae-1': [
+'The material that Aesop, the originator, found, I have polished in iambic verse.',
+'The little book has a twofold dowry:',
+'that it moves to laughter, and that it advises life with prudent counsel.',
+'But if anyone wants to find fault because trees speak, and not only wild beasts, let him remember that we are playing with invented tales.',
+'A wolf and a lamb had come to the same stream, driven by thirst;',
+'the wolf stood higher up, and the lamb far lower down. he stood',
+'Then the robber, spurred on by his wicked throat, brought forward a cause for quarrel.',
+'"Why," he said, "have you muddied the water for me as I drink?"'],
+'rg-1': [
+'A copy of the achievements of the divine Augustus, by which he made the world subject to the rule of the Roman people, and of the expenses which he laid out on the state and the Roman people, as engraved on two bronze pillars set up at Rome, is appended below.',
+'At the age of nineteen, on my own initiative and at my own expense, I raised an army, with which I set the republic free from the domination of a faction that had oppressed it.',
+'For this reason the senate enrolled me in its own order by honorific decrees, in the consulship of Gaius Pansa and Aulus Hirtius, giving me the rank of a consular in voting, and gave me command.',
+'It ordered me, as propraetor together with the consuls, to see to it that the republic should suffer no harm.'],
+'sall-1': [
+'All men who want to excel the other animals should strive with the greatest effort not to pass their lives in silence like cattle, which nature made bent forward and obedient to the belly.',
+'But all our power lies in mind and body:',
+'we use the rule of the mind and the service of the body more;',
+'the one we share with the gods, the other with the beasts.',
+'So it seems to me more right to seek glory by the resources of intellect than of strength, and, since this very life that we enjoy is short, to make the memory of ourselves as long as possible.',
+'For the glory of wealth and beauty is fleeting and fragile; virtue is held to be bright and eternal.'],
+'prud-1': [
+'The names of two martyrs have been written in heaven,',
+'which Christ noted down there in golden letters,',
+'and the same, written in marks of blood, he handed down to the earth.',
+'The fortunate land of Spain is powerful throughout the world by this distinction;',
+'this place seemed to God worthy to keep their bones,',
+'so that it might be the chaste host of the blessed bodies.',
+'Here he drew the warm waters, stained with a double slaughter;',
+'the sands smeared with the holy blood the inhabitants now',
+'throng, entreating with voice, with vows, with gifts.',
+'Foreigners, and also the settlers of the world, come here,',
+'for Rumour, the betrayer, has run through all lands.']
+});

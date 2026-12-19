@@ -27,6 +27,8 @@
     });
   });
   var TEXTS = window.FONTES_TEXTS || [], TBYID = {};
+  /* English translations written line by line (data/tr-texts-*.js): fill in the empty second element of each line */
+  TEXTS.forEach(function (x) { var tr = window.FONTES_TR && window.FONTES_TR[x.id]; if (tr && tr.length === x.lines.length) x.lines.forEach(function (ln, i) { if (!ln[1] && tr[i]) ln[1] = tr[i]; }); });
   TEXTS.forEach(function (x) { TBYID[x.id] = x; });
   var GRAM = (window.FG || []).map(function (x, i) { x._i = i; return x; }).sort(function (a, b) { return (a.lv || ((a.gr || 1) - 1) * 5 + 1) - (b.lv || ((b.gr || 1) - 1) * 5 + 1) || a._i - b._i; }), GBYID = {};
   GRAM.forEach(function (x) { GBYID[x.id] = x; });
