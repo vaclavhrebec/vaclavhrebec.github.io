@@ -1,0 +1,258 @@
+a12|Graecus,Graeca,Graecum|Greek|name
+a12|Christianus,Christiana,Christianum|Christian|name
+a12|Stoicus,Stoica,Stoicum|Stoic|name
+a12|Punicus,Punica,Punicum|Punic, Carthaginian|name
+a12|Gallicus,Gallica,Gallicum|Gallic, of Gaul|name
+a12|Africanus,Africana,Africanum|African; (cognomen) Africanus|name
+a12|Alexandrinus,Alexandrina,Alexandrinum|of Alexandria|name
+a12|Peripateticus,Peripatetica,Peripateticum|Peripatetic (Aristotelian)|name
+a12|Socraticus,Socratica,Socraticum|Socratic|name
+a12|Troianus,Troiana,Troianum|Trojan|name
+a12|Siculus,Sicula,Siculum|Sicilian|name
+a12|Phrygius,Phrygia,Phrygium|Phrygian|name
+a12|Tyrius,Tyria,Tyrium|Tyrian, of Tyre|name
+a12|Corinthius,Corinthia,Corinthium|Corinthian|name
+a12|Persicus,Persica,Persicum|Persian|name
+a12|Scythicus,Scythica,Scythicum|Scythian|name
+a12|Iliacus,Iliaca,Iliacum|of Ilium, Trojan|name
+a12|Campanus,Campana,Campanum|of Campania|name
+a12|Sabinus,Sabina,Sabinum|Sabine|name
+a12|Etruscus,Etrusca,Etruscum|Etruscan|name
+a12|Latinus,Latina,Latinum|Latin|name
+a12|Romanus,Romana,Romanum|Roman|name
+a12|Atheniensis,Atheniense|Athenian|name
+a3.nc|Carthaginiensis,Carthaginiense|Carthaginian|name
+n1m.pl|Graeci,Graecorum|the Greeks|name
+n2m.pl|Graeci,Graecorum|the Greeks|name
+n2m|Pompeius,Pompeii|Pompey (Gnaeus Pompeius Magnus); a Roman family name|name
+n2m|Antonius,Antonii|Antony (Marcus Antonius); a Roman family name|name
+n2m|Antoninus,Antonini|Antoninus (emperor)|name
+n2m|Claudius,Claudii|Claudius; a Roman family name|name
+n2m|Tiberius,Tiberii|Tiberius (emperor)|name
+n2m|Marcus,Marci|Marcus (Roman first name)|name
+n2m|Lucius,Lucii|Lucius (Roman first name)|name
+n2m|Gaius,Gaii|Gaius (Roman first name)|name
+n2m|Quintus,Quinti|Quintus (Roman first name)|name
+n2m|Aulus,Auli|Aulus (Roman first name)|name
+n2m|Gnaeus,Gnaei|Gnaeus (Roman first name)|name
+n2m|Publius,Publii|Publius (Roman first name)|name
+n2m|Sextus,Sexti|Sextus (Roman first name)|name
+n2m|Iulius,Iulii|Julius; a Roman family name|name
+n2m|Cornelius,Cornelii|Cornelius; a Roman family name|name
+n2m|Fabius,Fabii|Fabius; a Roman family name|name
+n2m|Aemilius,Aemilii|Aemilius; a Roman family name|name
+n2m|Valerius,Valerii|Valerius; a Roman family name|name
+n2m|Cassius,Cassii|Cassius; a Roman family name|name
+n2m|Cicero,Ciceronis|Cicero (Marcus Tullius Cicero)|name
+n3m|Cicero,Ciceronis|Cicero (Marcus Tullius Cicero)|name
+n3m|Cato,Catonis|Cato (Marcus Porcius Cato)|name
+n3m|Plato,Platonis|Plato (Greek philosopher)|name
+n3m|Milo,Milonis|Milo (Titus Annius Milo)|name
+n3m|Piso,Pisonis|Piso (Roman family name)|name
+n3m|Hannibal,Hannibalis|Hannibal (Carthaginian general)|name
+n3m|Hasdrubal,Hasdrubalis|Hasdrubal (Carthaginian general)|name
+n3m|Hamilcar,Hamilcaris|Hamilcar (Carthaginian general)|name
+n3m|Hercules,Herculis|Hercules, Heracles|name
+n3m|Socrates,Socratis|Socrates (Athenian philosopher)|name
+n3m|Aristoteles,Aristotelis|Aristotle (Greek philosopher)|name
+n3m|Themistocles,Themistoclis|Themistocles (Athenian statesman)|name
+n3m|Demosthenes,Demosthenis|Demosthenes (Athenian orator)|name
+n3m|Miltiades,Miltiadis|Miltiades (Athenian general)|name
+n3m|Aristides,Aristidis|Aristides (Athenian statesman)|name
+n3m|Herodes,Herodis|Herod|name
+n3m|Maecenas,Maecenatis|Maecenas (patron of Virgil and Horace)|name
+n3m|Achilles,Achillis|Achilles|name
+n3m|Ulixes,Ulixis|Ulysses, Odysseus|name
+n3m|Hector,Hectoris|Hector|name
+n3m|Numitor,Numitoris|Numitor (king of Alba Longa)|name
+n3m|Syphax,Syphacis|Syphax (Numidian king)|name
+n3m|Chremes,Chremetis|Chremes (character in Terence)|name
+n3m|Philo,Philonis|Philo|name
+n3m|Apollo,Apollinis|Apollo|name
+n3f|Ceres,Cereris|Ceres (goddess of grain)|name
+n3m|Mars,Martis|Mars (god of war); war|name
+n3f|Vesta,Vestae|Vesta (goddess of the hearth)|name
+n1f|Vesta,Vestae|Vesta (goddess of the hearth)|name
+n3f|Thetis,Thetidis|Thetis (sea nymph, mother of Achilles)|name
+n3m|Sulla,Sullae|Sulla (Lucius Cornelius Sulla)|name
+n1m|Sulla,Sullae|Sulla (Lucius Cornelius Sulla)|name
+n1m|Catilina,Catilinae|Catiline (Lucius Sergius Catilina)|name
+n1m|Agrippa,Agrippae|Agrippa|name
+n1m|Sarmata,Sarmatae|a Sarmatian|name
+n1m|Numida,Numidae|a Numidian|name
+n1m|Persa,Persae|a Persian|name
+n1m|Geta,Getae|Geta (slave name; a Geta, Getic person)|name
+n1m|Cinna,Cinnae|Cinna (Roman family name)|name
+n1m|Cotta,Cottae|Cotta (Roman family name)|name
+n1m|Dolabella,Dolabellae|Dolabella (Roman family name)|name
+n1m|Pansa,Pansae|Pansa (Roman family name)|name
+n1m|Seneca,Senecae|Seneca|name
+n1m|Scaevola,Scaevolae|Scaevola (Roman family name)|name
+n1m|Maecenas,Maecenatis|Maecenas|name
+n1m|Iugurtha,Iugurthae|Jugurtha (Numidian king)|name
+n1m|Masinissa,Masinissae|Masinissa (Numidian king)|name
+n1m|Micipsa,Micipsae|Micipsa (Numidian king)|name
+n1m|Tityrus,Tityri|Tityrus (shepherd in Virgil)|name
+n2m|Tityrus,Tityri|Tityrus (shepherd in Virgil)|name
+n2m|Romulus,Romuli|Romulus (founder of Rome)|name
+n2m|Phoebus,Phoebi|Phoebus (Apollo)|name
+n2m|Oceanus,Oceani|Ocean; Oceanus (Titan of the sea)|name
+n2m|Rhenus,Rheni|the Rhine|name
+n2m|Rhodanus,Rhodani|the Rhône|name
+n2m|Bacchus,Bacchi|Bacchus (god of wine)|name
+n2m|Neptunus,Neptuni|Neptune (god of the sea)|name
+n2m|Saturnus,Saturni|Saturn|name
+n2m|Orcus,Orci|Orcus (the underworld; its god)|name
+n2m|Aeolus,Aeoli|Aeolus (god of the winds)|name
+n2m|Zephyrus,Zephyri|Zephyrus (the west wind)|name
+n2m|Argus,Argi|Argus (the hundred-eyed giant)|name
+n2m|Priamus,Priami|Priam (king of Troy)|name
+n2m|Ascanius,Ascanii|Ascanius (son of Aeneas)|name
+n2m|Plautus,Plauti|Plautus (Roman comic poet)|name
+n2m|Ennius,Ennii|Ennius (early Roman poet)|name
+n2m|Catullus,Catulli|Catullus (Roman poet)|name
+n2m|Lucretius,Lucretii|Lucretius (Roman poet and Epicurean)|name
+n2m|Livius,Livii|Livy; Livius (Roman family name)|name
+n2m|Vergilius,Vergilii|Virgil (Publius Vergilius Maro)|name
+n2m|Plinius,Plinii|Pliny|name
+n2m|Plutarchus,Plutarchi|Plutarch|name
+n2m|Epicurus,Epicuri|Epicurus (Greek philosopher)|name
+n2m|Democritus,Democriti|Democritus (Greek philosopher)|name
+n2m|Theophrastus,Theophrasti|Theophrastus (Greek philosopher)|name
+n2m|Chrysippus,Chrysippi|Chrysippus (Stoic philosopher)|name
+n2m|Epictetus,Epicteti|Epictetus (Stoic philosopher)|name
+n2m|Posidonius,Posidonii|Posidonius (Stoic philosopher)|name
+n2m|Homerus,Homeri|Homer|name
+n2m|Antiochus,Antiochi|Antiochus|name
+n2m|Philippus,Philippi|Philip (of Macedon)|name
+n2m|Alexander,Alexandri|Alexander (the Great)|name
+n2m|Dionysius,Dionysii|Dionysius (tyrant of Syracuse)|name
+n2m|Dareus,Darei|Darius (Persian king)|name
+n2m|Agesilaus,Agesilai|Agesilaus (Spartan king)|name
+n2m|Iesus,Iesu|Jesus|name
+n4m|Iesus,Iesus|Jesus|name
+n2m|Camillus,Camilli|Camillus (Marcus Furius Camillus)|name
+n2m|Hortensius,Hortensii|Hortensius (Roman orator)|name
+n2m|Atticus,Attici|Atticus (Titus Pomponius Atticus)|name
+n2m|Flaccus,Flacci|Flaccus (Roman family name)|name
+n2m|Gracchus,Gracchi|Gracchus (Tiberius or Gaius Gracchus)|name
+n2m|Lentulus,Lentuli|Lentulus (Roman family name)|name
+n2m|Lucullus,Luculli|Lucullus (Lucius Licinius Lucullus)|name
+n2m|Marcellus,Marcelli|Marcellus (Roman family name)|name
+n2m|Metellus,Metelli|Metellus (Roman family name)|name
+n2m|Drusus,Drusi|Drusus (Roman family name)|name
+n2m|Roscius,Roscii|Roscius (Sextus Roscius; the actor Roscius)|name
+n2m|Laelius,Laelii|Laelius (Gaius Laelius)|name
+n2m|Postumus,Postumi|Postumus (Roman cognomen)|name
+n2m|Plancius,Plancii|Plancius (Gnaeus Plancius)|name
+n2m|Sulpicius,Sulpicii|Sulpicius (Roman family name)|name
+n2m|Domitius,Domitii|Domitius (Roman family name)|name
+n2m|Hadrianus,Hadriani|Hadrian (emperor)|name
+n2m|Traianus,Traiani|Trajan (emperor)|name
+n2m|Aurelianus,Aureliani|Aurelian (emperor)|name
+n2m|Aurelius,Aurelii|Aurelius; a Roman family name|name
+n2m|Gallienus,Gallieni|Gallienus (emperor)|name
+n2m|Vespasianus,Vespasiani|Vespasian (emperor)|name
+n2m|Gordianus,Gordiani|Gordian (emperor)|name
+n2m|Diocletianus,Diocletiani|Diocletian (emperor)|name
+n2m|Gratianus,Gratiani|Gratian (emperor)|name
+n2m|Constantinus,Constantini|Constantine (emperor)|name
+n2m|Heliogabalus,Heliogabali|Heliogabalus, Elagabalus (emperor)|name
+n2m|Germanicus,Germanici|Germanicus|name
+n2m|Vitellius,Vitellii|Vitellius (emperor)|name
+n2m|Tarquinius,Tarquinii|Tarquinius, Tarquin (Roman king)|name
+n2m|Helvetius,Helvetii|a Helvetian|name
+n2m.pl|Helvetii,Helvetiorum|the Helvetii (a Gallic people)|name
+n2m.pl|Sequani,Sequanorum|the Sequani (a Gallic people)|name
+n2m.pl|Haedui,Haeduorum|the Aedui (a Gallic people)|name
+n3m.pl|Allobroges,Allobrogum|the Allobroges (a Gallic people)|name
+n2m.pl|Franci,Francorum|the Franks|name
+n2m.pl|Gothi,Gothorum|the Goths|name
+n2m.pl|Saguntini,Saguntinorum|the people of Saguntum|name
+n2m.pl|Veientes,Veientium|the people of Veii|name
+n3m.pl|Veientes,Veientium|the people of Veii|name
+n2m.pl|Bruttii,Bruttiorum|the Bruttii (people of southern Italy)|name
+n3m.pl|Samnites,Samnitium|the Samnites|name
+n3m.pl|Phryges,Phrygum|the Phrygians|name
+n3m.pl|Arcades,Arcadum|the Arcadians|name
+n3m.pl|Brittones,Brittonum|the Britons|name
+n3m.pl|Lacones,Laconum|the Spartans, Laconians|name
+n2m|Poenus,Poeni|a Carthaginian, Phoenician|name
+n2m|Iudaeus,Iudaei|a Jew|name
+n2m|Chaldaeus,Chaldaei|a Chaldaean; an astrologer|name
+n2m|Hispanus,Hispani|a Spaniard|name
+n2m|Syrus,Syri|a Syrian|name
+n2m|Parthus,Parthi|a Parthian|name
+n2m|Lacedaemonius,Lacedaemonii|a Spartan|name
+n1f|Asia,Asiae|Asia (the Roman province, Asia Minor)|name
+n1f|Sicilia,Siciliae|Sicily|name
+n1f|Graecia,Graeciae|Greece|name
+n1f|Britannia,Britanniae|Britain|name
+n1f|Brittania,Brittaniae|Britain|name
+n1f|Africa,Africae|Africa (the Roman province; the continent)|name
+n1f|Hispania,Hispaniae|Spain (Hispania)|name
+n1f|Germania,Germaniae|Germany (Germania)|name
+n1f|Etruria,Etruriae|Etruria|name
+n1f|Capua,Capuae|Capua (city in Campania)|name
+n1f|Macedonia,Macedoniae|Macedonia|name
+n1f|Thracia,Thraciae|Thrace|name
+n1f|Phrygia,Phrygiae|Phrygia|name
+n1f|Sardinia,Sardiniae|Sardinia|name
+n1f|Syria,Syriae|Syria|name
+n1f|Hibernia,Hiberniae|Ireland (Hibernia)|name
+n1f|Aetolia,Aetoliae|Aetolia|name
+n1f|Thessalia,Thessaliae|Thessaly|name
+n1f|Campania,Campaniae|Campania|name
+n1f|Antiochia,Antiochiae|Antioch|name
+n1f|Apulia,Apuliae|Apulia|name
+n1f|Bithynia,Bithyniae|Bithynia|name
+n1f|Lycia,Lyciae|Lycia|name
+n1f|Europa,Europae|Europe; Europa|name
+n1f|Athenae,Athenarum|Athens|name
+n1f.pl|Athenae,Athenarum|Athens|name
+n1f|Syracusa,Syracusae|Syracuse|name
+n1f.pl|Syracusae,Syracusarum|Syracuse|name
+n1f|Utica,Uticae|Utica (city in North Africa)|name
+n1f|Aetna,Aetnae|Etna (the volcano)|name
+n1f|Diana,Dianae|Diana (goddess of the hunt)|name
+n1f|Minerva,Minervae|Minerva (goddess of wisdom)|name
+n1f|Maia,Maiae|Maia (mother of Mercury)|name
+n1f|Medea,Medeae|Medea|name
+n1f|Sibylla,Sibyllae|the Sibyl|name
+n1f|Cynthia,Cynthiae|Cynthia (Propertius' beloved; Diana)|name
+n1f|Faustina,Faustinae|Faustina (empress)|name
+n1f|Livia,Liviae|Livia|name
+n1f|Iulia,Iuliae|Julia|name
+n1f|Octavia,Octaviae|Octavia|name
+n1f|Domitia,Domitiae|Domitia|name
+n1f|Alcumena,Alcumenae|Alcmena (mother of Hercules)|name
+n2n|Palatium,Palatii|the Palatine Hill|name
+n2n|Latium,Latii|Latium|name
+n2n|Pergamum,Pergami|Pergamum|name
+n2n|Illyricum,Illyrici|Illyricum (the Illyrian coast)|name
+n2n|Aegyptum,Aegypti|Egypt|name
+n2f|Aegyptus,Aegypti|Egypt|name
+n2f|Corinthus,Corinthi|Corinth|name
+n2f|Rhodus,Rhodi|Rhodes|name
+n2f|Olympus,Olympi|Olympus (the mountain of the gods)|name
+n2m|Olympus,Olympi|Olympus (the mountain of the gods)|name
+n2n|Tartarum,Tartari|the underworld, Tartarus|name
+n2m|Tartarus,Tartari|Tartarus (the underworld)|name
+n2m|Caucasus,Caucasi|the Caucasus|name
+n2m|Hellespontus,Hellesponti|the Hellespont|name
+n2m|Euxinus,Euxini|the Black Sea (Euxine)|name
+n2m|Tiberinus,Tiberini|Tiberinus (the Tiber, its god)|name
+n2m|Aventinus,Aventini|the Aventine Hill|name
+n2n|Ariminum,Arimini|Ariminum (Rimini)|name
+n2m|Euandrus,Euandri|Evander|name
+n2m|Menander,Menandri|Menander (Greek comic poet)|name
+n2m|Nereus,Nerei|Nereus (sea god)|name
+n2m|Parmeno,Parmenonis|Parmeno (slave name in Terence)|name
+n3m|Parmeno,Parmenonis|Parmeno (slave name in Terence)|name
+n2f|Satana,Satanae|Satan|name
+n1m|Satana,Satanae|Satan|name
+n1m|Abraha,Abrahae|Abraham|name
+n1m|Esaia,Esaiae|Isaiah|name
+n3m|Ioannes,Ioannis|John|name
+n3m|Marcion,Marcionis|Marcion (heretic)|name
+n3m|Lar,Laris|a Lar (household god)|name

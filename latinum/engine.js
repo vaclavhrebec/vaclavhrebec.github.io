@@ -358,7 +358,7 @@
     if (lem === 'possum') {
       var pp = ['possum', 'potes', 'potest', 'possumus', 'potestis', 'possunt'];
       C.act.ind.pres = row(pp); C.act.ind.impf = mkRow('pot', SUMF.impf); C.act.ind.fut = mkRow('pot', SUMF.fut);
-      C.act.sub.pres = mkRow('pos', SUMF.spres); C.act.sub.impf = mkRow('pos', SUMF.simpf);
+      C.act.sub.pres = mkRow('pos', SUMF.spres); C.act.sub.impf = mkRow('pos', SUMF.simpf.map(function (x) { return x.slice(2); }));
       perfSys('potu'); C.inf.pres_act = ['posse']; C.ptc.pres_act = null; C.act.imp = {};
       return C;
     }
@@ -658,6 +658,22 @@
         if (base) base.forEach(function (x) { res.push({ e: x.e, f: x.f, form: x.form, enc: en === 'ue' ? 've' : en }); });
       }
     }, this);
+    if (!res.length && k.length > 5 && ends(k, 'met')) { var bm = this.lookup(cut(k, 'met')); if (bm) bm.forEach(function (x) { res.push({ e: x.e, f: x.f, form: x.form, enc: 'met' }); }); }
+    if (!res.length && ends(k, 'i') && k.length > 3) { /* contracted genitive: imperi, ingeni, consili */
+      var bg = this.map[k + 'i']; if (bg) bg.forEach(function (x) { if (x.f.c === 'gen' && x.f.n === 's') res.push({ e: x.e, f: x.f, form: x.form }); });
+    }
+    if (!res.length) { /* old spellings: suom, aequom, optumus, maxuma, quoi, lubet, reipuplicae */
+      var alts = [], mm;
+      if (/uom$/.test(k)) alts.push(k.replace(/uom$/, 'um'));
+      if (/uos$/.test(k)) alts.push(k.replace(/uos$/, 'us'));
+      if ((mm = /^(.*[a-z])um(us|a|um|i|ae|o|am|os|as|is|orum|arum|e|ae)$/.exec(k)) && !/^(.*)(an|ten|reg|vin|rum|serum|ual|mun)$/.test(mm[1])) alts.push(mm[1] + 'im' + mm[2]);
+      if (/^quoi/.test(k)) alts.push(k.replace(/^quoi/, 'cui'));
+      if (/^quicum$/.test(k)) alts.push('quocum');
+      if (/^lub/.test(k)) alts.push(k.replace(/^lub/, 'lib'));
+      if (/puplic/.test(k)) alts.push(k.replace(/puplic/, 'public'));
+      if (/cunque$/.test(k)) alts.push(k.replace(/cunque$/, 'cumque'));
+      for (var ai = 0; ai < alts.length && !res.length; ai++) { var va = this.map[alts[ai]]; if (va) va.forEach(function (x) { res.push({ e: x.e, f: x.f, form: x.form }); }); }
+    }
     var mc = /^(m|t|nob|vob)(ecum|iscum)$/.exec(k);
     if (!res.length && /(me|te|nobis|vobis|se)cum$/.test(k)) { var bb = this.map[k.replace(/cum$/, '')]; if (bb) bb.forEach(function (x) { res.push({ e: x.e, f: x.f, form: x.form, enc: 'cum' }); }); }
     return res;
