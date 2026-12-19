@@ -232,6 +232,7 @@
     quivis: { sg: { m: P('quivis cuiusvis cuivis quemvis quovis -'), f: P('quaevis cuiusvis cuivis quamvis quavis -'), n: P('quidvis/quodvis cuiusvis cuivis quidvis/quodvis quovis -') }, pl: { m: P('quivis quorumvis quibusvis quosvis quibusvis -'), f: P('quaevis quarumvis quibusvis quasvis quibusvis -'), n: P('quaevis quorumvis quibusvis quaevis quibusvis -') } },
     quisquis: { sg: { m: P('quisquis cuiuscuius cuicui quemquem quoquo -'), f: P('quisquis cuiuscuius cuicui quemquem quoquo -'), n: P('quidquid/quicquid cuiuscuius cuicui quidquid/quicquid quoquo -') }, pl: {} },
     duo: { sg: {}, pl: { m: P('duo duorum duobus duos/duo duobus -'), f: P('duae duarum duabus duas duabus -'), n: P('duo duorum duobus duo duobus -') } },
+    ambo: { sg: {}, pl: { m: P('ambo amborum ambobus ambos/ambo ambobus -'), f: P('ambae ambarum ambabus ambas ambabus -'), n: P('ambo amborum ambobus ambo ambobus -') } },
     tres: { sg: {}, pl: { m: P('tres trium tribus tres/tris tribus -'), f: P('tres trium tribus tres/tris tribus -'), n: P('tria trium tribus tria tribus -') } },
     uterque: { sg: { m: P('uterque utriusque utrique utrumque utroque -'), f: P('utraque utriusque utrique utramque utraque -'), n: P('utrumque utriusque utrique utrumque utroque -') }, pl: { m: P('utrique utrorumque utrisque utrosque utrisque -'), f: P('utraeque utrarumque utrisque utrasque utrisque -'), n: P('utraque utrorumque utrisque utraque utrisque -') } }
   };
@@ -639,6 +640,17 @@
       var k = key(x.form), a = self.map[k] || (self.map[k] = []);
       a.push({ e: e, f: x.f, form: x.form });
     });
+    /* adjectives marked .nc have no comparison in the tables, but their regular comparative and superlative still occur in texts */
+    if (e.pos === 'adj' && e.mods.indexOf('nc') >= 0 && e.mods.indexOf('ptc') < 0 && !NOCOMP[e.parts[0]]) {
+      var e2 = {}; for (var kk in e) e2[kk] = e[kk]; e2.mods = e.mods.filter(function (m) { return m !== 'nc'; }); delete e2._forms;
+      try {
+        degreeForms(e2).forEach(function (x) {
+          var k = key(x.form), a = self.map[k] || (self.map[k] = []);
+          a.push({ e: e, f: x.f, form: x.form });
+          if (x.f.d === 'sup' && /issimus$/.test(x.form) && x.f.c === 'nom' && x.f.g === 'm' && x.f.n === 's') { var ka = key(x.form.replace(/us$/, 'e')); (self.map[ka] = self.map[ka] || []).push({ e: e, f: { adv: true, d: 'sup' }, form: x.form.replace(/us$/, 'e') }); }
+        });
+      } catch (err) { /* regular comparison could not be derived */ }
+    }
   };
   var ALIAS = [[/^uolt/, 'uult'], [/^uespere$/, 'uespero'], [/^ipsud$/, 'ipsum'], [/^quidq/, 'quicq'], [/^quicq/, 'quidq'], [/^quom$/, 'cum']];
   Index.prototype.lookup = function (word) {
@@ -659,12 +671,25 @@
       }
     }, this);
     if (!res.length && k.length > 5 && ends(k, 'met')) { var bm = this.lookup(cut(k, 'met')); if (bm) bm.forEach(function (x) { res.push({ e: x.e, f: x.f, form: x.form, enc: 'met' }); }); }
-    if (!res.length && ends(k, 'i') && k.length > 3) { /* contracted genitive: imperi, ingeni, consili */
+    if (!res.length && ends(k, 'i') && k.length > 2) { /* contracted genitive: imperi, ingeni, consili */
       var bg = this.map[k + 'i']; if (bg) bg.forEach(function (x) { if (x.f.c === 'gen' && x.f.n === 's') res.push({ e: x.e, f: x.f, form: x.form }); });
     }
     if (!res.length) { /* old spellings: suom, aequom, optumus, maxuma, quoi, lubet, reipuplicae */
       var alts = [], mm;
       if (/uom$/.test(k)) alts.push(k.replace(/uom$/, 'um'));
+      if (/ai$/.test(k)) alts.push(k.replace(/ai$/, 'ae'));
+      if (/ier$/.test(k) && k.length > 5) alts.push(k.replace(/ier$/, 'i'));
+      if (/^si(em|es|et|ent)$/.test(k)) alts.push(k.replace(/^sie/, 'si'));
+      if (/^(.*)(a|e|i|o|u|um|am|em|im)st$/.test(k) && k.length > 4) { /* Plautine contraction: illest, tibist, molestumst, necessest */
+        var b1 = k.replace(/st$/, ''), b2 = k.replace(/est$/, 'e');
+        [b1, b2].forEach(function (b) { var q = this.map[b]; if (q && !res.length) q.forEach(function (x) { res.push({ e: x.e, f: x.f, form: x.form, enc: 'est' }); }); }, this);
+      }
+      var accIm = /im$/.test(k) && k.length > 4 ? this.map[k.replace(/im$/, 'is')] : null; /* nauim, sitim, haeresim: -im accusative */
+      if (accIm) accIm.forEach(function (x) { if (x.e.pos === 'n' && x.f.c === 'nom' && x.f.n === 's') res.push({ e: x.e, f: { c: 'acc', n: 's', g: x.f.g }, form: k }); });
+      var gpl = /um$/.test(k) && k.length > 4 ? this.map[k.replace(/um$/, 'ium')] : null; /* uatum, laudum, urbum: short genitive plural */
+      if (gpl) gpl.forEach(function (x) { if (x.f.c === 'gen' && x.f.n === 'p') res.push({ e: x.e, f: x.f, form: k }); });
+      var abE = /e$/.test(k) && k.length > 4 ? this.map[k.replace(/e$/, 'i')] : null; /* potente, praesente: -e ablative of adjectives */
+      if (abE) abE.forEach(function (x) { if (x.e.pos === 'adj' && x.f.c === 'abl' && x.f.n === 's') res.push({ e: x.e, f: x.f, form: k }); });
       if (/uos$/.test(k)) alts.push(k.replace(/uos$/, 'us'));
       if ((mm = /^(.*[a-z])um(us|a|um|i|ae|o|am|os|as|is|orum|arum|e|ae)$/.exec(k)) && !/^(.*)(an|ten|reg|vin|rum|serum|ual|mun)$/.test(mm[1])) alts.push(mm[1] + 'im' + mm[2]);
       if (/^quoi/.test(k)) alts.push(k.replace(/^quoi/, 'cui'));

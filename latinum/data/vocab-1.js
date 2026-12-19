@@ -126,8 +126,8 @@ d3|utor,uti,usus|use (+abl.)|gebrauchen|utiliser|užívat|usar
 d3|morior,mori,mortuus|die|sterben|mourir|umřít|morir
 d3|proficiscor,proficisci,profectus|set out|aufbrechen|partir|vyrazit|partir
 d3|nascor,nasci,natus|be born|geboren werden|naître|narodit se|nacer
-d3|patior,pati,passus|suffer, allow|leiden, dulden|souffrir, permettre|trpět, dovolit|sufrir, permitir
-d3|gradior,gradi,gressus|step, walk|schreiten|marcher|kráčet|andar
+d3i|patior,pati,passus|suffer, allow|leiden, dulden|souffrir, permettre|trpět, dovolit|sufrir, permitir
+d3i|gradior,gradi,gressus|step, walk|schreiten|marcher|kráčet|andar
 d3|obliviscor,oblivisci,oblitus|forget (+gen.)|vergessen|oublier|zapomenout|olvidar
 d3|queror,queri,questus|complain|klagen|se plaindre|stěžovat si|quejarse
 d4|largior,largiri,largitus|give generously|reichlich geben|donner largement|štědře dávat|dar con largueza
@@ -273,7 +273,7 @@ n3f|vetustas,vetustatis|antiquity, age|Alter, Altertum|ancienneté|starobylost|a
 n3fi|mors,mortis|death|Tod|mort|smrt|muerte
 n3fi|mens,mentis|mind|Geist, Verstand|esprit|mysl, rozum|mente
 n3fi|pars,partis|part, side|Teil, Seite|partie|část|parte
-n3f|urbs,urbis|city|Stadt|ville|město|ciudad
+n3fi|urbs,urbis|city|Stadt|ville|město|ciudad
 n3fi|gens,gentis|tribe, nation|Volk, Geschlecht|nation, gens|kmen, rod|pueblo, gens
 n3fi|ars,artis|art, skill|Kunst|art|umění|arte
 n3fi|arx,arcis|citadel|Burg|citadelle|pevnost|ciudadela
@@ -302,7 +302,7 @@ n3m|iudex,iudicis|judge|Richter|juge|soudce|juez
 n3m|pontifex,pontificis|priest|Priester|pontife|kněz|pontífice
 n3m|latro,latronis|robber, brigand|Räuber|brigand|lupič|ladrón
 n3m|sermo,sermonis|talk, speech|Gespräch, Rede|discours|rozmluva, řeč|conversación
-n3m|flumen,fluminis|river|Fluss|fleuve|řeka|río
+n3n|flumen,fluminis|river|Fluss|fleuve|řeka|río
 n3mi|mons,montis|mountain|Berg|montagne|hora|monte
 n3mi|pons,pontis|bridge|Brücke|pont|most|puente
 n3mi|fons,fontis|spring, source|Quelle|source|pramen|fuente
@@ -314,7 +314,7 @@ n3mi|ignis,ignis|fire|Feuer|feu|oheň|fuego
 n3mi|finis,finis|end, border|Ende, Grenze|fin, frontière|konec, hranice|fin, frontera
 n3mi|mensis,mensis|month|Monat|mois|měsíc|mes
 n3mi|piscis,piscis|fish|Fisch|poisson|ryba|pez
-n3m|panis,panis|bread|Brot|pain|chléb|pan
+n3mi|panis,panis|bread|Brot|pain|chléb|pan
 n3fi|navis,navis|ship|Schiff|navire|loď|nave
 n3fi|avis,avis|bird|Vogel|oiseau|pták|ave
 n3fi|turris,turris|tower|Turm|tour|věž|torre
@@ -348,7 +348,7 @@ n3ni|exemplar,exemplaris|model, copy|Vorbild|modèle|vzor|ejemplar
 # --- 4th and 5th declension ---
 n4m|exercitus,exercitus|army|Heer|armée|vojsko|ejército
 n4m|senatus,senatus|senate|Senat|sénat|senát|senado
-n4m|manus,manus|hand; band|Hand; Schar|main; troupe|ruka; družina|mano
+n4f|manus,manus|hand; band|Hand; Schar|main; troupe|ruka; družina|mano
 n4m|metus,metus|fear|Furcht|crainte|strach|miedo
 n4m|usus,usus|use, practice|Gebrauch, Übung|usage, pratique|užití, praxe|uso
 n4m|fructus,fructus|fruit, profit|Frucht|fruit|plod|fruto

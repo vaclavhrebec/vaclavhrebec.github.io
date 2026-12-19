@@ -114,6 +114,8 @@
     enc_que: ['+ -que “and”', '+ -que „und“', '+ -que « et »', '+ -que „a“', '+ -que «y»'],
     enc_ne: ['+ -ne (question)', '+ -ne (Frage)', '+ -ne (question)', '+ -ne (otázka)', '+ -ne (pregunta)'],
     enc_ve: ['+ -ve “or”', '+ -ve „oder“', '+ -ve « ou »', '+ -ve „nebo“', '+ -ve «o»'],
+    enc_est: ['+ est (contracted, “is”)', '+ est (verschmolzen, „ist“)', '+ est (contracté, « est »)', '+ est (stažené, „je“)', '+ est (contraído, «es»)'],
+    enc_met: ['+ -met (emphatic)', '+ -met (verstärkend)', '+ -met (emphatique)', '+ -met (zdůrazňující)', '+ -met (enfático)'],
     enc_cum: ['+ -cum “with”', '+ -cum „mit“', '+ -cum « avec »', '+ -cum „s“', '+ -cum «con»'],
     /* grammar */
     lesson: ['Lesson', 'Lektion', 'Leçon', 'Lekce', 'Lección'],

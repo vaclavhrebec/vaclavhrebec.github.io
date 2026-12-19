@@ -5,7 +5,7 @@ For every entry the lemma and principal parts are generated from Whitaker's own 
 the class is derived from them, and the forms Whitaker would generate (all rows of INFLECTS, any age/frequency)
 are written to a JSON file so that tools/check_whitaker.js can compare them with the Fontes engine.
 """
-import json, re, sys, collections
+import json, os, re, sys, collections
 
 W = '/home/claude/mk270/whitakers-words/'
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/wh'
@@ -204,11 +204,16 @@ def is_istem(nom, gen_, d, v, g):
 
 CONS_ADJ = {'vetus', 'pauper', 'dives', 'memor', 'inops', 'princeps', 'particeps', 'caelebs', 'superstes', 'compos', 'sospes', 'deses', 'hebes', 'teres', 'locuples', 'uber', 'degener', 'impos', 'immemor', 'iners_'}
 GENDER = {'M': 'm', 'F': 'f', 'N': 'n'}
+if os.environ.get('WH_ALL'):
+    GENDER['C'] = 'm'
 
 def lines_for(e, idx):
     """-> (line, expectation dict) or (None, reason)"""
     pos, c = e['pos'], e['codes']
     gl = good_gloss(e['gloss'])
+    if gl is None and os.environ.get('WH_ALL'):
+        gl = clean_gloss(e['gloss']) or e['gloss'][:50].strip()
+        gl = gl.replace('=>', '→').strip(' ,;') or None
     if gl is None:
         return None, 'gloss'
     gloss5 = gl + '|||| '
@@ -225,7 +230,7 @@ def lines_for(e, idx):
                 return None, 'nolem'
             line = 'n0.%s|%s|%s' % (GENDER[g], lem, gl)
             return (line, dict(forms=[[lem, 'X', 'A']], lemma=lem)), None
-        if d not in '12345' or v in ('6', '7', '8', '9'):
+        if d not in '12345' or (v in ('6', '7', '8', '9') and not (os.environ.get('WH_ALL') and d == '3' and v == '6')):
             return None, 'greekdecl'
         nom = noun_form(e, d, v, g, 'NOM', 'S')
         gen_ = noun_form(e, d, v, g, 'GEN', 'S')
@@ -316,7 +321,7 @@ def lines_for(e, idx):
         if len(c) < 3:
             return None, 'codes'
         d, v, typ = c[0], c[1], c[2]
-        if typ in ('IMPERS', 'PERFDEF', 'DEFECT', 'GEN', 'ABL', 'TRANSDAT', 'DAT', 'IMPERS'):
+        if typ in ('IMPERS', 'PERFDEF', 'DEFECT', 'GEN', 'ABL', 'TRANSDAT', 'DAT', 'IMPERS') and not os.environ.get('WH_ALL'):
             if typ not in ('DAT',):
                 return None, 'vtype'
         if (d, v) not in (('1', '1'), ('2', '1'), ('3', '1'), ('3', '4'), ('3', '3'), ('3', '2'), ('0', '0')) or d in ('5', '6', '7', '8', '9', '0'):
@@ -386,10 +391,10 @@ def main():
     sel = []
     reasons = collections.Counter()
     for i, e in enumerate(entries):
-        if e['freq'] not in 'ABCD' or e['pos'] not in ('N', 'ADJ', 'V', 'ADV', 'CONJ', 'INTERJ', 'PREP'):
+        if (e['freq'] not in 'ABCD' and not os.environ.get('WH_ALL')) or e['pos'] not in ('N', 'ADJ', 'V', 'ADV', 'CONJ', 'INTERJ', 'PREP'):
             continue
         # skip rare areas / sources
-        if e['src'] in ('Q', 'Z', 'V') and e['freq'] not in 'AB':
+        if e['src'] in ('Q', 'Z', 'V') and e['freq'] not in 'AB' and not os.environ.get('WH_ALL'):
             continue
         r, why = lines_for(e, i)
         if r is None:

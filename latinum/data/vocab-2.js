@@ -127,7 +127,7 @@ a3|felix,felicis|happy, fortunate|glücklich|heureux|šťastný|feliz
 a3|simplex,simplicis|simple|einfach|simple|jednoduchý|simple
 a3|duplex,duplicis|twofold|doppelt|double|dvojí|doble
 a3|triplex,triplicis|threefold|dreifach|triple|trojí|triple
-a3|perfectus,perfecta,perfectum|perfect|vollkommen|parfait|dokonalý|perfecto
+a12|perfectus,perfecta,perfectum|perfect|vollkommen|parfait|dokonalý|perfecto
 a3c|vetus,veteris|old|alt|vieux|starý|viejo
 a3c|pauper,pauperis|poor|arm|pauvre|chudý|pobre
 a3c|dives,divitis|rich|reich|riche|bohatý|rico

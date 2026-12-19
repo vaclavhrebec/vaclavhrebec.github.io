@@ -2539,7 +2539,7 @@ v1|gusto,gustare,gustavi,gustatum|taste, sip; have some experience of; enjoy||||
 n2n|conubium,conubii|marriage, wedlock; right to marry||||
 v4|fulcio,fulcire,fulsi,fultum|prop up, support||||
 n3m|ductor,ductoris|leader, commander||||
-d1|fruor,fruari,fruitus|enjoy, profit by, delight in||||
+d3|fruor,frui,fructus|enjoy, profit by, delight in||||
 v2|mordeo,mordere,momordi,morsum|bite; sting; hurt, pain||||
 v2|devoveo,devovere,devovi,devotum|dedicate to infernal gods; destine, doom||||
 a12.nc|dominicus,dominica,dominicum|of, belonging to master, owner||||

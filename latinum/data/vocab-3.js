@@ -135,7 +135,7 @@ n1f|amicitia,amicitiae|friendship|Freundschaft|amitié|přátelství|amistad
 n1f|armonia,armoniae|harmony|Harmonie|harmonie|harmonie|armonía
 n3m|artifex,artificis|craftsman, artist|Künstler|artisan, artiste|umělec|artífice
 n2n|artificium,artificii|craft, art|Kunst, Handwerk|art, métier|umění, řemeslo|arte, oficio
-n3m|as,assis|as (small coin)|As (Münze)|as (monnaie)|as (mince)|as (moneda)
+n3mi|as,assis|as (small coin)|As (Münze)|as (monnaie)|as (mince)|as (moneda)
 n2n|baculum,baculi|staff|Stab|bâton|hůl|bastón
 n2m|baculus,baculi|staff|Stab|bâton|hůl|bastón
 n2n|basium,basii|kiss|Kuss|baiser|polibek|beso
@@ -166,7 +166,7 @@ n4m|effectus,effectus|effect, result|Wirkung|effet|účinek|efecto
 n3m|error,erroris|error, wandering|Irrtum|erreur|omyl|error
 n2m|famulus,famuli|servant|Diener|serviteur|sluha|siervo
 n2n|fatum,fati|fate|Schicksal|destin|osud|destino
-n3f|faux,faucis|throat, jaws|Schlund, Rachen|gorge|hrdlo|fauces
+n3fi|faux,faucis|throat, jaws|Schlund, Rachen|gorge|hrdlo|fauces
 n1f|fibra,fibrae|fibre, string|Faser|fibre|vlákno|fibra
 n4m|haustus,haustus|drinking, draught|Trunk|gorgée|doušek|trago
 n3f|hiems,hiemis|winter|Winter|hiver|zima|invierno

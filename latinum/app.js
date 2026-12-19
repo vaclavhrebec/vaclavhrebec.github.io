@@ -19,11 +19,11 @@
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
   /* ---------- data ---------- */
-  var ENT = [], IDX = new L.Index(), BYKEY = {}, BYID = {}, nid = 0;
+  var ENT = [], IDX = new L.Index(), BYKEY = {}, SEEN = {}, BYID = {}, nid = 0;
   (window.FV || []).forEach(function (b) {
     L.parseVocab(b.text, b.tier, nid).forEach(function (e) {
-      nid++; var k = e.pos + ':' + e.lemma; if (BYKEY[k]) return;
-      BYKEY[k] = e; BYID[e.id] = e; ENT.push(e); IDX.add(e);
+      nid++; var k = e.pos + ':' + e.lemma, k2 = k + ':' + (e.parts || []).join(','); if (SEEN[k2]) return; SEEN[k2] = 1;
+      if (!BYKEY[k]) BYKEY[k] = e; BYID[e.id] = e; ENT.push(e); IDX.add(e);
     });
   });
   var TEXTS = window.FONTES_TEXTS || [], TBYID = {};
