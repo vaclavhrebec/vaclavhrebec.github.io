@@ -678,6 +678,7 @@
       var alts = [], mm;
       if (/uom$/.test(k)) alts.push(k.replace(/uom$/, 'um'));
       if (/ai$/.test(k)) alts.push(k.replace(/ai$/, 'ae'));
+      if (/(iit|iisti|iimus|iistis|iisse|iissem|iissent|iere|iero|ierit)$/.test(k) && k.length > 5) alts.push(k.replace(/ii(?=(t|sti|mus|stis|sse|ssem|ssent)$)/, 'iu').replace(/iere$/, 'iuere').replace(/iero$/, 'iuero').replace(/ierit$/, 'iuerit')); /* petiit, petiere */
       if (/ier$/.test(k) && k.length > 5) alts.push(k.replace(/ier$/, 'i'));
       if (/^si(em|es|et|ent)$/.test(k)) alts.push(k.replace(/^sie/, 'si'));
       if (/^(.*)(a|e|i|o|u|um|am|em|im)st$/.test(k) && k.length > 4) { /* Plautine contraction: illest, tibist, molestumst, necessest */

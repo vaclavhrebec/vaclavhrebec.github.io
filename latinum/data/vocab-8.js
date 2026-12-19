@@ -2,7 +2,6 @@
    Chosen by tools/latin_fill.js from William Whitaker's WORDS (DICTLINE.GEN / INFLECTS.LAT; free for any use with credit).
    English glosses are shortened from the same source; the other four languages fall back to English. */
 (window.FV = window.FV || []).push({ tier: 7, text: `
-n3m|nemo,neminis|no one, nobody||||
 n3m|auctor,auctoris|seller, vendor; originator; historian||||
 n3m|praetor,praetoris|praetor; abb. pr.||||
 n3m|coniunx,coniugis|spouse, mate, consort||||
@@ -43,6 +42,7 @@ n3m|fur,furis|thief, robber; robber bee; the Devil||||
 v1|fundo,fundare,fundavi,fundatum|establish, found, begin||||
 n3m|silex,silicis|pebble, stone, flint; boulder, stone||||
 n3mi|anguis,anguis|snake, serpent; dragon; Draco, Serpens, Hydra||||
+v3|occido,occidere,occidi,occisum|kill, murder, slaughter, slay; cut, knock down||||
 n3m|municeps,municipis|citizen, native||||
 v3|praedico,praedicere,praedixi,praedictum|say beforehand, mention in advance||||
 n3m|auspex,auspicis|diviner by birds, augur; soothsayer||||
@@ -64,9 +64,12 @@ v2|addeceo,addecere,-,-|it is fitting, proper, it behooves||||
 n0.m|conss|consuls; abb. conss., coss.||||
 n0.m|f|son, daughter; filius, filia, abb. f.||||
 n0.m|tr|tribune; abb. tr.||||
+v3|decurro,decurrere,decucurri,decursum|run, hurry, rush, flow, slope down; hasten||||
 n3m|exsul,exsulis|exile, banished person; wanderer||||
+v3|occurro,occurrere,occurri,occursum|run to meet; oppose, resist; come to mind, occur||||
 v1|visito,visitare,visitavi,visitatum|visit, call upon; see frequently, habitually||||
 n1m|accola,accolae|neighbor; one who lives nearby, beside; inhabitant||||
+v3|parco,parcere,parsi,parsum|forbear, refrain from; spare; show consideration||||
 a3.nc|xviralis,xvirale|of, belonging to a decemvirate; abb. xviralis||||
 v3|indico,indicere,indixi,indictum|declare publicly; proclaim, announce; appoint||||
 n3m|obex,obicis|bolt, bar; barrier; obstacle||||
@@ -74,6 +77,8 @@ s2|soleor,soleri,solitus|be in the habit of; become accustomed to||||
 n3m|cortex,corticis|bark; cork; skin, rind, husk, hull||||
 n3m|coheres,coheredis|co-heir; joint heir||||
 n4m|bus,bus|ox, bull; cow; cattle||||
+v1|implico,implicare,implicui,implicitum|implicate; involve, engage, entangle, embroil||||
+v3.i|acquiesco,acquiescere,acquievi,acquietum|lie with, rest, relax; repose||||
 n3m|bos,bovis|ox; bull; cow||||
 n3mi|calx,calcis|heel; spur; pad||||
 v1|colligo,colligare,colligavi,colligatum|bind, tie, pack together, up, connect, unite, unify||||
@@ -82,6 +87,10 @@ n1m|conviva,convivae|guest, table companion||||
 a12.nc|dexter,dextra,dextrum|right, on, to the right hand, side||||
 n3n|femur,femoris|thigh; flat vertical band on triglyph||||
 n2m|ficos,fici|fig; fig tree; hemorrhoids, piles||||
+v3|praesumo,praesumere,praesumsi,praesumptum|consume, perform, employ beforehand; anticipate||||
+v4.i|prosilio,prosilire,prosilui,-|jump, leap up, forward; rush, leap, spring forth, to||||
+v3|pungo,pungere,pupugi,punctum|prick, puncture; sting; jab, poke||||
+v3|incurro,incurrere,incurri,incursum|run into or towards, attack, invade; meet; befall||||
 v1|lego,legare,legavi,legatum|bequeath, will||||
 n3m|accipiter,accipitris|hawk; flying gurnard||||
 v3|adlego,adlegere,adlegi,adlectum|choose, admit, elect, recruit, select, appoint||||
@@ -95,7 +104,9 @@ n2n|organum,organi|organ; organ pipe; mechanical device||||
 d3i|potior,poti,potitus|obtain, acquire; grasp; attain, reach||||
 n2m|substitutus,substituti|alternative heir||||
 n1f|dragma,dragmae|Greek silver coin; Greek weight||||
+v3|contemno,contemnere,contemsi,contemtum|think little of; look down on, take poor view of||||
 n3mi|fetialis,fetialis|Roman priest, college of priests representing Rome in diplomatic dealings||||
+v3|pono,ponere,posivi,postum|put, place, set; station||||
 n2n|gaesum,gaesi|Gallic javelin||||
 n3mi|gruis,gruis|crane; large bird; siege engine||||
 v3|imminuo,imminuere,imminui,imminutum|diminish; impair; abbreviate||||
@@ -116,9 +127,8 @@ conj|que|and||||
 n1f|idololatria,idololatriae|idolatry, idol worship||||
 n1f|monarchia,monarchiae|monarchy; absolute rule||||
 adv|eiusmodi|of this sort; of such kind||||
-a12.nc|binus,bina,binum|two by two; 2 each; in pairs||||
-v3|adtulo,adtulere,-,-|bring, carry, bear to||||
 n2n|evangelium,evangelii|Good news; Gospel||||
+a12.nc|binus,bina,binum|two by two; 2 each; in pairs||||
 n3m|institutor,institutoris|founder; creator||||
 n2n|daemonium,daemonii|spirit; Socrates' indwelling genius; familiar||||
 n3f|ratiocinatio,ratiocinationis|reasoning; esp. a form of argument, syllogism||||
@@ -134,7 +144,6 @@ n2m|semideus,semidei|demigod||||
 n2m|ethnicus,ethnici|heathen; pagan||||
 n1f|architectura,architecturae|architecture, art of building||||
 n2m|thronus,throni|Lamentations; dirge, song of mourning; elegy||||
-adv|quodammodo|in a certain way, in a certain measure||||
 n1f|boa,boae|large Italian snake; water serpent||||
 n3n|moenus,moeneris|service; duty, office, function||||
 n3f|oblatio,oblationis|offer, offering, tender, presentation||||
@@ -156,8 +165,6 @@ a12.nc|promiscus,promisca,promiscum|mixed, indiscriminate, promiscuous||||
 a12.nc|psychicus,psychica,psychicum|animal; carnal; psychic||||
 n2m|poplus,popli|people, nation, State; public, populace||||
 n1f|inlecebra,inlecebrae|allurement, attraction, charm; a decoy bird||||
-int|eccum|Here he, it is!; Behold!, Observe!, Lo!||||
-v1|translato,translatare,translatavi,translatatum|offer; transfer||||
 a12.nc|accommodus,accommoda,accommodum|fitting, convenient, suitable to, adapted to||||
 n3mi|acinaces,acinacis|short sword; short saber; scimitar||||
 a12.nc|algidus,algida,algidum|cold||||
@@ -219,8 +226,6 @@ v1|insusurro,insusurrare,insusurravi,insusurratum|insinuate; suggest; whisper|||
 a12.nc|suculentus,suculenta,suculentum|juicy; sappy; succulent||||
 a12.nc|abrelictus,abrelicta,abrelictum|deserted, abandoned||||
 a12.nc|infidus,infida,infidum|writing without faith; writing faithlessly||||
-v3i|circumio,circumere,-,-|encircle, surround; border; skirt||||
-v1|offero,offerare,offeravi,offeratum|offer; present; cause||||
 v3.i|affuo,affuere,affuxi,-|flow, stream, issue, flow away||||
 a3.nc|anguipes,anguipedis|snake, serpent footed; epithet of giants||||
 n2n|caelatum,caelati|embossed, engraved work||||
@@ -231,7 +236,6 @@ v1|planto,plantare,plantavi,plantatum|propagate from cuttings; set out, transpla
 v1|subiugo,subiugare,subiugavi,subiugatum|subjugate, make subject; bring under the yoke||||
 a3.nc|frugiferens,frugiferentis|fruitful, fertile||||
 a12.nc|fumificus,fumifica,fumificum|causing smoke||||
-v4|grandio,grandire,-,-|increase||||
 a12.nc|herbosus,herbosa,herbosum|grassy||||
 a12.nc|impransus,impransa,impransum|without breakfast, fasting||||
 n2n|individuum,individui|atom||||
@@ -530,7 +534,6 @@ n2n|quadriennium,quadriennii|period of four years||||
 n2n|quadruplum,quadrupli|four times the amount||||
 n3f|recognitio,recognitionis|inspection, examination; review; revision||||
 v2|redhibeo,redhibere,redhibui,redhibitum|take back||||
-v4|referio,referire,-,-|strike back; P:reflect||||
 v3i|resipio,resipere,-,-|have flavor of anything||||
 a12.nc|robiginosus,robiginosa,robiginosum|rusty||||
 n1m|sacricola,sacricolae|sacrificing priest or priestess||||
@@ -560,6 +563,7 @@ a12.nc|subditicius,subditicia,subditicium|substituted, counterfeit; spurious||||
 a12.nc|subobscurus,subobscura,subobscurum|somewhat obscure||||
 a12.nc|subsicivus,subsiciva,subsicivum|left over; extra, superfluous, spare||||
 n3m|sufes,sufetis|chief magistrate of Carthage||||
+v3|sumo,sumere,sumsi,sumtum|accept; begin; suppose||||
 a12.nc|suspiciosus,suspiciosa,suspiciosum|feeling suspicion, suspecting||||
 a12.nc|suspiriosus,suspiriosa,suspiriosum|deep breathing; B:asthmatic||||
 n2m|syllogismus,syllogismi|syllogism||||
@@ -617,8 +621,6 @@ n3f|interstitio,interstitionis|pause, respite; distinction, difference||||
 n2m|iuridicus,iuridici|judge; administrator of justice||||
 a3|praecellens,praecellentis|surpassing, excellent, distinguished; preeminent||||
 n3m|praesul,praesulis|patron, protector; prelate, bishop, Church dignitary||||
-v4.i|prodio,prodire,prodivi,proditum|go, come forth, out, advance; appear||||
-v3i.i|prodio,prodiere,-,-|go, come forth, forward, out; appear, spring up||||
 n2f|synodus,synodi|synod, general council; college of priests||||
 n3f|absurditas,absurditatis|absurdity, incongruity, nonsense||||
 n2m|adlectus,adlecti|canon-elect, one elected into collegium||||
@@ -662,7 +664,6 @@ a12.nc|caseatus,caseata,caseatum|mixed with cheese||||
 a3.nc|castigabilis,castigabile|that deserves punishment||||
 d2|circumtueor,circumtueri,circumtutus|look around||||
 v1.i|citharizo,citharizare,citharizavi,citharizatum|play on, strike cithara, lyre||||
-n4m|collatus,collatus|joining of battle; affray, attack; contributing||||
 n2m|colliculus,colliculi|hillock, small hill||||
 a12.nc|confusaneus,confusanea,confusaneum|composite, derived from several sources; mingled||||
 v3i|contabefacio,contabefacere,contabefeci,contabefactum|make to waste away; wear away; consume||||
@@ -725,6 +726,7 @@ n3f|adaequatio,adaequationis|adjusting, adapting, making equal||||
 n3f|argumentatrix,argumentatricis|she who brings forward, cites arguments, reasons, proofs, arguer, disputant||||
 v1.i|contermino,conterminare,conterminavi,conterminatum|border on; be a borderer, have a common boundary||||
 v1|convoro,convorare,convoravi,convoratum|eat up, devour||||
+v4|desilio,desilire,desului,desultum|leap, jump down, dismount, alight||||
 v2|detorreo,detorrere,detorrui,detostum|scorch, burn||||
 n3f|devinctio,devinctionis|ensnaring, trapping; binding; :||||
 v1|distimulo,distimulare,distimulavi,distimulatum|goad hard, on; stimulate||||
