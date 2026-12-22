@@ -1,0 +1,27 @@
+/* Hellenika · English translations of readings (continued). Written for this app. */
+window.GRC_TR = Object.assign(window.GRC_TR || {}, {
+'r82': ['Always, son of Laertes, I see you snatching at some chance against your enemies;',
+'and now I see you by the naval tents of Ajax, where he has the last post, long hunting and measuring his freshly marked footprints to see whether he is within or not.',
+'Your keen-scented trail leads you well, like that of a Laconian hound.',
+'For the man has just now come in, his head and his sword-slaying hands dripping with sweat.',
+'And there is no need for you to peer further inside this gate, but to tell me why you have made this eager search, so that you may learn from one who knows.'],
+'r110': ['Son of Agamemnon, who once commanded at Troy, now you may see here, being present, what you have always been eager to see.',
+'For this is ancient Argos which you longed for, the grove of the gadfly-stung daughter of Inachus;',
+'and this, Orestes, is the Lycean market-place of the wolf-slaying god;',
+'on the left is the famous temple of Hera;',
+'and where we have come, you may say that you see gold-rich Mycenae and this house of the Pelopidae, rich in slaughter, whence once I took you from your father\u2019s murder, from your own sister, and carried you off, saved you and brought you up to this age of manhood, to be an avenger of your father\u2019s killing.'],
+'r93': ['There is an ancient saying, revealed among men, that you cannot know a mortal\u2019s life before he is dead, whether it has been good or bad for him;',
+'but I know mine, even before going to Hades, to be unhappy and heavy, I who, while still living in my father Oeneus\u2019 house at Pleuron, had the most painful dread of marriage, if any Aetolian woman had.',
+'For my suitor was a river, I mean Achelous, who asked for me from my father in three shapes, coming as a bull in clear form, at another time as a coiling, glittering snake, at another with a man\u2019s body and an ox\u2019s brow;'],
+'r100': ['These are called the Faithful of the Persians who have gone to the land of Greece, and guardians of the rich, gold-abounding seats, whom Xerxes the king himself, the son of Darius, chose in his seniority to oversee the country.',
+'But concerning the king\u2019s return and the army rich in gold, my heart within is already stirred with exceeding forebodings of evil.',
+'For all the might of the Asia-born has gone, and it murmurs of a young man; and neither messenger nor horseman reaches the city of the Persians;',
+'those who left Susa, Ecbatana and the ancient fortress of Cissia went, some on horses, some on ships, and others on foot, furnishing a dense host for war;'],
+'r19': ['This is the exposition of the inquiry of Herodotus of Halicarnassus, so that the things done by men may not fade with time, and that great and marvellous deeds, some displayed by Greeks and some by barbarians, may not lose their glory, and among the rest the cause for which they warred with each other.',
+'The learned among the Persians say that the Phoenicians were the cause of the quarrel.',
+'For these, they say, came from the so-called Red Sea to this sea and settled in the land they still inhabit, and at once undertook long voyages, carrying Egyptian and Assyrian cargo to various places and also to Argos.'],
+'r97': ['Citizens of Cadmus, he must say what the moment demands who guards the affairs of the city at the stern, handling the helm, without letting his eyelids sleep.',
+'For if we fare well, the credit belongs to the god;',
+'but if, which may it not be, misfortune befalls, Eteocles alone would be chanted through the city by the citizens in loud dirges and wailings, from which may Zeus the Averter, who bears that name, defend the city of the Cadmeans.',
+'You now, both those who are still short of the prime of youth and those past it in time, who nourish a great growth of body, and each in the bloom of age as is fitting, must aid the city and the altars of the native gods, that their honours may never be erased;']
+});
