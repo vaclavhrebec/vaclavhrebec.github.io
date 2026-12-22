@@ -18,12 +18,12 @@
     VOC.push(e); RANK[e.l] = e;
   });
   var TEXTS = window.GRC_TEXTS;
-  TEXTS.forEach(function (x, i) { x.id = i; });
+  TEXTS.forEach(function (x, i) { x.rid = x.id; x.id = i; });
   var LESSONS = window.HL.map(function (x, i) { x._i = i; return x; }).sort(function (a, b) { return (a.kind === 'abc' ? 0 : 1) - (b.kind === 'abc' ? 0 : 1) || a.lv - b.lv || a._i - b._i; });
 
   /* ---------- state ---------- */
   var st = (function () {
-    var d = { school: 'att', voice: '', perDay: 10, deck: 1000, cards: {}, lessons: {}, texts: {}, log: {}, intro: {}, ipa: false, rate: 0.85 };
+    var d = { school: 'att', voice: '', perDay: 10, deck: 1000, cards: {}, lessons: {}, texts: {}, log: {}, intro: {}, ipa: false, tr: true, rate: 0.85 };
     try { var o = JSON.parse(localStorage.getItem(KEY)); if (o) for (var k in o) d[k] = o[k]; } catch (e) { /* none */ }
     return d;
   })();
@@ -274,7 +274,7 @@
   function viewText(x) {
     CUR = x; SEL = null;
     var h = '<div class="card"><button class="btn sec sm" data-go="read">&#8592; ' + esc(t('back')) + '</button><h2>' + esc(x.t) + '</h2><p class="small muted">' + esc(t('source')) + ': ' + esc(x.c) + ' · Perseus Ancient Greek Dependency Treebank 2.1 (CC BY-SA 3.0)</p>' +
-      '<div class="row wrap">' + schoolSel() + '<label><input type="checkbox" id="showipa"' + (st.ipa ? ' checked' : '') + '> ' + esc(t('show_ipa')) + '</label></div>' +
+      '<div class="row wrap">' + schoolSel() + '<label><input type="checkbox" id="showipa"' + (st.ipa ? ' checked' : '') + '> ' + esc(t('show_ipa')) + '</label> <label><input type="checkbox" id="showtr"' + (st.tr !== false ? ' checked' : '') + '> ' + esc(t('show_tr')) + '</label></div>' +
       '<div class="row wrap" style="margin-top:8px"><button class="btn sec sm" id="sayall">&#128266; ' + esc(t('listen_all')) + '</button><button class="btn sec sm" id="saystop">&#9632; ' + esc(t('stop')) + '</button><label class="small">' + esc(t('speed')) + ' <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="' + st.rate + '"></label></div></div>' +
       '<div class="reader"><div class="card text' + (st.ipa ? ' showipa' : '') + '" id="txt">';
     x.s.forEach(function (sent, si) {
@@ -285,7 +285,10 @@
         var inner = '<span class="w' + (RANK[tk[1]] ? '' : ' nf') + '" data-s="' + si + '" data-i="' + tk[5] + '">' + esc(tk[0]) + '</span>';
         h += st.ipa ? '<span class="tk">' + inner + '<span class="ipaline ipa">' + esc(ipa(tk[0])) + '</span></span> ' : inner + ' ';
       });
-      h += ' <button class="btn sec sm" data-says="' + si + '" title="' + esc(t('listen')) + '" aria-label="' + esc(t('listen')) + '">&#128266;</button></p>';
+      h += ' <button class="btn sec sm" data-says="' + si + '" title="' + esc(t('listen')) + '" aria-label="' + esc(t('listen')) + '">&#128266;</button>';
+      var trs = window.GRC_TR && window.GRC_TR[x.rid];
+      if (trs && trs.length === x.s.length && trs[si]) h += '<span class="trl small muted" style="display:' + (st.tr !== false ? 'block' : 'none') + ';font-style:italic">' + esc(trs[si]) + '</span>';
+      h += '</p>';
     });
     h += '</div><div class="card panel" id="panel"><p class="muted">' + esc(t('click_word')) + '</p></div></div>' +
       '<div class="card"><button class="btn" id="markread" ' + (st.texts[x.id] ? 'disabled' : '') + '>' + esc(st.texts[x.id] ? '✓ ' + t('read_done') : t('mark_read')) + '</button><p class="small muted" id="nov" hidden>' + esc(t('novoice')) + '</p><p class="small muted">' + esc(t('audio_note')) + '</p><p class="small muted">' + esc(t('pause_note')) + '</p></div>';
@@ -364,6 +367,7 @@
     else if (id === 'perday') { st.perDay = +e.target.value; save(); render(); }
     else if (id === 'bpos') { BR.pos = e.target.value; BR.n = 100; drawBrowse(); }
     else if (id === 'showipa') { st.ipa = e.target.checked; save(); render(); }
+    else if (id === 'showtr') { st.tr = e.target.checked; save(); document.querySelectorAll('#txt .trl').forEach(function (n) { n.style.display = st.tr ? 'block' : 'none'; }); }
   });
   document.addEventListener('input', function (e) { if (e.target.id === 'bq') { BR.q = e.target.value; BR.n = 100; drawBrowse(); } });
   window.addEventListener('hashchange', parseHash);

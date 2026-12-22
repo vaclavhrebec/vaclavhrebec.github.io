@@ -114,6 +114,8 @@
     read_done: ['read', 'gelesen', 'lu', 'přečteno', 'leído'],
     words_n: ['words', 'Wörter', 'mots', 'slov', 'palabras'],
     covered: ['known to the app', 'der App bekannt', 'connus de l’appli', 'známo aplikaci', 'conocidas por la app'],
+    show_tr: ['Show English translation under each sentence', 'Englische Übersetzung unter jedem Satz zeigen', 'Afficher la traduction anglaise sous chaque phrase', 'Zobrazit anglický překlad pod každou větou', 'Mostrar la traducción inglesa bajo cada frase'],
+    tr_none: ['No translation for this text yet; tap any word for its analysis and meaning.', 'Für diesen Text gibt es noch keine Übersetzung; tippe ein Wort an für Analyse und Bedeutung.', 'Pas encore de traduction pour ce texte ; touche un mot pour son analyse et son sens.', 'K tomuto textu zatím není překlad; klepni na slovo pro rozbor a význam.', 'Este texto aún no tiene traducción; toca una palabra para ver su análisis y significado.'],
     show_ipa: ['Show pronunciation under the text', 'Aussprache unter dem Text zeigen', 'Afficher la prononciation sous le texte', 'Zobrazit výslovnost pod textem', 'Mostrar la pronunciación bajo el texto'],
     source: ['Source', 'Quelle', 'Source', 'Zdroj', 'Fuente'],
     // progress
