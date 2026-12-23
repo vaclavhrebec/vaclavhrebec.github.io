@@ -65,6 +65,8 @@ def load_table(sql, table):
                 j = i
                 while sql[j] not in ',)': j += 1
                 row.append(sql[i:j]); i = j
+    if table == 'gregobase_chants' and '`version`, `language`,' in sql:   # a column GregoBase added in 2026: keep the old order
+        rows = [r[:3] + r[4:] for r in rows]
     return rows
 
 def gabc_of(field):
@@ -75,7 +77,7 @@ def gabc_of(field):
     return g.split('\n%%', 1)[-1]
 
 SIGN = re.compile(r'<sp>\s*([VR])/\s*</sp>|<v>\\([VR])bar[^<]*</v>|([℣℟])')
-TAG = re.compile(r'<[^>]*>')
+TAG = re.compile(r'<alt>.*?</alt>|<[^>]*>', re.S)   # <alt> is a rubric above the staff, not sung text
 NOTE = re.compile(r'([cf])b?([1-4])|::|[:;,`][0-9]?|z0|[a-mA-M](?:[x#y+]|[^a-mA-M:;,`cf ]*)|.')
 
 def parse(g):
@@ -96,7 +98,14 @@ def parse(g):
         pieces = [p for p in pieces if not re.fullmatch(r'[\*\+†‡%\.\-–—/]*|[RV]/\.?', p)]
         syl = ''
         if pieces:
+            # punctuation set apart by a space ("stum :", as the older books print it) belongs to the syllable before it
+            while len(pieces) > 1 and re.fullmatch(r'[:;,.!?»”"’\]\)]+', pieces[-1]):
+                rubric = re.fullmatch(r'(?:T|P|Ps|Ant|V|R|S|C|T\.P)\.|Flexa|Chorus', pieces[-2])
+                pieces[-2:] = [''] if rubric else [pieces[-2] + pieces[-1]]
             syl = pieces[-1]
+            # two syllables on one neume: an elision ("te es"), or a word without a vowel ("w wie")
+            if len(pieces) > 1 and re.fullmatch(r"[^\W\d_]{1,6}", pieces[-2]) and re.match(r"[^\W\d_]", syl) and pieces[-2] not in ('vel', 'bis', 'Omnes', 'Post', 'Pars', 'pars', 'altera', 'Chorus', 'Flexa'):
+                syl = pieces[-2] + '_' + syl
             pre = [p for p in pieces[:-1] if re.fullmatch(r'\d+\.?', p)]
             if pre: syl = '_'.join(pre + [syl])
         body = re.sub(r'\[[^\]]*\]', '', body.split('|')[0])

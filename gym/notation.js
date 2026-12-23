@@ -28,7 +28,7 @@
         const a = tw(r.slice(0, i), fs), b = tw(r.slice(0, i + 1), fs);
         o += gl('B', x0 + (a + b) / 2 - sp * .65, Y(p), sp, 'nt', `data-h="${k++}"`); titleNotes.push(p);
       });
-      o += gl('U', end - sp * 2.5, Y(ri < rows.length - 1 ? 23 : next), sp, 'ru');
+      o += gl('U', end - sp * 2.5, Y(ri < rows.length - 1 ? 23 : next), sp);
       o += `<text x="${x0}" y="${y + sp * 4 + fs * .86}" font-size="${fs}" class="nt">${esc(r)}</text>`;
     });
     box.querySelector('.nota')?.remove(); box.insertAdjacentHTML('beforeend', svg(w, H * rows.length, o));
@@ -38,8 +38,7 @@
   const ROOM = {
     cantare: { ln: 4, top: 28, cl: 'C', cp: 28, lig: 1, cu: 25, m: [['N', 22], ['N', 26, 1.8], ['N', 27, 1.33], ['N', 25, 1.8], ['N', 26, 2.2], ['N', 27, 1.33], ['N', 29, 1.8], ['N', 28, 2.2], ['N', 27, 1.33], ['N', 26, 1.33], ['N', 25, 1.33], ['N', 26, 1.33]] },
     canon: { ln: 5, top: 32, cl: 'C', cp: 28, m: [['r', 29], ['M', 32, 2.2], ['M', 32], ['M', 31, 2.6, 'G'], ['M', 32], ['M', 30], ['S', 29], ['r', 29, 3.4], ['M', 29, 2], ['M', 30, 2.6, 'f'], ['M', 29], ['M', 27], ['M', 28], ['M', 29]] },
-    hand: { ln: 5, top: 26, cl: 'F', cp: 24, cu: 25, m: [['S', 21], ['S', 22], ['S', 23], ['S', 24], ['S', 25], ['S', 26]] },
-    ear: { ln: 5, top: 32, cl: 'C', cp: 28, m: [['B', 26], ['B', 30, 4.4], ['B', 25, 6.4], ['B', 31, 4.4, 'E']] }
+    hand: { ln: 5, top: 26, cl: 'F', cp: 24, cu: 25, m: [['S', 21], ['S', 22], ['S', 23], ['S', 24], ['S', 25], ['S', 26]] }
   };
   function incipit(box) {
     let t = box.querySelector('.vh');
@@ -60,7 +59,7 @@
       o += n[0] === 'M' && Y(n[1]) < y + h / 2 ? `<g transform="rotate(180 ${x + sp * .62} ${Y(n[1])})">${gl('M', x, Y(n[1]), sp)}</g>` : gl(n[0], x, Y(n[1]), sp);
       if (n[3]) o += gl(n[3], x - (n[3] === 'E' ? sp * .75 : -sp * .1), y - sp * .9, sp, 'ru');
     });
-    o += r.cu ? gl('U', w - sp * 2.5, Y(r.cu), sp, 'ru') : bar(w - sp * .8, y, y + h, sp * .13) + bar(w - sp * .4, y, y + h, sp * .4);
+    o += r.cu ? gl('U', w - sp * 2.5, Y(r.cu), sp) : bar(w - sp * .8, y, y + h, sp * .13) + bar(w - sp * .4, y, y + h, sp * .4);
     o += `<text class="ru" x="0" y="${by}" font-size="${is * 1.12}">${esc(name[0])}</text><text class="nt" x="${iw + sp * .5}" y="${by}" font-size="${fs}">${esc(rest)}</text>`;
     box.querySelector('.nota')?.remove(); box.insertAdjacentHTML('beforeend', svg(w, by + sp * (compact ? 1.3 : 1.2), o));
   }
@@ -73,7 +72,7 @@
     const g = [];
     c.lyr.split(' ').slice(0, end).forEach((w, i) => {
       if (w === '.' && g.length) g[g.length - 1].n.push(i);
-      else { w = w.replace(/_/g, ''); if (w === '.') w = ''; const h = /-$/.test(w); g.push({ t: w.replace(/-$/, ''), h, n: [i] }); }
+      else { w = w.replace(/_(?=[\p{L}\d])/gu, ' ').replace(/_/g, ''); if (w === '.') w = ''; const h = /-$/.test(w); g.push({ t: w.replace(/-$/, ''), h, n: [i] }); }
       if (dv[i]) g[g.length - 1].d = dv[i];
     });
     for (let i = Math.min(end, c.lyr.split(' ').length); i < end; i++) g[g.length - 1].n.push(i);
@@ -128,7 +127,7 @@
         if (q.d) { const bx = x - sp * .95 - slack / 2, m = { ',': [-.5, .5], ';': [.5, 2.5], ':': [0, 3] }[q.d] || [0, 3]; o += bar(bx, y + m[0] * sp, y + m[1] * sp, sp * .13); }
       });
       if (last) o += bar(X2 - sp * .75, y, y + 3 * sp, sp * .13) + bar(X2 - sp * .35, y, y + 3 * sp, sp * .35);
-      else { const nx = rows[ri + 1]; let p = c.s[nx ? nx.q[0].n[0] : more]; while (p > b + 8) p -= 7; while (p < b - 2) p += 7; o += gl('U', X2 - sp * 2.45, Y(p), sp * .95, 'ru'); }
+      else { const nx = rows[ri + 1]; let p = c.s[nx ? nx.q[0].n[0] : more]; while (p > b + 8) p -= 7; while (p < b - 2) p += 7; o += gl('U', X2 - sp * 2.45, Y(p), sp * .95); }
     });
     box.innerHTML = svg(w, Y0 + rows.length * RH - sp * 2, o);
     return played;
@@ -158,7 +157,7 @@
     const mi = /mode [3478]/.test(c.desc || '');
     play(c.s.slice(0, e).map((p, i) => [p, dv[i] || i === e - 1 ? .95 : .42, c.a && c.a[i] === 'b' && !mi, i]), 'data-c', end);
   }
-  const playTitle = () => play(titleNotes.map((p, i) => [p, i === titleNotes.length - 1 ? 1.3 : .62, false, i]), 'data-h');
+  const playTitle = () => play(titleNotes.map((p, i) => [p, 2, false, i]), 'data-h');
 
   const redraws = [], ready = document.fonts ? Promise.all([document.fonts.load('40px Cardo'), document.fonts.load('40px Cardo', 'ř')]).catch(() => {}) : Promise.resolve();
   const incipits = () => document.querySelectorAll('.incipit[data-room]').forEach(incipit);

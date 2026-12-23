@@ -62,9 +62,9 @@ html.book .ft-btns{gap:0 28px!important}
 .leaf .lvls li[data-on] button{font-size:23px;grid-template-columns:2.27em 1fr}
 .lvls li[data-on] button span:first-child{color:var(--accent);padding-right:.59em}
 .lvls p{margin:0;padding:0 0 14px 2.9em}
-.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(56px,9vw,120px)}
-.part{min-width:0;padding:0 clamp(20px,3.4vw,46px) clamp(40px,6vw,76px) 0;text-decoration:none!important;display:block}
-.part:nth-child(even){padding-right:0;padding-left:clamp(20px,3.4vw,46px);border-left:1px solid var(--line)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(56px,9vw,120px)}
+.part{position:relative;min-width:0;padding:0 0 clamp(40px,6vw,76px);text-decoration:none!important;display:block}
+.parts{column-gap:clamp(32px,4.8vw,64px)}.part+.part::before{content:"";position:absolute;top:0;bottom:0;left:calc(clamp(32px,4.8vw,64px)/-2);border-left:1px solid var(--line)}
 .part h2{margin:0 0 12px!important}
 .part .txt{display:flex;gap:22px;align-items:flex-start}.part .txt>div{flex:1}.part p{margin:0}
 .part .go{display:inline-block;margin-top:10px;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.22em}
@@ -77,11 +77,11 @@ html.book .ft-btns{gap:0 28px!important}
 .leaf .ft-btns{justify-content:flex-start!important}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(max-width:860px){
-  .opening,.parts{grid-template-columns:minmax(0,1fr)}
+  .opening{grid-template-columns:minmax(0,1fr)}
   .opening>*{padding:0}.opening>*+*{padding:36px 0 0;border:0}
   .leaf .lvls button{padding:9px 0!important}
-  .part,.part:nth-child(even){padding:0 0 48px;border:0}
 }
+@media(max-width:980px){.parts{grid-template-columns:minmax(0,1fr)}.part.part{padding:0 0 48px}.part.part::before{content:none}}
 /* Cantare: the initial and the incipit in the bar */
 .bar .brand{align-items:center}.bar .brand h1.incipit{margin:0!important;flex:none}
 @media print{h1.incipit{display:none}}
