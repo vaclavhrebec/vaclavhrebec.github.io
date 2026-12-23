@@ -153,26 +153,10 @@
     r.fixOK = 1; return week('p' + Math.min(nn, 28), 'pent', 'p', nn);
   }
 
-  var main = document.querySelector('main.rooms'); if (!main) return;
+  var box = document.getElementById('today'), lvBox = document.getElementById('levels'), N = window.GYM_NOTA; if (!box || !N) return;
   var level = 0; try { level = Math.min(13, Math.max(0, +localStorage.getItem('gymLevel') || 0)); } catch (e) {}
   var DATA = null, G = { day: [], all: [] }, chants = [], pick = 0, today = liturgicalDay(new Date());
-  var box = document.createElement('section'); box.className = 'today-ex'; box.setAttribute('data-no-lang', '');
-  main.parentNode.insertBefore(box, main);
-  var st = document.createElement('style');
-  st.textContent = '.today-ex{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:1.1rem 1.3rem;margin:0 0 1.6rem}' +
-    '.today-ex h2{margin:0 0 .2rem;font-size:1.6rem}.today-ex .day{margin:0 0 .5rem;opacity:.8;font-size:.95rem}' +
-    '.today-ex .ch{font:italic 1.25rem "EB Garamond",Georgia,serif;color:var(--accent);margin:0 0 .6rem}' +
-    '.today-ex .chs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 .9rem}.today-ex .chs button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:.3rem .75rem;cursor:pointer;font:inherit;font-size:.9rem;text-align:left}' +
-    '.today-ex .chs button small{opacity:.65;margin-right:.35rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}' +
-    '.today-ex .chs button.all{border-style:dashed;opacity:.8;font-size:.85rem}' +
-    '.today-ex .chs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}' +
-    '.today-ex .tx{margin:.7rem 0 1rem;max-width:62ch;line-height:1.5}.today-ex .tx b{display:block;margin-bottom:.15rem}.today-ex .lv{display:flex;gap:6px;align-items:center;flex-wrap:wrap}' +
-    '.today-ex .lv button{min-width:2.4rem;height:2.4rem;padding:0 .35rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;font:600 .95rem "EB Garamond",Georgia,serif}' +
-    '.today-ex .lv button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}.today-ex .lv span{margin-right:.4rem;opacity:.7;font-size:.85rem}' +
-    '.today-ex .ex-go{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}.today-ex .ex-go a{background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;padding:.7rem 1.4rem;font-weight:600}' +
-    '.today-ex .ex-go button{background:none;border:0;color:inherit;opacity:.75;text-decoration:underline;cursor:pointer;font:inherit;padding:.5rem 0}' +
-    '.today-ex .more{margin:1rem 0 0;font-size:.9rem;opacity:.85}.today-ex .more a{color:inherit;margin-left:.4rem}';
-  document.head.appendChild(st);
+  var FILES = {}, now = null, shown = 0;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function slug(t) { return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV'];
@@ -232,67 +216,77 @@
   }
   var showAll = false;
   function clean(t) { return t.replace(/\s*\((?:\d+|Grad\.?|All\.?|Alleluia|Intr\.?|Off\.?|Offertorium|Com\.?|Communio|Ant\.?|Tractus)\)/g, ''); }
+  /* the score of a chant of the calendar: "chant:<genre>:<slug>" or "gb:<file>:<GregoBase number>" */
+  function score(id) {
+    var p = id.split(':'), f = 'cantare/chant/' + (p[0] === 'gb' ? 'gb/' : '') + p[1] + '.json';
+    FILES[f] = FILES[f] || fetch(f).then(function (r) { return r.json(); });
+    return FILES[f].then(function (d) { return d.items.filter(function (x) { return p[0] === 'gb' ? String(x.gb) === p[2] : slug(x.title) === p[2]; })[0]; });
+  }
+  var page = el('div', 'chant'), shownId = '', W = {
+    en: ['Play', 'Stop', 'Other chants: ', 'Fourteen levels'], de: ['Abspielen', 'Stopp', 'Weitere Choräle: ', 'Vierzehn Stufen'], fr: ['Écouter', 'Arrêter', 'Autres chants : ', 'Quatorze niveaux'],
+    cs: ['Přehrát', 'Zastavit', 'Další chorály: ', 'Čtrnáct stupňů'], es: ['Escuchar', 'Parar', 'Otros cantos: ', 'Catorce niveles'] };
+  function engrave() { if (now && page.isConnected) shown = N.chant(page, now, innerWidth < 640 ? 6 : 5); }
+  function load() {
+    var c = chants[pick], id = c ? c[1] : 'chant:hy:' + slug(FALLBACK[pick % FALLBACK.length]);
+    if (id === shownId) return; shownId = id; N.stop();
+    score(id).then(function (x) { if (id !== shownId || !x) return; now = x; engrave(); page.setAttribute('role', 'img'); page.setAttribute('aria-label', x.title); window.dispatchEvent(new CustomEvent('gym:chant', { detail: x.s[0] })); }).catch(function () {});
+  }
   function draw() {
     var l = (document.documentElement.lang || 'en').slice(0, 2); if (!T[l]) l = 'en';
-    var t = T[l], ex = (window.GYM_EX && window.GYM_EX.librum[l]) || null;
+    var t = T[l], w = W[l], ex = (window.GYM_EX && window.GYM_EX.librum[l]) || null, have = DATA && chants.length;
     box.textContent = '';
     box.appendChild(el('h2', '', t.h));
-    if (DATA && chants.length) {
-      box.appendChild(el('p', 'day', dayName(l)));
-      var row = el('div', 'chs');
+    box.appendChild(el('p', 'day', have ? dayName(l).replace(' · ', ', ') : '\u00a0'));
+    box.appendChild(page);
+    var acts = el('div', 'acts'), hear = el('button', 'main', N.playing() ? w[1] : w[0]), a = el('a', '', t.open), c = have ? chants[pick] : null;
+    hear.type = 'button';
+    hear.addEventListener('click', function () { if (N.playing()) { N.stop(); return; } if (!now) return; N.playChant(now, shown, function () { hear.textContent = w[0]; }); hear.textContent = w[1]; });
+    a.href = 'cantare/?practice=1#' + (c ? c[1] : slug(FALLBACK[pick % FALLBACK.length]));
+    acts.appendChild(hear); acts.appendChild(a); box.appendChild(acts);
+    if (have) {
+      var p = el('p', 'others', w[2]), first = true;
       chants.forEach(function (c, i) {
-        var b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === pick));
-        b.appendChild(el('small', '', t.kinds[c[0]] || t.kinds.va)); b.appendChild(document.createTextNode(clean(c[2])));
-        b.addEventListener('click', function () { pick = i; draw(); });
-        row.appendChild(b);
+        if (i === pick) return;
+        if (!first) p.appendChild(document.createTextNode(', ')); first = false;
+        var b = el('button', '', clean(c[2])); b.type = 'button';
+        b.addEventListener('click', function () { pick = i; draw(); page.scrollIntoView({ block: 'nearest' }); });
+        p.appendChild(b); var kd = t.kinds[c[0]] || t.kinds.va; p.appendChild(document.createTextNode(' (' + (l === 'de' ? kd : kd.toLowerCase()) + ')'));
       });
       if (G.all.length > G.day.length) {
-        var tg = el('button', 'all', showAll ? t.fewer : (today.allIsFeast ? t.allF : t.allW) + ' (' + G.all.length + ')'); tg.type = 'button';
+        p.appendChild(document.createTextNode('. '));
+        var tg = el('button', '', showAll ? t.fewer : (today.allIsFeast ? t.allF : t.allW) + ' (' + G.all.length + ')'); tg.type = 'button';
         tg.addEventListener('click', function () {
           var cur = chants[pick]; showAll = !showAll; chants = showAll ? G.all : G.day;
           pick = Math.max(0, cur ? chants.indexOf(cur) : 0); draw();
         });
-        row.appendChild(tg);
+        p.appendChild(tg);
       }
-      box.appendChild(row);
-    } else {
-      box.appendChild(el('p', 'ch', FALLBACK[pick % FALLBACK.length]));
+      box.appendChild(p);
     }
-    var lv = el('div', 'lv'); lv.appendChild(el('span', '', t.levels));
-    var n = ex ? ex.length : 14;
-    ROMAN.slice(0, n).forEach(function (r, i) {
-      var b = el('button', '', r); b.type = 'button'; b.setAttribute('aria-pressed', String(i === level));
-      if (ex) b.title = ex[i][0];
-      b.addEventListener('click', function () { level = i; try { localStorage.setItem('gymLevel', i); } catch (e) {} draw(); });
-      lv.appendChild(b);
-    });
-    box.appendChild(lv);
-    var tx = el('p', 'tx');
-    if (ex) { tx.appendChild(el('b', '', ex[level][0])); tx.appendChild(document.createTextNode(ex[level][1])); }
-    box.appendChild(tx);
     if (window.GYM_CH) {
       var A = window.GYM_CH.all, day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
-      var c0 = window.GYM_CH.text ? window.GYM_CH.text(A[(day * 97) % A.length], l) : A[(day * 97) % A.length], cp = el('p', 'tx ch-day');
+      var c0 = window.GYM_CH.text ? window.GYM_CH.text(A[(day * 97) % A.length], l) : A[(day * 97) % A.length], cp = el('p', 'chall');
       cp.appendChild(el('b', '', t.ch + ': ' + c0.t)); cp.appendChild(document.createTextNode(c0.d));
       box.appendChild(cp);
     }
-    var go = el('div', 'ex-go'), a = el('a', '', t.open + ' →');
-    var c = DATA && chants.length ? chants[pick] : null;
-    a.href = 'cantare/?practice=1#' + (c ? c[1] : slug(FALLBACK[pick % FALLBACK.length]));
-    go.appendChild(a);
-    var o = el('button', '', t.other); o.type = 'button';
-    o.addEventListener('click', function () { pick = (pick + 1) % (chants.length || FALLBACK.length); draw(); });
-    go.appendChild(o);
-    box.appendChild(go);
-    var more = el('p', 'more', t.rooms), R = ROOMS[l];
-    [['cantare/', R[0]], ['canon/', R[1]], ['hand/', R[2]]].forEach(function (x) { var aa = el('a', '', x[1]); aa.href = x[0]; more.appendChild(aa); });
-    box.appendChild(more);
+    lvBox.textContent = ''; lvBox.appendChild(el('h2', '', w[3]));
+    var ol = el('ol', 'lvls');
+    (ex || []).forEach(function (x, i) {
+      var li = el('li'), b = el('button'); b.type = 'button'; b.setAttribute('aria-expanded', String(i === level));
+      b.appendChild(el('span', '', ROMAN[i])); b.appendChild(el('span', '', x[0])); li.appendChild(b);
+      if (i === level) { li.setAttribute('data-on', ''); li.appendChild(el('p', '', x[1])); }
+      b.addEventListener('click', function () { level = i; try { localStorage.setItem('gymLevel', i); } catch (e) {} draw(); lvBox.querySelectorAll('.lvls button')[i].focus({ preventScroll: true }); });
+      ol.appendChild(li);
+    });
+    lvBox.appendChild(ol);
+    engrave(); if (have) load();
   }
+  N.onDraw(engrave);
   new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   pick = Math.floor(Date.now() / 864e5) % FALLBACK.length;
   draw();
   fetch('liturgy.json').then(function (r) { return r.json(); }).then(function (d) {
-    DATA = d; G = gather(); chants = G.day; pick = 0; draw();
-  }).catch(function () {});
+    DATA = d; G = gather(); chants = G.day; pick = 0; draw(); if (!chants.length) load();
+  }).catch(load);
   window.GYM_TODAY = { liturgicalDay: liturgicalDay };
 })();

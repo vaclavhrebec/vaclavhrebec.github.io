@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="book" data-light-bg="#b4c6d3">
 <head>
 <meta charset="utf-8">
 <script src="/theme.js"></script>
@@ -17,7 +17,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Improvising canons">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 27 16 16 29 5 16Z' fill='%23c8102e'/%3E%3Cpath d='M16 9.5 21.4 16 16 22.5 10.6 16Z' fill='%23faf7f2'/%3E%3C/svg%3E">
+<link rel="icon" href="/icons/canon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/icons/canon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/canon-180.png">
 <style>
 /* Fondamento, the chancery hand of Cantare super librum (SIL Open Font License 1.1) */
 @font-face { font-family: "Fondamento"; font-style: normal; font-weight: 400; font-display: swap; src: url(../cantare/fonts/fondamento-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -276,8 +278,11 @@
   .settings { margin-top: 16px; }
   .settings .grid { margin-top: 10px; }
 </style>
+<script>/* black page unless the visitor chose the light one */(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}var q=new URLSearchParams(location.search).get('theme');if(!q&&t!=='light'&&t!=='dark')document.documentElement.dataset.theme='dark'})()</script>
 <script src="/palette.js"></script>
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="../gym.css">
+<script src="../notation.js" defer></script>
 <script src="/site.js" defer></script>
 </head>
 <body>
@@ -285,7 +290,7 @@
   <nav class="sitenav" aria-label="Václav Hřebec's website"><a href="https://vaclavhrebec.ch/">&#8592; Václav Hřebec</a><span aria-hidden="true">&middot;</span><a href="https://vaclavhrebec.ch/#agenda">Agenda</a><span aria-hidden="true">&middot;</span><a href="https://vaclavhrebec.ch/#projects">Projects</a><span aria-hidden="true">&middot;</span><a href="https://vaclavhrebec.ch/rheinfelden2027/">Course Rheinfelden 2027</a></nav>
   <header>
     <a class="back" href="../">← The Counterpoint Gym</a>
-    <h1>Improvising canons</h1>
+    <h1 class="incipit" data-room="canon"><span class="vh">Improvising canons</span></h1>
     <p class="tagline">Sing the dux. The comes follows.</p>
   </header>
 

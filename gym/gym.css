@@ -1,0 +1,87 @@
+/* The look of the Counterpoint Gym: a choirbook. Black page (or blue paper, carta azzurra), one typeface (Cardo,
+   after Aldus Manutius; SIL Open Font License), red staves and large red initials. Loaded after site.css. */
+@font-face{font-family:Cardo;font-weight:400;font-display:swap;src:url(/fonts/cardo-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC}
+@font-face{font-family:Cardo;font-weight:400;font-display:swap;src:url(/fonts/cardo-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Cardo;font-weight:700;font-display:swap;src:url(/fonts/cardo-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:Cardo;font-weight:700;font-display:swap;src:url(/fonts/cardo-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Cardo;font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/cardo-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:Cardo;font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/cardo-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+
+/* notation drawn by notation.js */
+.nota{display:block;overflow:visible}
+.nota .st{stroke:var(--staff,#ef4b59);fill:none}.nota .nt{fill:var(--fg)}.nota .ru,.nota .nt.on{fill:var(--accent)}
+.nota text{font-family:Cardo,Palatino,serif;font-weight:400}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1.incipit{margin:.6rem 0 .2rem!important;font-size:1rem!important;line-height:1!important}
+
+html.book[data-theme=dark]{--bg:#000;--card:#000;--line:#4a4242;--accent:#ff5160;--fg:#f6f1ee;--muted:#b5aba8}
+html.book:not([data-theme=dark]){--accent:#cf0a28;--staff:#cf0a28}
+html.book .wrap *:not(.helplink *){border-radius:0!important}
+/* pages of the Gym (not the Cantare app, which keeps its own controls) */
+html.book body{font-family:Cardo,"Bembo",Palatino,serif;font-size:18px;line-height:1.5}
+html.book :is(h1,h2,h3,h4,.tagline,nav.sitenav,.back,summary,.num,.ft-row,dialog,dialog h2,.wishes p){font-family:Cardo,"Bembo",Palatino,serif!important;font-style:normal!important;letter-spacing:0!important}
+html.book :is(h1,h2,h3){font-weight:400!important}
+html.book :is(button,select,input,label,.hint,.ft-btns a,.ft-btns button,.fb-open,.sh-grid a,.sh-grid button,.pm-m a,.helplink,.helplink *){font-family:Cardo,"Bembo",Palatino,serif!important;letter-spacing:0!important}
+html.book :is(.stage,.panel,details,button,select,input:not([type=range]),.seg,.cam,.score,.mv,.lang,.ft-btns a,.fb-open,.pm-m,dialog,.helplink,.card,.box,.cam video,.cam canvas,.settings,.rules,.gym-ex,.type,.controls,.controls *,.stage *){border-radius:0!important}
+html.book :is(.theme,.theme-toggle,.pal-b){border-radius:50%!important}
+html.book :is(.stage,.panel,.card,details,button){box-shadow:none!important}
+html.book h2::before{content:none!important}
+html.book .tagline{font-size:1.3rem!important;color:var(--fg)}
+html.book .sitenav .lang{border:0;background:none;padding:0}
+html.book .sitenav .lang button{font-size:1rem!important;background:none!important;color:var(--muted);box-shadow:none;min-width:34px;padding:.5rem .3rem}
+html.book .sitenav .lang button[aria-pressed=true]{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.3em}
+html.book a.helplink{border:0!important;background:none!important;padding:0!important;font-size:1.05rem!important}
+html.book .ft-btns :is(a,button),html.book header .fb-open{border:0!important;background:none!important;padding:.5rem 0!important;font-size:1.05rem!important;color:var(--fg)!important;text-decoration:underline!important;text-decoration-color:var(--accent)!important;text-underline-offset:.22em}
+html.book .ft-btns{gap:0 28px!important}
+
+/* the Gym's first page */
+.leaf{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+.leaf a{color:inherit;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.22em}
+.leaf a:hover{text-decoration-thickness:3px}
+.leaf :is(main,.sog,.acts,.others,.lvls) button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+#hero{padding:clamp(20px,5vw,64px) 0 0}
+#title{margin:0;cursor:pointer}
+.sog{display:flex;flex-wrap:wrap;gap:0 28px;justify-content:space-between;align-items:baseline;margin-top:clamp(12px,2vw,22px)}
+.sog .motto{margin:0;font-size:clamp(20px,2.4vw,27px)!important;line-height:1.3}
+.sog button{color:var(--muted)!important;min-height:44px}
+.opening{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);margin-top:clamp(44px,7vw,88px)}
+.opening>*{min-width:0;padding-right:clamp(20px,3.4vw,46px)}
+.opening>*+*{padding:0 0 0 clamp(20px,3.4vw,46px);border-left:1px solid var(--line)}
+.leaf h2{font-size:clamp(27px,3vw,36px);line-height:1.12;margin:0 0 4px}
+.leaf .day{margin:0;color:var(--muted)}
+.chant{margin:26px 0 16px;min-height:120px}
+.acts{display:flex;flex-wrap:wrap;gap:0 28px}.acts>*{min-height:44px;display:inline-flex;align-items:center}
+.leaf :is(.acts,.others) button{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.22em}
+.leaf .acts .main{font-weight:700}
+.others{color:var(--muted);line-height:1.9;margin:6px 0 0}.leaf .others button{color:var(--fg)}
+.chall{margin:26px 0 0;max-width:62ch}.chall b{font-weight:400;font-size:23px;display:block}
+.lvls{list-style:none;margin:14px 0 0;padding:0}
+.lvls button{display:grid!important;grid-template-columns:2.9em 1fr;width:100%;padding:6px 0!important;line-height:1.35!important}
+.lvls button span:first-child{text-align:right;padding-right:.75em;color:var(--muted)}
+.lvls button:hover span:last-child{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.22em}
+.leaf .lvls li[data-on] button{font-size:23px;grid-template-columns:2.27em 1fr}
+.lvls li[data-on] button span:first-child{color:var(--accent);padding-right:.59em}
+.lvls p{margin:0;padding:0 0 14px 2.9em}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(56px,9vw,120px)}
+.part{min-width:0;padding:0 clamp(20px,3.4vw,46px) clamp(40px,6vw,76px) 0;text-decoration:none!important;display:block}
+.part:nth-child(even){padding-right:0;padding-left:clamp(20px,3.4vw,46px);border-left:1px solid var(--line)}
+.part h2{margin:0 0 12px!important}
+.part .txt{display:flex;gap:22px;align-items:flex-start}.part .txt>div{flex:1}.part p{margin:0}
+.part .go{display:inline-block;margin-top:10px;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.22em}
+.part:hover .go{text-decoration-thickness:3px}
+.handpic{width:118px;flex:none;margin-top:4px;overflow:visible}.handpic text{display:none}
+.handpic .palm,.handpic .cuff{fill:none;stroke:var(--fg)}.handpic .creases{stroke:var(--fg);opacity:.45}.handpic .cuffl{stroke:var(--fg)}
+.handpic .n{fill:var(--fg)}.handpic .acc{fill:var(--accent)}.handpic .sg{stroke:var(--accent);fill:none}
+.leaf footer{padding:26px 0 56px;color:var(--muted);font-size:16px}
+.leaf .ft-row{border:0!important;margin:26px 0 0!important;max-width:none!important;text-align:left!important}
+.leaf .ft-btns{justify-content:flex-start!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:860px){
+  .opening,.parts{grid-template-columns:minmax(0,1fr)}
+  .opening>*{padding:0}.opening>*+*{padding:36px 0 0;border:0}
+  .leaf .lvls button{padding:9px 0!important}
+  .part,.part:nth-child(even){padding:0 0 48px;border:0}
+}
+/* Cantare: the initial and the incipit in the bar */
+.bar .brand{align-items:center}.bar .brand h1.incipit{margin:0!important;flex:none}
+@media print{h1.incipit{display:none}}

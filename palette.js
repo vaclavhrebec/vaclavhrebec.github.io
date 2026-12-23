@@ -4,7 +4,7 @@
    (localStorage "palette" and "palette-dark"; "palette-accent" for the accent). */
 (function () {
   var root = document.documentElement;
-  var LIGHT = ['#ece4d3', '#f3d9cc', '#f0d3d8', '#cfe2ef', '#ffffff', '#f7edbf', '#d7ead3', '#cdebe6', '#e2d8f2', '#f6dcb8', '#dfe0e3', '#d9e4c4'];
+  var LIGHT = ['#ece4d3', '#f3d9cc', '#f0d3d8', '#cfe2ef', '#b4c6d3', '#ffffff', '#f7edbf', '#d7ead3', '#cdebe6', '#e2d8f2', '#f6dcb8', '#dfe0e3', '#d9e4c4'];
   var DARK = ['#000000', '#101a30', '#10231b', '#26142a', '#2a1a12', '#222326'];
   var NAMED = { vellum: '#ece4d3', peach: '#f3d9cc', rose: '#f0d3d8', powder: '#cfe2ef' };   /* choices saved earlier */
   var VARS = ['--bg', '--bg2', '--bg3', '--surface', '--raised', '--card', '--paper', '--panel', '--panel2', '--soft',
@@ -67,7 +67,7 @@
     if (busy) return; busy = true;
     VARS.forEach(function (v) { root.style.removeProperty(v); });
     var d = dark(), bg = chosen(d), a = accent();
-    if (!bg && !d) bg = LIGHT[0];
+    if (!bg && !d) bg = root.dataset.lightBg || LIGHT[0]; /* the Gym's own light page is blue paper */
     var cs = getComputedStyle(root), old = {}, set = {};
     VARS.forEach(function (v) { old[v] = cs.getPropertyValue(v).trim(); });
     var p = scheme(bg || (rgb(old['--bg']) ? hex(rgb(old['--bg'])) : d ? '#000000' : LIGHT[0]));
