@@ -1,0 +1,80 @@
+window.GRC_TR = Object.assign(window.GRC_TR || {}, {
+'r20': [
+"You must therefore take thought also on your own behalf, bearing in mind that it will make no difference whether you personally come to the aid of a man over his failure to serve in the army, or whether certain of these men cast their own votes and ask this favour of you.",
+"But consider, gentlemen of the jury, whether it is not sufficient proof that none of the officers in the camp had ever been prepared to deal with Alcibiades.",
+"For if what they say is true, they ought to have called out against Pamphilus for depriving the city of a cavalryman by taking away his horse, to have fined the phylarch for expelling Alcibiades from the tribe and so making their own assignment invalid, and to have ordered the taxiarch to strike him from the register of hoplites.",
+"But as it is, they did none of this; in the camp they allowed him to be abused by everyone while he served among the mounted archers, yet now that you must exact justice from wrongdoers, they do him a favour by testifying that he was posted by themselves.",
+"And yet it is outrageous, gentlemen of the jury, that the generals themselves, elected by the people, would not have dared to lead us before they had been approved according to the laws, while Alcibiades dares to be posted by them in defiance of the laws of the city.",
+"It also seems outrageous to me, gentlemen of the jury, that among cavalrymen who have passed scrutiny it is not in their power to enrol whomever they like among the hoplites, while among hoplites who have not passed scrutiny it will be in their power for whomever they wish to serve as cavalry.",
+"Now if, gentlemen of the jury, they had been in authority and, though many wished it, had allowed none of the others to serve as cavalry, you would not be right to grant them this favour;",
+"but if they admit that they posted him without authority, you must bear in mind that you have sworn to decide what is just, not to vote whatever these men command, so that none of those who make requests should be held of greater account than yourselves and your oaths."
+],
+'r117': [
+"When they offered the talent, he told him to take it and go away.",
+"In this way he benefited that man.",
+"But the love of Socrates, though it had many strong rivals, in some ways mastered Alcibiades, since his natural talent made him receptive to the words, which gripped his heart and made the tears flow; yet at times he would give himself up to the flatterers, who offered him many pleasures, and would slip away from Socrates and, quite literally running away, be hunted down by him; for Alcibiades felt shame and fear before him alone, and looked down on all the others.",
+"Cleanthes used to say that his beloved was held by himself by the ears, but offered his rivals in love many holds that he could not touch, meaning the belly, the genitals and the throat;",
+"and Alcibiades was, to be sure, easily led towards pleasures.",
+"For the licentiousness Thucydides speaks of gives just such a suspicion about his manner of life.",
+"Nevertheless, it was rather his ambition and love of glory that his corrupters seized upon, and they pushed him into grand designs before his time, persuading him that as soon as he began to take part in public affairs he would not only at once eclipse the other generals and demagogues, but even surpass the power and reputation of Pericles among the Greeks.",
+"Just as iron, softened in fire, is hardened again by the cold and draws its parts together, so whenever Socrates found Alcibiades full of luxury and conceit, he pressed him with argument and reined him in, and made him humble and timid, as he learned how deficient and imperfect he was in virtue.",
+"When he was past boyhood, he came to a schoolmaster and asked for a book of Homer.",
+"When the teacher said he had nothing of Homer's, he struck him with his fist and walked on.",
+"When another said he had a Homer corrected by himself, \"Then,\" said Alcibiades, \"do you teach letters, when you are capable of correcting Homer?\""
+],
+'r69': [
+"and he whom I come to will be angry.",
+"But these matters we shall consider again later; now come, let us draw a black ship down to the shining sea, gather rowers in sufficient number, put a hecatomb aboard, and set Chryseis herself, fair of cheek, on board;",
+"and let one man of counsel be its captain, either Ajax or Idomeneus or godlike Odysseus, or you, son of Peleus, most terrible of all men, so that you may appease for us the far-shooter by performing the sacrifices.",
+"Then, glaring at him from under his brows, swift-footed Achilles spoke:",
+"Alas, you clothed in shamelessness, you with your mind on profit, how can any of the Achaeans readily obey your words, whether to go on a journey or to fight men with all their might?",
+"For I did not come here to fight because of the Trojan spearmen, since they are in no way to blame towards me;",
+"never did they drive off my cattle or my horses, nor ever in fertile, man-nourishing Phthia did they harm the harvest, since there lie very many things between us, shadowy mountains and the echoing sea;",
+"no, it was for you, great shameless one, that we followed, so that you might rejoice, winning honour from the Trojans for Menelaus and for you, dog-face;",
+"and for this you have no regard and pay no heed.",
+"And now you yourself threaten to take away my prize, for which I toiled much, and which the sons of the Achaeans gave me.",
+"I never have a prize equal to yours whenever the Achaeans sack a well-peopled city of the Trojans;",
+"no, my hands do the greater part of the work of furious war;",
+"but if ever the division of spoils comes, yours is the far greater prize, while I go back to the ships with some small thing, though dear, when I have wearied myself with fighting.",
+"Now I shall go to Phthia, since it is far better to go home with my beaked ships, and I do not intend to stay here dishonoured and pile up wealth and riches for you."
+],
+'r64': [
+"That Lycurgus also visited Libya and Iberia, and wandering to India conversed with the Gymnosophists, we know no one to have said except Aristocrates, son of Hipparchus, a Spartan.",
+"The Lacedaemonians missed Lycurgus in his absence and often sent for him, since their kings had only the name and the honour and nothing else that distinguished them from the many, whereas in him there was a natural capacity for leadership and a power of guiding men.",
+"Nor, indeed, was the man's presence unwelcome even to the kings, but they hoped that with him present the people would treat them with less insolence.",
+"Returning, then, to people so disposed, he at once set about changing the existing state of affairs and transforming the constitution, convinced that individual laws were of no effect or use unless one, as with a sick body full of every sort of disease, first wore down and altered its present constitution by drugs and purges, and then began a new regimen.",
+"With this in mind, he first travelled to Delphi;",
+"and having sacrificed to the god and consulted him, he came back bringing that famous oracle in which the Pythia addressed him as beloved of the gods and as a god rather than a man, and said that the god granted and consented to his request for good laws, with which the state would be by far the best of all constitutions.",
+"Encouraged by this, he approached the leading men and called on them to join him, first speaking in secret with his friends, then gradually taking in more and uniting them for the undertaking.",
+"When the moment came, he ordered thirty of the foremost men to go out at dawn into the agora in arms, to strike terror and fear into his opponents.",
+"Hermippus has recorded the names of twenty of the most distinguished of them;",
+"but the man who shared most in all of Lycurgus' work and helped him in framing the laws they name Arthmiadas.",
+"When the disturbance began, King Charilaus, afraid that the whole action was aimed against himself, took refuge in the temple of Athena of the Brazen House;"
+],
+'r11': [
+"Once Minos' navy was established, communication by sea between peoples became easier (for he drove out the criminals from the islands, at the very time he was settling most of them), and the people along the coast, now devoting themselves more to acquiring wealth, lived in greater security, and some even surrounded themselves with walls as they became richer;",
+"for in their desire for gain the weaker submitted to the domination of the stronger, and the more powerful, having surplus wealth, brought the smaller cities under their sway.",
+"And being already more in this condition, at a later time they made the expedition against Troy.",
+"Agamemnon, it seems to me, as the man who surpassed those of his day in power, and not so much because the suitors of Helen were bound by the oaths of Tyndareus, led them and gathered the fleet.",
+"And those Peloponnesians who have received the clearest accounts by tradition from earlier generations say that Pelops first acquired power through the quantity of wealth he brought from Asia to a destitute people, and so, though a foreigner, gave his name to the country, and that fortune afterwards bettered his descendants still more: Eurystheus had been killed in Attica by the Heraclidae, and Atreus, his mother's brother, had been entrusted by Eurystheus, when he set out on campaign, with Mycenae and the rule, as a kinsman (Atreus happened to be in exile from his father because of the death of Chrysippus); and when Eurystheus did not return, the Mycenaeans, wishing it out of fear of the Heraclidae, and also because he seemed powerful and had courted the multitude, gave the kingship of the Mycenaeans and of all Eurystheus ruled to Atreus, and the Pelopidae became greater than the Perseidae.",
+"Agamemnon, I think, inherited all this, and, being also stronger at sea than the others, he was able to assemble the expedition, not so much by favour as by fear.",
+"For it is clear that he came himself with the most ships and furnished some also to the Arcadians, as Homer has shown, if his testimony is sufficient for anyone."
+],
+'r152': [
+"I speak willingly to those who understand, and for those who do not, I forget.",
+"This is the tenth year since Priam's great adversary, lord Menelaus and Agamemnon, the strong yoked pair of the Atreidae, honoured by Zeus with a double throne and a double sceptre, launched from this land the Argive fleet of a thousand ships, a force to help the cause, crying out a great war-cry from the heart like vultures who, in extreme grief for their young, wheel high above their nests, rowing with the oars of their wings, having lost the labour of watching over their nestlings' bed;",
+"but some one on high, hearing, whether Apollo or Pan or Zeus, the shrill-crying lament of these birds, sojourners in his realm, sends a late-avenging Fury upon the transgressors.",
+"So the mighty Zeus, god of guests, sends the sons of Atreus against Alexander, for the sake of a woman of many husbands, to bring many a limb-wearying struggle, with the knee pressed in the dust and the spear shattered in the preliminary rites, for Danaans and Trojans alike.",
+"Things are now where they are;",
+"and they move towards their appointed end;",
+"neither by burning offerings nor by pouring libations nor by tearless sacrifices will he soothe the stubborn wrath of the gods.",
+"But we, dishonoured, with aged flesh left behind from that expedition of aid, wait here, propping on staves a strength equal to a child's.",
+"For the young marrow rising within the breast is just like the old, and Ares is not in its place; and extreme old age, with its leaf already withering, goes on three feet, and is no stronger than a child, wandering like a dream in the light of day.",
+"But you, daughter of Tyndareus, queen Clytemnestra, what is the matter?",
+"What news?",
+"What have you learned, on the persuasion of what message do you send out sacrifices in all directions?",
+"The altars of all the gods who guard the city, those above, those below, those of heaven and those of the marketplace, blaze with offerings;",
+"and from one side and another a torch reaches up to the sky, drugged with the gentle, guileless persuasions of holy unguent, with oil from the royal store.",
+"Tell us of these things whatever it is possible and right to tell, and be the healer of this anxiety, which now at times grows evil, while at times hope, shining kindly from the sacrifices, wards off the insatiable care of the grief that devours my heart."
+]
+});
