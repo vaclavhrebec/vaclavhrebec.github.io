@@ -4,7 +4,7 @@
   ui: {
     'Dictionary': 'Diccionario',
     'Circle of fifths': 'Círculo de quintas', 'Keyboard': 'Teclado', 'Language': 'Idioma', 'Dimensions': 'Dimensiones',
-    'Organ': 'Órgano', 'Strings': 'Cuerdas', 'Flute': 'Flauta',
+    'Organ': 'Órgano', 'Strings': 'Cuerdas', 'Flute': 'Flauta', 'Voices': 'Voces',
     'Pythagorean comma': 'Coma pitagórica', 'Syntonic comma': 'Coma sintónica', 'Schisma': 'Esquisma', 'Diesis': 'Diesis',
     'twelve pure fifths minus seven octaves': 'doce quintas justas menos siete octavas',
     'four pure fifths minus a pure major third and two octaves': 'cuatro quintas justas menos una tercera mayor justa y dos octavas',

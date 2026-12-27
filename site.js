@@ -8,12 +8,12 @@
     cs: ['Projekty', 'Kurz renesanční hudby v Rheinfeldenu', 'The Counterpoint Gym', 'The Ear Trainer', 'Atlas of Musical Style'],
     es: ['Proyectos', 'Curso de música del Renacimiento en Rheinfelden', 'The Counterpoint Gym', 'The Ear Trainer', 'Atlas of Musical Style']
   };
-  var LINKS = [['/rheinfelden2027/', 1], ['/gym/', 2], ['/ear/', 3], ['/atlas/', 4], ['/fiorire/', 'Fiorire'], ['/concordantia/', 'Concordantia'], ['/saecula/', 'Saecula'], ['/latinum/', 'Latinum'], ['/hellenika/', 'Hellenika']];
+  var LINKS = [['/rheinfelden2027/', 1], ['/gym/', 2], ['/ear/', 3], ['/atlas/', 4], ['/fiorire/', 'Fiorire'], ['/concordantia/', 'Concordantia'], ['/saecula/', 'Saecula'], ['/latinum/', 'Latinum'], ['/hellenika/', 'Hellenika'], ['/tuninglab/', 'Tuning Lab']];
   function go() {
-    var nav = document.querySelector('nav.sitenav, .titlebar nav');
+    var nav = document.querySelector('nav.sitenav, nav.crumbs, .titlebar nav');
     if (!nav || nav.querySelector('.pm')) return;
     [].slice.call(nav.childNodes).forEach(function (n, i) {
-      if (n.nodeType === 3 || (n.tagName === 'A' && !/←/.test(n.textContent)) || (n.tagName === 'SPAN' && n.getAttribute('aria-hidden') === 'true')) nav.removeChild(n);
+      if (n.nodeType === 3 || (n.tagName === 'A' && !/←/.test(n.textContent) && !n.hasAttribute('data-keep')) || (n.tagName === 'SPAN' && n.getAttribute('aria-hidden') === 'true')) nav.removeChild(n);
     });
     var pm = document.createElement('span'); pm.className = 'pm'; pm.setAttribute('data-no-lang', '');
     var b = document.createElement('button'); b.type = 'button'; b.className = 'pm-b'; b.setAttribute('aria-expanded', 'false');
@@ -38,5 +38,6 @@
     new MutationObserver(words).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     words();
   }
+  window.SITEMENU = go; /* the Help page redraws its header and asks for the menu again */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

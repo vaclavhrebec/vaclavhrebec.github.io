@@ -320,15 +320,20 @@
     return (WAVES[name] = ac().createPeriodicWave(re, im));
   }
   function tone(f, t0, dur, vol) {
+    if (S.timbre === 'voice') return LABVOICE.tone(ac(), f, { at: t0, dur, vol: vol || .16 }, (f2, o) => synth(f2, o.at, o.dur, o.vol));
+    return synth(f, t0, dur, vol);
+  }
+  function synth(f, t0, dur, vol) {
     const c = ac(), g = c.createGain(), o = c.createOscillator();
-    o.setPeriodicWave(wave(S.timbre)); o.frequency.value = f;
+    o.setPeriodicWave(wave(S.timbre === 'voice' ? 'organ' : S.timbre)); o.frequency.value = f;
     const v = (vol || .16), a = .04, r = .12;
     g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + a);
     o.connect(g); g.connect(out); o.start(t0);
     if (isFinite(dur)) { g.gain.setValueAtTime(v, t0 + Math.max(a, dur - r)); g.gain.linearRampToValueAtTime(0, t0 + dur); o.stop(t0 + dur + .05); }
-    const n = {o, g}; live.push(n); return n;
+    const n = {o, g, off() {}, set() {}}; live.push(n); return n;
   }
   function stopAll() {
+    LABVOICE.silence();
     if (!ctx) return;
     const now = ctx.currentTime;
     live.forEach(n => { try { n.g.gain.cancelScheduledValues(now); n.g.gain.setValueAtTime(n.g.gain.value, now); n.g.gain.linearRampToValueAtTime(0, now + .06); n.o.stop(now + .1); } catch (e) {} });
@@ -510,7 +515,7 @@
       <label class="fld"><span>${esc(t('Compare with'))}</span>${select('cmpSel', T, S.cmp, true)}</label>
       <label class="fld"><span>${esc(t('Root'))}</span><select id="root">${NAMES.map((n, i) => `<option value="${i}"${i === S.root ? ' selected' : ''}>${N(i)}</option>`).join('')}</select></label>
       <label class="fld"><span>${esc(t('Pitch of a′'))}</span><select id="a4">${[392, 415, 440, 442, 466].map(v => `<option value="${v}"${v === S.a4 ? ' selected' : ''}>${v} Hz</option>`).join('')}</select></label>
-      <label class="fld"><span>${esc(t('Sound'))}</span><select id="tim">${['organ', 'strings', 'flute'].map(v => `<option value="${v}"${v === S.timbre ? ' selected' : ''}>${esc(t(v === 'organ' ? 'Organ' : v === 'strings' ? 'Strings' : 'Flute'))}</option>`).join('')}</select></label>
+      <label class="fld"><span>${esc(t('Sound'))}</span><select id="tim">${['organ', 'strings', 'flute', 'voice'].map(v => `<option value="${v}"${v === S.timbre ? ' selected' : ''}>${esc(t(v === 'organ' ? 'Organ' : v === 'strings' ? 'Strings' : v === 'flute' ? 'Flute' : 'Voices'))}</option>`).join('')}</select></label>
       <label class="fld"><span>${esc(t('Speed'))}</span><input id="spd" type="range" min=".5" max="2" step=".1" value="${S.speed}"></label>`;
     const row = (k, lab) => `<button type="button" class="btn" data-play="${k}">${esc(t(lab))}</button>`;
     $('#plays').innerHTML = `
@@ -542,7 +547,7 @@
     $('#cmpSel').onchange = e => { S.cmp = e.target.value; save(); render(); };
     $('#root').onchange = e => { S.root = +e.target.value; save(); };
     $('#a4').onchange = e => { S.a4 = +e.target.value; save(); render(); };
-    $('#tim').onchange = e => { S.timbre = e.target.value; save(); };
+    $('#tim').onchange = e => { S.timbre = e.target.value; save(); if (S.timbre === 'voice') LABVOICE.load(ac()); };
     $('#spd').oninput = e => { S.speed = +e.target.value; save(); };
     $('#hold').onchange = e => { S.hold = e.target.checked; save(); };
     $('#stop').onclick = stopAll;

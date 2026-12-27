@@ -3,7 +3,7 @@
   ui: {
     'Dictionary': 'Slovník',
     'Circle of fifths': 'Kvintový kruh', 'Keyboard': 'Klaviatura', 'Language': 'Jazyk', 'Dimensions': 'Rozměry',
-    'Organ': 'Varhany', 'Strings': 'Smyčce', 'Flute': 'Flétna',
+    'Organ': 'Varhany', 'Strings': 'Smyčce', 'Flute': 'Flétna', 'Voices': 'Hlasy',
     'Pythagorean comma': 'Pythagorejské koma', 'Syntonic comma': 'Syntonické koma', 'Schisma': 'Schisma', 'Diesis': 'Diesis',
     'twelve pure fifths minus seven octaves': 'dvanáct čistých kvint minus sedm oktáv',
     'four pure fifths minus a pure major third and two octaves': 'čtyři čisté kvinty minus čistá velká tercie a dvě oktávy',

@@ -47,10 +47,8 @@
     top.innerHTML =
       '<nav class="sitenav"><a href="' + home + '" data-keeplang>← Václav Hřebec</a><span aria-hidden="true">·</span>' +
       '<a href="https://vaclavhrebec.ch/#projects" data-t="Projects">Projects</a>' +
-      (inRoom ? '<span aria-hidden="true">·</span><a href="../" data-keeplang data-t="Tuning Lab">Tuning Lab</a>' : '') +
-      '<span aria-hidden="true">·</span><a href="' + (inRoom ? '../dictionary/' : 'dictionary/') + '" data-keeplang data-t="Dictionary">Dictionary</a>' +
-      '<span aria-hidden="true">·</span><a href="' + home + 'ear/" data-keeplang data-t="The Ear Trainer">The Ear Trainer</a>' +
-      '<span aria-hidden="true">·</span><a href="' + home + 'gym/" data-t="The Counterpoint Gym">The Counterpoint Gym</a></nav>' +
+      (inRoom ? '<span aria-hidden="true">·</span><a href="../" data-keep data-keeplang data-t="Tuning Lab">Tuning Lab</a>' : '') +
+      '<span aria-hidden="true">·</span><a data-keep href="' + (inRoom ? '../dictionary/' : 'dictionary/') + '" data-keeplang data-t="Dictionary">Dictionary</a></nav>' +
       '<div class="tools"><div class="lang" role="group" data-ta="Language">' +
       LANGS.map(l => '<button type="button" data-lang="' + l + '" lang="' + l + '">' + (l === 'cs' ? 'CZ' : l.toUpperCase()) + '</button>').join('') +
       '</div><button id="theme" type="button" data-t="Light / dark">Light / dark</button><span data-feedback-slot></span></div>';
@@ -84,7 +82,7 @@
     organ: [1, .55, .38, .22, .16, .1, .07, .05],            /* a principal pipe */
     regal: [1, .8, .7, .6, .5, .45, .4, .35, .3, .26, .22, .18], /* reedy, for the arciorgano's reed stop */
     flute: [1, .3, .12, .05, .03],
-    voice: [1, .7, .32, .38, .2, .12, .08, .05],              /* an open vowel, roughly "a" */
+    voice: [1, .7, .32, .38, .2, .12, .08, .05],              /* an open vowel: only where the singing voice cannot run */
     strings: [1, .5, .33, .25, .2, .17, .14, .12, .1, .08],
     harpsichord: [1, .9, .75, .7, .6, .55, .45, .4, .32, .28, .22, .18, .14, .12],
   };
@@ -97,6 +95,10 @@
   }
   /* one tone. dur = Infinity holds until .off(). Returns {off(when), set(freq)} */
   function tone(freq, opts = {}) {
+    if (opts.timbre === 'voice' && window.LABVOICE) return LABVOICE.tone(ac(), freq, opts, synth);
+    return synth(freq, opts);
+  }
+  function synth(freq, opts = {}) {
     const c = ac(), t0 = Math.max(c.currentTime, opts.at || 0), timbre = opts.timbre || 'organ';
     const vol = opts.vol == null ? .14 : opts.vol, dur = opts.dur == null ? Infinity : opts.dur;
     const o = c.createOscillator(), g = c.createGain();
@@ -128,6 +130,7 @@
     return n;
   }
   function stopAll() {
+    if (window.LABVOICE) LABVOICE.silence();
     if (!ctx) return;
     const t = ctx.currentTime;
     live.forEach(n => { try { n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value, t); n.g.gain.linearRampToValueAtTime(0, t + .05); n.o.stop(t + .08); } catch (e) {} });
@@ -175,5 +178,9 @@
 
   /* lab.js stands at the end of <body>: the top bar can be built at once (the help link of lang/help.js goes into it) */
   topbar();
+  /* the Projects menu shared by every page of the site */
+  const sj = document.createElement('script'); sj.src = '/site.js'; document.head.appendChild(sj);
+  /* fetch the singers as soon as somebody chooses them */
+  document.addEventListener('change', e => { if (e.target.value === 'voice' && window.LABVOICE) LABVOICE.load(ac()); });
   document.addEventListener('DOMContentLoaded', apply);
 })();

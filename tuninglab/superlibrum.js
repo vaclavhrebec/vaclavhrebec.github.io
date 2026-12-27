@@ -30,11 +30,7 @@ if (!S.cantorDefault) { S.timbre = 'voice'; S.cantorDefault = true; save(); }
 
 /* Voices are Cantor, without vibrato, so that every comma stays audible. Where the browser cannot run it, or until the
    singers are in, the synthesised tone of the lab stands in. */
-let voiceUp = null;
-function loadVoice() {
-  if (!voiceUp) voiceUp = (async () => { const c = ac(); if (await cantor.attach(c, [c.destination])) await cantor.load(cantor.SINGERS); })().catch(() => { voiceUp = null; });
-  return voiceUp;
-}
+const loadVoice = () => LABVOICE.load(ac());
 const singing = () => S.timbre === 'voice' && cantor.ready('tenor');
 function sound(f, o, key) {
   if (o.timbre === 'voice' && key != null) {
@@ -189,7 +185,7 @@ const now = () => playing ? pos0 + (ac().currentTime - t0) / mps() : startAt;
 function play(from) {
   stop(true);
   const c = ac();
-  if (S.timbre === 'voice' && !singing() && !waited) { waited = true; Promise.race([loadVoice(), new Promise(r => setTimeout(r, 6000))]).then(() => play(from)); return; }
+  if (S.timbre === 'voice' && !singing() && !waited) { waited = true; const b = $('#play'); b.textContent = '…'; loadVoice().then(() => { if (waited) play(from); }); return; }
   waited = false;
   playing = true; pos0 = from == null ? startAt : from; t0 = c.currentTime + .1;
   nextIdx = NOTES.findIndex(x => x.end > pos0 + 1e-6); if (nextIdx < 0) nextIdx = NOTES.length;
@@ -361,7 +357,7 @@ async function init() {
   $('#tactus').addEventListener('input', e => { S.tactus = +e.target.value; $('#tacout').textContent = S.tactus; save(); if (playing) play(now()); });
   $('#timbre').addEventListener('change', e => { S.timbre = e.target.value; save(); if (playing) play(now()); });
   $('#zoom').addEventListener('input', draw);
-  $('#play').addEventListener('click', () => (playing ? stop() : play()));
+  $('#play').addEventListener('click', () => { if (waited) return; playing ? stop() : play(); });
   $('#rewind').addEventListener('click', () => { startAt = 0; if (playing) play(0); else draw(); });
   document.addEventListener('keydown', e => {
     if (e.target.closest('input,select,textarea')) return;

@@ -4,7 +4,7 @@
   ui: {
     'Dictionary': 'Wörterbuch',
     'Circle of fifths': 'Quintenzirkel', 'Keyboard': 'Klaviatur', 'Language': 'Sprache', 'Dimensions': 'Dimensionen',
-    'Organ': 'Orgel', 'Strings': 'Streicher', 'Flute': 'Flöte',
+    'Organ': 'Orgel', 'Strings': 'Streicher', 'Flute': 'Flöte', 'Voices': 'Stimmen',
     'Pythagorean comma': 'Pythagoreisches Komma', 'Syntonic comma': 'Syntonisches Komma', 'Schisma': 'Schisma', 'Diesis': 'Diesis',
     'twelve pure fifths minus seven octaves': 'zwölf reine Quinten minus sieben Oktaven',
     'four pure fifths minus a pure major third and two octaves': 'vier reine Quinten minus eine reine große Terz und zwei Oktaven',

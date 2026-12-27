@@ -474,7 +474,8 @@ html.full .brand .crumbs, html.full .brand p { display: none; }
 .piece-head .titlerow { order: 1; }
 .piece-head .note { flex-basis: 100%; order: 3; }
 @media (max-width: 900px) { .brand p { display: none; } }
-@media (max-width: 640px) { .brand .crumbs { display: none; } .brand h1 { font-size: 21px; } }
+/* on a phone only the Projects menu stays of the crumbs */
+@media (max-width: 640px) { .brand .crumbs > a { display: none; } .brand h1 { font-size: 21px; } }
 .piece-head .trail { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .piece-head .titlerow { flex: 0 1 auto; min-width: 0; }
 
