@@ -44,7 +44,7 @@ html.book .ft-btns{gap:0 28px!important}
 .sog{display:flex;flex-wrap:wrap;gap:0 28px;justify-content:space-between;align-items:baseline;margin-top:clamp(12px,2vw,22px)}
 .sog .motto{margin:0;font-size:clamp(20px,2.4vw,27px)!important;line-height:1.3}
 .sog button{color:var(--muted)!important;min-height:44px}
-.opening{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);margin-top:clamp(44px,7vw,88px)}
+.opening{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);margin-top:clamp(56px,9vw,120px)}
 .opening>*{min-width:0;padding-right:clamp(20px,3.4vw,46px)}
 .opening>*+*{padding:0 0 0 clamp(20px,3.4vw,46px);border-left:1px solid var(--line)}
 .leaf h2{font-size:clamp(27px,3vw,36px);line-height:1.12;margin:0 0 4px}
@@ -62,7 +62,7 @@ html.book .ft-btns{gap:0 28px!important}
 .leaf .lvls li[data-on] button{font-size:23px;grid-template-columns:2.27em 1fr}
 .lvls li[data-on] button span:first-child{color:var(--accent);padding-right:.59em}
 .lvls p{margin:0;padding:0 0 14px 2.9em}
-.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(56px,9vw,120px)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(44px,7vw,88px)}
 .part{position:relative;min-width:0;padding:0 0 clamp(40px,6vw,76px);text-decoration:none!important;display:block}
 .parts{column-gap:clamp(32px,4.8vw,64px)}.part+.part::before{content:"";position:absolute;top:0;bottom:0;left:calc(clamp(32px,4.8vw,64px)/-2);border-left:1px solid var(--line)}
 .part h2{margin:0 0 12px!important}
